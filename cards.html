@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EXHIBIT 03 // DIGITAL BASKETBALL CARD MINT (&rsquo;84&ndash;&rsquo;26)</title>
+  <title>EXHIBIT 03 // OBSIDIAN TELEMETRY CARD MINT (&rsquo;84&ndash;&rsquo;26)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Explicit full latin + latin-ext coverage for Slavic/Romance diacritics (Č, Ć, Ž, Ó, Ê) -->
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
   <style>
     :root {
       --bg-paper: #F4F3EF;
@@ -15,10 +16,10 @@
       --ink: #111111;
       --ink-secondary: #555552;
       --ink-muted: #8C8B85;
-      --east-cobalt: #1D4ED8;
-      --west-vermilion: #D92B2B;
+      --east-cobalt: #3B82F6;
+      --west-vermilion: #EF4444;
       --amber: #F2A900;
-      --chassis: #111214;
+      --chassis: #0B0D11;
       --grid-subtle: #D8D6CE;
     }
 
@@ -28,8 +29,8 @@
     }
 
     body {
-      background-color: var(--bg-paper);
-      color: var(--ink);
+      background-color: #08090C;
+      color: #E8E6DF;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
       margin: 0;
       padding: 0;
@@ -42,32 +43,34 @@
       font-variant-numeric: tabular-nums;
     }
 
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #16181C; }
-    ::-webkit-scrollbar-thumb { background: #474D57; }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #0C0E13; }
+    ::-webkit-scrollbar-thumb { background: #303642; }
 
+    /* Obsidian Telemetry Control Buttons */
     .ctrl-btn {
-      border: 1px solid var(--ink);
-      background: var(--bg-poster);
-      color: var(--ink);
-      font-size: 10.5px;
+      border: 1px solid #323845;
+      background: #12151C;
+      color: #D4D7DF;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 4px 9px;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
       cursor: pointer;
       transition: all 0.1s ease;
     }
-    .ctrl-btn:hover { background: #E5E3DC; }
-    .ctrl-btn.active { background: var(--ink); color: var(--bg-poster); }
+    .ctrl-btn:hover { background: #1D222D; border-color: #6B7385; color: #FFFFFF; }
+    .ctrl-btn.active { background: #FAF9F6; color: #090B0E; border-color: #FAF9F6; }
 
-    /* Dark Gallery Stage */
+    /* Dark Obsidian Telemetry Stage */
     .vault-stage {
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(242, 169, 0, 0.09) 0%, rgba(17, 18, 20, 0) 58%),
-        radial-gradient(circle at 20% 80%, rgba(29, 78, 216, 0.06) 0%, transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(217, 43, 43, 0.06) 0%, transparent 45%),
-        #0D0F12;
+        radial-gradient(ellipse at 50% 0%, rgba(242, 169, 0, 0.08) 0%, rgba(8, 10, 14, 0) 56%),
+        radial-gradient(circle at 18% 82%, rgba(59, 130, 246, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 82% 82%, rgba(239, 68, 68, 0.05) 0%, transparent 45%),
+        #07080B;
       position: relative;
     }
 
@@ -82,7 +85,7 @@
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72), 0 4px 18px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255,255,255,0.06);
     }
 
     .card-tilt-inner canvas {
@@ -100,35 +103,35 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.22s ease;
-      mix-blend-mode: overlay;
+      mix-blend-mode: screen;
     }
     .card-tilt-wrap:hover .foil-glare {
-      opacity: 0.85;
+      opacity: 0.72;
     }
 
     /* Optional One-Touch Magnetic Acrylic Slab Frame */
     .slab-shell {
-      padding: 18px 16px 16px 16px;
-      background: linear-gradient(145deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 35%, rgba(255,255,255,0.11) 65%, rgba(255,255,255,0.03) 100%);
-      border: 1.5px solid rgba(255,255,255,0.28);
+      padding: 16px 14px 14px 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.03) 38%, rgba(255,255,255,0.09) 68%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.22);
       box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.12),
-        inset 0 2px 14px rgba(255,255,255,0.16),
-        0 30px 70px rgba(0,0,0,0.82);
+        inset 0 0 0 1px rgba(255,255,255,0.08),
+        inset 0 2px 14px rgba(255,255,255,0.12),
+        0 34px 76px rgba(0,0,0,0.92);
       position: relative;
     }
     .slab-shell::before {
       content: "";
       position: absolute;
-      top: 5px;
+      top: 4px;
       left: 50%;
       transform: translateX(-50%);
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 50% !important;
-      background: radial-gradient(circle at 35% 35%, #F6E6B4 0%, #B8913D 55%, #5E4614 100%);
-      border: 1px solid rgba(255,255,255,0.45);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.65);
+      background: radial-gradient(circle at 35% 35%, #FAF0C8 0%, #B8913D 55%, #5E4614 100%);
+      border: 1px solid rgba(255,255,255,0.4);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.75);
       z-index: 5;
     }
 
@@ -137,9 +140,9 @@
       cursor: pointer;
       transition: background-color 0.08s ease;
     }
-    .catalog-item:hover { background-color: #1D2129; }
-    .catalog-item.is-slot-a { background-color: #232018; border-left: 3px solid #F2A900; }
-    .catalog-item.is-slot-b { background-color: #172133; border-left: 3px solid #3B82F6; }
+    .catalog-item:hover { background-color: #161A22; }
+    .catalog-item.is-slot-a { background-color: #1F1B12; border-left: 3px solid #F2A900; }
+    .catalog-item.is-slot-b { background-color: #121B2B; border-left: 3px solid #3B82F6; }
 
     .badge-chip {
       font-family: 'JetBrains Mono', monospace;
@@ -158,62 +161,83 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 5px 4px;
-      border: 1px solid #3A404B;
-      background: #0D0F12;
-      color: #9BA0AA;
+      border: 1px solid #2C313D;
+      background: #0B0D11;
+      color: #8E95A4;
       cursor: pointer;
       transition: all 0.08s ease;
       text-align: center;
       line-height: 1.2;
     }
     .nav-seg-btn:hover {
-      border-color: #8E939E;
+      border-color: #6E7688;
       color: #FAF9F6;
-      background: #1A1D24;
+      background: #171B23;
     }
     .nav-seg-btn.active {
       background: #F2A900;
-      color: #111214;
+      color: #090B0E;
       border-color: #F2A900;
       font-weight: 800;
     }
+
+    /* Offscreen DOM Font Preloader: forces browser to fetch latin-ext WOFF2 glyphs for Canvas */
+    #fontPreloadProbe {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-[#F2A900] selection:text-[#111214]">
+<body class="min-h-screen flex flex-col selection:bg-[#F2A900] selection:text-[#090B0E]">
+
+  <!-- Hidden DOM glyph preloader guarantees latin-ext WOFF2 subsets (Č, Ć, Ž, Ó, Ê) are active before Canvas draw -->
+  <div id="fontPreloadProbe" aria-hidden="true">
+    <span style="font-family:'Barlow Condensed';font-weight:700;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ čćžóê</span>
+    <span style="font-family:'Barlow Condensed';font-weight:800;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ čćžóê</span>
+    <span style="font-family:'Barlow Condensed';font-weight:900;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ čćžóê</span>
+    <span style="font-family:'Barlow Condensed';font-weight:900;font-style:italic;">’91 ’92 ’93 ’94 ’95 ’96 ’97 ’98 ’99</span>
+    <span style="font-family:'Cinzel';font-weight:800;">’84 ’85 ’86 ’87 ’88 ’89</span>
+    <span style="font-family:'JetBrains Mono';font-weight:700;">№ 01 53 ČĆŽÓÊ</span>
+    <span style="font-family:'Inter';font-weight:900;">’20 ’21 ’22 ’23 ’24 ’25 ’26 ČĆŽÓÊ</span>
+  </div>
 
   <!-- =======================================================================
      BEGIN SITE NAVIGATION // WHERE BUCKETS REIGN ARCHIVE
      ======================================================================= -->
-<nav id="siteNav" aria-label="Primary Archive Navigation" class="bg-[#111214] text-[#FAF9F6] border-b-2 border-[#111111]">
-  <div class="max-w-[1840px] mx-auto flex items-stretch justify-between border-x border-[#2A2D33]">
+<nav id="siteNav" aria-label="Primary Archive Navigation" class="bg-[#0B0D11] text-[#FAF9F6] border-b border-[#232730]">
+  <div class="max-w-[1840px] mx-auto flex items-stretch justify-between border-x border-[#232730]">
     <!-- Brand Mark -->
-    <a href="index.html" class="flex items-center gap-2.5 px-3.5 sm:px-4 py-2 border-r border-[#2A2D33] hover:bg-[#181A1F] transition-colors shrink-0">
+    <a href="index.html" class="flex items-center gap-2.5 px-3.5 sm:px-4 py-2 border-r border-[#232730] hover:bg-[#14171E] transition-colors shrink-0">
       <span class="text-[#F2A900] text-xs leading-none" aria-hidden="true">&#9670;</span>
       <span class="font-black text-xs sm:text-[13px] tracking-[0.06em] uppercase text-[#FAF9F6]">WHERE BUCKETS REIGN</span>
-      <span class="hidden xl:inline-block font-mono-tabular text-[9.5px] tracking-[0.12em] uppercase text-[#8C8B85] border-l border-[#2A2D33] pl-2.5">
+      <span class="hidden xl:inline-block font-mono-tabular text-[9.5px] tracking-[0.12em] uppercase text-[#7E8594] border-l border-[#232730] pl-2.5">
         NBA SCORING ARCHIVE &rsquo;84&ndash;&rsquo;26
       </span>
     </a>
 
     <!-- Desktop Exhibit Links -->
     <div class="hidden md:flex items-stretch flex-1 overflow-x-auto">
-      <a href="index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+      <a href="index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#232730] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#9BA1AE] hover:text-[#FAF9F6] hover:bg-[#14171E] border-b-2 border-b-transparent">
         <span class="text-[#F2A900] text-[9.5px]">00</span>
         <span>OVERVIEW</span>
       </a>
-      <a href="posters.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+      <a href="posters.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#232730] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#9BA1AE] hover:text-[#FAF9F6] hover:bg-[#14171E] border-b-2 border-b-transparent">
         <span class="text-[#F2A900] text-[9.5px]">01</span>
         <span>SEASON POSTERS</span>
       </a>
-      <a href="pantheon.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+      <a href="pantheon.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#232730] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#9BA1AE] hover:text-[#FAF9F6] hover:bg-[#14171E] border-b-2 border-b-transparent">
         <span class="text-[#F2A900] text-[9.5px]">02</span>
         <span>PANTHEON</span>
       </a>
-      <a href="cards.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap bg-[#1C1F24] text-[#FAF9F6] border-b-2 border-b-[#F2A900]">
+      <a href="cards.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#232730] flex items-center gap-1.5 transition-colors whitespace-nowrap bg-[#151921] text-[#FAF9F6] border-b-2 border-b-[#F2A900]">
         <span class="text-[#F2A900] text-[9.5px]">03</span>
         <span>CARD MINT</span>
       </a>
-      <a href="card-index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+      <a href="card-index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#232730] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#9BA1AE] hover:text-[#FAF9F6] hover:bg-[#14171E] border-b-2 border-b-transparent">
         <span class="text-[#F2A900] text-[9.5px]">04</span>
         <span>CARD INDEX</span>
       </a>
@@ -221,59 +245,59 @@
 
     <!-- Right Archive Status & Mobile Toggle -->
     <div class="flex items-center">
-      <div class="hidden lg:flex items-center gap-3 px-4 font-mono-tabular text-[9.5px] uppercase tracking-[0.1em] text-[#8C8B85]">
+      <div class="hidden lg:flex items-center gap-3 px-4 font-mono-tabular text-[9.5px] uppercase tracking-[0.1em] text-[#7E8594]">
         <span>43 SEASONS</span>
-        <span class="text-[#2A2D33]">|</span>
+        <span class="text-[#232730]">|</span>
         <span>53 SCORERS</span>
-        <span class="text-[#2A2D33]">|</span>
+        <span class="text-[#232730]">|</span>
         <span class="text-[#F2A900]">636 CARDS</span>
       </div>
       <button type="button" onclick="document.getElementById('mobileSiteNav').classList.toggle('hidden')"
               aria-label="Toggle Navigation Menu"
-              class="md:hidden font-mono-tabular text-[10px] font-bold uppercase tracking-[0.1em] px-3.5 py-2.5 border-l border-[#2A2D33] text-[#FAF9F6] hover:bg-[#1C1F24]">
+              class="md:hidden font-mono-tabular text-[10px] font-bold uppercase tracking-[0.1em] px-3.5 py-2.5 border-l border-[#232730] text-[#FAF9F6] hover:bg-[#151921]">
         MENU &#9776;
       </button>
     </div>
   </div>
 
   <!-- Mobile Dropdown Drawer -->
-  <div id="mobileSiteNav" class="hidden md:hidden border-t border-[#2A2D33] bg-[#16181C]">
-    <a href="index.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">00 // OVERVIEW</a>
-    <a href="posters.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">01 // SEASON POSTERS (&rsquo;84&ndash;&rsquo;26)</a>
-    <a href="pantheon.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">02 // THE EXTRA PERIOD PANTHEON</a>
-    <a href="cards.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#F2A900] bg-[#1C1F24]">03 // DIGITAL CARD MINT</a>
+  <div id="mobileSiteNav" class="hidden md:hidden border-t border-[#232730] bg-[#12151B]">
+    <a href="index.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#232730] text-[#E8E3D5]">00 // OVERVIEW</a>
+    <a href="posters.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#232730] text-[#E8E3D5]">01 // SEASON POSTERS (&rsquo;84&ndash;&rsquo;26)</a>
+    <a href="pantheon.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#232730] text-[#E8E3D5]">02 // THE EXTRA PERIOD PANTHEON</a>
+    <a href="cards.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#232730] text-[#F2A900] bg-[#151921]">03 // DIGITAL CARD MINT</a>
     <a href="card-index.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] text-[#E8E3D5]">04 // SERIES CARD INDEX (636 ISSUES)</a>
   </div>
 </nav>
 <!-- END SITE NAVIGATION -->
 
-  <!-- TOP SWISS STUDIO CONTROL BAR -->
-  <header class="sticky top-0 z-30 bg-[#F4F3EF] border-b-2 border-[#111111]">
-    <div class="max-w-[1840px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-[#111111]">
+  <!-- TOP OBSIDIAN TELEMETRY CONTROL BAR -->
+  <header class="sticky top-0 z-30 bg-[#0D0F14] border-b border-[#232730]">
+    <div class="max-w-[1840px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-[#232730]">
 
       <!-- Studio Identity (Cols 1-3) -->
-      <div class="lg:col-span-3 p-3 border-b lg:border-b-0 lg:border-r border-[#111111] flex flex-col justify-between">
+      <div class="lg:col-span-3 p-3 border-b lg:border-b-0 lg:border-r border-[#232730] flex flex-col justify-between">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-[#555552] font-bold">
-            EXHIBIT 03 // CARD ENGINE
+          <span class="font-mono-tabular text-[9.5px] uppercase tracking-[0.14em] text-[#7E8594] font-bold">
+            EXHIBIT 03 // OBSIDIAN TELEMETRY
           </span>
-          <span class="font-mono-tabular text-[10px] uppercase bg-[#111111] text-[#F2A900] px-1.5 py-0.5 font-bold">
+          <span class="font-mono-tabular text-[9.5px] uppercase bg-[#1A1F29] text-[#F2A900] border border-[#3A3220] px-1.5 py-0.5 font-bold">
             636 ISSUES
           </span>
         </div>
-        <h1 class="text-lg sm:text-xl font-black tracking-[-0.03em] uppercase leading-none mt-1">
+        <h1 class="text-lg sm:text-xl font-black tracking-[-0.02em] uppercase leading-none mt-1 text-[#FAF9F6]">
           Digital Card Mint
         </h1>
       </div>
 
       <!-- Mode & Display Switches (Cols 4-8) -->
-      <div class="lg:col-span-5 p-3 border-b lg:border-b-0 lg:border-r border-[#111111] bg-[#FAF9F6] flex flex-wrap items-center justify-between gap-2">
+      <div class="lg:col-span-5 p-3 border-b lg:border-b-0 lg:border-r border-[#232730] bg-[#0A0C10] flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center">
           <button id="modeDualBtn" class="ctrl-btn active" onclick="setViewMode('dual')">SIDE-BY-SIDE</button>
           <button id="modeSingleBtn" class="ctrl-btn border-l-0" onclick="setViewMode('single')">SINGLE CARD</button>
         </div>
         <div class="flex items-center gap-1.5">
-          <button id="slabToggleBtn" class="ctrl-btn active" onclick="toggleSlab()">SLAB: ON</button>
+          <button id="slabToggleBtn" class="ctrl-btn" onclick="toggleSlab()">SLAB: OFF</button>
           <button id="tiltToggleBtn" class="ctrl-btn active" onclick="toggleTilt()">3D FOIL: ON</button>
         </div>
       </div>
@@ -282,46 +306,46 @@
       <div class="lg:col-span-4 p-3 flex flex-wrap items-center justify-between lg:justify-end gap-1.5">
         <button onclick="mintRandomPair()" class="ctrl-btn">RANDOM MINT</button>
         <button id="exportSingleBtn" onclick="downloadSingleCard(studio.activeSlot)" class="ctrl-btn" title="Export active card optimized for Instagram 4:5 (1920×2400 PNG)">IG 4:5 PNG &darr;</button>
-        <button id="exportCompareBtn" onclick="exportComparisonPNG()" class="ctrl-btn !bg-[#111111] !text-[#F2A900] hover:!bg-[#F2A900] hover:!text-[#111111]" title="Export side-by-side comparison optimized for Instagram 16:9 (3840×2160 PNG)">IG 16:9 PNG &darr;</button>
+        <button id="exportCompareBtn" onclick="exportComparisonPNG()" class="ctrl-btn !bg-[#F2A900] !text-[#090B0E] !border-[#F2A900] hover:!bg-[#FAF9F6] hover:!border-[#FAF9F6]" title="Export side-by-side comparison optimized for Instagram 16:9 (3840×2160 PNG)">IG 16:9 PNG &darr;</button>
       </div>
     </div>
 
     <!-- Curated Matchup Presets Strip -->
-    <div class="max-w-[1840px] mx-auto border-x border-t border-[#111111] bg-[#ECEAE2] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="max-w-[1840px] mx-auto border-x border-t border-[#232730] bg-[#101319] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex flex-wrap items-center gap-1.5">
-        <span class="font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-[#555552] mr-1">PRESETS:</span>
-        <button onclick="loadPreset('1990-91','Michael Jordan','2017-18','LeBron James')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;91 JORDAN vs &rsquo;18 LeBRON</button>
-        <button onclick="loadPreset('1984-85','Larry Bird','1985-86','Larry Bird')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;85 vs &rsquo;86 BIRD</button>
-        <button onclick="loadPreset('1993-94','Hakeem Olajuwon','1999-00','Shaquille O\'Neal')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;94 HAKEEM vs &rsquo;00 SHAQ</button>
-        <button onclick="loadPreset('2000-01','Allen Iverson','2011-12','Kevin Durant')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;01 IVERSON vs &rsquo;12 DURANT</button>
-        <button onclick="loadPreset('2015-16','Stephen Curry','2015-16','Klay Thompson')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;16 SPLASH BROTHERS</button>
-        <button onclick="loadPreset('1992-93','B.J. Armstrong','2025-26','OG Anunoby')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;93 ARMSTRONG vs &rsquo;26 ANUNOBY</button>
-        <button onclick="loadPreset('2004-05','Steve Nash','2025-26','Kon Knueppel')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF9F6] hover:bg-[#FEF08A]">&rsquo;05 NASH vs &rsquo;26 KNUEPPEL</button>
+        <span class="font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-[#7E8594] mr-1">PRESETS:</span>
+        <button onclick="loadPreset('1990-91','Michael Jordan','2017-18','LeBron James')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;91 JORDAN vs &rsquo;18 LeBRON</button>
+        <button onclick="loadPreset('1984-85','Larry Bird','1985-86','Larry Bird')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;85 vs &rsquo;86 BIRD</button>
+        <button onclick="loadPreset('1993-94','Hakeem Olajuwon','1999-00','Shaquille O\'Neal')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;94 HAKEEM vs &rsquo;00 SHAQ</button>
+        <button onclick="loadPreset('2000-01','Allen Iverson','2011-12','Kevin Durant')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;01 IVERSON vs &rsquo;12 DURANT</button>
+        <button onclick="loadPreset('2015-16','Stephen Curry','2015-16','Klay Thompson')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;16 SPLASH BROTHERS</button>
+        <button onclick="loadPreset('1992-93','B.J. Armstrong','2025-26','OG Anunoby')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;93 ARMSTRONG vs &rsquo;26 ANUNOBY</button>
+        <button onclick="loadPreset('2004-05','Steve Nash','2025-26','Kon Knueppel')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#2C313D] bg-[#0B0D11] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">&rsquo;05 NASH vs &rsquo;26 KNUEPPEL</button>
       </div>
-      <div class="font-mono-tabular text-[9.5px] font-bold text-[#555552]" id="catalogMatchCount">
+      <div class="font-mono-tabular text-[9.5px] font-bold text-[#7E8594]" id="catalogMatchCount">
         636 PLAYER-SEASONS
       </div>
     </div>
   </header>
 
-  <!-- MAIN STUDIO WORKSPACE: LEFT ARCHIVE PICKER + RIGHT VAULT STAGE -->
-  <main id="vaultMain" class="flex-1 max-w-[1840px] w-full mx-auto grid grid-cols-1 xl:grid-cols-12 border-x border-[#111111]">
+  <!-- MAIN STUDIO WORKSPACE: LEFT ARCHIVE PICKER + RIGHT OBSIDIAN STAGE -->
+  <main id="vaultMain" class="flex-1 max-w-[1840px] w-full mx-auto grid grid-cols-1 xl:grid-cols-12 border-x border-[#232730]">
 
-    <!-- LEFT SIDEBAR: 636-CARD ARCHIVE BROWSER & SERIAL CONTROLS (Cols 1-3) -->
-    <aside class="xl:col-span-3 bg-[#111214] text-[#E8E3D5] border-b-2 xl:border-b-0 xl:border-r-2 border-[#111111] flex flex-col max-h-[600px] xl:max-h-[calc(100vh-120px)] xl:sticky xl:top-[106px]">
+    <!-- LEFT SIDEBAR: SIMPLIFIED 636-CARD NAVIGATION & SERIAL CONTROLS (Cols 1-3) -->
+    <aside class="xl:col-span-3 bg-[#0C0E13] text-[#E8E6DF] border-b xl:border-b-0 xl:border-r border-[#232730] flex flex-col max-h-[600px] xl:max-h-[calc(100vh-120px)] xl:sticky xl:top-[106px]">
 
       <!-- Target Slot Selector (Card A vs Card B) -->
-      <div class="p-3 bg-[#16181C] border-b border-[#2A2E36]">
+      <div class="p-3 bg-[#101319] border-b border-[#232730]">
         <div class="flex items-center justify-between mb-2">
-          <span class="font-mono-tabular text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#8E939E]">ACTIVE MINT SLOT</span>
-          <button onclick="swapCards()" class="font-mono-tabular text-[9.5px] font-bold uppercase px-1.5 py-0.5 border border-[#3A404B] text-[#E8E3D5] hover:border-[#F2A900] hover:text-[#F2A900]">SWAP A &#8644; B</button>
+          <span class="font-mono-tabular text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#7E8594]">ACTIVE MINT SLOT</span>
+          <button onclick="swapCards()" class="font-mono-tabular text-[9.5px] font-bold uppercase px-1.5 py-0.5 border border-[#2C313D] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]">SWAP A &#8644; B</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5">
-          <button id="slotABtn" onclick="setActiveSlot('A')" class="text-left p-2 border border-[#F2A900] bg-[#232018]">
+          <button id="slotABtn" onclick="setActiveSlot('A')" class="text-left p-2 border border-[#F2A900] bg-[#1F1B12]">
             <div class="font-mono-tabular text-[9px] font-bold text-[#F2A900] uppercase">SLOT A (LEFT)</div>
             <div id="slotALabel" class="text-[11px] font-bold text-white truncate mt-0.5">&rsquo;91 Michael Jordan</div>
           </button>
-          <button id="slotBBtn" onclick="setActiveSlot('B')" class="text-left p-2 border border-[#2D323B] bg-[#111214] hover:border-[#3B82F6]">
+          <button id="slotBBtn" onclick="setActiveSlot('B')" class="text-left p-2 border border-[#252A34] bg-[#0B0D11] hover:border-[#3B82F6]">
             <div class="font-mono-tabular text-[9px] font-bold text-[#60A5FA] uppercase">SLOT B (RIGHT)</div>
             <div id="slotBLabel" class="text-[11px] font-bold text-[#C7C3B7] truncate mt-0.5">&rsquo;18 LeBron James</div>
           </button>
@@ -329,13 +353,13 @@
       </div>
 
       <!-- Simplified Left-Side Card Navigation -->
-      <div class="p-3 border-b border-[#2A2E36] space-y-2 bg-[#14161A]">
+      <div class="p-3 border-b border-[#232730] space-y-2 bg-[#0E1117]">
         <input id="cardSearchInput" type="text" oninput="filterCatalog()" placeholder="SEARCH PLAYER, TEAM, YEAR ('26)..."
-               class="w-full bg-[#0D0F12] border border-[#3A404B] px-2.5 py-1.5 font-mono-tabular text-[11px] uppercase text-[#FAF9F6] placeholder:text-[#6B707B] focus:outline-none focus:border-[#F2A900]" />
+               class="w-full bg-[#08090C] border border-[#2C313D] px-2.5 py-1.5 font-mono-tabular text-[11px] uppercase text-[#FAF9F6] placeholder:text-[#5F6675] focus:outline-none focus:border-[#F2A900]" />
 
         <!-- Row 1: Seasons (as is) :: NBA | East | West -->
         <div class="grid grid-cols-12 gap-1.5 items-stretch">
-          <select id="seasonFilter" onchange="filterCatalog()" class="col-span-5 bg-[#0D0F12] border border-[#3A404B] px-2 py-1 font-mono-tabular text-[10px] font-bold text-[#E8E3D5] focus:outline-none focus:border-[#F2A900]">
+          <select id="seasonFilter" onchange="filterCatalog()" class="col-span-5 bg-[#08090C] border border-[#2C313D] px-2 py-1 font-mono-tabular text-[10px] font-bold text-[#E8E6DF] focus:outline-none focus:border-[#F2A900]">
             <option value="ALL">ALL &rsquo;84&ndash;&rsquo;26</option>
           </select>
           <div class="col-span-7 grid grid-cols-3">
@@ -356,26 +380,26 @@
         </div>
 
         <!-- Randomized Serial Scarcity Controls -->
-        <div class="flex items-center justify-between pt-1 font-mono-tabular text-[9.5px] text-[#8E939E]">
-          <button onclick="rerollSerials()" class="px-2 py-0.5 border border-[#3A404B] bg-[#0D0F12] text-[#F2A900] font-bold hover:border-[#F2A900]">
+        <div class="flex items-center justify-between pt-1 font-mono-tabular text-[9.5px] text-[#7E8594]">
+          <button onclick="rerollSerials()" class="px-2 py-0.5 border border-[#2C313D] bg-[#08090C] text-[#F2A900] font-bold hover:border-[#F2A900]">
             &#8635; RE-ROLL // 82
           </button>
           <div class="flex items-center gap-1.5">
             <label class="text-[#F2A900]">A#</label>
             <input id="copyNumA" type="number" min="1" max="82" value="1" oninput="updateCopyNumbers()"
-                   class="w-11 bg-[#0D0F12] border border-[#3A404B] px-1 py-0.5 text-center text-[10px] text-[#FAF9F6] focus:border-[#F2A900] focus:outline-none" />
+                   class="w-11 bg-[#08090C] border border-[#2C313D] px-1 py-0.5 text-center text-[10px] text-[#FAF9F6] focus:border-[#F2A900] focus:outline-none" />
             <label class="text-[#60A5FA]">B#</label>
             <input id="copyNumB" type="number" min="1" max="82" value="1" oninput="updateCopyNumbers()"
-                   class="w-11 bg-[#0D0F12] border border-[#3A404B] px-1 py-0.5 text-center text-[10px] text-[#FAF9F6] focus:border-[#60A5FA] focus:outline-none" />
+                   class="w-11 bg-[#08090C] border border-[#2C313D] px-1 py-0.5 text-center text-[10px] text-[#FAF9F6] focus:border-[#60A5FA] focus:outline-none" />
           </div>
         </div>
       </div>
 
       <!-- Scrollable Player-Season Catalog List -->
-      <div id="catalogList" class="flex-1 overflow-y-auto divide-y divide-[#1D2027]"></div>
+      <div id="catalogList" class="flex-1 overflow-y-auto divide-y divide-[#171A21]"></div>
     </aside>
 
-    <!-- RIGHT VAULT STAGE: HIGH-RES CANVAS CARDS + COMPARISON TELEMETRY (Cols 4-12) -->
+    <!-- RIGHT VAULT STAGE: FRAMELESS OBSIDIAN TELEMETRY CARDS + DELTA RAIL (Cols 4-12) -->
     <section class="xl:col-span-9 vault-stage p-5 sm:p-8 flex flex-col justify-between gap-6">
 
       <!-- Card Rendering Arena -->
@@ -383,32 +407,32 @@
 
         <!-- CARD A CONTAINER -->
         <div id="cardAContainer" class="flex flex-col items-center gap-3 w-full max-w-[445px]">
-          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#8E939E]">
+          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#7E8594]">
             <span id="metaTitleA" class="font-bold text-[#F2A900] uppercase tracking-wider">SLOT A</span>
             <div class="flex items-center gap-2">
               <a id="posterLinkA" href="posters.html" class="hover:text-white underline">POSTER &rarr;</a>
-              <button onclick="downloadSingleCard('A')" class="px-2 py-0.5 border border-[#3A404B] text-[#E8E3D5] hover:border-[#F2A900] hover:text-[#F2A900]" title="Export Slot A as Instagram 4:5 PNG">4:5 PNG &darr;</button>
+              <button onclick="downloadSingleCard('A')" class="px-2 py-0.5 border border-[#2C313D] text-[#D8DCE4] hover:border-[#F2A900] hover:text-[#F2A900]" title="Export Slot A as Instagram 4:5 PNG">4:5 PNG &darr;</button>
             </div>
           </div>
           <div class="card-tilt-wrap w-full" data-slot="A">
-            <div id="tiltInnerA" class="card-tilt-inner slab-shell w-full">
+            <div id="tiltInnerA" class="card-tilt-inner w-full">
               <canvas id="canvasA" width="1500" height="2100"></canvas>
               <div id="glareA" class="foil-glare"></div>
             </div>
           </div>
         </div>
 
-        <!-- CARD B CONTAINER (Hidden in Single Showcase Mode) -->
+        <!-- CARD B CONTAINER -->
         <div id="cardBContainer" class="flex flex-col items-center gap-3 w-full max-w-[445px]">
-          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#8E939E]">
+          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#7E8594]">
             <span id="metaTitleB" class="font-bold text-[#60A5FA] uppercase tracking-wider">SLOT B</span>
             <div class="flex items-center gap-2">
               <a id="posterLinkB" href="posters.html" class="hover:text-white underline">POSTER &rarr;</a>
-              <button onclick="downloadSingleCard('B')" class="px-2 py-0.5 border border-[#3A404B] text-[#E8E3D5] hover:border-[#60A5FA] hover:text-[#60A5FA]" title="Export Slot B as Instagram 4:5 PNG">4:5 PNG &darr;</button>
+              <button onclick="downloadSingleCard('B')" class="px-2 py-0.5 border border-[#2C313D] text-[#D8DCE4] hover:border-[#60A5FA] hover:text-[#60A5FA]" title="Export Slot B as Instagram 4:5 PNG">4:5 PNG &darr;</button>
             </div>
           </div>
           <div class="card-tilt-wrap w-full" data-slot="B">
-            <div id="tiltInnerB" class="card-tilt-inner slab-shell w-full">
+            <div id="tiltInnerB" class="card-tilt-inner w-full">
               <canvas id="canvasB" width="1500" height="2100"></canvas>
               <div id="glareB" class="foil-glare"></div>
             </div>
@@ -418,7 +442,7 @@
       </div>
 
       <!-- HEAD-TO-HEAD COMPARATIVE TELEMETRY RAIL -->
-      <div id="comparisonTelemetry" class="border border-[#2A2E36] bg-[#121418]/90 p-4 font-mono-tabular text-[10.5px] text-[#C7C3B7]">
+      <div id="comparisonTelemetry" class="border border-[#232730] bg-[#0B0D11]/95 p-4 font-mono-tabular text-[10.5px] text-[#C7CBD4]">
         <div id="deltaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
 
@@ -426,17 +450,17 @@
   </main>
 
   <!-- SHARED COLOPHON FOOTER -->
-  <footer class="border-t-2 border-[#111111] bg-[#FAF9F6]">
-    <div class="max-w-[1840px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tabular text-[#555552]">
+  <footer class="border-t border-[#232730] bg-[#0B0D11]">
+    <div class="max-w-[1840px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tabular text-[#7E8594]">
       <div>
-        <strong class="text-[#111111]">WHERE BUCKETS REIGN // EXHIBIT 03 &middot; DIGITAL CARD MINT (&rsquo;84&ndash;&rsquo;26)</strong><br/>
-        636 player-seasons extracted directly from all 43 Season Posters &middot; Instagram-optimized PNG exports: 4:5 single (1920&times;2400 px) &amp; 16:9 comparison (3840&times;2160 px).
+        <strong class="text-[#FAF9F6]">WHERE BUCKETS REIGN // EXHIBIT 03 &middot; OBSIDIAN TELEMETRY CARD MINT (&rsquo;84&ndash;&rsquo;26)</strong><br/>
+        636 player-seasons extracted directly from all 43 Season Posters &middot; Instagram PNG exports: 4:5 single (1920&times;2400 px) &amp; 16:9 comparison (3840&times;2160 px).
       </div>
       <div class="sm:text-right">
-        <a href="index.html" class="underline hover:text-[#111111]">00 OVERVIEW</a> &middot;
-        <a href="posters.html" class="underline hover:text-[#111111]">01 POSTERS</a> &middot;
-        <a href="pantheon.html" class="underline hover:text-[#111111]">02 PANTHEON</a> &middot;
-        <a href="card-index.html" class="underline hover:text-[#111111]">04 CARD INDEX</a>
+        <a href="index.html" class="underline hover:text-white">00 OVERVIEW</a> &middot;
+        <a href="posters.html" class="underline hover:text-white">01 POSTERS</a> &middot;
+        <a href="pantheon.html" class="underline hover:text-white">02 PANTHEON</a> &middot;
+        <a href="card-index.html" class="underline hover:text-white">04 CARD INDEX</a>
       </div>
     </div>
   </footer>
@@ -460,6 +484,10 @@
 
     function normalizeStr(s) {
       return (s || "").replace(/\u2019/g, "'").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function hasDiacritic(s) {
+      return /[\u00C0-\u024F]/.test(s || "");
     }
 
     function randomSerialCopy() {
@@ -532,13 +560,12 @@
       getRec(s.de[0], s.de[1], s.de[2]).deVal = s.de[3];
 
       Object.values(psMap).forEach(rec => {
-        // Ordered specialist awards list — ZERO commas on Bronze Bucket (and all scoring values)
         const secAwards = [];
         if (rec.bb !== null) {
           secAwards.push({
             key: "BB",
             label: "BRONZE BUCKET",
-            val: String(rec.bb),
+            val: String(rec.bb), // zero commas
             ratio: rec.bb / SCALES.bb
           });
         }
@@ -608,8 +635,67 @@
     });
 
     // =========================================================================
-    // 2. REAL OFFICIAL NBA TEAM LOGOS (ALWAYS RENDERED IN FULL COLOR) + ERA PALETTES
+    // 2. OFFICIAL NBA TEAM LOGOS — DISTINCT NEW JERSEY NETS (1990-97 & 1997-2012)
+    //    VS BROOKLYN NETS (BKN / BRK) — NEVER FALLS BACK TO BROOKLYN FOR NJN!
     // =========================================================================
+
+    // Crisp CORS-clean inline SVG emblem for 1997-2012 New Jersey Nets (Kidd / Carter / Jefferson)
+    // Used as instant reliable fallback if external Wikipedia NJN SVG is blocked/offline — NEVER Brooklyn!
+    const NJN_1998_SVG_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="njBevel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F1F5F9"/>
+            <stop offset="45%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="njNavy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B2249"/>
+            <stop offset="100%" stop-color="#041029"/>
+          </linearGradient>
+          <radialGradient id="njBall" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="55%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </radialGradient>
+        </defs>
+        <!-- Outer Beveled Silver Shield -->
+        <path d="M58 104 L442 46 L422 252 C408 352 332 426 250 462 C168 426 92 352 78 252 Z" fill="url(#njBevel)"/>
+        <!-- Inner Navy Shield -->
+        <path d="M74 118 L426 65 L408 248 C395 338 325 408 250 442 C175 408 105 338 92 248 Z" fill="url(#njNavy)" stroke="#C8102E" stroke-width="8"/>
+        <!-- Metallic Silver Basketball & Net (Lower Right) -->
+        <circle cx="294" cy="296" r="88" fill="url(#njBall)" stroke="#0A1B3D" stroke-width="5"/>
+        <path d="M214 274 Q294 294 374 268 M218 326 Q294 304 372 332 M294 208 Q272 296 294 384" fill="none" stroke="#1E293B" stroke-width="5"/>
+        <!-- Basketball Rim & White Net Mesh -->
+        <ellipse cx="294" cy="340" rx="68" ry="13" fill="none" stroke="#C8102E" stroke-width="9"/>
+        <path d="M236 346 L256 414 M262 350 L276 418 M294 352 L294 422 M326 350 L312 418 M352 346 L332 414 M244 372 L344 372 M252 396 L336 396" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Upward-Angled Classic "NEW JERSEY" + "NETS" Wordmark -->
+        <g transform="rotate(-11 250 220)">
+          <rect x="76" y="138" width="234" height="34" fill="#C8102E"/>
+          <text x="193" y="162" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="24" letter-spacing="3" fill="#FFFFFF">NEW JERSEY</text>
+          <text x="248" y="264" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="126" fill="#0B1B3D" stroke="#C8102E" stroke-width="18" paint-order="stroke">NETS</text>
+          <text x="248" y="264" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="126" fill="#FFFFFF" stroke="#94A3B8" stroke-width="5" paint-order="stroke">NETS</text>
+        </g>
+      </svg>
+    `);
+
+    // Classic 1990-1997 New Jersey Nets (Dražen Petrović era: red-white-blue basketball ring)
+    const NJN_1991_SVG_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+        <circle cx="250" cy="250" r="218" fill="#1D428A" stroke="#FFFFFF" stroke-width="14"/>
+        <circle cx="250" cy="250" r="196" fill="none" stroke="#C8102E" stroke-width="10"/>
+        <!-- Classic Red/White/Blue Basketball -->
+        <circle cx="250" cy="242" r="132" fill="#C8102E" stroke="#FFFFFF" stroke-width="7"/>
+        <path d="M126 242 H374 M250 110 V374 M156 150 Q218 242 156 334 M344 150 Q282 242 344 334" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+        <!-- Diagonal Navy Sash Banner -->
+        <g transform="rotate(-10 250 250)">
+          <rect x="34" y="184" width="432" height="122" rx="14" fill="#0B2249" stroke="#FFFFFF" stroke-width="10"/>
+          <text x="250" y="220" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" letter-spacing="5" fill="#F8FAFC">NEW JERSEY</text>
+          <text x="250" y="288" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="88" letter-spacing="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="5" paint-order="stroke">NETS</text>
+        </g>
+      </svg>
+    `);
+
     const NBA_TEAM_META = {
       "2TM": { urls: [
         "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
@@ -646,6 +732,15 @@
       WAS: { nbaId: "1610612764", espn: "wsh" },
       DET: { nbaId: "1610612765", espn: "det" },
       CHA: { nbaId: "1610612766", espn: "cha" },
+      // Historical franchises with dedicated authentic logos (NJN NEVER falls back to BKN!)
+      NJN_90S: { urls: [
+        NJN_1991_SVG_URI
+      ]},
+      NJN: { urls: [
+        "https://de.wikipedia.org/wiki/Special:FilePath/New_Jersey_Nets_logo.svg",
+        "https://it.wikipedia.org/wiki/Special:FilePath/New_Jersey_Nets_logo.png",
+        NJN_1998_SVG_URI
+      ]},
       SEA: { urls: [
         "https://en.wikipedia.org/wiki/Special:FilePath/Seattle_SuperSonics_logo.svg",
         "https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg"
@@ -654,18 +749,19 @@
         "https://en.wikipedia.org/wiki/Special:FilePath/Vancouver_Grizzlies_logo.svg",
         "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
       ]},
-      NJN: { urls: [
-        "https://en.wikipedia.org/wiki/Special:FilePath/New_Jersey_Nets_logo.svg",
-        "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-      ]},
       NOH: { urls: [
         "https://en.wikipedia.org/wiki/Special:FilePath/New_Orleans_Hornets_logo.svg",
         "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
       ]}
     };
 
-    function getLogoUrls(team) {
-      const m = NBA_TEAM_META[team];
+    function getLogoKey(card) {
+      if (card.team === "NJN" && card.yr <= 1997) return "NJN_90S";
+      return card.team;
+    }
+
+    function getLogoUrls(logoKey) {
+      const m = NBA_TEAM_META[logoKey];
       if (!m) return [];
       if (m.urls) return m.urls;
       const list = [];
@@ -676,19 +772,29 @@
 
     const LOGO_CACHE = {};
 
-    function ensureLogoLoaded(team, onReady) {
-      if (LOGO_CACHE[team]) {
-        if (LOGO_CACHE[team].status === "ok" && onReady) onReady();
-        return LOGO_CACHE[team];
+    function ensureLogoLoaded(logoKey, onReady) {
+      if (LOGO_CACHE[logoKey]) {
+        if (LOGO_CACHE[logoKey].status === "ok" && onReady) onReady();
+        return LOGO_CACHE[logoKey];
       }
-      const urls = getLogoUrls(team);
+      const urls = getLogoUrls(logoKey);
       const entry = { status: "loading", img: null, corsClean: true };
-      LOGO_CACHE[team] = entry;
+      LOGO_CACHE[logoKey] = entry;
 
-      const attempts = [
-        ...urls.map(u => ({ url: u, cors: true })),
-        ...urls.map(u => ({ url: u, cors: false }))
-      ];
+      // Try CORS-clean first (keeps PNG export untainted); data URIs are always CORS-clean
+      const attempts = [];
+      urls.forEach(u => {
+        if (u.startsWith("data:")) {
+          attempts.push({ url: u, cors: false, isData: true });
+        } else {
+          attempts.push({ url: u, cors: true, isData: false });
+        }
+      });
+      urls.forEach(u => {
+        if (!u.startsWith("data:")) {
+          attempts.push({ url: u, cors: false, isData: false });
+        }
+      });
 
       function tryNext(idx) {
         if (idx >= attempts.length) {
@@ -696,14 +802,14 @@
           if (onReady) onReady();
           return;
         }
-        const { url, cors } = attempts[idx];
+        const { url, cors, isData } = attempts[idx];
         const img = new Image();
         if (cors) img.crossOrigin = "anonymous";
         img.onload = () => {
           if (img.naturalWidth > 0) {
             entry.status = "ok";
             entry.img = img;
-            entry.corsClean = cors;
+            entry.corsClean = cors || isData;
             if (onReady) onReady();
           } else {
             tryNext(idx + 1);
@@ -719,122 +825,120 @@
 
     function getFranchiseTheme(team, yr) {
       if (team === "2TM") {
-        return { name: "NBA", primary: "#1D428A", dark: "#0B1B3D", accent: "#C8102E", metal: "#FAF9F6" };
+        return { name: "NBA", aura: "#2563EB", accent: "#EF4444", metal: "#E2E8F0" };
       }
       const T = {
-        ATL: yr < 1996
-          ? { name: "ATLANTA HAWKS", primary: "#C8102E", dark: "#4A0510", accent: "#FDB927", metal: "#E5C16C" }
-          : yr < 2016
-          ? { name: "ATLANTA HAWKS", primary: "#B91C1C", dark: "#1B1E2A", accent: "#C5A059", metal: "#D9C38C" }
-          : { name: "ATLANTA HAWKS", primary: "#C8102E", dark: "#2E070E", accent: "#FDB927", metal: "#E8C872" },
-        BKN: { name: "BROOKLYN NETS", primary: "#1F2228", dark: "#090A0C", accent: "#D4D7DD", metal: "#C7CCD4" },
-        BRK: { name: "BROOKLYN NETS", primary: "#1F2228", dark: "#090A0C", accent: "#D4D7DD", metal: "#C7CCD4" },
-        BOS: { name: "BOSTON CELTICS", primary: "#007A33", dark: "#012E14", accent: "#BA9653", metal: "#D9C18A" },
+        ATL: { name: "ATLANTA HAWKS", aura: "#C8102E", accent: "#FDB927", metal: "#E8C872" },
+        BKN: { name: "BROOKLYN NETS", aura: "#333A46", accent: "#E2E8F0", metal: "#CBD5E1" },
+        BRK: { name: "BROOKLYN NETS", aura: "#333A46", accent: "#E2E8F0", metal: "#CBD5E1" },
+        BOS: { name: "BOSTON CELTICS", aura: "#008348", accent: "#BA9653", metal: "#D9C18A" },
         CHA: yr <= 2002 || yr >= 2015
-          ? { name: "CHARLOTTE HORNETS", primary: "#00788C", dark: "#0A233A", accent: "#5C2D91", metal: "#A5D8DD" }
-          : { name: "CHARLOTTE BOBCATS", primary: "#D9531E", dark: "#132240", accent: "#6C8EBF", metal: "#D2D7DF" },
-        CHI: { name: "CHICAGO BULLS", primary: "#BA0C2F", dark: "#30030B", accent: "#E8E3D5", metal: "#D6C5A2" },
+          ? { name: "CHARLOTTE HORNETS", aura: "#008CA8", accent: "#7C3AED", metal: "#A5D8DD" }
+          : { name: "CHARLOTTE BOBCATS", aura: "#D9531E", accent: "#6C8EBF", metal: "#D2D7DF" },
+        CHI: { name: "CHICAGO BULLS", aura: "#CE1141", accent: "#E8E3D5", metal: "#D6C5A2" },
         CLE: yr < 1995
-          ? { name: "CLEVELAND CAVALIERS", primary: "#E35205", dark: "#0B1E40", accent: "#1D428A", metal: "#E0B97F" }
-          : { name: "CLEVELAND CAVALIERS", primary: "#6F1D2C", dark: "#22070C", accent: "#FFB81C", metal: "#E2C06B" },
+          ? { name: "CLEVELAND CAVALIERS", aura: "#E35205", accent: "#2563EB", metal: "#E0B97F" }
+          : { name: "CLEVELAND CAVALIERS", aura: "#860038", accent: "#FDBB30", metal: "#E2C06B" },
         DAL: yr < 2002
-          ? { name: "DALLAS MAVERICKS", primary: "#006BB6", dark: "#05261A", accent: "#00843D", metal: "#D0D7DE" }
-          : { name: "DALLAS MAVERICKS", primary: "#00538C", dark: "#041A33", accent: "#B8C4CA", metal: "#D5DDE2" },
+          ? { name: "DALLAS MAVERICKS", aura: "#006BB6", accent: "#00A651", metal: "#D0D7DE" }
+          : { name: "DALLAS MAVERICKS", aura: "#00538C", accent: "#B8C4CA", metal: "#D5DDE2" },
         DEN: yr < 1994
-          ? { name: "DENVER NUGGETS", primary: "#1D428A", dark: "#0B1838", accent: "#FEC524", metal: "#F0C860" }
+          ? { name: "DENVER NUGGETS", aura: "#1D428A", accent: "#FEC524", metal: "#F0C860" }
           : yr < 2019
-          ? { name: "DENVER NUGGETS", primary: "#2D77B8", dark: "#0C1E38", accent: "#FDB927", metal: "#E8C56E" }
-          : { name: "DENVER NUGGETS", primary: "#0E2240", dark: "#061020", accent: "#FEC524", metal: "#E7C268" },
+          ? { name: "DENVER NUGGETS", aura: "#3888D1", accent: "#FDB927", metal: "#E8C56E" }
+          : { name: "DENVER NUGGETS", aura: "#1D428A", accent: "#FEC524", metal: "#E7C268" },
         DET: yr >= 1997 && yr <= 2001
-          ? { name: "DETROIT PISTONS", primary: "#006272", dark: "#06242B", accent: "#C8102E", metal: "#D9B982" }
-          : { name: "DETROIT PISTONS", primary: "#1D42BA", dark: "#091742", accent: "#C8102E", metal: "#D7DCE5" },
-        GSW: yr < 2011
-          ? { name: "GOLDEN STATE WARRIORS", primary: "#0E2D5C", dark: "#07142B", accent: "#FDB927", metal: "#E6C16C" }
-          : { name: "GOLDEN STATE WARRIORS", primary: "#1D428A", dark: "#0A1B3F", accent: "#FFC72C", metal: "#F2C963" },
-        HOU: yr < 1996
-          ? { name: "HOUSTON ROCKETS", primary: "#CE1141", dark: "#4A0516", accent: "#FFB81C", metal: "#E5C16C" }
-          : yr < 2004
-          ? { name: "HOUSTON ROCKETS", primary: "#14274E", dark: "#071024", accent: "#CE1141", metal: "#C7CED8" }
-          : { name: "HOUSTON ROCKETS", primary: "#A6192E", dark: "#3B0610", accent: "#C4CED4", metal: "#D8D2C5" },
-        IND: { name: "INDIANA PACERS", primary: "#002D62", dark: "#041329", accent: "#FDBB30", metal: "#E7C268" },
-        LAC: { name: "LA CLIPPERS", primary: "#C8102E", dark: "#0C1F3E", accent: "#1D428A", metal: "#D5DBE3" },
-        LAL: { name: "LOS ANGELES LAKERS", primary: "#552583", dark: "#1F0A36", accent: "#FDB927", metal: "#ECC35C" },
-        MEM: { name: "MEMPHIS GRIZZLIES", primary: "#223A5E", dark: "#0B1628", accent: "#7399C6", metal: "#C5D4E5" },
-        MIA: { name: "MIAMI HEAT", primary: "#98002E", dark: "#26020B", accent: "#F9A01B", metal: "#E6B86A" },
+          ? { name: "DETROIT PISTONS", aura: "#00788C", accent: "#C8102E", metal: "#D9B982" }
+          : { name: "DETROIT PISTONS", aura: "#1D42BA", accent: "#C8102E", metal: "#D7DCE5" },
+        GSW: { name: "GOLDEN STATE WARRIORS", aura: "#1D428A", accent: "#FFC72C", metal: "#F2C963" },
+        HOU: { name: "HOUSTON ROCKETS", aura: "#CE1141", accent: "#C4CED4", metal: "#D8D2C5" },
+        IND: { name: "INDIANA PACERS", aura: "#002D62", accent: "#FDBB30", metal: "#E7C268" },
+        LAC: { name: "LA CLIPPERS", aura: "#C8102E", accent: "#2563EB", metal: "#D5DBE3" },
+        LAL: { name: "LOS ANGELES LAKERS", aura: "#6D28D9", accent: "#FDB927", metal: "#ECC35C" },
+        MEM: { name: "MEMPHIS GRIZZLIES", aura: "#355C8C", accent: "#7399C6", metal: "#C5D4E5" },
+        MIA: { name: "MIAMI HEAT", aura: "#98002E", accent: "#F9A01B", metal: "#E6B86A" },
         MIL: yr >= 1994 && yr <= 2006
-          ? { name: "MILWAUKEE BUCKS", primary: "#00471B", dark: "#170C29", accent: "#702F8A", metal: "#C8D0D8" }
-          : { name: "MILWAUKEE BUCKS", primary: "#00471B", dark: "#021F0D", accent: "#EEE1C6", metal: "#DFD0AE" },
-        MIN: { name: "MINNESOTA TIMBERWOLVES", primary: "#0C2340", dark: "#05101F", accent: "#78BE20", metal: "#B7C6D4" },
-        NJN: { name: "NEW JERSEY NETS", primary: "#0E2240", dark: "#07101F", accent: "#C8102E", metal: "#CBD2DC" },
-        NOH: { name: "NEW ORLEANS HORNETS", primary: "#00778B", dark: "#07202B", accent: "#FDB927", metal: "#DEC478" },
-        NOP: { name: "NEW ORLEANS PELICANS", primary: "#0C2340", dark: "#051020", accent: "#B4975A", metal: "#D4BE8A" },
-        NYK: { name: "NEW YORK KNICKS", primary: "#006BB6", dark: "#062142", accent: "#F58426", metal: "#E6C188" },
-        OKC: { name: "OKLAHOMA CITY THUNDER", primary: "#007AC1", dark: "#062442", accent: "#EF3B24", metal: "#E0C58A" },
-        ORL: { name: "ORLANDO MAGIC", primary: "#0057B8", dark: "#041633", accent: "#C4CED4", metal: "#D5DDE5" },
+          ? { name: "MILWAUKEE BUCKS", aura: "#005A24", accent: "#8B5CF6", metal: "#C8D0D8" }
+          : { name: "MILWAUKEE BUCKS", aura: "#005A24", accent: "#EEE1C6", metal: "#DFD0AE" },
+        MIN: { name: "MINNESOTA TIMBERWOLVES", aura: "#163F73", accent: "#78BE20", metal: "#B7C6D4" },
+        NJN: yr <= 1997
+          ? { name: "NEW JERSEY NETS", aura: "#1D428A", accent: "#C8102E", metal: "#CBD5E1" }
+          : { name: "NEW JERSEY NETS", aura: "#0B2559", accent: "#C8102E", metal: "#CBD5E1" },
+        NOH: { name: "NEW ORLEANS HORNETS", aura: "#008CA8", accent: "#FDB927", metal: "#DEC478" },
+        NOP: { name: "NEW ORLEANS PELICANS", aura: "#0C2340", accent: "#B4975A", metal: "#D4BE8A" },
+        NYK: { name: "NEW YORK KNICKS", aura: "#006BB6", accent: "#F58426", metal: "#E6C188" },
+        OKC: { name: "OKLAHOMA CITY THUNDER", aura: "#007AC1", accent: "#EF3B24", metal: "#E0C58A" },
+        ORL: { name: "ORLANDO MAGIC", aura: "#0077C0", accent: "#C4CED4", metal: "#D5DDE5" },
         PHI: yr >= 1998 && yr <= 2009
-          ? { name: "PHILADELPHIA 76ERS", primary: "#181A20", dark: "#08090C", accent: "#C8102E", metal: "#D9B972" }
-          : { name: "PHILADELPHIA 76ERS", primary: "#006BB6", dark: "#071E3E", accent: "#ED174C", metal: "#DCE0E6" },
-        PHX: { name: "PHOENIX SUNS", primary: "#3E1F6D", dark: "#170A2E", accent: "#E56020", metal: "#E8B968" },
-        POR: { name: "PORTLAND TRAIL BLAZERS", primary: "#B81D24", dark: "#1A0507", accent: "#E8E3D5", metal: "#D5D2CA" },
-        SAC: { name: "SACRAMENTO KINGS", primary: "#5A2D81", dark: "#1E0C30", accent: "#C4CED4", metal: "#D5D9E0" },
+          ? { name: "PHILADELPHIA 76ERS", aura: "#323744", accent: "#C8102E", metal: "#D9B972" }
+          : { name: "PHILADELPHIA 76ERS", aura: "#006BB6", accent: "#ED174C", metal: "#DCE0E6" },
+        PHX: { name: "PHOENIX SUNS", aura: "#4C1D95", accent: "#F97316", metal: "#E8B968" },
+        POR: { name: "PORTLAND TRAIL BLAZERS", aura: "#C8102E", accent: "#E8E3D5", metal: "#D5D2CA" },
+        SAC: { name: "SACRAMENTO KINGS", aura: "#6D28D9", accent: "#C4CED4", metal: "#D5D9E0" },
         SAS: yr <= 2002
-          ? { name: "SAN ANTONIO SPURS", primary: "#1E2226", dark: "#0B0C0E", accent: "#00B2A9", metal: "#C7CDD4" }
-          : { name: "SAN ANTONIO SPURS", primary: "#22252A", dark: "#0B0C0F", accent: "#C4CED4", metal: "#D2D7DE" },
-        SEA: { name: "SEATTLE SUPERSONICS", primary: "#00653A", dark: "#022616", accent: "#FFC200", metal: "#E9C75E" },
+          ? { name: "SAN ANTONIO SPURS", aura: "#263038", accent: "#00B2A9", metal: "#C7CDD4" }
+          : { name: "SAN ANTONIO SPURS", aura: "#2C313A", accent: "#C4CED4", metal: "#D2D7DE" },
+        SEA: { name: "SEATTLE SUPERSONICS", aura: "#00653A", accent: "#FFC200", metal: "#E9C75E" },
         TOR: yr < 2007
-          ? { name: "TORONTO RAPTORS", primary: "#6B21A8", dark: "#210738", accent: "#CE1141", metal: "#D4CEDD" }
-          : { name: "TORONTO RAPTORS", primary: "#CE1141", dark: "#2E0410", accent: "#D4AF37", metal: "#DFC375" },
+          ? { name: "TORONTO RAPTORS", aura: "#7E22CE", accent: "#CE1141", metal: "#D4CEDD" }
+          : { name: "TORONTO RAPTORS", aura: "#CE1141", accent: "#D4AF37", metal: "#DFC375" },
         UTA: yr < 2005
-          ? { name: "UTAH JAZZ", primary: "#4A2376", dark: "#180A2E", accent: "#F9A01B", metal: "#E5C26E" }
-          : { name: "UTAH JAZZ", primary: "#002B5C", dark: "#041126", accent: "#F9A01B", metal: "#DFC276" },
-        VAN: { name: "VANCOUVER GRIZZLIES", primary: "#00B2A9", dark: "#052B29", accent: "#E43C40", metal: "#D4BC88" },
+          ? { name: "UTAH JAZZ", aura: "#5B21B6", accent: "#F9A01B", metal: "#E5C26E" }
+          : { name: "UTAH JAZZ", aura: "#002B5C", accent: "#F9A01B", metal: "#DFC276" },
+        VAN: { name: "VANCOUVER GRIZZLIES", aura: "#00B2A9", accent: "#E43C40", metal: "#D4BC88" },
         WAS: yr < 1998
-          ? { name: "WASHINGTON BULLETS", primary: "#C8102E", dark: "#0E1C3D", accent: "#1D428A", metal: "#D9DDE4" }
-          : yr < 2012
-          ? { name: "WASHINGTON WIZARDS", primary: "#004B87", dark: "#07182E", accent: "#C69C6D", metal: "#D9BC8E" }
-          : { name: "WASHINGTON WIZARDS", primary: "#002B5C", dark: "#061229", accent: "#E31837", metal: "#D6DBE2" }
+          ? { name: "WASHINGTON BULLETS", aura: "#C8102E", accent: "#1D428A", metal: "#D9DDE4" }
+          : { name: "WASHINGTON WIZARDS", aura: "#002B5C", accent: "#E31837", metal: "#D6DBE2" }
       };
-      return T[team] || { name: team, primary: "#1F2937", dark: "#0D1117", accent: "#F2A900", metal: "#D8D2C5" };
+      return T[team] || { name: team, aura: "#334155", accent: "#F2A900", metal: "#D8D2C5" };
     }
 
-    // Distinct Bullion Box Metallurgy — Boxes Speak Louder Than Words
-    const AWARD_STYLES = {
+    // Distinct Obsidian Telemetry Award Light-Rail & Materiality Specs
+    const AWARD_TELEMETRY = {
       BB: {
-        // Hammered Burnished Copper-Bronze Ingot
-        outerBevel: ["#FFD7A8", "#C87528", "#6B3309", "#E89F54"],
-        bgStops: ["#4E2507", "#230E02", "#3A1904"],
-        labelColor: "rgba(248, 200, 146, 0.84)",
-        valStops: ["#FFF4E4", "#F2A65A", "#C46E22"],
-        barStart: "#8C420B", barEnd: "#FFD39E"
+        rail: "#E59348",
+        railGlow: "rgba(229, 147, 72, 0.24)",
+        border: "rgba(229, 147, 72, 0.42)",
+        bgTop: "rgba(44, 24, 9, 0.72)",
+        bgBot: "rgba(15, 10, 6, 0.90)",
+        labelColor: "rgba(248, 200, 148, 0.88)",
+        valStops: ["#FFF6E8", "#F2A85C", "#C87022"],
+        barStart: "#9A4A10", barEnd: "#FFD5A0"
       },
       SS: {
-        // Machined Brushed Sterling Silver Bar
-        outerBevel: ["#FFFFFF", "#B4C2D2", "#526071", "#E2E8F0"],
-        bgStops: ["#293341", "#10161F", "#1E2734"],
-        labelColor: "rgba(226, 232, 240, 0.82)",
-        valStops: ["#FFFFFF", "#DCE4EE", "#9AA7B8"],
+        rail: "#E2E8F0",
+        railGlow: "rgba(226, 232, 240, 0.18)",
+        border: "rgba(203, 213, 225, 0.36)",
+        bgTop: "rgba(32, 39, 50, 0.74)",
+        bgBot: "rgba(12, 15, 21, 0.90)",
+        labelColor: "rgba(226, 232, 240, 0.86)",
+        valStops: ["#FFFFFF", "#E2E8F0", "#94A3B8"],
         barStart: "#64748B", barEnd: "#F8FAFC"
       },
       SH: {
-        // Sapphire-Titanium Optical Reticle Chamber
-        outerBevel: ["#E0F2FE", "#60A5FA", "#1E3A5F", "#BAE6FD"],
-        bgStops: ["#121D2D", "#080D16", "#0E1725"],
-        labelColor: "rgba(147, 197, 253, 0.86)",
+        rail: "#60A5FA",
+        railGlow: "rgba(96, 165, 250, 0.22)",
+        border: "rgba(96, 165, 250, 0.38)",
+        bgTop: "rgba(16, 28, 46, 0.78)",
+        bgBot: "rgba(8, 12, 20, 0.92)",
+        labelColor: "rgba(147, 197, 253, 0.88)",
         valStops: ["#FFFFFF", "#DBEAFE", "#93C5FD"],
         barStart: "#2563EB", barEnd: "#E0F2FE"
       },
       DE: {
-        // Obsidian & 24K Liquid-Gold Sniper Vault
-        outerBevel: ["#FFF3BE", "#F2A900", "#7A5000", "#FCE08B"],
-        bgStops: ["#1A1404", "#080601", "#140F03"],
-        labelColor: "rgba(242, 169, 0, 0.88)",
-        valStops: ["#FFFBE6", "#F7BD2A", "#C98506"],
-        barStart: "#9E6604", barEnd: "#FFF0B3"
+        rail: "#F2A900",
+        railGlow: "rgba(242, 169, 0, 0.26)",
+        border: "rgba(242, 169, 0, 0.48)",
+        bgTop: "rgba(28, 22, 6, 0.80)",
+        bgBot: "rgba(9, 8, 4, 0.94)",
+        labelColor: "rgba(252, 211, 77, 0.92)",
+        valStops: ["#FFFBE6", "#F7BD2A", "#C48106"],
+        barStart: "#A16207", barEnd: "#FEF08A"
       }
     };
 
     // =========================================================================
-    // 3. ULTRA-HIGH-RES CANVAS BULLION CARD ENGINE (1500 x 2100 px)
+    // 3. FRAMELESS OBSIDIAN TELEMETRY RENDERING ENGINE (1500 x 2100 px)
     // =========================================================================
     const W = 1500, H = 2100;
 
@@ -848,544 +952,404 @@
       return `rgba(${r},${g},${b},${a})`;
     }
 
-    function drawRoundRect(ctx, x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.lineTo(x + w - r, y);
-      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-      ctx.lineTo(x + w, y + h - r);
-      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-      ctx.lineTo(x + r, y + h);
-      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-      ctx.lineTo(x, y + r);
-      ctx.quadraticCurveTo(x, y, x + r, y);
-      ctx.closePath();
-    }
+    // Segmented Precision LED Telemetry Bar
+    function drawTelemetryBar(ctx, x, y, w, h, ratio, startCol, endCol) {
+      const segs = 24;
+      const gap = 4;
+      const segW = (w - gap * (segs - 1)) / segs;
+      const filled = Math.max(1, Math.round(Math.max(0.03, Math.min(1, ratio)) * segs));
 
-    // Elegant 4-Point Compass Diamond Star (for haute-horlogerie MVP inlays — zero crowns!)
-    function drawCompassStar(ctx, cx, cy, outerR, innerR, fillStyle) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? outerR : innerR;
-        const ang = (i * Math.PI) / 4 - Math.PI / 2;
-        const px = Math.cos(ang) * rad;
-        const py = Math.sin(ang) * rad;
-        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      const grad = ctx.createLinearGradient(x, y, x + w, y);
+      grad.addColorStop(0, startCol);
+      grad.addColorStop(1, endCol);
+
+      for (let i = 0; i < segs; i++) {
+        const sx = x + i * (segW + gap);
+        ctx.fillStyle = i < filled ? grad : "rgba(255, 255, 255, 0.08)";
+        ctx.fillRect(sx, y, segW, h);
       }
-      ctx.closePath();
-      ctx.fillStyle = fillStyle;
-      ctx.fill();
-      ctx.restore();
     }
 
-    // =========================================================================
-    // TOP-LEFT REFINED DECADE SEASON MARK (Frameless, Border-Safe Typography)
-    // Distinguishes each decade through typographic craft & a restrained rule —
-    // zero bulky containers clashing with the card borders!
-    // =========================================================================
-    function drawDecadeSeasonBadge(ctx, card, theme, frameGrad) {
-      const isEast = card.conf === "E";
+    // Top-Left Frameless Decade Season Mark
+    function drawDecadeSeasonMark(ctx, card, theme) {
       const isMVP = card.isMvp;
       const isGS = card.tier === "GS";
       const dec = card.decade;
-      const text = `’${card.yy}`;
+      const text = `\u2019${card.yy}`;
 
-      // Generous safe inset well clear of East fluted columns (x=114) and West top band (y=116)
-      const cx = isEast ? 228 : 220;
-      const cy = 192;
+      const x = 98;
+      const y = 136;
 
       ctx.save();
-      const numGrad = ctx.createLinearGradient(cx, cy - 48, cx, cy + 48);
+      const numGrad = ctx.createLinearGradient(x, y - 44, x, y + 44);
       if (isMVP || isGS) {
-        numGrad.addColorStop(0, "#FFF8DC");
+        numGrad.addColorStop(0, "#FFF9DE");
         numGrad.addColorStop(0.55, "#F2A900");
         numGrad.addColorStop(1, "#B87806");
       } else {
         numGrad.addColorStop(0, "#FFFFFF");
-        numGrad.addColorStop(0.6, "#ECEAE2");
-        numGrad.addColorStop(1, "#B8B3A5");
+        numGrad.addColorStop(0.65, "#DDE1E8");
+        numGrad.addColorStop(1, "#949CA8");
       }
 
-      ctx.textAlign = "center";
+      ctx.textAlign = "left";
       ctx.textBaseline = "middle";
+      const ruleCol = isMVP || isGS ? "rgba(242, 169, 0, 0.80)" : "rgba(226, 232, 240, 0.45)";
 
-      // Subtle cast shadow for crisp legibility over any franchise gradient
-      const drawTypedYear = (fontStr, yOff = 0) => {
+      const renderYear = (fontStr, yOff = 0) => {
         ctx.font = fontStr;
-        ctx.fillStyle = "rgba(0,0,0,0.58)";
-        ctx.fillText(text, cx + 3, cy + yOff + 4);
+        ctx.fillStyle = "rgba(0,0,0,0.55)";
+        ctx.fillText(text, x + 2, y + yOff + 3);
         ctx.fillStyle = numGrad;
-        ctx.fillText(text, cx, cy + yOff);
+        ctx.fillText(text, x, y + yOff);
+        return ctx.measureText(text).width;
       };
 
-      const ruleColor = isMVP || isGS ? "rgba(242, 169, 0, 0.72)" : rgba(theme.metal, 0.62);
-
       if (dec === 1980) {
-        // '80s: Sculpted Heritage Serif + Classic Double Hairline Underscore
-        drawTypedYear(`800 84px "Cinzel", serif`, 0);
-        ctx.strokeStyle = ruleColor;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(cx - 54, cy + 50); ctx.lineTo(cx + 54, cy + 50);
-        ctx.stroke();
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(cx - 38, cy + 57); ctx.lineTo(cx + 38, cy + 57);
-        ctx.stroke();
-      } else if (dec === 1990) {
-        // '90s: Championship Kinetic Italic Condensed + Slanted Underline Accent
-        drawTypedYear(`italic 900 108px "Barlow Condensed", sans-serif`, 0);
-        ctx.strokeStyle = ruleColor;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx - 56, cy + 54); ctx.lineTo(cx + 46, cy + 54);
-        ctx.stroke();
-        ctx.strokeStyle = isMVP || isGS ? "#FCE29A" : theme.accent;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(cx + 52, cy + 54); ctx.lineTo(cx + 62, cy + 36);
-        ctx.stroke();
-      } else if (dec === 2000) {
-        // '00s: Bold Upright Archival Display + Notched Metallic Rule
-        drawTypedYear(`900 106px "Barlow Condensed", sans-serif`, 0);
-        ctx.strokeStyle = ruleColor;
-        ctx.lineWidth = 2.5;
-        ctx.beginPath();
-        ctx.moveTo(cx - 56, cy + 54); ctx.lineTo(cx - 10, cy + 54);
-        ctx.moveTo(cx + 10, cy + 54); ctx.lineTo(cx + 56, cy + 54);
-        ctx.stroke();
-        ctx.fillStyle = ruleColor;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy + 48); ctx.lineTo(cx + 6, cy + 54); ctx.lineTo(cx, cy + 60); ctx.lineTo(cx - 6, cy + 54);
-        ctx.closePath(); ctx.fill();
-      } else if (dec === 2010) {
-        // '10s: Swiss Analytics Precision Mono + Hairline & Terminal Dot
-        drawTypedYear(`800 76px "JetBrains Mono", monospace`, 2);
-        ctx.strokeStyle = ruleColor;
+        const tw = renderYear(`800 84px "Cinzel", serif`, 0);
+        ctx.strokeStyle = ruleCol;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(cx - 52, cy + 52); ctx.lineTo(cx + 38, cy + 52);
+        ctx.moveTo(x, y + 48); ctx.lineTo(x + tw, y + 48);
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 54); ctx.lineTo(x + tw * 0.68, y + 54);
+        ctx.stroke();
+      } else if (dec === 1990) {
+        const tw = renderYear(`italic 900 108px "Barlow Condensed", sans-serif`, 0);
+        ctx.strokeStyle = ruleCol;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 52); ctx.lineTo(x + tw - 8, y + 52);
+        ctx.stroke();
+        ctx.strokeStyle = isMVP || isGS ? "#FCE29A" : theme.accent;
+        ctx.beginPath();
+        ctx.moveTo(x + tw - 2, y + 52); ctx.lineTo(x + tw + 10, y + 34);
+        ctx.stroke();
+      } else if (dec === 2000) {
+        const tw = renderYear(`900 106px "Barlow Condensed", sans-serif`, 0);
+        ctx.strokeStyle = ruleCol;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 52); ctx.lineTo(x + tw * 0.42, y + 52);
+        ctx.moveTo(x + tw * 0.58, y + 52); ctx.lineTo(x + tw, y + 52);
+        ctx.stroke();
+        ctx.fillStyle = ruleCol;
+        const mx = x + tw * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(mx, y + 46); ctx.lineTo(mx + 6, y + 52); ctx.lineTo(mx, y + 58); ctx.lineTo(mx - 6, y + 52);
+        ctx.closePath(); ctx.fill();
+      } else if (dec === 2010) {
+        const tw = renderYear(`800 76px "JetBrains Mono", monospace`, 2);
+        ctx.strokeStyle = ruleCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x, y + 50); ctx.lineTo(x + tw - 14, y + 50);
         ctx.stroke();
         ctx.fillStyle = isMVP || isGS ? "#F2A900" : theme.accent;
-        ctx.beginPath(); ctx.arc(cx + 48, cy + 52, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(x + tw - 4, y + 50, 4, 0, Math.PI * 2); ctx.fill();
       } else {
-        // '20s: Contemporary Minimalist Display + Clean Architectural Hairline
-        drawTypedYear(`900 84px "Inter", sans-serif`, 0);
-        const lg = ctx.createLinearGradient(cx - 56, cy + 52, cx + 56, cy + 52);
-        lg.addColorStop(0, "rgba(255,255,255,0)");
-        lg.addColorStop(0.5, isMVP || isGS ? "#F2A900" : "#FFFFFF");
+        const tw = renderYear(`900 84px "Inter", sans-serif`, 0);
+        const lg = ctx.createLinearGradient(x, y + 50, x + tw, y + 50);
+        lg.addColorStop(0, isMVP || isGS ? "#F2A900" : "#FFFFFF");
         lg.addColorStop(1, "rgba(255,255,255,0)");
         ctx.strokeStyle = lg;
         ctx.lineWidth = 2.5;
         ctx.beginPath();
-        ctx.moveTo(cx - 58, cy + 52); ctx.lineTo(cx + 58, cy + 52);
+        ctx.moveTo(x, y + 50); ctx.lineTo(x + tw, y + 50);
         ctx.stroke();
       }
-
       ctx.restore();
     }
 
-    // Draw Real Official Team Logo — ALWAYS FULL COLOR, crisp studio presence
-    function drawFullColorLogo(ctx, card, cx, cy, size, theme, frameGrad) {
-      const entry = LOGO_CACHE[card.team];
+    // Floating Full-Color Official Team Logo on Obsidian Telemetry Optical Ring
+    function drawTelemetryLogo(ctx, card, cx, cy, size, theme) {
+      const logoKey = getLogoKey(card);
+      const entry = LOGO_CACHE[logoKey];
       const isMVP = card.isMvp;
       const isGS = card.tier === "GS";
-
-      ctx.save();
       const ringR = size * 0.62;
 
-      // Ambient spotlight halo behind medallion
-      const glow = ctx.createRadialGradient(cx, cy, size * 0.05, cx, cy, ringR * 1.55);
-      if (isGS || isMVP) {
-        glow.addColorStop(0, "rgba(242, 169, 0, 0.36)");
-        glow.addColorStop(0.55, "rgba(242, 169, 0, 0.10)");
-        glow.addColorStop(1, "rgba(242, 169, 0, 0)");
-      } else {
-        glow.addColorStop(0, rgba(theme.metal, 0.24));
-        glow.addColorStop(1, "rgba(0,0,0,0)");
-      }
+      ctx.save();
+      // Atmospheric chromatic backlight behind logo
+      const glow = ctx.createRadialGradient(cx, cy, size * 0.08, cx, cy, ringR * 1.9);
+      glow.addColorStop(0, rgba(isMVP || isGS ? "#F2A900" : theme.aura, 0.34));
+      glow.addColorStop(0.5, rgba(theme.aura, 0.12));
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
-      ctx.arc(cx, cy, ringR * 1.55, 0, Math.PI * 2);
+      ctx.arc(cx, cy, ringR * 1.9, 0, Math.PI * 2);
       ctx.fill();
 
-      // Smoked-crystal watch-case backing so full-color logos pop cleanly against any franchise background
+      // Ultra-clean obsidian optical ring (hairline telemetry instrument feel — frameless, no clunky bezel!)
       ctx.beginPath();
       ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
-      const medBg = ctx.createRadialGradient(cx, cy - ringR * 0.35, 8, cx, cy, ringR);
-      medBg.addColorStop(0, "rgba(255, 255, 255, 0.15)");
-      medBg.addColorStop(0.55, "rgba(12, 14, 19, 0.60)");
-      medBg.addColorStop(1, "rgba(7, 8, 12, 0.86)");
-      ctx.fillStyle = medBg;
+      ctx.fillStyle = "rgba(8, 10, 14, 0.52)";
       ctx.fill();
-      ctx.lineWidth = isMVP || isGS ? 5 : 3.5;
-      ctx.strokeStyle = frameGrad;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = isMVP || isGS ? "rgba(242, 169, 0, 0.55)" : "rgba(255, 255, 255, 0.16)";
       ctx.stroke();
 
-      // Secondary precision inner bezel ring
+      // 4 cardinal optical hairlines around the ring
+      ctx.strokeStyle = isMVP || isGS ? "rgba(242, 169, 0, 0.72)" : "rgba(255, 255, 255, 0.28)";
+      ctx.lineWidth = 2;
+      const tick = 14;
       ctx.beginPath();
-      ctx.arc(cx, cy, ringR - 11, 0, Math.PI * 2);
-      ctx.lineWidth = 1.5;
-      ctx.strokeStyle = isMVP || isGS ? "rgba(252, 226, 154, 0.45)" : rgba(theme.metal, 0.32);
+      ctx.moveTo(cx, cy - ringR - tick); ctx.lineTo(cx, cy - ringR - 3);
+      ctx.moveTo(cx, cy + ringR + 3); ctx.lineTo(cx, cy + ringR + tick);
+      ctx.moveTo(cx - ringR - tick, cy); ctx.lineTo(cx - ringR - 3, cy);
+      ctx.moveTo(cx + ringR + 3, cy); ctx.lineTo(cx + ringR + tick, cy);
       ctx.stroke();
 
       if (entry && entry.status === "ok" && entry.img) {
         const img = entry.img;
         const aspect = img.naturalWidth / img.naturalHeight;
-        let dw = size * 0.94, dh = size * 0.94;
+        let dw = size * 0.96, dh = size * 0.96;
         if (aspect > 1) dh = dw / aspect;
         else dw = dh * aspect;
         if (card.team === "2TM") {
-          dh = size * 0.96;
+          dh = size * 0.98;
           dw = dh * aspect;
         }
         const dx = cx - dw / 2;
         const dy = cy - dh / 2;
 
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, ringR - 13, 0, Math.PI * 2);
-        ctx.clip();
-
-        // Pure full-color official logo (no color distortion filters!)
-        ctx.shadowColor = "rgba(0,0,0,0.68)";
-        ctx.shadowBlur = 20;
-        ctx.shadowOffsetY = 6;
+        ctx.shadowColor = "rgba(0,0,0,0.72)";
+        ctx.shadowBlur = 24;
+        ctx.shadowOffsetY = 8;
         ctx.drawImage(img, dx, dy, dw, dh);
         ctx.shadowColor = "transparent";
-        ctx.restore();
       } else {
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = `900 72px "Barlow Condensed", sans-serif`;
-        ctx.fillStyle = frameGrad;
+        ctx.fillStyle = "#E2E8F0";
         ctx.fillText(card.team === "2TM" ? "NBA" : card.team, cx, cy + 4);
       }
 
       ctx.restore();
     }
 
-    // Draw Single Mechanical Watch-Dial Split-Flap Cell + Calibrated Scale Gauge (for PTS | G | PPG)
-    function drawDialChamber(ctx, x, y, w, h, valueStr, labelStr, ratio, theme, isGoldDial) {
+    // Obsidian Telemetry Watch-Dial Module (for PTS | G | PPG)
+    function drawTelemetryDial(ctx, x, y, w, h, valueStr, labelStr, ratio, theme, isGold) {
       ctx.save();
-      const bezelGrad = ctx.createLinearGradient(x, y, x, y + h);
-      if (isGoldDial) {
-        bezelGrad.addColorStop(0, "#FFF0BE");
-        bezelGrad.addColorStop(0.5, "#C98D14");
-        bezelGrad.addColorStop(1, "#6E4804");
-      } else {
-        bezelGrad.addColorStop(0, rgba(theme.metal, 0.94));
-        bezelGrad.addColorStop(0.5, rgba(theme.metal, 0.42));
-        bezelGrad.addColorStop(1, rgba(theme.metal, 0.82));
-      }
-      drawRoundRect(ctx, x, y, w, h, 14);
-      ctx.fillStyle = bezelGrad;
-      ctx.fill();
 
-      const pad = 6;
-      const ix = x + pad, iy = y + pad, iw = w - pad * 2, ih = h - pad * 2;
-      drawRoundRect(ctx, ix, iy, iw, ih, 10);
-      const faceGrad = ctx.createLinearGradient(ix, iy, ix, iy + ih);
-      if (isGoldDial) {
-        faceGrad.addColorStop(0, "#1D1709");
-        faceGrad.addColorStop(0.49, "#0F0C04");
-        faceGrad.addColorStop(0.51, "#181307");
-        faceGrad.addColorStop(1, "#0B0903");
-      } else {
-        faceGrad.addColorStop(0, "#181B22");
-        faceGrad.addColorStop(0.49, "#0D0F14");
-        faceGrad.addColorStop(0.51, "#14171D");
-        faceGrad.addColorStop(1, "#090B0F");
-      }
-      ctx.fillStyle = faceGrad;
-      ctx.fill();
+      // Smoked obsidian glass body
+      const bg = ctx.createLinearGradient(x, y, x, y + h);
+      bg.addColorStop(0, isGold ? "rgba(28, 23, 11, 0.88)" : "rgba(20, 24, 32, 0.86)");
+      bg.addColorStop(1, "rgba(10, 12, 16, 0.94)");
+      ctx.fillStyle = bg;
+      ctx.fillRect(x, y, w, h);
 
-      ctx.strokeStyle = rgba("#FFFFFF", 0.12);
-      ctx.lineWidth = 2;
-      ctx.stroke();
+      // Luminous hairline perimeter + glowing top telemetry rail
+      ctx.strokeStyle = isGold ? "rgba(242, 169, 0, 0.36)" : "rgba(255, 255, 255, 0.14)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(x, y, w, h);
 
-      // Oversized prominent watch-dial value
-      const fontSize = valueStr.length >= 6 ? 112 : (valueStr.length >= 5 ? 124 : 142);
+      ctx.fillStyle = isGold ? "#F2A900" : rgba(theme.accent, 0.92);
+      ctx.fillRect(x, y, w, 4);
+
+      // Monumental Value Readout
+      const fontSize = valueStr.length >= 6 ? 120 : (valueStr.length >= 5 ? 132 : 148);
       ctx.font = `900 ${fontSize}px "Barlow Condensed", sans-serif`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      const textGrad = ctx.createLinearGradient(ix, iy + 18, ix, iy + ih - 18);
-      if (isGoldDial) {
-        textGrad.addColorStop(0, "#FFF9DE");
-        textGrad.addColorStop(0.55, "#F5B51C");
-        textGrad.addColorStop(1, "#C48106");
+      const tGrad = ctx.createLinearGradient(x, y + 20, x, y + h - 20);
+      if (isGold) {
+        tGrad.addColorStop(0, "#FFFBE6");
+        tGrad.addColorStop(0.55, "#F5B824");
+        tGrad.addColorStop(1, "#C48106");
       } else {
-        textGrad.addColorStop(0, "#FFFFFF");
-        textGrad.addColorStop(0.6, "#ECEAE2");
-        textGrad.addColorStop(1, "#B8B4A7");
+        tGrad.addColorStop(0, "#FFFFFF");
+        tGrad.addColorStop(0.6, "#EAEDF2");
+        tGrad.addColorStop(1, "#9FA7B4");
       }
-      ctx.fillStyle = textGrad;
-      ctx.fillText(valueStr, x + w / 2, y + h / 2 + 4);
+      ctx.fillStyle = "rgba(0,0,0,0.65)";
+      ctx.fillText(valueStr, x + w / 2 + 3, y + h * 0.48 + 4);
+      ctx.fillStyle = tGrad;
+      ctx.fillText(valueStr, x + w / 2, y + h * 0.48);
 
-      // Authentic horizontal split-flap mechanical seam + hinges
-      const midY = y + h / 2;
-      ctx.fillStyle = "rgba(0,0,0,0.62)";
-      ctx.fillRect(ix + 2, midY - 2.5, iw - 4, 5);
-      ctx.fillStyle = rgba("#FFFFFF", 0.08);
-      ctx.fillRect(ix + 2, midY + 2.5, iw - 4, 1.5);
-      ctx.fillStyle = isGoldDial ? "#C98D14" : "#5A606B";
-      ctx.fillRect(ix + 4, midY - 12, 6, 24);
-      ctx.fillRect(ix + iw - 10, midY - 12, 6, 24);
+      // Subtle center instrument hairline
+      ctx.fillStyle = "rgba(255,255,255,0.05)";
+      ctx.fillRect(x + 12, y + h * 0.48, w - 24, 1.5);
 
-      // Calibrated Global Comparative Gauge Bar
-      const gy = y + h + 15;
-      const gh = 14;
-      ctx.fillStyle = "rgba(0,0,0,0.52)";
-      ctx.fillRect(x + 4, gy, w - 8, gh);
-      ctx.strokeStyle = rgba(theme.metal, 0.35);
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(x + 4, gy, w - 8, gh);
+      // Segmented LED Telemetry Bar inside bottom of module
+      const barPad = 24;
+      const barY = y + h - 28;
+      drawTelemetryBar(
+        ctx,
+        x + barPad,
+        barY,
+        w - barPad * 2,
+        12,
+        ratio,
+        isGold ? "#A16207" : theme.aura,
+        isGold ? "#FEF08A" : (theme.accent || "#E2E8F0")
+      );
 
-      const clamped = Math.max(0.04, Math.min(1, ratio));
-      const fillGrad = ctx.createLinearGradient(x + 4, gy, x + w - 4, gy);
-      if (isGoldDial) {
-        fillGrad.addColorStop(0, "#B87A08");
-        fillGrad.addColorStop(1, "#FFE394");
-      } else {
-        fillGrad.addColorStop(0, theme.accent);
-        fillGrad.addColorStop(1, theme.metal);
-      }
-      ctx.fillStyle = fillGrad;
-      ctx.fillRect(x + 6, gy + 2, (w - 12) * clamped, gh - 4);
-
-      ctx.fillStyle = "rgba(10,12,15,0.72)";
-      [0.25, 0.5, 0.75].forEach(t => {
-        const tx = x + 4 + (w - 8) * t;
-        ctx.fillRect(tx - 1, gy, 2, gh);
-      });
-
-      // Easily readable yet understated watch-dial caption (PTS, G, PPG)
+      // Crisp, easily readable caption beneath module (PTS, G, PPG)
       if (labelStr) {
-        ctx.font = `700 38px "JetBrains Mono", monospace`;
-        ctx.fillStyle = isGoldDial ? "rgba(252, 226, 154, 0.84)" : rgba("#E8E3D5", 0.80);
+        ctx.font = `700 36px "JetBrains Mono", monospace`;
+        ctx.fillStyle = isGold ? "rgba(252, 226, 154, 0.86)" : "rgba(226, 232, 240, 0.82)";
         ctx.textAlign = "center";
         ctx.textBaseline = "top";
-        ctx.fillText(labelStr, x + w / 2, gy + gh + 10);
+        ctx.fillText(labelStr, x + w / 2, y + h + 14);
       }
+
       ctx.restore();
     }
 
-    // =========================================================================
-    // BOX-FIRST BULLION AWARD CHAMBERS (Let the Box & Value Speak Louder Than Words!)
-    // Supports: 'hero' (1-award specialist), 'full' (1 secondary), 'twin' (2), 'triad' (3), 'quad' (2x2)
-    // =========================================================================
-    function drawBullionAwardBox(ctx, award, x, y, w, h, layoutMode) {
-      const st = AWARD_STYLES[award.key];
+    // Obsidian Telemetry Award Module (Boxes Speak Louder Than Words, Effortlessly Readable Titles)
+    function drawTelemetryAwardModule(ctx, award, x, y, w, h, layoutMode) {
+      const st = AWARD_TELEMETRY[award.key];
       ctx.save();
 
-      // 1. Sculpted Outer Metallic Bevel Frame (4-stop bullion gradient)
-      const bevelGrad = ctx.createLinearGradient(x, y, x + w, y + h);
-      bevelGrad.addColorStop(0.0, st.outerBevel[0]);
-      bevelGrad.addColorStop(0.35, st.outerBevel[1]);
-      bevelGrad.addColorStop(0.72, st.outerBevel[2]);
-      bevelGrad.addColorStop(1.0, st.outerBevel[3]);
+      // 1. Recessed Smoked-Obsidian Chamber
+      const bg = ctx.createLinearGradient(x, y, x, y + h);
+      bg.addColorStop(0, st.bgTop);
+      bg.addColorStop(1, st.bgBot);
+      ctx.fillStyle = bg;
+      ctx.fillRect(x, y, w, h);
 
-      const frameW = layoutMode === "hero" ? 10 : (layoutMode === "quad" ? 6 : 8);
-      const rad = layoutMode === "hero" ? 16 : 12;
-
-      drawRoundRect(ctx, x, y, w, h, rad);
-      ctx.fillStyle = bevelGrad;
-      ctx.fill();
-
-      // 2. Recessed Alloy Interior Chamber
-      const ix = x + frameW, iy = y + frameW, iw = w - frameW * 2, ih = h - frameW * 2;
-      drawRoundRect(ctx, ix, iy, iw, ih, Math.max(4, rad - 4));
-      const bgGrad = ctx.createLinearGradient(ix, iy, ix, iy + ih);
-      bgGrad.addColorStop(0, st.bgStops[0]);
-      bgGrad.addColorStop(0.5, st.bgStops[1]);
-      bgGrad.addColorStop(1, st.bgStops[2]);
-      ctx.fillStyle = bgGrad;
-      ctx.fill();
-
-      // 3. Award-Signature Physical Micro-Architecture inside the Box (speaks louder than words!)
+      // 2. Award-Specific Ambient Light-Rail Glow & Precision Instrument Backdrop
       ctx.save();
-      drawRoundRect(ctx, ix, iy, iw, ih, Math.max(4, rad - 4));
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
       ctx.clip();
 
+      const topWash = ctx.createRadialGradient(x + w / 2, y, 20, x + w / 2, y + h * 0.25, Math.max(w, h) * 0.78);
+      topWash.addColorStop(0, st.railGlow);
+      topWash.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = topWash;
+      ctx.fillRect(x, y, w, h);
+
       if (award.key === "BB") {
-        // BRONZE BUCKET: Warm hammered copper ingot with radial sheen & forged corner rivets
-        const spot = ctx.createRadialGradient(ix + iw * 0.5, iy + ih * 0.35, 10, ix + iw * 0.5, iy + ih * 0.5, Math.max(iw, ih) * 0.72);
-        spot.addColorStop(0, "rgba(255, 185, 110, 0.24)");
-        spot.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = spot;
-        ctx.fillRect(ix, iy, iw, ih);
-
-        // Diagonal forged ingot bevel bands
-        ctx.strokeStyle = "rgba(255, 210, 155, 0.14)";
-        ctx.lineWidth = 3;
-        ctx.strokeRect(ix + 12, iy + 12, iw - 24, ih - 24);
-        // Corner copper rivets
-        const rv = 22;
-        ctx.fillStyle = "#F0A860";
-        [[ix + rv, iy + rv], [ix + iw - rv, iy + rv], [ix + rv, iy + ih - rv], [ix + iw - rv, iy + ih - rv]].forEach(([rx, ry]) => {
-          ctx.beginPath(); ctx.arc(rx, ry, layoutMode === "quad" ? 4.5 : 6, 0, Math.PI * 2); ctx.fill();
+        // Forged copper corner telemetry pins
+        const p = 18;
+        ctx.fillStyle = st.rail;
+        [[x + p, y + p + 4], [x + w - p, y + p + 4], [x + p, y + h - p], [x + w - p, y + h - p]].forEach(([px, py]) => {
+          ctx.fillRect(px - 3, py - 3, 6, 6);
         });
-
       } else if (award.key === "SS") {
-        // SILVER SCORER: Cold brushed sterling silver bar with horizontal brushed grain & notched metallic trim
-        ctx.strokeStyle = "rgba(241, 245, 249, 0.055)";
-        ctx.lineWidth = 2;
-        for (let sy = iy; sy < iy + ih; sy += 6) {
-          ctx.beginPath(); ctx.moveTo(ix, sy); ctx.lineTo(ix + iw, sy); ctx.stroke();
+        // Ultra-fine brushed sterling horizontal telemetry scanlines
+        ctx.strokeStyle = "rgba(255,255,255,0.032)";
+        ctx.lineWidth = 1.5;
+        for (let sy = y + 12; sy < y + h; sy += 8) {
+          ctx.beginPath(); ctx.moveTo(x, sy); ctx.lineTo(x + w, sy); ctx.stroke();
         }
-        // Mirror specular slash
-        const slash = ctx.createLinearGradient(ix, iy, ix + iw, iy + ih);
-        slash.addColorStop(0.0, "rgba(255,255,255,0.14)");
-        slash.addColorStop(0.42, "rgba(255,255,255,0.02)");
-        slash.addColorStop(0.52, "rgba(255,255,255,0.12)");
-        slash.addColorStop(1.0, "rgba(255,255,255,0.02)");
-        ctx.fillStyle = slash;
-        ctx.fillRect(ix, iy, iw, ih);
-        // Precision inset platinum frame
-        ctx.strokeStyle = "rgba(226, 232, 240, 0.28)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(ix + 12, iy + 12, iw - 24, ih - 24);
-
       } else if (award.key === "SH") {
-        // SHARP SHOOTER: Sapphire-Titanium Optical Rangefinder Chamber with concentric reticle & precision ticks
-        const rcx = ix + iw / 2, rcy = iy + ih * 0.52;
-        const rr = Math.min(iw, ih) * 0.36;
-        ctx.strokeStyle = "rgba(147, 197, 253, 0.16)";
+        // Concentric sapphire rangefinder reticle + top vernier scale
+        const rcx = x + w / 2, rcy = y + h * 0.54;
+        const rr = Math.min(w, h) * 0.34;
+        ctx.strokeStyle = "rgba(96, 165, 250, 0.16)";
         ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(rcx, rcy, rr, 0, Math.PI * 2); ctx.stroke();
-        ctx.beginPath(); ctx.arc(rcx, rcy, rr * 0.58, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(rcx, rcy, rr * 0.56, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath();
-        ctx.moveTo(ix + 16, rcy); ctx.lineTo(rcx - rr * 0.35, rcy);
-        ctx.moveTo(rcx + rr * 0.35, rcy); ctx.lineTo(ix + iw - 16, rcy);
-        ctx.moveTo(rcx, iy + 16); ctx.lineTo(rcx, rcy - rr * 0.35);
-        ctx.moveTo(rcx, rcy + rr * 0.35); ctx.lineTo(rcx, iy + ih - 16);
+        ctx.moveTo(x + 20, rcy); ctx.lineTo(rcx - rr * 0.3, rcy);
+        ctx.moveTo(rcx + rr * 0.3, rcy); ctx.lineTo(x + w - 20, rcy);
         ctx.stroke();
-
-        // Optical vernier tick marks along top edge
-        ctx.strokeStyle = "rgba(186, 230, 253, 0.28)";
-        ctx.lineWidth = 2;
-        const step = layoutMode === "quad" ? 28 : 36;
-        for (let tx = ix + step; tx < ix + iw - 16; tx += step) {
-          ctx.beginPath(); ctx.moveTo(tx, iy); ctx.lineTo(tx, iy + 10); ctx.stroke();
+        ctx.strokeStyle = "rgba(147, 197, 253, 0.30)";
+        const step = layoutMode === "quad" ? 32 : 42;
+        for (let tx = x + step; tx < x + w - 20; tx += step) {
+          ctx.beginPath(); ctx.moveTo(tx, y + 6); ctx.lineTo(tx, y + 16); ctx.stroke();
         }
-
       } else if (award.key === "DE") {
-        // DEAD EYE: Obsidian & 24K Liquid-Gold Sniper Vault with illuminated gold sight brackets
-        const glow = ctx.createRadialGradient(ix + iw / 2, iy + ih * 0.5, 12, ix + iw / 2, iy + ih * 0.5, Math.max(iw, ih) * 0.65);
-        glow.addColorStop(0, "rgba(242, 169, 0, 0.22)");
-        glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(ix, iy, iw, ih);
-
-        // Luminous 24K Gold Corner Target Sight Brackets
-        const pad = 16, arm = layoutMode === "quad" ? 28 : 44;
+        // Illuminated 24K gold sniper corner reticles
+        const p = 18, arm = layoutMode === "quad" ? 26 : 42;
         ctx.strokeStyle = "#F2A900";
-        ctx.lineWidth = layoutMode === "quad" ? 3 : 4;
+        ctx.lineWidth = layoutMode === "quad" ? 2.5 : 3.5;
         ctx.beginPath();
-        ctx.moveTo(ix + pad, iy + pad + arm); ctx.lineTo(ix + pad, iy + pad); ctx.lineTo(ix + pad + arm, iy + pad);
-        ctx.moveTo(ix + iw - pad - arm, iy + pad); ctx.lineTo(ix + iw - pad, iy + pad); ctx.lineTo(ix + iw - pad, iy + pad + arm);
-        ctx.moveTo(ix + pad, iy + ih - pad - arm); ctx.lineTo(ix + pad, iy + ih - pad); ctx.lineTo(ix + pad + arm, iy + ih - pad);
-        ctx.moveTo(ix + iw - pad - arm, iy + ih - pad); ctx.lineTo(ix + iw - pad, iy + ih - pad); ctx.lineTo(ix + iw - pad, iy + ih - pad - arm);
+        ctx.moveTo(x + p, y + p + arm); ctx.lineTo(x + p, y + p + 4); ctx.lineTo(x + p + arm, y + p + 4);
+        ctx.moveTo(x + w - p - arm, y + p + 4); ctx.lineTo(x + w - p, y + p + 4); ctx.lineTo(x + w - p, y + p + arm);
+        ctx.moveTo(x + p, y + h - p - arm); ctx.lineTo(x + p, y + h - p); ctx.lineTo(x + p + arm, y + h - p);
+        ctx.moveTo(x + w - p - arm, y + h - p); ctx.lineTo(x + w - p, y + h - p); ctx.lineTo(x + w - p, y + h - p - arm);
         ctx.stroke();
       }
       ctx.restore();
 
-      // 4. Typography & Value Hierarchy — MASSIVE VALUE, QUIET MICRO-ENGRAVED NAMEPLATE
-      const valGrad = ctx.createLinearGradient(ix, iy + ih * 0.2, ix, iy + ih * 0.85);
+      // 3. Crisp 1.5px Perimeter Hairline + Signature Glowing Top Light-Rail (6px)
+      ctx.strokeStyle = st.border;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(x, y, w, h);
+
+      ctx.fillStyle = st.rail;
+      ctx.fillRect(x, y, w, layoutMode === "quad" ? 5 : 7);
+
+      // 4. Typography & Value Readout
+      const valGrad = ctx.createLinearGradient(x, y + h * 0.22, x, y + h * 0.85);
       valGrad.addColorStop(0, st.valStops[0]);
       valGrad.addColorStop(0.55, st.valStops[1]);
       valGrad.addColorStop(1, st.valStops[2]);
 
       const titleStr = award.subRank ? `${award.label}  ${award.subRank}` : award.label;
 
-      // Calibrated font hierarchy: award title is effortlessly readable yet subtly restrained,
-      // while the alloy box & monumental value command visual priority!
       let titleSize, valSize, titleY, valY, barH, barPadX, barY;
       if (layoutMode === "hero") {
         titleSize = 66;
-        valSize = 278;
-        titleY = iy + 84;
-        valY = iy + ih * 0.54;
-        barH = 20;
+        valSize = 296;
+        titleY = y + 92;
+        valY = y + h * 0.54;
+        barH = 18;
         barPadX = 68;
-        barY = iy + ih - 62;
+        barY = y + h - 58;
       } else if (layoutMode === "full") {
         titleSize = 54;
-        valSize = 182;
-        titleY = iy + 58;
-        valY = iy + ih * 0.56;
-        barH = 16;
+        valSize = 192;
+        titleY = y + 60;
+        valY = y + h * 0.56;
+        barH = 14;
         barPadX = 64;
-        barY = iy + ih - 44;
+        barY = y + h - 42;
       } else if (layoutMode === "twin") {
         titleSize = 48;
-        valSize = h > 500 ? 176 : 154;
-        titleY = iy + (h > 500 ? 74 : 56);
-        valY = iy + ih * 0.56;
-        barH = 14;
+        valSize = h > 500 ? 186 : 162;
+        titleY = y + (h > 500 ? 78 : 58);
+        valY = y + h * 0.56;
+        barH = 13;
         barPadX = 42;
-        barY = iy + ih - 44;
+        barY = y + h - 40;
       } else if (layoutMode === "triad") {
         titleSize = 40;
-        valSize = 126;
-        titleY = iy + 54;
-        valY = iy + ih * 0.56;
-        barH = 12;
+        valSize = 134;
+        titleY = y + 54;
+        valY = y + h * 0.56;
+        barH = 11;
         barPadX = 28;
-        barY = iy + ih - 40;
+        barY = y + h - 36;
       } else {
-        // 'quad' (2x2 Grand Slam Vault — 576 x 212 px)
+        // 'quad' (2x2 Grand Slam Vault)
         titleSize = 42;
-        valSize = 112;
-        titleY = iy + 36;
-        valY = iy + ih * 0.60;
-        barH = 10;
+        valSize = 118;
+        titleY = y + 38;
+        valY = y + h * 0.61;
+        barH = 9;
         barPadX = 32;
-        barY = iy + ih - 22;
+        barY = y + h - 22;
       }
 
-      // Easily readable yet understated metallic-engraved award title
+      // Easily readable yet understated award title
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.font = `700 ${titleSize}px "Barlow Condensed", sans-serif`;
       ctx.fillStyle = st.labelColor;
-      ctx.fillText(titleStr, ix + iw / 2, titleY);
+      ctx.fillText(titleStr, x + w / 2, titleY);
 
-      // Monumental Sculpted Award Value with deep cast shadow
+      // Monumental Sculpted Value
       ctx.font = `900 ${valSize}px "Barlow Condensed", sans-serif`;
       ctx.fillStyle = "rgba(0,0,0,0.72)";
-      ctx.fillText(award.val, ix + iw / 2 + 5, valY + 6);
+      ctx.fillText(award.val, x + w / 2 + 4, valY + 5);
       ctx.fillStyle = valGrad;
-      ctx.fillText(award.val, ix + iw / 2, valY);
+      ctx.fillText(award.val, x + w / 2, valY);
 
-      // Calibrated Global Comparative Scale Bar inside the bottom of the box
-      const bx = ix + barPadX;
-      const bw = iw - barPadX * 2;
-      ctx.fillStyle = "rgba(0,0,0,0.56)";
-      ctx.fillRect(bx, barY, bw, barH);
-      ctx.strokeStyle = rgba(st.outerBevel[0], 0.32);
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(bx, barY, bw, barH);
-
-      const fillW = Math.max(0.05, Math.min(1, award.ratio)) * (bw - 4);
-      const fg = ctx.createLinearGradient(bx, barY, bx + bw, barY);
-      fg.addColorStop(0, st.barStart);
-      fg.addColorStop(1, st.barEnd);
-      ctx.fillStyle = fg;
-      ctx.fillRect(bx + 2, barY + 2, fillW, barH - 4);
-
-      // Quarter calibration ticks
-      ctx.fillStyle = "rgba(8, 10, 14, 0.72)";
-      [0.25, 0.5, 0.75].forEach(t => {
-        ctx.fillRect(bx + bw * t - 1, barY, 2, barH);
-      });
+      // Segmented LED Telemetry Bar
+      drawTelemetryBar(ctx, x + barPadX, barY, w - barPadX * 2, barH, award.ratio, st.barStart, st.barEnd);
 
       ctx.restore();
     }
 
-    // MAIN CARD RENDERER (1500 x 2100 px)
+    // MAIN FRAMELESS OBSIDIAN TELEMETRY CARD RENDERER (1500 x 2100 px)
     function renderCardToCanvas(canvas, card, copyNum) {
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, W, H);
@@ -1395,96 +1359,52 @@
       const isMVP = card.isMvp;
       const isSpec = card.tier === "SPEC";
       const theme = getFranchiseTheme(card.team, card.yr);
-      const logoEntry = LOGO_CACHE[card.team];
+      const logoKey = getLogoKey(card);
+      const logoEntry = LOGO_CACHE[logoKey];
 
       // =====================================================================
-      // LAYER 1: OUTER BULLION CHASSIS (EAST = OBSIDIAN+PLATINUM | WEST = ALABASTER+18K GOLD)
+      // LAYER 1: FULL-BLEED FRAMELESS ANODIZED OBSIDIAN MONOLITH
       // =====================================================================
-      const outerGrad = ctx.createLinearGradient(0, 0, W, H);
-      if (isEast) {
-        outerGrad.addColorStop(0, "#191C22");
-        outerGrad.addColorStop(0.45, "#0D0F13");
-        outerGrad.addColorStop(1, "#161920");
-      } else {
-        outerGrad.addColorStop(0, "#FAF8F2");
-        outerGrad.addColorStop(0.5, "#EAE4D3");
-        outerGrad.addColorStop(1, "#F4EFE0");
-      }
-      ctx.fillStyle = outerGrad;
+      const baseGrad = ctx.createLinearGradient(0, 0, 0, H);
+      baseGrad.addColorStop(0.0, "#0D1016");
+      baseGrad.addColorStop(0.35, "#090B0F");
+      baseGrad.addColorStop(1.0, "#050608");
+      ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle brushed metallic grain
+      // Atmospheric Franchise Chromatic Back-Aura (subtle, edge-to-edge)
+      const auraTop = ctx.createRadialGradient(W / 2, 320, 60, W / 2, 540, 1180);
+      auraTop.addColorStop(0.0, rgba(theme.aura, 0.34));
+      auraTop.addColorStop(0.42, rgba(theme.aura, 0.12));
+      auraTop.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = auraTop;
+      ctx.fillRect(0, 0, W, H);
+
+      if (isMVP || isGS) {
+        // Warm 24K stadium-amber vertical light-blade descending from top apex
+        const mvpBeam = ctx.createRadialGradient(W / 2, 0, 20, W / 2, 340, 860);
+        mvpBeam.addColorStop(0.0, "rgba(242, 169, 0, 0.26)");
+        mvpBeam.addColorStop(0.55, "rgba(242, 169, 0, 0.05)");
+        mvpBeam.addColorStop(1.0, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = mvpBeam;
+        ctx.fillRect(0, 0, W, H);
+      }
+
+      // Precision Micro-Dot Telemetry Field Matrix (subtle Swiss-instrument grid)
       ctx.save();
-      ctx.strokeStyle = isEast ? "rgba(255,255,255,0.024)" : "rgba(140,110,50,0.042)";
-      ctx.lineWidth = 2;
-      for (let i = 0; i < H; i += 6) {
-        ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(W, i); ctx.stroke();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.045)";
+      for (let gx = 60; gx < W; gx += 60) {
+        for (let gy = 60; gy < H; gy += 60) {
+          ctx.fillRect(gx - 1, gy - 1, 2, 2);
+        }
       }
       ctx.restore();
 
-      // Primary Metallic Foil Frame Gradient (Elevated 24K Bullion for MVP, Prismatic for 5-Award Sweep)
-      const frameGrad = ctx.createLinearGradient(0, 0, W, H);
-      if (isGS) {
-        frameGrad.addColorStop(0.0, "#FFF7D6");
-        frameGrad.addColorStop(0.22, "#F2A900");
-        frameGrad.addColorStop(0.45, "#D9F2FF");
-        frameGrad.addColorStop(0.68, "#F2A900");
-        frameGrad.addColorStop(0.88, "#C7922E");
-        frameGrad.addColorStop(1.0, "#FFF4CC");
-      } else if (isMVP) {
-        // Haute-horlogerie 24K Gold Bullion Frame for MVP seasons
-        frameGrad.addColorStop(0.0, "#FFF3C4");
-        frameGrad.addColorStop(0.30, "#E5A310");
-        frameGrad.addColorStop(0.62, "#FFEBA8");
-        frameGrad.addColorStop(1.0, "#9E6A06");
-      } else if (isEast) {
-        frameGrad.addColorStop(0.0, "#E5E8EE");
-        frameGrad.addColorStop(0.35, "#8F97A5");
-        frameGrad.addColorStop(0.68, "#DCE1E8");
-        frameGrad.addColorStop(1.0, "#6D7482");
-      } else {
-        frameGrad.addColorStop(0.0, "#F6DC96");
-        frameGrad.addColorStop(0.35, "#BA8822");
-        frameGrad.addColorStop(0.68, "#FCE8B2");
-        frameGrad.addColorStop(1.0, "#8E6312");
-      }
-
-      ctx.strokeStyle = frameGrad;
-      ctx.lineWidth = isMVP || isGS ? 12 : 10;
-      ctx.strokeRect(38, 38, W - 76, H - 76);
-      ctx.lineWidth = isMVP || isGS ? 4 : 3;
-      ctx.strokeRect(56, 56, W - 112, H - 112);
-
-      // =====================================================================
-      // LAYER 2: INNER ARENA-SPOTLIGHT FRANCHISE FIELD + SUBTLE LOGO WATERMARK
-      // =====================================================================
-      const fx = 76, fy = 76, fw = W - 152, fh = H - 152;
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(fx, fy, fw, fh);
-      ctx.clip();
-
-      const fieldBase = ctx.createLinearGradient(fx, fy, fx, fy + fh);
-      fieldBase.addColorStop(0, theme.dark);
-      fieldBase.addColorStop(0.34, theme.primary);
-      fieldBase.addColorStop(0.75, theme.dark);
-      fieldBase.addColorStop(1, "#090A0D");
-      ctx.fillStyle = fieldBase;
-      ctx.fillRect(fx, fy, fw, fh);
-
-      // Overhead Arena Radial Spotlight Cone
-      const spot = ctx.createRadialGradient(W / 2, fy + 280, 40, W / 2, fy + 440, 940);
-      spot.addColorStop(0, rgba(isMVP || isGS ? "#FFE9A8" : "#FFFFFF", isGS ? 0.30 : (isMVP ? 0.25 : 0.20)));
-      spot.addColorStop(0.45, rgba(theme.primary, 0.14));
-      spot.addColorStop(1, "rgba(0,0,0,0.48)");
-      ctx.fillStyle = spot;
-      ctx.fillRect(fx, fy, fw, fh);
-
-      // Oversized Ghost Watermark of Official Team Logo
+      // Oversized Ghost Watermark of Official Team Logo (including distinct NJN!)
       if (logoEntry && logoEntry.status === "ok" && logoEntry.img) {
         ctx.save();
-        ctx.globalAlpha = 0.06;
-        const wmSize = 1140;
+        ctx.globalAlpha = 0.048;
+        const wmSize = 1220;
         const asp = logoEntry.img.naturalWidth / logoEntry.img.naturalHeight;
         const ww = asp > 1 ? wmSize : wmSize * asp;
         const wh = asp > 1 ? wmSize / asp : wmSize;
@@ -1492,154 +1412,124 @@
         ctx.restore();
       }
 
-      // Subtle Radial Architectural Ring Watermark (clean, unified across all eras)
-      ctx.save();
-      ctx.strokeStyle = rgba(theme.metal, 0.055);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(W / 2, 282, 420, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(W / 2, 282, 660, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-
-      // Conference Architectural Hallmarks (Clean & Unobstructed — Zero Clashing Corners!)
-      if (isEast) {
-        const colW = 36;
-        ctx.fillStyle = "rgba(9, 11, 15, 0.44)";
-        ctx.fillRect(fx, fy, colW, fh);
-        ctx.fillRect(fx + fw - colW, fy, colW, fh);
-        ctx.strokeStyle = rgba(theme.metal, 0.34);
-        ctx.lineWidth = 2;
-        [fx + 12, fx + 24, fx + 36, fx + fw - 36, fx + fw - 24, fx + fw - 12].forEach(lx => {
-          ctx.beginPath(); ctx.moveTo(lx, fy); ctx.lineTo(lx, fy + fh); ctx.stroke();
-        });
+      // Edge-to-Edge Frameless Conference Telemetry Spine (4px laser edge — zero picture frames!)
+      const spineGrad = ctx.createLinearGradient(0, 0, 0, H);
+      if (isGS) {
+        spineGrad.addColorStop(0.0, "#FFF7D6");
+        spineGrad.addColorStop(0.35, "#F2A900");
+        spineGrad.addColorStop(0.65, "#93C5FD");
+        spineGrad.addColorStop(1.0, "#F2A900");
+      } else if (isMVP) {
+        spineGrad.addColorStop(0.0, "#FFF4CC");
+        spineGrad.addColorStop(0.5, "#F2A900");
+        spineGrad.addColorStop(1.0, "rgba(242, 169, 0, 0.15)");
+      } else if (isEast) {
+        spineGrad.addColorStop(0.0, "#93C5FD");
+        spineGrad.addColorStop(0.5, "#3B82F6");
+        spineGrad.addColorStop(1.0, "rgba(59, 130, 246, 0.15)");
       } else {
-        ctx.fillStyle = "rgba(12, 10, 8, 0.36)";
-        ctx.fillRect(fx, fy, fw, 36);
-        ctx.fillRect(fx, fy + fh - 36, fw, 36);
-        ctx.strokeStyle = rgba(theme.metal, 0.40);
-        ctx.lineWidth = 2.5;
-        [fy + 13, fy + 25, fy + 36, fy + fh - 36, fy + fh - 25, fy + fh - 13].forEach(ly => {
-          ctx.beginPath(); ctx.moveTo(fx, ly); ctx.lineTo(fx + fw, ly); ctx.stroke();
-        });
+        spineGrad.addColorStop(0.0, "#FCA5A5");
+        spineGrad.addColorStop(0.5, "#EF4444");
+        spineGrad.addColorStop(1.0, "rgba(239, 68, 68, 0.15)");
+      }
+      ctx.fillStyle = spineGrad;
+      if (isEast) {
+        ctx.fillRect(0, 0, 8, H);
+      } else {
+        ctx.fillRect(W - 8, 0, 8, H);
       }
 
-      // ELEGANT MVP EXPRESSION (Zero Crowns!):
-      // Precision 24K Gold Meridian Axis + Four Compass-Star Corner Jewel Inlays
+      // Top razor-thin MVP / Sweep light-bar along y = 0
       if (isMVP || isGS) {
-        ctx.save();
-        // Top vertical gold meridian hairline dropping into the logo bezel apex
-        const merGrad = ctx.createLinearGradient(W / 2, fy, W / 2, fy + 80);
-        merGrad.addColorStop(0, "#FCE29A");
-        merGrad.addColorStop(1, "rgba(242, 169, 0, 0.25)");
-        ctx.strokeStyle = merGrad;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(W / 2, fy);
-        ctx.lineTo(W / 2, fy + 62);
-        ctx.stroke();
-
-        // Delicate 4-point compass diamond star at apex of meridian
-        drawCompassStar(ctx, W / 2, fy + 58, 22, 6, frameGrad);
-
-        // Four subtle 24K compass stars inlaid cleanly inside the lower/upper frame geometry
-        const sxOff = isEast ? 84 : 74;
-        const syTop = isEast ? fy + 52 : fy + 88;
-        const syBot = isEast ? fy + fh - 52 : fy + fh - 88;
-        [[fx + sxOff, syBot], [fx + fw - sxOff, syBot]].forEach(([sx, sy]) => {
-          drawCompassStar(ctx, sx, sy, 16, 4.5, frameGrad);
-        });
-        ctx.restore();
+        const topRail = ctx.createLinearGradient(120, 0, W - 120, 0);
+        topRail.addColorStop(0, "rgba(242, 169, 0, 0)");
+        topRail.addColorStop(0.5, isGS ? "#FFF4CC" : "#F2A900");
+        topRail.addColorStop(1, "rgba(242, 169, 0, 0)");
+        ctx.fillStyle = topRail;
+        ctx.fillRect(0, 0, W, 6);
       }
 
-      // Vignette depth
-      const vig = ctx.createRadialGradient(W / 2, H / 2, 480, W / 2, H / 2, 1180);
-      vig.addColorStop(0, "rgba(0,0,0,0)");
-      vig.addColorStop(1, "rgba(0,0,0,0.48)");
-      ctx.fillStyle = vig;
-      ctx.fillRect(fx, fy, fw, fh);
-      ctx.restore(); // End inner clip
-
-      ctx.strokeStyle = frameGrad;
-      ctx.lineWidth = isMVP || isGS ? 6 : 5;
-      ctx.strokeRect(fx, fy, fw, fh);
-
       // =====================================================================
-      // LAYER 3: TOP-LEFT DECADE SEASON STAMP + TOP-RIGHT PANTHEON MEDALLION
+      // LAYER 2: FLOATING HEADER — DECADE SEASON MARK (TOP-LEFT) & PANTHEON (TOP-RIGHT)
       // =====================================================================
-      drawDecadeSeasonBadge(ctx, card, theme, frameGrad);
+      drawDecadeSeasonMark(ctx, card, theme);
 
+      // Top-Right Pantheon Telemetry Index ONLY for the 53 Pantheon players (blank for all others!)
       if (card.pantheon) {
-        const medX = isEast ? W - 196 : W - 188;
-        const medY = 194;
-        const medR = 62;
         const isOT = card.pantheon.q === "OT";
+        const rx = W - 98;
+        const ry = 136;
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(medX, medY, medR, 0, Math.PI * 2);
-        ctx.fillStyle = isOT ? "#1C1606" : "#101217";
-        ctx.fill();
-        ctx.lineWidth = 5;
-        ctx.strokeStyle = isOT ? "#F2A900" : frameGrad;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(medX, medY, medR - 10, 0, Math.PI * 2);
-        ctx.lineWidth = 1.5;
-        ctx.strokeStyle = rgba(isOT ? "#F2A900" : "#FFFFFF", 0.42);
-        ctx.stroke();
-
-        ctx.textAlign = "center";
+        ctx.textAlign = "right";
         ctx.textBaseline = "middle";
-        ctx.font = `700 20px "JetBrains Mono", monospace`;
-        ctx.fillStyle = isOT ? "#F2A900" : "#B0B5C0";
-        ctx.fillText("№", medX, medY - 22);
-        ctx.font = `800 52px "Barlow Condensed", sans-serif`;
-        ctx.fillStyle = isOT ? "#FFF2C2" : "#FAF9F6";
-        ctx.fillText(String(card.pantheon.num).padStart(2, "0"), medX, medY + 15);
+
+        const numStr = String(card.pantheon.num).padStart(2, "0");
+        ctx.font = `700 28px "JetBrains Mono", monospace`;
+        ctx.fillStyle = isOT ? "#F2A900" : "#8E96A4";
+        ctx.fillText("№", rx - 94, ry - 18);
+
+        ctx.font = `900 92px "Barlow Condensed", sans-serif`;
+        ctx.fillStyle = isOT ? "#FFF3C4" : "#FAF9F6";
+        ctx.fillText(numStr, rx, ry + 4);
+
+        // Subtle telemetry underscore bar under Pantheon number
+        ctx.fillStyle = isOT ? "#F2A900" : "rgba(255, 255, 255, 0.34)";
+        ctx.fillRect(rx - 116, ry + 48, 116, 3);
         ctx.restore();
       }
 
       // =====================================================================
-      // LAYER 4: FULL-COLOR OFFICIAL TEAM LOGO (TOP CENTER)
+      // LAYER 3: FULL-COLOR OFFICIAL TEAM LOGO (TOP CENTER)
       // =====================================================================
-      const logoY = 282;
-      const logoSize = 236;
-      drawFullColorLogo(ctx, card, W / 2, logoY, logoSize, theme, frameGrad);
+      drawTelemetryLogo(ctx, card, W / 2, 266, 234, theme);
 
       // =====================================================================
-      // LAYER 5: EMBOSSED MONUMENTAL PLAYER TYPOGRAPHY
+      // LAYER 4: DIACRITIC-SAFE MONUMENTAL PLAYER TYPOGRAPHY
+      // Handles Luka Dončić, Nikola Jokić, Dražen Petrović, Peja Stojaković, Manu Ginóbili, Nenê
       // =====================================================================
       const parts = card.name.trim().split(" ");
       let firstLine = parts[0];
       let lastLine = parts.slice(1).join(" ");
       if (!lastLine) { firstLine = ""; lastLine = parts[0]; }
 
-      const nameFirstY = 492;
-      const nameLastY = 624;
+      const firstUpper = firstLine.toUpperCase();
+      const lastUpper = lastLine.toUpperCase();
+      const lastHasAccent = hasDiacritic(lastUpper);
+
+      // Dynamically expand vertical clearance when last name has tall diacritics (Č, Ć, Ž, Ó, Ê)
+      const nameFirstY = lastHasAccent ? 470 : 482;
+      const nameLastY = lastHasAccent ? 624 : 616;
 
       ctx.save();
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      const fSize = firstLine.length > 10 ? 90 : 104;
-      ctx.font = `700 ${fSize}px "Barlow Condensed", sans-serif`;
-      ctx.fillStyle = "rgba(0,0,0,0.68)";
-      ctx.fillText(firstLine.toUpperCase(), W / 2 + 4, nameFirstY + 5);
-      ctx.fillStyle = rgba("#FAF9F6", 0.94);
-      ctx.fillText(firstLine.toUpperCase(), W / 2, nameFirstY);
+      // Auto-fit first name width cleanly within 1240px
+      if (firstUpper) {
+        let fSize = 104;
+        ctx.font = `700 ${fSize}px "Barlow Condensed", sans-serif`;
+        while (ctx.measureText(firstUpper).width > 1240 && fSize > 64) {
+          fSize -= 4;
+          ctx.font = `700 ${fSize}px "Barlow Condensed", sans-serif`;
+        }
+        ctx.fillStyle = "rgba(0,0,0,0.65)";
+        ctx.fillText(firstUpper, W / 2 + 3, nameFirstY + 4);
+        ctx.fillStyle = "rgba(236, 239, 244, 0.90)";
+        ctx.fillText(firstUpper, W / 2, nameFirstY);
+      }
 
-      let lSize = 180;
-      if (lastLine.length >= 15) lSize = 112;
-      else if (lastLine.length >= 12) lSize = 132;
-      else if (lastLine.length >= 9) lSize = 154;
-
+      // Auto-fit last name width cleanly within 1300px using real Canvas text metrics
+      let lSize = 186;
       ctx.font = `900 ${lSize}px "Barlow Condensed", sans-serif`;
-      ctx.fillStyle = "rgba(0,0,0,0.78)";
-      ctx.fillText(lastLine.toUpperCase(), W / 2 + 6, nameLastY + 8);
+      while (ctx.measureText(lastUpper).width > 1300 && lSize > 92) {
+        lSize -= 4;
+        ctx.font = `900 ${lSize}px "Barlow Condensed", sans-serif`;
+      }
 
-      const nameGrad = ctx.createLinearGradient(W / 2, nameLastY - lSize / 2, W / 2, nameLastY + lSize / 2);
+      ctx.fillStyle = "rgba(0,0,0,0.78)";
+      ctx.fillText(lastUpper, W / 2 + 5, nameLastY + 7);
+
+      const nameGrad = ctx.createLinearGradient(W / 2, nameLastY - lSize * 0.55, W / 2, nameLastY + lSize * 0.55);
       if (isGS) {
         nameGrad.addColorStop(0, "#FFFFFF");
         nameGrad.addColorStop(0.45, "#FDE399");
@@ -1651,202 +1541,178 @@
         nameGrad.addColorStop(1, "#C98D14");
       } else {
         nameGrad.addColorStop(0, "#FFFFFF");
-        nameGrad.addColorStop(0.55, "#ECEAE2");
-        nameGrad.addColorStop(1, "#B8B4A8");
+        nameGrad.addColorStop(0.6, "#EAEDF2");
+        nameGrad.addColorStop(1, "#A8B0BC");
       }
       ctx.fillStyle = nameGrad;
-      ctx.fillText(lastLine.toUpperCase(), W / 2, nameLastY);
+      ctx.fillText(lastUpper, W / 2, nameLastY);
       ctx.restore();
 
       // =====================================================================
-      // LAYER 6: BOX-FIRST AWARDS & PROMINENT VALUES VAULT (Y = 736 .. 1620)
+      // LAYER 5: FRAMELESS OBSIDIAN TELEMETRY DATA STAGE (Y = 724 .. 1660)
       // =====================================================================
-      const stageX = 162;
-      const stageW = W - 324;
+      const stageX = 96;
+      const stageW = W - 192; // Full-width 1308px telemetry stage!
 
       if (isSpec) {
-        // --- SPECIALIST-ONLY ARCHITECTURE (120 CARDS: e.g. '26 KON KNUEPPEL, '26 OG ANUNOBY) ---
         if (card.secAwards.length === 1) {
-          // Single Monumental Alloy Box — the box's material & colossal value speak louder than words!
-          drawBullionAwardBox(ctx, card.secAwards[0], stageX, 782, stageW, 740, "hero");
+          drawTelemetryAwardModule(ctx, card.secAwards[0], stageX, 774, stageW, 820, "hero");
         } else {
-          // Dual Specialist Vault (e.g. '85 Worthy SH+DE, '87 Worthy SS+DE)
-          const gap = 32;
+          const gap = 30;
           const cw = (stageW - gap) / 2;
           card.secAwards.forEach((aw, i) => {
-            drawBullionAwardBox(ctx, aw, stageX + i * (cw + gap), 782, cw, 740, "twin");
+            drawTelemetryAwardModule(ctx, aw, stageX + i * (cw + gap), 774, cw, 820, "twin");
           });
         }
       } else {
-        // --- TOP-6 CONFERENCE ARCHITECTURE (516 CARDS) ---
         const numSec = card.secAwards.length;
 
-        // 1. Sleek Architectural Primary Honor Plate (EAST MVP / WEST MVP / ALL-EAST / ALL-WEST)
-        const pBanY = 720;
-        const pBanH = 86;
+        // 1. Sleek Frameless Primary Honor Telemetry Strip (EAST MVP / WEST MVP / ALL-EAST / ALL-WEST)
+        const pY = 724, pH = 82;
         ctx.save();
-        const pGrad = ctx.createLinearGradient(stageX, pBanY, stageX + stageW, pBanY + pBanH);
-        let pTextColor = "#FAF9F6";
-        if (isGS) {
-          pGrad.addColorStop(0, "#FCE7A2");
-          pGrad.addColorStop(0.32, "#F2A900");
-          pGrad.addColorStop(0.58, "#E0F2FE");
-          pGrad.addColorStop(1, "#C4820A");
-          pTextColor = "#111214";
-        } else if (isMVP) {
-          pGrad.addColorStop(0, "#FCE29A");
-          pGrad.addColorStop(0.5, "#E59E0B");
-          pGrad.addColorStop(1, "#9E6A06");
-          pTextColor = "#111214";
-        } else if (isEast) {
-          pGrad.addColorStop(0, "#1F242D");
-          pGrad.addColorStop(0.5, "#11141A");
-          pGrad.addColorStop(1, "#1C212A");
-          pTextColor = "#FAF9F6";
+        if (isMVP || isGS) {
+          const mGrad = ctx.createLinearGradient(stageX, pY, stageX + stageW, pY);
+          mGrad.addColorStop(0.0, "rgba(242, 169, 0, 0.05)");
+          mGrad.addColorStop(0.25, "rgba(242, 169, 0, 0.22)");
+          mGrad.addColorStop(0.5, isGS ? "rgba(255, 245, 204, 0.28)" : "rgba(242, 169, 0, 0.28)");
+          mGrad.addColorStop(0.75, "rgba(242, 169, 0, 0.22)");
+          mGrad.addColorStop(1.0, "rgba(242, 169, 0, 0.05)");
+          ctx.fillStyle = mGrad;
+          ctx.fillRect(stageX, pY, stageW, pH);
         } else {
-          pGrad.addColorStop(0, "#241D12");
-          pGrad.addColorStop(0.5, "#141009");
-          pGrad.addColorStop(1, "#211A0E");
-          pTextColor = "#FCE29A";
+          ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
+          ctx.fillRect(stageX, pY, stageW, pH);
         }
 
-        ctx.beginPath();
-        ctx.moveTo(stageX - 18, pBanY + 14);
-        ctx.lineTo(stageX, pBanY);
-        ctx.lineTo(stageX + stageW, pBanY);
-        ctx.lineTo(stageX + stageW + 18, pBanY + 14);
-        ctx.lineTo(stageX + stageW + 18, pBanY + pBanH - 14);
-        ctx.lineTo(stageX + stageW, pBanY + pBanH);
-        ctx.lineTo(stageX, pBanY + pBanH);
-        ctx.lineTo(stageX - 18, pBanY + pBanH - 14);
-        ctx.closePath();
-        ctx.fillStyle = pGrad;
-        ctx.fill();
-        ctx.lineWidth = 3.5;
-        ctx.strokeStyle = frameGrad;
-        ctx.stroke();
+        // Top & bottom razor hairlines
+        const lineCol = isMVP || isGS ? "rgba(242, 169, 0, 0.72)" : (isEast ? "rgba(96, 165, 250, 0.42)" : "rgba(248, 113, 113, 0.42)");
+        ctx.fillStyle = lineCol;
+        ctx.fillRect(stageX, pY, stageW, 2);
+        ctx.fillRect(stageX, pY + pH - 2, stageW, 2);
+
+        // Luminous left & right telemetry terminal caps
+        ctx.fillStyle = isMVP || isGS ? "#F2A900" : (isEast ? "#3B82F6" : "#EF4444");
+        ctx.fillRect(stageX, pY, 8, pH);
+        ctx.fillRect(stageX + stageW - 8, pY, 8, pH);
 
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `900 58px "Barlow Condensed", sans-serif`;
-        ctx.fillStyle = pTextColor;
-        const primaryDisp = isMVP || isGS ? `\u25C6   ${card.primaryLabel}   \u25C6` : card.primaryLabel;
-        ctx.fillText(primaryDisp, W / 2, pBanY + pBanH / 2 + 3);
+        ctx.font = `900 56px "Barlow Condensed", sans-serif`;
+        ctx.fillStyle = isMVP || isGS ? "#FCE29A" : "#FAF9F6";
+        const pDisp = isMVP || isGS ? `\u25C6    ${card.primaryLabel}    \u25C6` : card.primaryLabel;
+        ctx.fillText(pDisp, W / 2, pY + pH / 2 + 2);
         ctx.restore();
 
-        // 2. LOCKED WATCH-DIAL SPLIT-FLAP TRIO (PTS | G | PPG)
-        // Identical Y=856, H=224 across ALL 516 Top-6 cards for razor-sharp side-by-side comparison!
+        // 2. Locked Watch-Dial Telemetry Trio (PTS | G | PPG) — Identical coordinates across all 516 Top-6 cards!
         const dialY = 834;
-        const dialH = 216;
-        const dialGap = 32;
-        const w1 = 448, w2 = 278, w3 = 350;
-        const dialStartX = (W - (w1 + w2 + w3 + dialGap * 2)) / 2;
+        const dialH = 224;
+        const dialGap = 28;
+        const w1 = 496, w2 = 316, w3 = 440; // 496 + 316 + 440 + 56 = 1308px == stageW!
         const goldDial = isMVP || isGS;
 
-        drawDialChamber(ctx, dialStartX, dialY, w1, dialH, String(card.pts), "PTS", card.pts / SCALES.pts, theme, goldDial);
-        drawDialChamber(ctx, dialStartX + w1 + dialGap, dialY, w2, dialH, String(card.g), "G", card.g / SCALES.g, theme, goldDial);
-        drawDialChamber(ctx, dialStartX + w1 + dialGap + w2 + dialGap, dialY, w3, dialH, card.ppg.toFixed(1), "PPG", card.ppg / SCALES.ppg, theme, goldDial);
+        drawTelemetryDial(ctx, stageX, dialY, w1, dialH, String(card.pts), "PTS", card.pts / SCALES.pts, theme, goldDial);
+        drawTelemetryDial(ctx, stageX + w1 + dialGap, dialY, w2, dialH, String(card.g), "G", card.g / SCALES.g, theme, goldDial);
+        drawTelemetryDial(ctx, stageX + w1 + dialGap + w2 + dialGap, dialY, w3, dialH, card.ppg.toFixed(1), "PPG", card.ppg / SCALES.ppg, theme, goldDial);
 
-        // 3. ADAPTIVE SECONDARY AWARD BULLION VAULT (Y = 1178 .. 1612)
+        // 3. Adaptive Secondary Award Telemetry Vault (Y = 1146 .. 1660)
         if (numSec === 0) {
-          // Pure All-East / All-West / MVP — Sculptural Architectural Horizon Divider
+          // Pure All-East / All-West / MVP — Minimalist Obsidian Horizon Telemetry Rule
           ctx.save();
-          const oy = 1404;
-          ctx.strokeStyle = rgba(theme.metal, 0.36);
-          ctx.lineWidth = 2.5;
+          const oy = 1408;
+          const lg = ctx.createLinearGradient(stageX, oy, stageX + stageW, oy);
+          lg.addColorStop(0, "rgba(255,255,255,0)");
+          lg.addColorStop(0.5, isMVP ? "rgba(242,169,0,0.55)" : "rgba(255,255,255,0.22)");
+          lg.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.strokeStyle = lg;
+          ctx.lineWidth = 2;
           ctx.beginPath();
-          ctx.moveTo(290, oy); ctx.lineTo(W / 2 - 48, oy);
-          ctx.moveTo(W / 2 + 48, oy); ctx.lineTo(W - 290, oy);
+          ctx.moveTo(stageX + 80, oy); ctx.lineTo(stageX + stageW - 80, oy);
           ctx.stroke();
-          drawCompassStar(ctx, W / 2, oy, 22, 7, isMVP ? "#F2A900" : theme.metal);
+          ctx.fillStyle = isMVP ? "#F2A900" : "#94A3B8";
+          ctx.fillRect(W / 2 - 6, oy - 6, 12, 12);
           ctx.restore();
         } else if (numSec === 1) {
-          // 1 Extra Award -> Full-Width Signature Bullion Ingot (e.g. '16 Curry, '01 Iverson)
-          drawBullionAwardBox(ctx, card.secAwards[0], stageX, 1188, stageW, 384, "full");
+          drawTelemetryAwardModule(ctx, card.secAwards[0], stageX, 1184, stageW, 412, "full");
         } else if (numSec === 2) {
-          // 2 Extra Awards -> Balanced Twin Contrasting Alloy Chambers (e.g. '85 Bird)
           const g = 28;
           const cw = (stageW - g) / 2;
           card.secAwards.forEach((aw, i) => {
-            drawBullionAwardBox(ctx, aw, stageX + i * (cw + g), 1180, cw, 404, "twin");
+            drawTelemetryAwardModule(ctx, aw, stageX + i * (cw + g), 1176, cw, 428, "twin");
           });
         } else if (numSec === 3) {
-          // 3 Extra Awards -> Precision Triad Alloy Vault (e.g. '86 Bird, '94 Hakeem, '00 Shaq, '16 Klay)
-          const g = 22;
+          const g = 24;
           const cw = (stageW - g * 2) / 3;
           card.secAwards.forEach((aw, i) => {
-            drawBullionAwardBox(ctx, aw, stageX + i * (cw + g), 1180, cw, 404, "triad");
+            drawTelemetryAwardModule(ctx, aw, stageX + i * (cw + g), 1176, cw, 428, "triad");
           });
         } else if (numSec === 4) {
-          // 4 Extra Awards (5-Award Sweep — '91 Jordan, '18 LeBron, '12 Durant) -> 2x2 Bullion Quad Vault
-          const gx = 24, gy = 20;
+          const gx = 24, gy = 22;
           const cw = (stageW - gx) / 2;
-          const ch = 212;
-          const topY = 1166;
+          const ch = 226;
+          const topY = 1152;
           card.secAwards.forEach((aw, i) => {
             const col = i % 2;
             const row = Math.floor(i / 2);
-            drawBullionAwardBox(ctx, aw, stageX + col * (cw + gx), topY + row * (ch + gy), cw, ch, "quad");
+            drawTelemetryAwardModule(ctx, aw, stageX + col * (cw + gx), topY + row * (ch + gy), cw, ch, "quad");
           });
         }
       }
 
       // =====================================================================
-      // LAYER 7: FRANCHISE NAME & ENGRAVED RANDOMIZED SCARCITY SERIAL PLAQUE
+      // LAYER 6: FRAMELESS TELEMETRY FOOTER (FRANCHISE + RANDOMIZED // 82 SERIAL)
       // =====================================================================
       ctx.save();
+      const footRuleY = 1712;
+      const frGrad = ctx.createLinearGradient(stageX, footRuleY, stageX + stageW, footRuleY);
+      frGrad.addColorStop(0, "rgba(255,255,255,0.06)");
+      frGrad.addColorStop(0.5, isMVP || isGS ? "rgba(242,169,0,0.45)" : "rgba(255,255,255,0.22)");
+      frGrad.addColorStop(1, "rgba(255,255,255,0.06)");
+      ctx.fillStyle = frGrad;
+      ctx.fillRect(stageX, footRuleY, stageW, 1.5);
+
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `800 46px "Barlow Condensed", sans-serif`;
+      ctx.font = `800 50px "Barlow Condensed", sans-serif`;
       ctx.fillStyle = "#FAF9F6";
-      ctx.fillText(theme.name, W / 2, 1712);
+      ctx.fillText(theme.name, W / 2, 1796);
 
       const copyStr = String(Math.max(1, Math.min(82, parseInt(copyNum, 10) || 1))).padStart(2, "0");
       const serialStr = `${card.yy}${card.conf} : ${card.serialRank} : ${card.serialCode} : ${copyStr} // 82`;
 
-      const plW = 860, plH = 76;
-      const plX = (W - plW) / 2, plY = 1780;
-      drawRoundRect(ctx, plX, plY, plW, plH, 6);
-      const plGrad = ctx.createLinearGradient(plX, plY, plX + plW, plY + plH);
-      plGrad.addColorStop(0, "#101217");
-      plGrad.addColorStop(0.5, "#1A1E26");
-      plGrad.addColorStop(1, "#0E1014");
-      ctx.fillStyle = plGrad;
-      ctx.fill();
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = frameGrad;
-      ctx.stroke();
+      // Floating smoked telemetry pill (frameless minimalism)
+      const plW = 860, plH = 74;
+      const plX = (W - plW) / 2, plY = 1872;
+      ctx.fillStyle = "rgba(255, 255, 255, 0.035)";
+      ctx.fillRect(plX, plY, plW, plH);
+      ctx.strokeStyle = isGS || isMVP ? "rgba(242, 169, 0, 0.48)" : "rgba(255, 255, 255, 0.16)";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(plX, plY, plW, plH);
 
-      ctx.fillStyle = isEast ? "#A8B0BE" : "#D4A439";
-      [[plX + 18, plY + plH / 2], [plX + plW - 18, plY + plH / 2]].forEach(([sx, sy]) => {
-        ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
-      });
-
-      ctx.font = `700 31px "JetBrains Mono", monospace`;
-      ctx.fillStyle = isGS || isMVP ? "#FCE29A" : "#E8E3D5";
+      ctx.font = `700 32px "JetBrains Mono", monospace`;
+      ctx.fillStyle = isGS || isMVP ? "#FCE29A" : "#D4D8E0";
       ctx.fillText(serialStr, W / 2, plY + plH / 2 + 2);
       ctx.restore();
 
-      // Subtle diagonal metallic specular foil sweep
+      // Subtle full-bleed optical glass specular reflection
       ctx.save();
       const sheen = ctx.createLinearGradient(0, 0, W, H);
-      sheen.addColorStop(0.0, "rgba(255,255,255,0.06)");
-      sheen.addColorStop(0.28, "rgba(255,255,255,0.0)");
-      sheen.addColorStop(0.46, "rgba(255,255,255,0.08)");
+      sheen.addColorStop(0.0, "rgba(255,255,255,0.04)");
+      sheen.addColorStop(0.32, "rgba(255,255,255,0.0)");
+      sheen.addColorStop(0.48, "rgba(255,255,255,0.05)");
       sheen.addColorStop(0.54, "rgba(255,255,255,0.0)");
-      sheen.addColorStop(1.0, "rgba(255,255,255,0.04)");
+      sheen.addColorStop(1.0, "rgba(255,255,255,0.025)");
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
     }
 
     // =========================================================================
-    // 4. INTERACTIVE STUDIO STATE, FILTERING, 3D TILT & PNG EXPORTS
+    // 4. INTERACTIVE STUDIO STATE, FILTERING, 3D TILT & INSTAGRAM PNG EXPORTS
     // =========================================================================
     const studio = {
       mode: "dual",
       activeSlot: "A",
-      slab: true,
+      slab: false,         // Frameless Obsidian Telemetry defaults to SLAB: OFF (pure frameless monolith)
       tilt: true,
       confFilter: "ALL",   // 'ALL' (NBA) | 'E' (East) | 'W' (West)
       awardFilter: "ALL",  // 'ALL' | 'GS' | 'MVP' | 'AC' | 'BB' | 'SS' | 'DE'
@@ -1925,12 +1791,12 @@
         const cls = isA ? "is-slot-a" : (isB ? "is-slot-b" : "");
 
         const badges = [];
-        if (c.isMvp) badges.push(`<span class="badge-chip bg-[#F2A900] text-[#111214]">${c.primaryLabel}</span>`);
-        else if (c.isAc) badges.push(`<span class="badge-chip bg-[#2A2F37] text-[#E8E3D5]">${c.primaryLabel}</span>`);
+        if (c.isMvp) badges.push(`<span class="badge-chip bg-[#F2A900] text-[#090B0E]">${c.primaryLabel}</span>`);
+        else if (c.isAc) badges.push(`<span class="badge-chip bg-[#232833] text-[#E8E6DF]">${c.primaryLabel}</span>`);
         if (c.bb !== null) badges.push(`<span class="badge-chip bg-[#7A4314] text-[#FCE3C2]">BB</span>`);
         if (c.ss !== null) badges.push(`<span class="badge-chip bg-[#475569] text-white">SS</span>`);
-        if (c.shVal !== null) badges.push(`<span class="badge-chip bg-[#1E293B] text-[#93C5FD] border border-[#475569]">SH#${c.shRank}</span>`);
-        if (c.deVal !== null) badges.push(`<span class="badge-chip bg-[#111214] text-[#F2A900] border border-[#F2A900]">DE</span>`);
+        if (c.shVal !== null) badges.push(`<span class="badge-chip bg-[#162235] text-[#93C5FD] border border-[#3B557A]">SH#${c.shRank}</span>`);
+        if (c.deVal !== null) badges.push(`<span class="badge-chip bg-[#0B0D11] text-[#F2A900] border border-[#F2A900]">DE</span>`);
 
         const statHint = c.pts !== null
           ? `${c.pts} · ${c.g}G`
@@ -1942,11 +1808,11 @@
               <div class="flex items-center gap-1.5">
                 <span class="font-mono-tabular text-[10px] font-bold ${c.conf === 'E' ? 'text-[#60A5FA]' : 'text-[#F87171]'}">&rsquo;${c.yy}</span>
                 <span class="text-[11.5px] font-bold text-[#FAF9F6] truncate">${c.name}</span>
-                <span class="font-mono-tabular text-[9.5px] text-[#8E939E]">${c.team}</span>
+                <span class="font-mono-tabular text-[9.5px] text-[#7E8594]">${c.team}</span>
               </div>
               <div class="mt-1 flex flex-wrap items-center gap-1">${badges.join("")}</div>
             </div>
-            <div class="font-mono-tabular text-[9.5px] text-[#8E939E] text-right shrink-0">
+            <div class="font-mono-tabular text-[9.5px] text-[#7E8594] text-right shrink-0">
               <div>${statHint}</div>
               ${isA ? '<div class="text-[#F2A900] font-bold">SLOT A</div>' : (isB ? '<div class="text-[#60A5FA] font-bold">SLOT B</div>' : '')}
             </div>
@@ -1973,11 +1839,11 @@
     function setActiveSlot(slot) {
       studio.activeSlot = slot;
       document.getElementById("slotABtn").className = slot === "A"
-        ? "text-left p-2 border border-[#F2A900] bg-[#232018]"
-        : "text-left p-2 border border-[#2D323B] bg-[#111214] hover:border-[#F2A900]";
+        ? "text-left p-2 border border-[#F2A900] bg-[#1F1B12]"
+        : "text-left p-2 border border-[#252A34] bg-[#0B0D11] hover:border-[#F2A900]";
       document.getElementById("slotBBtn").className = slot === "B"
-        ? "text-left p-2 border border-[#60A5FA] bg-[#172133]"
-        : "text-left p-2 border border-[#2D323B] bg-[#111214] hover:border-[#60A5FA]";
+        ? "text-left p-2 border border-[#60A5FA] bg-[#121B2B]"
+        : "text-left p-2 border border-[#252A34] bg-[#0B0D11] hover:border-[#60A5FA]";
     }
 
     function setViewMode(mode) {
@@ -1994,7 +1860,7 @@
         aCont.classList.remove("max-w-[445px]");
         aCont.classList.add("max-w-[520px]");
         cmpBtn.classList.add("hidden");
-        sglBtn.className = "ctrl-btn !bg-[#111111] !text-[#F2A900] hover:!bg-[#F2A900] hover:!text-[#111111]";
+        sglBtn.className = "ctrl-btn !bg-[#F2A900] !text-[#090B0E] !border-[#F2A900] hover:!bg-[#FAF9F6] hover:!border-[#FAF9F6]";
         setActiveSlot("A");
       } else {
         bCont.classList.remove("hidden");
@@ -2074,11 +1940,11 @@
 
     function renderCanvases() {
       if (studio.cardA) {
-        ensureLogoLoaded(studio.cardA.team, () => renderCardToCanvas(document.getElementById("canvasA"), studio.cardA, studio.copyA));
+        ensureLogoLoaded(getLogoKey(studio.cardA), () => renderCardToCanvas(document.getElementById("canvasA"), studio.cardA, studio.copyA));
         renderCardToCanvas(document.getElementById("canvasA"), studio.cardA, studio.copyA);
       }
       if (studio.cardB) {
-        ensureLogoLoaded(studio.cardB.team, () => renderCardToCanvas(document.getElementById("canvasB"), studio.cardB, studio.copyB));
+        ensureLogoLoaded(getLogoKey(studio.cardB), () => renderCardToCanvas(document.getElementById("canvasB"), studio.cardB, studio.copyB));
         renderCardToCanvas(document.getElementById("canvasB"), studio.cardB, studio.copyB);
       }
     }
@@ -2098,16 +1964,16 @@
       if (studio.mode === "single" || !b) {
         const serA = `${a.yy}${a.conf} : ${a.serialRank} : ${a.serialCode} : ${String(studio.copyA).padStart(2, "0")} // 82`;
         grid.innerHTML = `
-          <div class="border border-[#252830] p-3 bg-[#0E1014]">
+          <div class="border border-[#1E222B] p-3 bg-[#080A0E]">
             <div class="text-[#F2A900] text-[9.5px] font-bold uppercase">&rsquo;${a.yy} ${a.name} (${a.team})</div>
             <div class="text-white font-bold mt-1">${cardAwardsSummary(a)}</div>
           </div>
-          <div class="border border-[#252830] p-3 bg-[#0E1014]">
-            <div class="text-[#8E939E] text-[9.5px] uppercase">VALUES</div>
+          <div class="border border-[#1E222B] p-3 bg-[#080A0E]">
+            <div class="text-[#7E8594] text-[9.5px] uppercase">VALUES</div>
             <div class="text-white font-bold mt-1">${a.pts !== null ? `${a.pts} PTS · ${a.g} G · ${a.ppg.toFixed(1)} PPG` : a.secAwards.map(x => `${x.label}: ${x.val}`).join(" · ")}</div>
           </div>
-          <div class="border border-[#252830] p-3 bg-[#0E1014]">
-            <div class="text-[#8E939E] text-[9.5px] uppercase">SERIAL${a.pantheon ? ` · PANTHEON ${a.pantheon.min}` : ""}</div>
+          <div class="border border-[#1E222B] p-3 bg-[#080A0E]">
+            <div class="text-[#7E8594] text-[9.5px] uppercase">SERIAL${a.pantheon ? ` · PANTHEON ${a.pantheon.min}` : ""}</div>
             <div class="text-[#F2A900] font-bold mt-1">${serA}</div>
           </div>
         `;
@@ -2125,19 +1991,19 @@
         : "—";
 
       grid.innerHTML = `
-        <div class="border border-[#252830] p-3 bg-[#0E1014]">
+        <div class="border border-[#1E222B] p-3 bg-[#080A0E]">
           <div class="text-[#F2A900] text-[9.5px] font-bold uppercase">SLOT A // &rsquo;${a.yy} ${a.name} (${a.team})</div>
           <div class="text-white font-bold mt-1">${cardAwardsSummary(a)}</div>
-          <div class="text-[#8E939E] text-[9.5px] mt-0.5">${a.pts !== null ? `${a.pts} PTS · ${a.g}G · ${a.ppg.toFixed(1)} PPG` : ""}</div>
+          <div class="text-[#7E8594] text-[9.5px] mt-0.5">${a.pts !== null ? `${a.pts} PTS · ${a.g}G · ${a.ppg.toFixed(1)} PPG` : ""}</div>
         </div>
-        <div class="border border-[#252830] p-3 bg-[#14171D] text-center flex flex-col justify-center">
-          <div class="text-[#8E939E] text-[9.5px] uppercase">DELTA (A &minus; B)</div>
+        <div class="border border-[#1E222B] p-3 bg-[#101319] text-center flex flex-col justify-center">
+          <div class="text-[#7E8594] text-[9.5px] uppercase">DELTA (A &minus; B)</div>
           <div class="text-[#FAF9F6] font-bold mt-1">${ptsDiff} &middot; ${gDiff} &middot; ${ppgDiff}</div>
         </div>
-        <div class="border border-[#252830] p-3 bg-[#0E1014] md:text-right">
+        <div class="border border-[#1E222B] p-3 bg-[#080A0E] md:text-right">
           <div class="text-[#60A5FA] text-[9.5px] font-bold uppercase">SLOT B // &rsquo;${b.yy} ${b.name} (${b.team})</div>
           <div class="text-white font-bold mt-1">${cardAwardsSummary(b)}</div>
-          <div class="text-[#8E939E] text-[9.5px] mt-0.5">${b.pts !== null ? `${b.pts} PTS · ${b.g}G · ${b.ppg.toFixed(1)} PPG` : ""}</div>
+          <div class="text-[#7E8594] text-[9.5px] mt-0.5">${b.pts !== null ? `${b.pts} PTS · ${b.g}G · ${b.ppg.toFixed(1)} PPG` : ""}</div>
         </div>
       `;
     }
@@ -2156,7 +2022,7 @@
       filterCatalog();
     }
 
-    // Draw a gallery-lit card (with optional One-Touch magnetic acrylic slab) onto an export stage
+    // Draw a gallery-lit card (with optional acrylic slab) onto an Instagram PNG export stage
     function drawStagedCardForExport(ctx, cardCanvas, x, y, cw, ch, withSlab) {
       ctx.save();
       if (withSlab) {
@@ -2168,39 +2034,30 @@
         const sw = cw + padX * 2;
         const sh = ch + padTop + padBot;
 
-        // Deep studio drop shadow under acrylic slab
         ctx.save();
-        ctx.shadowColor = "rgba(0, 0, 0, 0.82)";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.86)";
         ctx.shadowBlur = 72;
         ctx.shadowOffsetY = 28;
-        ctx.fillStyle = "#14171D";
+        ctx.fillStyle = "#12151C";
         ctx.fillRect(sx, sy, sw, sh);
         ctx.restore();
 
-        // Translucent beveled magnetic acrylic housing
         const slabGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
-        slabGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.18)");
-        slabGrad.addColorStop(0.35, "rgba(255, 255, 255, 0.05)");
-        slabGrad.addColorStop(0.68, "rgba(255, 255, 255, 0.12)");
-        slabGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.04)");
+        slabGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.16)");
+        slabGrad.addColorStop(0.35, "rgba(255, 255, 255, 0.04)");
+        slabGrad.addColorStop(0.68, "rgba(255, 255, 255, 0.10)");
+        slabGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.03)");
         ctx.fillStyle = slabGrad;
         ctx.fillRect(sx, sy, sw, sh);
 
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.30)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.28)";
         ctx.lineWidth = 3;
         ctx.strokeRect(sx + 1.5, sy + 1.5, sw - 3, sh - 3);
 
-        // Inner card recess edge
-        ctx.strokeStyle = "rgba(0, 0, 0, 0.72)";
-        ctx.lineWidth = 2;
-        ctx.strokeRect(x - 1, y - 1, cw + 2, ch + 2);
-
-        // Card artwork
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(cardCanvas, x, y, cw, ch);
 
-        // Top-center brushed brass magnetic clasp
         const magX = sx + sw / 2;
         const magY = sy + padTop * 0.48;
         const magR = Math.max(12, Math.round(padTop * 0.30));
@@ -2216,23 +2073,27 @@
         ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
         ctx.stroke();
       } else {
-        // Pure unslabbed card with soft gallery shadow
         ctx.save();
-        ctx.shadowColor = "rgba(0, 0, 0, 0.80)";
-        ctx.shadowBlur = 64;
-        ctx.shadowOffsetY = 24;
-        ctx.fillStyle = "#0B0C0F";
+        ctx.shadowColor = "rgba(0, 0, 0, 0.88)";
+        ctx.shadowBlur = 72;
+        ctx.shadowOffsetY = 26;
+        ctx.fillStyle = "#08090C";
         ctx.fillRect(x, y, cw, ch);
         ctx.restore();
 
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
         ctx.drawImage(cardCanvas, x, y, cw, ch);
+
+        // Whisper-thin 1px obsidian edge catchlight so frameless card separates crisply from backdrop
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, cw, ch);
       }
       ctx.restore();
     }
 
-    // INSTAGRAM 4:5 SINGLE CARD PNG EXPORT (1920 x 2400 px — exact 4:5 portrait)
+    // INSTAGRAM 4:5 SINGLE CARD PNG EXPORT (1920 x 2400 px)
     function downloadSingleCard(slot) {
       const card = slot === "A" ? studio.cardA : studio.cardB;
       const srcCanvas = document.getElementById(slot === "A" ? "canvasA" : "canvasB");
@@ -2240,31 +2101,27 @@
       try {
         const out = document.createElement("canvas");
         out.width = 1920;
-        out.height = 2400; // Exact 4:5 aspect ratio (1920 / 2400 = 0.80)
+        out.height = 2400; // Exact 4:5 Instagram portrait
         const ctx = out.getContext("2d");
 
-        // Luxury dark gallery backdrop with subtle arena spotlight
-        ctx.fillStyle = "#0B0D11";
+        ctx.fillStyle = "#06070A";
         ctx.fillRect(0, 0, out.width, out.height);
 
         const spot = ctx.createRadialGradient(out.width / 2, out.height * 0.28, 80, out.width / 2, out.height * 0.48, 1380);
         if (card.isMvp || card.tier === "GS") {
           spot.addColorStop(0, "rgba(242, 169, 0, 0.14)");
         } else if (card.conf === "E") {
-          spot.addColorStop(0, "rgba(148, 163, 184, 0.12)");
+          spot.addColorStop(0, "rgba(59, 130, 246, 0.12)");
         } else {
-          spot.addColorStop(0, "rgba(218, 172, 72, 0.12)");
+          spot.addColorStop(0, "rgba(239, 68, 68, 0.12)");
         }
         spot.addColorStop(0.6, "rgba(17, 19, 24, 0.04)");
         spot.addColorStop(1, "rgba(0, 0, 0, 0)");
         ctx.fillStyle = spot;
         ctx.fillRect(0, 0, out.width, out.height);
 
-        // Native 1:1 1500x2100 card centered with balanced gallery mat margins (210px L/R, 150px T/B)
         const cw = 1500, ch = 2100;
-        const cx = (out.width - cw) / 2;
-        const cy = (out.height - ch) / 2;
-        drawStagedCardForExport(ctx, srcCanvas, cx, cy, cw, ch, studio.slab);
+        drawStagedCardForExport(ctx, srcCanvas, (out.width - cw) / 2, (out.height - ch) / 2, cw, ch, studio.slab);
 
         const a = document.createElement("a");
         a.download = `ig_4x5_${slug}.png`;
@@ -2275,7 +2132,7 @@
       }
     }
 
-    // INSTAGRAM 16:9 SIDE-BY-SIDE COMPARISON PNG EXPORT (3840 x 2160 px — exact 4K 16:9)
+    // INSTAGRAM 16:9 SIDE-BY-SIDE COMPARISON PNG EXPORT (3840 x 2160 px)
     function exportComparisonPNG() {
       if (studio.mode === "single") {
         downloadSingleCard("A");
@@ -2284,11 +2141,10 @@
       try {
         const out = document.createElement("canvas");
         out.width = 3840;
-        out.height = 2160; // Exact 16:9 aspect ratio (3840 / 2160 = 1.7778)
+        out.height = 2160; // Exact 16:9 widescreen
         const ctx = out.getContext("2d");
 
-        // Dark gallery stage with balanced dual spotlights behind Card A & Card B
-        ctx.fillStyle = "#0B0D11";
+        ctx.fillStyle = "#06070A";
         ctx.fillRect(0, 0, out.width, out.height);
 
         const topGlow = ctx.createRadialGradient(out.width / 2, 0, 120, out.width / 2, out.height * 0.45, 2200);
@@ -2298,13 +2154,11 @@
         ctx.fillStyle = topGlow;
         ctx.fillRect(0, 0, out.width, out.height);
 
-        // Precision 5:7 cards (1320 x 1848) cleanly centered in 3840 x 2160 (gap 220px, margins 490px L/R, 156px T/B)
         const cw = 1320, ch = 1848, gap = 220;
         const xA = (out.width - (cw * 2 + gap)) / 2;
         const xB = xA + cw + gap;
         const yCard = (out.height - ch) / 2;
 
-        // Subtle gallery center meridian rule between the two cards
         const midLine = ctx.createLinearGradient(0, yCard, 0, yCard + ch);
         midLine.addColorStop(0, "rgba(255,255,255,0)");
         midLine.addColorStop(0.5, "rgba(255,255,255,0.12)");
@@ -2344,12 +2198,34 @@
           const rx = (0.5 - py) * 14;
           const ry = (px - 0.5) * 14;
           inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.015)`;
-          glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,248,220,0.48) 0%, rgba(255,255,255,0.12) 28%, rgba(0,0,0,0) 64%)`;
+          glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,250,235,0.22) 0%, rgba(255,255,255,0.06) 32%, rgba(0,0,0,0) 64%)`;
         });
         wrap.addEventListener("mouseleave", () => {
           inner.style.transform = "";
         });
       });
+    }
+
+    // Explicitly preload latin + latin-ext WOFF2 glyphs for Canvas so Č, Ć, Ž, Ó, Ê never fall back to Arial!
+    async function preloadAllCardFonts() {
+      if (!document.fonts) return;
+      const sample = "LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ ’84–’26 № 0123456789";
+      const loads = [
+        document.fonts.load('700 104px "Barlow Condensed"', sample),
+        document.fonts.load('800 50px "Barlow Condensed"', sample),
+        document.fonts.load('900 186px "Barlow Condensed"', sample),
+        document.fonts.load('italic 900 108px "Barlow Condensed"', sample),
+        document.fonts.load('800 84px "Cinzel"', sample),
+        document.fonts.load('700 36px "JetBrains Mono"', sample),
+        document.fonts.load('800 76px "JetBrains Mono"', sample),
+        document.fonts.load('900 84px "Inter"', sample)
+      ];
+      try {
+        await Promise.all(loads);
+        await document.fonts.ready;
+      } catch (e) {
+        await document.fonts.ready;
+      }
     }
 
     window.addEventListener("DOMContentLoaded", async () => {
@@ -2368,7 +2244,7 @@
           studio.cardB = findCard(sB, pB || "");
         } else {
           const alt = ALL_CARDS.find(c => normalizeStr(c.name) === normalizeStr(studio.cardA.name) && c.id !== studio.cardA.id);
-          studio.cardB = alt || findCard("2004-05", "Tracy McGrady");
+          studio.cardB = alt || findCard("2017-18", "LeBron James");
           if (!alt) setViewMode("single");
         }
       } else {
@@ -2383,9 +2259,7 @@
       document.getElementById("copyNumA").value = studio.copyA;
       document.getElementById("copyNumB").value = studio.copyB;
 
-      if (document.fonts && document.fonts.ready) {
-        await document.fonts.ready;
-      }
+      await preloadAllCardFonts();
       renderAll();
     });
   </script>
