@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXHIBIT 04 // FINAL FOUR STUDIO (&rsquo;57&ndash;&rsquo;26)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #F4F1E8;
+      --bg-panel: #FAF8F2;
+      --bg-sub: #EAE6DA;
+      --ink: #111111;
+      --ink-muted: #5A5954;
+      --border: #111111;
+      --border-soft: #D6D1C4;
+      --accent: #D4A13E;
+      --axis: rgba(17,17,17,0.28);
+      --loss-stroke: #111111;
+    }
+    html[data-theme="obsidian"] {
+      --bg-page: #08090C;
+      --bg-panel: #0E1117;
+      --bg-sub: #141821;
+      --ink: #F4F3EF;
+      --ink-muted: #8E95A4;
+      --border: #2B313E;
+      --border-soft: #1E232E;
+      --accent: #F2A900;
+      --axis: rgba(255,255,255,0.22);
+      --loss-stroke: #FAF8F2;
+    }
+    * { box-sizing: border-box; border-radius: 0px !important; }
+    body {
+      background: var(--bg-page);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .panel { background: var(--bg-panel); border-color: var(--border); }
+    .sub-panel { background: var(--bg-sub); border-color: var(--border); }
+    .muted { color: var(--ink-muted); }
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-panel);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .ctrl-btn:hover { background: var(--bg-sub); }
+    .ctrl-btn.active { background: var(--ink); color: var(--bg-panel); }
+    .t-bar { cursor: pointer; transition: opacity 0.1s ease; }
+    .t-bar:hover { opacity: 1 !important; }
+    .glyph-card {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-panel);
+      cursor: pointer;
+      transition: border-color 0.1s ease, transform 0.1s ease;
+    }
+    .glyph-card:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .glyph-card.selected { border: 2px solid var(--accent); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =======================================================================
+     BEGIN SITE NAVIGATION // WHERE BUCKETS REIGN ARCHIVE
+     ======================================================================= -->
+  <nav id="siteNav" aria-label="Primary Archive Navigation" class="bg-[#111214] text-[#FAF9F6] border-b-2 border-[#111111]">
+    <div class="max-w-[1840px] mx-auto flex items-stretch justify-between border-x border-[#2A2D33]">
+      <a href="index.html" class="flex items-center gap-2.5 px-3.5 sm:px-4 py-2 border-r border-[#2A2D33] hover:bg-[#181A1F] transition-colors shrink-0">
+        <span class="text-[#F2A900] text-xs leading-none" aria-hidden="true">&#9670;</span>
+        <span class="font-black text-xs sm:text-[13px] tracking-[0.06em] uppercase text-[#FAF9F6]">WHERE BUCKETS REIGN</span>
+        <span class="hidden xl:inline-block font-mono-tabular text-[9.5px] tracking-[0.12em] uppercase text-[#8C8B85] border-l border-[#2A2D33] pl-2.5">
+          NBA ARCHIVE &rsquo;57&ndash;&rsquo;26
+        </span>
+      </a>
+      <div class="hidden md:flex items-stretch flex-1 overflow-x-auto">
+        <a href="index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+          <span class="text-[#F2A900] text-[9.5px]">00</span><span>OVERVIEW</span>
+        </a>
+        <a href="posters.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+          <span class="text-[#F2A900] text-[9.5px]">01</span><span>SEASON POSTERS</span>
+        </a>
+        <a href="pantheon.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+          <span class="text-[#F2A900] text-[9.5px]">02</span><span>PANTHEON</span>
+        </a>
+        <a href="cards.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+          <span class="text-[#F2A900] text-[9.5px]">03</span><span>CARD MINT</span>
+        </a>
+        <a href="final-four.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap bg-[#1C1F24] text-[#FAF9F6] border-b-2 border-b-[#F2A900]">
+          <span class="text-[#F2A900] text-[9.5px]">04</span><span>FINAL FOUR</span>
+        </a>
+      </div>
+      <div class="flex items-center">
+        <div class="hidden lg:flex items-center gap-3 px-4 font-mono-tabular text-[9.5px] uppercase tracking-[0.1em] text-[#8C8B85]">
+          <span>43 POSTERS</span><span class="text-[#2A2D33]">|</span>
+          <span>53 SCORERS</span><span class="text-[#2A2D33]">|</span>
+          <span class="text-[#F2A900]">70 FINAL FOURS</span>
+        </div>
+        <button type="button" onclick="document.getElementById('mobileSiteNav').classList.toggle('hidden')"
+                aria-label="Toggle Navigation Menu"
+                class="md:hidden font-mono-tabular text-[10px] font-bold uppercase tracking-[0.1em] px-3.5 py-2.5 border-l border-[#2A2D33] text-[#FAF9F6] hover:bg-[#1C1F24]">
+          MENU &#9776;
+        </button>
+      </div>
+    </div>
+    <div id="mobileSiteNav" class="hidden md:hidden border-t border-[#2A2D33] bg-[#16181C]">
+      <a href="index.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">00 // OVERVIEW</a>
+      <a href="posters.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">01 // SEASON POSTERS (&rsquo;84&ndash;&rsquo;26)</a>
+      <a href="pantheon.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">02 // THE EXTRA PERIOD PANTHEON</a>
+      <a href="cards.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">03 // DIGITAL CARD MINT</a>
+      <a href="final-four.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] text-[#F2A900] bg-[#1C1F24]">04 // FINAL FOUR STUDIO (&rsquo;57&ndash;&rsquo;26)</a>
+    </div>
+  </nav>
+  <!-- END SITE NAVIGATION -->
+
+  <!-- MINIMAL STUDIO HEADER -->
+  <header class="sticky top-0 z-30 sub-panel border-b-2" style="border-color:var(--border);">
+    <div class="max-w-[1840px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x" style="border-color:var(--border);">
+      <div class="lg:col-span-3 p-3 border-b lg:border-b-0 lg:border-r flex flex-col justify-between" style="border-color:var(--border);">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-tabular text-[9.5px] font-bold uppercase tracking-[0.14em] muted">EXHIBIT 04 // 1957&ndash;2026</span>
+          <span class="font-mono-tabular text-[9.5px] font-bold px-1.5 py-0.5 bg-[#111214] text-[#F2A900]">70 SEASONS</span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-black uppercase tracking-[-0.03em] leading-none mt-1">Final Four Studio</h1>
+      </div>
+
+      <!-- Era Navigation -->
+      <div class="lg:col-span-5 p-3 panel border-b lg:border-b-0 lg:border-r flex flex-wrap items-center gap-1" style="border-color:var(--border);">
+        <button onclick="setEra('ALL')" id="eraALL" class="ctrl-btn active">ALL 70</button>
+        <button onclick="setEra('MODERN')" id="eraMODERN" class="ctrl-btn">&rsquo;84&ndash;&rsquo;26</button>
+        <button onclick="setEra('1957-1970')" id="era1957-1970" class="ctrl-btn">&rsquo;57&ndash;&rsquo;70</button>
+        <button onclick="setEra('1971-1983')" id="era1971-1983" class="ctrl-btn">&rsquo;71&ndash;&rsquo;83</button>
+        <button onclick="setEra('1984-1999')" id="era1984-1999" class="ctrl-btn">&rsquo;84&ndash;&rsquo;99</button>
+        <button onclick="setEra('2000-2014')" id="era2000-2014" class="ctrl-btn">&rsquo;00&ndash;&rsquo;14</button>
+        <button onclick="setEra('2015-2026')" id="era2015-2026" class="ctrl-btn">&rsquo;15&ndash;&rsquo;26</button>
+      </div>
+
+      <!-- View Modes + Theme + Exports -->
+      <div class="lg:col-span-4 p-3 flex flex-wrap items-center justify-between lg:justify-end gap-1.5">
+        <div class="flex items-center">
+          <button onclick="setView('matrix')" id="viewMatrix" class="ctrl-btn active">GLYPH MATRIX</button>
+          <button onclick="setView('bars')" id="viewBars" class="ctrl-btn border-l-0">VISUAL BAR</button>
+          <button onclick="setView('audit')" id="viewAudit" class="ctrl-btn border-l-0">RAW AUDIT</button>
+        </div>
+        <button onclick="toggleTheme()" id="themeBtn" class="ctrl-btn">OBSIDIAN</button>
+        <button onclick="exportCSV()" class="ctrl-btn">CSV &darr;</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1840px] w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- 70-SEASON INTERACTIVE STRENGTH TIMELINE -->
+    <section class="panel border-2 p-4" style="border-color:var(--border);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 font-mono-tabular text-[10px]">
+        <span class="font-extrabold uppercase tracking-[0.12em]">70-SEASON RELATIVE STRENGTH TIMELINE // &Sigma;(RW + PW &minus; PL)</span>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="muted">PEAKS:</span>
+          <button onclick="selectSeason(1996)" class="ctrl-btn !py-0.5 !px-1.5">&rsquo;96 (273)</button>
+          <button onclick="selectSeason(1997)" class="ctrl-btn !py-0.5 !px-1.5">&rsquo;97 (269)</button>
+          <button onclick="selectSeason(2009)" class="ctrl-btn !py-0.5 !px-1.5">&rsquo;09 (265)</button>
+          <button onclick="selectSeason(2016)" class="ctrl-btn !py-0.5 !px-1.5">&rsquo;16 (262)</button>
+          <button onclick="selectSeason(2026)" class="ctrl-btn !py-0.5 !px-1.5">&rsquo;26 (252)</button>
+        </div>
+      </div>
+      <div id="timelineChart" class="h-24 flex items-end gap-[2px] pt-2"></div>
+      <div class="mt-1.5 flex justify-between font-mono-tabular text-[9px] muted">
+        <span>1957</span><span>1970</span><span>1984</span><span>1996</span><span>2010</span><span>2026</span>
+      </div>
+    </section>
+
+    <!-- CARTESIAN QUADRANT INSPECTOR -->
+    <section class="panel border-2 grid grid-cols-1 lg:grid-cols-12" style="border-color:var(--border);">
+      <!-- Left: Interactive Mirrored Quadrant SVG -->
+      <div class="lg:col-span-7 p-4 sm:p-6 border-b lg:border-b-0 lg:border-r flex flex-col justify-between" style="border-color:var(--border);">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <div class="font-mono-tabular text-[10px] font-bold uppercase tracking-[0.12em] muted">CARTESIAN QUADRANT GEOMETRY</div>
+            <h2 id="inspTitle" class="text-2xl sm:text-3xl font-black tracking-[-0.03em] uppercase leading-none mt-1">2026 FINAL FOUR</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="stepSeason(-1)" class="ctrl-btn">&larr;</button>
+            <button onclick="stepSeason(1)" class="ctrl-btn">&rarr;</button>
+            <button onclick="toggleScale()" id="scaleBtn" class="ctrl-btn">SCALE: UNIFORM</button>
+            <button onclick="cycleZoom()" id="zoomBtn" class="ctrl-btn">ZOOM: 1&times;</button>
+            <button onclick="exportInspectorSVG()" class="ctrl-btn">SVG &darr;</button>
+          </div>
+        </div>
+
+        <div class="overflow-auto flex items-center justify-center py-2">
+          <div id="quadrantWrap" class="w-full max-w-[540px] transition-transform duration-150 origin-center"></div>
+        </div>
+
+        <div class="mt-3 pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 font-mono-tabular text-[10px] muted" style="border-color:var(--border-soft);">
+          <span>Q2 WEST CHAMP &middot; Q1 EAST CHAMP &middot; Q3 WEST RU &middot; Q4 EAST RU</span>
+          <span>TINT: RW &middot; SOLID: PW &middot; DASHED: PL</span>
+        </div>
+      </div>
+
+      <!-- Right: 4-Team Concise Telemetry Breakdown & Archive Cross-Links -->
+      <div class="lg:col-span-5 p-4 sm:p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-2 font-mono-tabular">
+            <div class="sub-panel border p-3" style="border-color:var(--border-soft);">
+              <div class="text-[9px] uppercase muted">STRENGTH</div>
+              <div id="kpiStrength" class="text-2xl font-black mt-0.5">252</div>
+            </div>
+            <div class="sub-panel border p-3" style="border-color:var(--border-soft);">
+              <div class="text-[9px] uppercase muted">&Sigma; REG WINS</div>
+              <div id="kpiRW" class="text-2xl font-black mt-0.5">231</div>
+            </div>
+            <div class="sub-panel border p-3" style="border-color:var(--border-soft);">
+              <div class="text-[9px] uppercase muted">PRIOR PO NET</div>
+              <div id="kpiNet" class="text-2xl font-black mt-0.5">+21</div>
+            </div>
+          </div>
+
+          <div id="teamBreakdown" class="divide-y border" style="border-color:var(--border-soft);"></div>
+        </div>
+
+        <div id="archiveLinks" class="pt-3 border-t flex flex-wrap items-center justify-between gap-2" style="border-color:var(--border-soft);"></div>
+      </div>
+    </section>
+
+    <!-- MAIN ANALYTICAL VIEW STAGE (MATRIX / BARS / AUDIT) -->
+    <section class="panel border-2 p-4 sm:p-5" style="border-color:var(--border);">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b" style="border-color:var(--border-soft);">
+        <div class="font-mono-tabular text-[10.5px] font-extrabold uppercase tracking-[0.12em]" id="viewHeading">GLYPH MATRIX // 70 SEASONS</div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="setSort('desc')" id="sortDesc" class="ctrl-btn active">NEWEST</button>
+          <button onclick="setSort('asc')" id="sortAsc" class="ctrl-btn">OLDEST</button>
+          <button onclick="setSort('rank')" id="sortRank" class="ctrl-btn">STRONGEST</button>
+        </div>
+      </div>
+      <div id="stageContent"></div>
+    </section>
+
+  </main>
+
+  <footer class="border-t-2 panel mt-6" style="border-color:var(--border);">
+    <div class="max-w-[1840px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tabular muted">
+      <div>
+        <strong style="color:var(--ink);">WHERE BUCKETS REIGN // EXHIBIT 04 &middot; FINAL FOUR STUDIO (&rsquo;57&ndash;&rsquo;26)</strong><br/>
+        70 NBA Final Fours &middot; Zero-sum strength identity &Sigma;(RW + PW &minus; PL) &middot; Cartesian quadrant geometry &amp; CSV/SVG export.
+      </div>
+      <div class="sm:text-right">
+        <a href="index.html" class="underline">00 OVERVIEW</a> &middot;
+        <a href="posters.html" class="underline">01 POSTERS</a> &middot;
+        <a href="pantheon.html" class="underline">02 PANTHEON</a> &middot;
+        <a href="cards.html" class="underline">03 CARD MINT</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Authentic Franchise Color Palettes (1957-2026)
+    const TEAM_COLORS = {
+      ATL:"#C8102E", BAL:"#E31837", BOS:"#007A33", BUF:"#FF671F", CHA:"#00788C",
+      CHI:"#CE1141", CIN:"#1D428A", CLE:"#860038", DAL:"#00538C", DEN:"#0E2240",
+      DET:"#1D42BA", GSW:"#1D428A", HOU:"#CE1141", IND:"#002D62", KCK:"#1D428A",
+      LAC:"#C8102E", LAL:"#552583", MEM:"#5D76A9", MIA:"#98002E", MIL:"#00471B",
+      MIN:"#0C2340", MNL:"#006BB6", NJN:"#0B2559", NYK:"#006BB6", OKC:"#007AC1",
+      ORL:"#0077C0", PHI:"#006BB6", PHW:"#1D428A", PHX:"#4C1D95", POR:"#E03A3E",
+      SAC:"#5A2D81", SAS:"#2C313A", SEA:"#00653A", SFW:"#FDB927", STL:"#C8102E",
+      SYR:"#D92B2B", TOR:"#CE1141", UTA:"#002B5C", WSB:"#C8102E"
+    };
+
+    // Complete 70-Season NBA Final Four Ledger (1957-2026)
+    // [year, champConf, [ec,rw,pw,pl], [er,rw,pw,pl], [wc,rw,pw,pl], [wr,rw,pw,pl]]
+    const RAW_DATA = [
+      [1957,"E",["BOS",44,7,3],["SYR",38,2,3],["STL",34,6,4],["MNL",34,2,3]],
+      [1958,"W",["BOS",49,6,5],["PHW",37,3,5],["STL",41,8,3],["DET",33,3,4]],
+      [1959,"E",["BOS",52,8,3],["SYR",35,5,4],["MNL",33,6,7],["STL",49,2,4]],
+      [1960,"E",["BOS",59,8,5],["PHW",49,4,5],["STL",46,7,7],["MNL",25,5,4]],
+      [1961,"E",["BOS",57,8,2],["SYR",38,4,4],["STL",51,5,7],["LAL",36,6,6]],
+      [1962,"E",["BOS",60,8,6],["PHW",49,6,6],["LAL",54,7,6],["DET",37,5,5]],
+      [1963,"E",["BOS",58,8,5],["CIN",42,6,6],["LAL",53,6,7],["STL",48,6,5]],
+      [1964,"E",["BOS",59,8,2],["CIN",55,4,6],["SFW",48,5,7],["STL",46,6,6]],
+      [1965,"E",["BOS",62,8,4],["PHI",40,6,5],["LAL",49,5,6],["BAL",37,5,5]],
+      [1966,"E",["BOS",54,11,6],["PHI",55,1,4],["LAL",45,7,7],["STL",36,6,4]],
+      [1967,"E",["PHI",68,11,4],["BOS",60,4,5],["SFW",44,9,6],["STL",39,5,4]],
+      [1968,"E",["BOS",54,12,7],["PHI",62,7,6],["LAL",52,10,5],["SFW",43,4,6]],
+      [1969,"E",["BOS",48,12,6],["NYK",54,6,4],["LAL",55,11,7],["ATL",48,5,6]],
+      [1970,"E",["NYK",60,12,7],["MIL",56,5,5],["LAL",46,11,7],["ATL",48,4,5]],
+      [1971,"W",["BAL",42,8,10],["NYK",52,7,5],["MIL",66,12,2],["LAL",48,5,7]],
+      [1972,"W",["NYK",48,9,7],["BOS",56,5,6],["LAL",69,12,3],["MIL",63,6,5]],
+      [1973,"E",["NYK",57,12,5],["BOS",68,7,6],["LAL",60,9,8],["GSW",47,5,6]],
+      [1974,"E",["BOS",56,12,6],["NYK",49,5,7],["MIL",59,11,5],["CHI",54,4,7]],
+      [1975,"W",["WSB",60,8,9],["BOS",60,6,5],["GSW",48,12,5],["CHI",47,7,6]],
+      [1976,"E",["BOS",54,12,6],["CLE",49,6,7],["PHX",42,10,9],["GSW",59,7,6]],
+      [1977,"W",["PHI",50,10,9],["HOU",49,6,6],["POR",49,14,5],["LAL",53,4,7]],
+      [1978,"E",["WSB",44,14,7],["PHI",55,6,4],["SEA",47,13,9],["DEN",48,6,7]],
+      [1979,"W",["WSB",54,9,10],["SAS",48,7,7],["SEA",52,12,5],["PHX",50,9,6]],
+      [1980,"W",["PHI",59,12,6],["BOS",61,5,4],["LAL",60,12,4],["SEA",56,7,8]],
+      [1981,"E",["BOS",62,12,5],["PHI",62,9,7],["HOU",40,12,9],["KCK",40,7,8]],
+      [1982,"W",["PHI",58,12,9],["BOS",63,7,5],["LAL",57,12,2],["SAS",48,4,5]],
+      [1983,"E",["PHI",65,12,1],["MIL",51,5,4],["LAL",58,8,7],["SAS",53,6,5]],
+      [1984,"E",["BOS",62,15,8],["MIL",50,8,8],["LAL",54,14,7],["PHX",41,9,8]],
+      [1985,"W",["BOS",63,13,8],["PHI",58,8,5],["LAL",62,15,4],["DEN",52,8,7]],
+      [1986,"E",["BOS",67,15,3],["MIL",57,7,7],["HOU",51,13,7],["LAL",62,8,6]],
+      [1987,"W",["BOS",59,13,10],["DET",52,10,5],["LAL",65,15,3],["SEA",39,7,7]],
+      [1988,"W",["DET",54,14,9],["BOS",57,9,8],["LAL",62,15,9],["DAL",53,10,7]],
+      [1989,"E",["DET",63,15,2],["CHI",47,9,8],["LAL",57,11,4],["PHX",55,7,5]],
+      [1990,"E",["DET",59,15,5],["CHI",55,10,6],["POR",59,12,9],["PHX",54,9,7]],
+      [1991,"E",["CHI",61,15,2],["DET",50,7,8],["LAL",58,12,7],["POR",63,9,7]],
+      [1992,"E",["CHI",67,15,7],["CLE",57,9,8],["POR",57,13,8],["UTA",55,9,7]],
+      [1993,"E",["CHI",57,15,4],["NYK",60,9,6],["PHX",62,13,11],["SEA",55,10,9]],
+      [1994,"W",["NYK",57,14,11],["IND",47,10,6],["HOU",58,15,8],["UTA",53,8,8]],
+      [1995,"W",["ORL",57,11,10],["IND",52,10,7],["HOU",47,15,7],["SAS",62,9,6]],
+      [1996,"E",["CHI",72,15,3],["ORL",60,7,5],["SEA",64,13,8],["UTA",55,10,7]],
+      [1997,"E",["CHI",69,15,4],["MIA",61,8,9],["UTA",64,13,7],["HOU",57,9,7]],
+      [1998,"E",["CHI",62,15,6],["IND",58,10,6],["UTA",62,13,7],["LAL",61,7,6]],
+      [1999,"W",["NYK",27,12,8],["IND",33,9,4],["SAS",37,15,2],["POR",35,7,6]],
+      [2000,"W",["IND",56,13,10],["NYK",50,9,7],["LAL",67,15,8],["POR",59,10,6]],
+      [2001,"W",["PHI",56,12,11],["MIL",52,10,8],["LAL",56,15,1],["SAS",58,7,6]],
+      [2002,"W",["NJN",52,11,9],["BOS",49,9,7],["LAL",58,15,4],["SAC",61,10,6]],
+      [2003,"W",["NJN",49,14,6],["DET",50,8,9],["SAS",60,16,8],["DAL",60,10,10]],
+      [2004,"E",["DET",54,16,7],["IND",61,10,6],["LAL",56,13,9],["MIN",58,10,8]],
+      [2005,"W",["DET",54,15,10],["MIA",59,11,4],["SAS",59,16,7],["PHX",62,9,6]],
+      [2006,"E",["MIA",52,16,7],["DET",64,10,8],["DAL",60,14,9],["PHX",54,10,10]],
+      [2007,"W",["CLE",50,12,8],["DET",53,10,6],["SAS",58,16,4],["UTA",51,9,8]],
+      [2008,"E",["BOS",66,16,10],["DET",59,10,7],["LAL",57,14,7],["SAS",56,9,8]],
+      [2009,"W",["ORL",59,13,11],["CLE",66,10,4],["LAL",65,16,7],["DEN",54,10,6]],
+      [2010,"W",["BOS",50,15,9],["ORL",59,10,4],["LAL",57,16,7],["PHX",54,10,6]],
+      [2011,"W",["MIA",58,14,7],["CHI",62,9,7],["DAL",57,16,5],["OKC",55,9,8]],
+      [2012,"E",["MIA",46,16,7],["BOS",39,11,9],["OKC",47,13,7],["SAS",50,10,4]],
+      [2013,"E",["MIA",66,16,7],["IND",49,11,8],["SAS",58,15,6],["MEM",56,8,7]],
+      [2014,"W",["MIA",54,13,7],["IND",56,10,9],["SAS",62,16,7],["OKC",59,10,9]],
+      [2015,"W",["CLE",53,14,6],["ATL",60,8,8],["GSW",67,16,5],["HOU",56,9,8]],
+      [2016,"E",["CLE",57,16,5],["TOR",56,10,10],["GSW",73,15,9],["OKC",55,11,7]],
+      [2017,"W",["CLE",51,13,5],["BOS",53,9,9],["GSW",67,16,1],["SAS",61,8,8]],
+      [2018,"W",["CLE",50,12,10],["BOS",55,11,8],["GSW",58,16,5],["HOU",65,11,6]],
+      [2019,"E",["TOR",58,16,8],["MIL",60,10,5],["GSW",57,14,8],["POR",53,8,8]],
+      [2020,"W",["MIA",44,14,7],["BOS",48,10,7],["LAL",52,16,5],["DEN",46,9,10]],
+      [2021,"E",["MIL",46,16,7],["ATL",41,10,8],["PHX",51,14,8],["LAC",47,10,9]],
+      [2022,"W",["BOS",51,14,10],["MIA",53,11,7],["GSW",53,16,6],["DAL",52,9,9]],
+      [2023,"W",["MIA",44,13,10],["BOS",57,11,9],["DEN",53,16,4],["LAL",43,8,8]],
+      [2024,"E",["BOS",64,16,3],["IND",47,8,9],["DAL",50,13,9],["MIN",56,9,7]],
+      [2025,"W",["IND",50,15,8],["NYK",51,10,8],["OKC",68,16,7],["MIN",49,9,6]],
+      [2026,"E",["NYK",53,16,3],["CLE",52,8,10],["SAS",62,13,10],["OKC",64,11,4]]
+    ];
+
+    const SEASONS = RAW_DATA.map(([yr, champ, ec, er, wc, wr]) => {
+      const mk = (a, role) => ({ t: a[0], rw: a[1], pw: a[2], pl: a[3], s: a[1] + a[2] - a[3], role, col: TEAM_COLORS[a[0]] || "#555" });
+      const teams = { ec: mk(ec, "EC"), er: mk(er, "ER"), wc: mk(wc, "WC"), wr: mk(wr, "WR") };
+      const rwSum = teams.ec.rw + teams.er.rw + teams.wc.rw + teams.wr.rw;
+      const poNet = (teams.ec.pw - teams.ec.pl) + (teams.er.pw - teams.er.pl) + (teams.wc.pw - teams.wc.pl) + (teams.wr.pw - teams.wr.pl);
+      const total = rwSum + poNet;
+      const slug = `${yr - 1}-${String(yr).slice(2)}`;
+      return { yr, slug, champ, champTeam: champ === "E" ? teams.ec : teams.wc, ...teams, rwSum, poNet, total };
+    });
+
+    const state = { selectedYr: 2026, era: "ALL", view: "matrix", sort: "desc", scale: "uniform", zoom: 1, theme: "alabaster" };
+
+    function getFiltered() {
+      let arr = SEASONS.filter(d => {
+        if (state.era === "ALL") return true;
+        if (state.era === "MODERN") return d.yr >= 1984;
+        const [a, b] = state.era.split("-").map(Number);
+        return d.yr >= a && d.yr <= b;
+      });
+      if (state.sort === "desc") arr.sort((a, b) => b.yr - a.yr);
+      else if (state.sort === "asc") arr.sort((a, b) => a.yr - b.yr);
+      else arr.sort((a, b) => b.total - a.total || b.yr - a.yr);
+      return arr;
+    }
+
+    function buildQuadrantSVG(d, size = 460, mini = false) {
+      const maxWin = state.scale === "uniform" ? 76 : Math.max(d.ec.rw, d.er.rw, d.wc.rw, d.wr.rw, 40) + 4;
+      const half = size / 2;
+      const pad = mini ? 10 : 34;
+      const unit = (half - pad) / maxWin;
+      const cx = half, cy = half;
+      const strokeLoss = state.theme === "obsidian" ? "#FAF8F2" : "#111111";
+      const axisCol = state.theme === "obsidian" ? "rgba(255,255,255,0.22)" : "rgba(17,17,17,0.25)";
+      const inkCol = state.theme === "obsidian" ? "#FAF8F2" : "#111111";
+
+      function quad(tm, sx, sy, isChamp) {
+        const rw = tm.rw * unit, pw = tm.pw * unit, pl = tm.pl * unit;
+        const rx = sx > 0 ? cx : cx - rw, ry = sy > 0 ? cy : cy - rw;
+        const px = sx > 0 ? cx : cx - pw, py = sy > 0 ? cy : cy - pw;
+        const lx = sx > 0 ? cx : cx - pl, ly = sy > 0 ? cy : cy - pl;
+        const labelX = sx > 0 ? cx + rw - 6 : cx - rw + 6;
+        const labelY = sy > 0 ? cy + rw - 8 : cy - rw + 18;
+        const anchor = sx > 0 ? "end" : "start";
+        return `
+          <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rw.toFixed(1)}" fill="${tm.col}" fill-opacity="0.22" stroke="${tm.col}" stroke-width="${mini ? 1 : 1.75}"/>
+          <rect x="${px.toFixed(1)}" y="${py.toFixed(1)}" width="${pw.toFixed(1)}" height="${pw.toFixed(1)}" fill="${tm.col}" fill-opacity="0.88"/>
+          <rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${pl.toFixed(1)}" height="${pl.toFixed(1)}" fill="none" stroke="${strokeLoss}" stroke-width="${mini ? 1 : 1.6}" stroke-dasharray="${mini ? '2 2' : '4 3'}"/>
+          ${mini ? "" : `<text x="${labelX.toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${anchor}" fill="${inkCol}" font-family="JetBrains Mono, monospace" font-size="12" font-weight="800">${tm.t}${isChamp ? " ★" : ""} ${tm.s}</text>`}
+        `;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" class="w-full h-auto block">
+        <line x1="0" y1="${cy}" x2="${size}" y2="${cy}" stroke="${axisCol}" stroke-width="1"/>
+        <line x1="${cx}" y1="0" x2="${cx}" y2="${size}" stroke="${axisCol}" stroke-width="1"/>
+        ${quad(d.wc, -1, -1, d.champ === "W")}
+        ${quad(d.ec,  1, -1, d.champ === "E")}
+        ${quad(d.wr, -1,  1, false)}
+        ${quad(d.er,  1,  1, false)}
+        <circle cx="${cx}" cy="${cy}" r="${mini ? 1.5 : 3}" fill="${inkCol}"/>
+      </svg>`;
+    }
+
+    function renderTimeline() {
+      const maxTot = 275;
+      document.getElementById("timelineChart").innerHTML = SEASONS.map(d => {
+        const h = Math.max(12, Math.round((d.total / maxTot) * 100));
+        const active = d.yr === state.selectedYr;
+        return `<div onclick="selectSeason(${d.yr})" title="${d.yr}: ${d.total} (${d.champTeam.t} Champ)"
+          class="t-bar flex-1 relative" style="height:${h}%;background:${active ? 'var(--accent)' : d.champTeam.col};opacity:${active ? 1 : 0.65};"></div>`;
+      }).join("");
+    }
+
+    function renderInspector() {
+      const d = SEASONS.find(x => x.yr === state.selectedYr) || SEASONS[SEASONS.length - 1];
+      document.getElementById("inspTitle").textContent = `${d.yr} FINAL FOUR // ${d.champTeam.t} CHAMPIONS`;
+      document.getElementById("kpiStrength").textContent = d.total;
+      document.getElementById("kpiRW").textContent = d.rwSum;
+      document.getElementById("kpiNet").textContent = (d.poNet >= 0 ? "+" : "") + d.poNet;
+
+      const wrap = document.getElementById("quadrantWrap");
+      wrap.innerHTML = buildQuadrantSVG(d, 460, false);
+      wrap.style.transform = `scale(${state.zoom})`;
+
+      const list = [
+        { tm: d.ec, lbl: "EAST CHAMP", ch: d.champ === "E" },
+        { tm: d.er, lbl: "EAST RUNNER-UP", ch: false },
+        { tm: d.wc, lbl: "WEST CHAMP", ch: d.champ === "W" },
+        { tm: d.wr, lbl: "WEST RUNNER-UP", ch: false }
+      ];
+      document.getElementById("teamBreakdown").innerHTML = list.map(r => `
+        <div class="p-3 flex items-center justify-between font-mono-tabular text-xs" style="border-color:var(--border-soft);">
+          <div class="flex items-center gap-2.5">
+            <span class="w-3.5 h-3.5 inline-block shrink-0" style="background:${r.tm.col};"></span>
+            <div>
+              <div class="font-extrabold">${r.tm.t} ${r.ch ? '<span style="color:var(--accent);">&#9733;</span>' : ''}</div>
+              <div class="text-[9.5px] muted">${r.lbl}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="font-black text-sm">${r.tm.s}</div>
+            <div class="text-[9.5px] muted">${r.tm.rw}W &middot; ${r.tm.pw}&ndash;${r.tm.pl} PO</div>
+          </div>
+        </div>
+      `).join("");
+
+      const links = document.getElementById("archiveLinks");
+      if (d.yr >= 1984) {
+        links.innerHTML = `
+          <span class="font-mono-tabular text-[10px] muted">MODERN ERA CROSS-LINKS (${d.slug})</span>
+          <div class="flex items-center gap-1.5">
+            <a href="posters.html?season=${d.slug}" class="ctrl-btn">SEASON POSTER &rarr;</a>
+            <a href="cards.html?season=${d.slug}" class="ctrl-btn">CARD MINT &rarr;</a>
+          </div>
+        `;
+      } else {
+        links.innerHTML = `<span class="font-mono-tabular text-[10px] muted">PRE-MODERN ERA (${d.slug}) &middot; SCORING POSTERS BEGIN 1983&ndash;84</span>`;
+      }
+    }
+
+    function renderStage() {
+      const items = getFiltered();
+      const stage = document.getElementById("stageContent");
+      const labels = { matrix: "GLYPH MATRIX", bars: "VISUAL BAR TELEMETRY", audit: "RAW AUDIT LEDGER" };
+      document.getElementById("viewHeading").textContent = `${labels[state.view]} // ${items.length} SEASONS`;
+
+      if (state.view === "matrix") {
+        stage.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5">` +
+          items.map(d => `
+            <div onclick="selectSeason(${d.yr})" class="glyph-card p-2 ${d.yr === state.selectedYr ? 'selected' : ''}">
+              <div class="flex items-center justify-between font-mono-tabular text-[10px] mb-1">
+                <span class="font-black">&rsquo;${String(d.yr).slice(2)}</span>
+                <span class="font-bold muted">${d.total}</span>
+              </div>
+              ${buildQuadrantSVG(d, 140, true)}
+              <div class="mt-1 flex items-center justify-between font-mono-tabular text-[9px] muted">
+                <span class="font-bold" style="color:${d.champTeam.col};">${d.champTeam.t}&#9733;</span>
+                <span>${d.ec.t}/${d.wc.t}</span>
+              </div>
+            </div>
+          `).join("") + `</div>`;
+      } else if (state.view === "bars") {
+        const maxT = 275;
+        stage.innerHTML = `<div class="space-y-1.5 font-mono-tabular text-[11px]">` +
+          items.map(d => {
+            const seg = tm => `<div title="${tm.t}: ${tm.s} (${tm.rw}W, ${tm.pw}-${tm.pl})" style="width:${(tm.s / maxT * 100).toFixed(2)}%;background:${tm.col};" class="h-6 flex items-center justify-center text-[9px] font-bold text-white truncate px-1">${tm.t}</div>`;
+            return `
+              <div onclick="selectSeason(${d.yr})" class="grid grid-cols-12 items-center gap-2 cursor-pointer p-1 hover:opacity-90 ${d.yr === state.selectedYr ? 'sub-panel border' : ''}" style="border-color:var(--accent);">
+                <div class="col-span-2 sm:col-span-1 font-black">${d.yr}</div>
+                <div class="col-span-8 sm:col-span-10 flex gap-[1px]">${seg(d.wc)}${seg(d.wr)}${seg(d.ec)}${seg(d.er)}</div>
+                <div class="col-span-2 sm:col-span-1 text-right font-black">${d.total}</div>
+              </div>`;
+          }).join("") + `</div>`;
+      } else {
+        stage.innerHTML = `<div class="overflow-x-auto"><table class="w-full text-left font-mono-tabular text-[11px] border-collapse">
+          <thead><tr class="border-b-2 text-[10px] uppercase muted" style="border-color:var(--border);">
+            <th class="py-2 pr-3">YEAR</th><th class="py-2 pr-3">CHAMP</th><th class="py-2 pr-3">EAST CHAMP</th>
+            <th class="py-2 pr-3">EAST RU</th><th class="py-2 pr-3">WEST CHAMP</th><th class="py-2 pr-3">WEST RU</th>
+            <th class="py-2 pr-3 text-right">&Sigma;RW</th><th class="py-2 pr-3 text-right">PO NET</th>
+            <th class="py-2 pr-3 text-right">STRENGTH</th><th class="py-2 text-right">ARCHIVE</th>
+          </tr></thead><tbody>` +
+          items.map(d => `
+            <tr onclick="selectSeason(${d.yr})" class="border-b cursor-pointer ${d.yr === state.selectedYr ? 'sub-panel font-bold' : ''}" style="border-color:var(--border-soft);">
+              <td class="py-1.5 pr-3 font-black">${d.yr}</td>
+              <td class="py-1.5 pr-3 font-bold" style="color:${d.champTeam.col};">${d.champTeam.t}</td>
+              <td class="py-1.5 pr-3">${d.ec.t} (${d.ec.rw}, ${d.ec.pw}-${d.ec.pl})</td>
+              <td class="py-1.5 pr-3">${d.er.t} (${d.er.rw}, ${d.er.pw}-${d.er.pl})</td>
+              <td class="py-1.5 pr-3">${d.wc.t} (${d.wc.rw}, ${d.wc.pw}-${d.wc.pl})</td>
+              <td class="py-1.5 pr-3">${d.wr.t} (${d.wr.rw}, ${d.wr.pw}-${d.wr.pl})</td>
+              <td class="py-1.5 pr-3 text-right">${d.rwSum}</td>
+              <td class="py-1.5 pr-3 text-right">${d.poNet >= 0 ? "+" : ""}${d.poNet}</td>
+              <td class="py-1.5 pr-3 text-right font-black">${d.total}</td>
+              <td class="py-1.5 text-right">${d.yr >= 1984 ? `<a href="posters.html?season=${d.slug}" onclick="event.stopPropagation()" class="underline">POSTER</a>` : "&mdash;"}</td>
+            </tr>
+          `).join("") + `</tbody></table></div>`;
+      }
+    }
+
+    function selectSeason(yr) { state.selectedYr = yr; renderTimeline(); renderInspector(); renderStage(); }
+    function stepSeason(delta) {
+      const idx = SEASONS.findIndex(s => s.yr === state.selectedYr);
+      const next = SEASONS[(idx + delta + SEASONS.length) % SEASONS.length];
+      selectSeason(next.yr);
+    }
+    function setEra(era) {
+      state.era = era;
+      document.querySelectorAll('[id^="era"]').forEach(b => b.classList.remove("active"));
+      document.getElementById("era" + era).classList.add("active");
+      renderStage();
+    }
+    function setView(v) {
+      state.view = v;
+      ["Matrix", "Bars", "Audit"].forEach(k => document.getElementById("view" + k).classList.toggle("active", k.toLowerCase() === v));
+      renderStage();
+    }
+    function setSort(s) {
+      state.sort = s;
+      ["Desc", "Asc", "Rank"].forEach(k => document.getElementById("sort" + k).classList.toggle("active", k.toLowerCase() === s));
+      renderStage();
+    }
+    function toggleScale() {
+      state.scale = state.scale === "uniform" ? "auto" : "uniform";
+      document.getElementById("scaleBtn").textContent = `SCALE: ${state.scale.toUpperCase()}`;
+      renderInspector(); renderStage();
+    }
+    function cycleZoom() {
+      state.zoom = state.zoom === 1 ? 1.25 : (state.zoom === 1.25 ? 1.5 : 1);
+      document.getElementById("zoomBtn").textContent = `ZOOM: ${state.zoom}\u00D7`;
+      renderInspector();
+    }
+    function toggleTheme() {
+      state.theme = state.theme === "alabaster" ? "obsidian" : "alabaster";
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "alabaster" ? "OBSIDIAN" : "ALABASTER";
+      renderInspector(); renderStage();
+    }
+    function exportInspectorSVG() {
+      const d = SEASONS.find(x => x.yr === state.selectedYr);
+      const blob = new Blob([buildQuadrantSVG(d, 900, false)], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `final_four_${d.yr}_${d.champTeam.t.toLowerCase()}.svg`;
+      a.click();
+    }
+    function exportCSV() {
+      const hdr = "Year,Season,Champ,EC,EC_RW,EC_PW,EC_PL,ER,ER_RW,ER_PW,ER_PL,WC,WC_RW,WC_PW,WC_PL,WR,WR_RW,WR_PW,WR_PL,RW_Sum,PO_Net,Strength";
+      const rows = getFiltered().map(d => [d.yr, d.slug, d.champTeam.t, d.ec.t, d.ec.rw, d.ec.pw, d.ec.pl, d.er.t, d.er.rw, d.er.pw, d.er.pl, d.wc.t, d.wc.rw, d.wc.pw, d.wc.pl, d.wr.t, d.wr.rw, d.wr.pw, d.wr.pl, d.rwSum, d.poNet, d.total].join(","));
+      const blob = new Blob([[hdr, ...rows].join("\n")], { type: "text/csv" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "nba_final_four_1957_2026.csv";
+      a.click();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const p = new URLSearchParams(window.location.search);
+      const y = parseInt(p.get("year") || p.get("yr"), 10);
+      if (y >= 1957 && y <= 2026) state.selectedYr = y;
+      renderTimeline(); renderInspector(); renderStage();
+    });
+  </script>
+</body>
+</html>
