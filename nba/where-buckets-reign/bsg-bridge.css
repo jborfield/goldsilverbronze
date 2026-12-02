@@ -1,0 +1,17 @@
+/* Harmonizes Where Buckets Reign v12 rooms with the 40px .bsg-shell chrome */
+header.sticky.top-0 {
+  top: var(--bsg-nav-height, 40px) !important;
+}
+@media (min-width: 1280px) {
+  #vaultMain > aside {
+    top: calc(106px + var(--bsg-nav-height, 40px)) !important;
+    max-height: calc(100vh - 120px - var(--bsg-nav-height, 40px)) !important;
+  }
+}
+body.frame-mode .bsg-shell,
+body.frame-mode .bsg-drawer {
+  display: none !important;
+}
+@media print {
+  #siteNav { display: none !important; }
+}

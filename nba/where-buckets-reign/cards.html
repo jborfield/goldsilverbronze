@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EXHIBIT 03 // ALABASTER SWISS EDITORIAL CARD MINT (&rsquo;84&ndash;&rsquo;26)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Explicit latin + latin-ext coverage for Slavic/Romance diacritics (Č, Ć, Ž, Ó, Ê) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap&subset=latin,latin-ext" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F4F1E8;
+      --bg-poster: #FAF8F2;
+      --ink: #111111;
+      --ink-secondary: #555552;
+      --ink-muted: #8C8B85;
+      --east-cobalt: #1D4ED8;
+      --west-vermilion: #D92B2B;
+      --amber: #D4A13E;
+      --grid-subtle: #D5D0C3;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0px !important;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .font-mono-tabular {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #EAE6DA; }
+    ::-webkit-scrollbar-thumb { background: #A9A395; }
+
+    /* Swiss Editorial Control Buttons */
+    .ctrl-btn {
+      border: 1px solid var(--ink);
+      background: var(--bg-poster);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+    .ctrl-btn:hover { background: #E7E3D7; }
+    .ctrl-btn.active { background: var(--ink); color: var(--bg-poster); }
+
+    /* Matte Architectural Charcoal Gallery Stage (makes cream Alabaster cards pop!) */
+    .gallery-stage {
+      background:
+        radial-gradient(ellipse at 50% 18%, #343841 0%, #262930 48%, #1B1D22 100%);
+      position: relative;
+    }
+
+    /* Interactive 3D Foil Tilt Wrapper */
+    .card-tilt-wrap {
+      perspective: 1400px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .card-tilt-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease;
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.62), 0 8px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    .card-tilt-inner canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 76vh;
+      object-fit: contain;
+    }
+
+    /* Interactive Specular Foil Sheen Overlay */
+    .foil-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      mix-blend-mode: soft-light;
+    }
+    .card-tilt-wrap:hover .foil-glare {
+      opacity: 0.72;
+    }
+
+    /* Optional One-Touch Magnetic Acrylic Slab Frame */
+    .slab-shell {
+      padding: 16px 14px 14px 14px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 38%, rgba(255,255,255,0.16) 68%, rgba(255,255,255,0.05) 100%);
+      border: 1px solid rgba(255,255,255,0.34);
+      box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.14),
+        inset 0 2px 14px rgba(255,255,255,0.18),
+        0 34px 72px rgba(0,0,0,0.70);
+      position: relative;
+    }
+    .slab-shell::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50% !important;
+      background: radial-gradient(circle at 35% 35%, #FAF0C8 0%, #B8913D 55%, #5E4614 100%);
+      border: 1px solid rgba(255,255,255,0.5);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.55);
+      z-index: 5;
+    }
+
+    /* Light Alabaster Catalog Browser List */
+    .catalog-item {
+      cursor: pointer;
+      transition: background-color 0.08s ease;
+    }
+    .catalog-item:hover { background-color: #ECE8DC; }
+    .catalog-item.is-slot-a { background-color: #F6ECD2; border-left: 3px solid #B8861A; }
+    .catalog-item.is-slot-b { background-color: #E2EBF8; border-left: 3px solid #1D4ED8; }
+
+    .badge-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 1px 4px;
+      letter-spacing: 0.04em;
+      display: inline-block;
+      line-height: 1.3;
+    }
+
+    .nav-seg-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 5px 4px;
+      border: 1px solid #111111;
+      background: #FAF8F2;
+      color: #44433E;
+      cursor: pointer;
+      transition: all 0.08s ease;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .nav-seg-btn:hover {
+      background: #E8E4D8;
+      color: #111111;
+    }
+    .nav-seg-btn.active {
+      background: #111111;
+      color: #FAF8F2;
+      border-color: #111111;
+      font-weight: 800;
+    }
+
+    /* Hidden DOM Font Preloader: forces browser to fetch latin-ext WOFF2 glyphs for Canvas */
+    #fontPreloadProbe {
+      position: fixed;
+      left: -9999px;
+      top: -9999px;
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <link rel="stylesheet" href="./bsg-bridge.css">
+  <script
+    src="../../assets/nav.js"
+    data-root="../../"
+    data-domain="NBA"
+    data-exhibit="WHERE BUCKETS REIGN / CARD MINT"
+    data-exhibit-id="where-buckets-reign"
+    data-exhibit-code="EX. 01"
+    data-theme-default="alabaster"
+    data-theme-lock="true"
+    defer
+  ></script>
+  <script src="../../assets/colophon.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#D4A13E] selection:text-[#111111]">
+
+  <!-- Hidden DOM glyph preloader guarantees latin-ext WOFF2 subsets (Č, Ć, Ž, Ó, Ê) are active before Canvas draw -->
+  <div id="fontPreloadProbe" aria-hidden="true">
+    <span style="font-family:'Inter';font-weight:300;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ čćžóê</span>
+    <span style="font-family:'Inter';font-weight:400;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ čćžóê</span>
+    <span style="font-family:'Inter';font-weight:500;">PTS G PPG ’84–’26 N° 52</span>
+    <span style="font-family:'Inter';font-weight:700;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ</span>
+    <span style="font-family:'Inter';font-weight:800;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ</span>
+    <span style="font-family:'Inter';font-weight:900;">LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ ’91 ’93</span>
+    <span style="font-family:'JetBrains Mono';font-weight:600;">91E : 01 : MVP·4 : 45 // 82 100%</span>
+    <span style="font-family:'JetBrains Mono';font-weight:700;">91E : 01 : MVP·4 : 45 // 82 100%</span>
+  </div>
+
+  <!-- =======================================================================
+     BEGIN SITE NAVIGATION // WHERE BUCKETS REIGN ARCHIVE
+     ======================================================================= -->
+<nav id="siteNav" aria-label="Primary Archive Navigation" class="bg-[#111214] text-[#FAF9F6] border-b-2 border-[#111111]">
+  <div class="max-w-[1840px] mx-auto flex items-stretch justify-between border-x border-[#2A2D33]">
+    <!-- Brand Mark -->
+    <a href="index.html" class="flex items-center gap-2.5 px-3.5 sm:px-4 py-2 border-r border-[#2A2D33] hover:bg-[#181A1F] transition-colors shrink-0">
+      <span class="text-[#F2A900] text-xs leading-none" aria-hidden="true">&#9670;</span>
+      <span class="font-black text-xs sm:text-[13px] tracking-[0.06em] uppercase text-[#FAF9F6]">WHERE BUCKETS REIGN</span>
+      <span class="hidden xl:inline-block font-mono-tabular text-[9.5px] tracking-[0.12em] uppercase text-[#8C8B85] border-l border-[#2A2D33] pl-2.5">
+        NBA SCORING ARCHIVE &rsquo;84&ndash;&rsquo;26
+      </span>
+    </a>
+
+    <!-- Desktop Exhibit Links -->
+    <div class="hidden md:flex items-stretch flex-1 overflow-x-auto">
+      <a href="index.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+        <span class="text-[#F2A900] text-[9.5px]">00</span>
+        <span>OVERVIEW</span>
+      </a>
+      <a href="posters.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+        <span class="text-[#F2A900] text-[9.5px]">01</span>
+        <span>SEASON POSTERS</span>
+      </a>
+      <a href="pantheon.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+        <span class="text-[#F2A900] text-[9.5px]">02</span>
+        <span>PANTHEON</span>
+      </a>
+      <a href="cards.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap bg-[#1C1F24] text-[#FAF9F6] border-b-2 border-b-[#F2A900]">
+        <span class="text-[#F2A900] text-[9.5px]">03</span>
+        <span>CARD MINT</span>
+      </a>
+      <a href="final-four.html" class="site-nav-link font-mono-tabular text-[10.5px] font-bold uppercase tracking-[0.1em] px-3 py-2.5 border-r border-[#2A2D33] flex items-center gap-1.5 transition-colors whitespace-nowrap text-[#A6A8AE] hover:text-[#FAF9F6] hover:bg-[#181A1F] border-b-2 border-b-transparent">
+        <span class="text-[#F2A900] text-[9.5px]">04</span>
+        <span>FINAL FOUR</span>
+      </a>
+    </div>
+
+    <!-- Right Archive Status & Mobile Toggle -->
+    <div class="flex items-center">
+      <div class="hidden lg:flex items-center gap-3 px-4 font-mono-tabular text-[9.5px] uppercase tracking-[0.1em] text-[#8C8B85]">
+        <span>43 POSTERS</span>
+        <span class="text-[#2A2D33]">|</span>
+        <span>53 SCORERS</span>
+        <span class="text-[#2A2D33]">|</span>
+        <span class="text-[#F2A900]">70 FINAL FOURS</span>
+      </div>
+      <button type="button" onclick="document.getElementById('mobileSiteNav').classList.toggle('hidden')"
+              aria-label="Toggle Navigation Menu"
+              class="md:hidden font-mono-tabular text-[10px] font-bold uppercase tracking-[0.1em] px-3.5 py-2.5 border-l border-[#2A2D33] text-[#FAF9F6] hover:bg-[#1C1F24]">
+        MENU &#9776;
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div id="mobileSiteNav" class="hidden md:hidden border-t border-[#2A2D33] bg-[#16181C]">
+    <a href="index.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">00 // OVERVIEW</a>
+    <a href="posters.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">01 // SEASON POSTERS (&rsquo;84&ndash;&rsquo;26)</a>
+    <a href="pantheon.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#E8E3D5]">02 // THE EXTRA PERIOD PANTHEON</a>
+    <a href="cards.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] border-b border-[#2A2D33] text-[#F2A900] bg-[#1C1F24]">03 // DIGITAL CARD MINT</a>
+    <a href="final-four.html" class="block px-4 py-2.5 font-mono-tabular text-[11px] font-bold uppercase tracking-[0.1em] text-[#E8E3D5]">04 // FINAL FOUR STUDIO (&rsquo;57&ndash;&rsquo;26)</a>
+  </div>
+</nav>
+<!-- END SITE NAVIGATION -->
+
+  <!-- TOP ALABASTER SWISS STUDIO CONTROL BAR -->
+  <header class="sticky top-0 z-30 bg-[#F4F1E8] border-b-2 border-[#111111]">
+    <div class="max-w-[1840px] mx-auto grid grid-cols-1 lg:grid-cols-12 border-x border-[#111111]">
+
+      <!-- Studio Identity (Cols 1-3) -->
+      <div class="lg:col-span-3 p-3 border-b lg:border-b-0 lg:border-r border-[#111111] flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono-tabular text-[9.5px] uppercase tracking-[0.14em] text-[#555552] font-bold">
+            EXHIBIT 03 // ALABASTER SWISS
+          </span>
+          <span class="font-mono-tabular text-[9.5px] uppercase bg-[#111111] text-[#F2C96B] px-1.5 py-0.5 font-bold">
+            636 ISSUES
+          </span>
+        </div>
+        <h1 class="text-lg sm:text-xl font-black tracking-[-0.03em] uppercase leading-none mt-1 text-[#111111]">
+          Digital Card Mint
+        </h1>
+      </div>
+
+      <!-- Mode & Display Switches (Cols 4-8) -->
+      <div class="lg:col-span-5 p-3 border-b lg:border-b-0 lg:border-r border-[#111111] bg-[#FAF8F2] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center">
+          <button id="modeDualBtn" class="ctrl-btn active" onclick="setViewMode('dual')">SIDE-BY-SIDE</button>
+          <button id="modeSingleBtn" class="ctrl-btn border-l-0" onclick="setViewMode('single')">SINGLE CARD</button>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="slabToggleBtn" class="ctrl-btn" onclick="toggleSlab()">SLAB: OFF</button>
+          <button id="tiltToggleBtn" class="ctrl-btn active" onclick="toggleTilt()">3D FOIL: ON</button>
+        </div>
+      </div>
+
+      <!-- Random Mint & Instagram PNG Export Controls (Cols 9-12) -->
+      <div class="lg:col-span-4 p-3 flex flex-wrap items-center justify-between lg:justify-end gap-1.5">
+        <button onclick="mintRandomPair()" class="ctrl-btn">RANDOM MINT</button>
+        <button id="exportSingleBtn" onclick="downloadSingleCard(studio.activeSlot)" class="ctrl-btn" title="Export active card optimized for Instagram 4:5 (1920×2400 PNG)">IG 4:5 PNG &darr;</button>
+        <button id="exportCompareBtn" onclick="exportComparisonPNG()" class="ctrl-btn !bg-[#111111] !text-[#F2C96B] hover:!bg-[#D4A13E] hover:!text-[#111111]" title="Export side-by-side comparison optimized for Instagram 16:9 (3840×2160 PNG)">IG 16:9 PNG &darr;</button>
+      </div>
+    </div>
+
+    <!-- Curated Matchup Presets Strip -->
+    <div class="max-w-[1840px] mx-auto border-x border-t border-[#111111] bg-[#EAE6DA] px-3 py-1.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-mono-tabular text-[9.5px] font-extrabold uppercase tracking-[0.08em] text-[#555552] mr-1">PRESETS:</span>
+        <button onclick="loadPreset('1990-91','Michael Jordan','2017-18','LeBron James')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;91 JORDAN vs &rsquo;18 LeBRON</button>
+        <button onclick="loadPreset('1984-85','Larry Bird','1985-86','Larry Bird')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;85 vs &rsquo;86 BIRD</button>
+        <button onclick="loadPreset('1993-94','Hakeem Olajuwon','1999-00','Shaquille O\'Neal')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;94 HAKEEM vs &rsquo;00 SHAQ</button>
+        <button onclick="loadPreset('2000-01','Allen Iverson','2011-12','Kevin Durant')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;01 IVERSON vs &rsquo;12 DURANT</button>
+        <button onclick="loadPreset('2015-16','Stephen Curry','2015-16','Klay Thompson')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;16 SPLASH BROTHERS</button>
+        <button onclick="loadPreset('1992-93','B.J. Armstrong','2025-26','OG Anunoby')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;93 ARMSTRONG vs &rsquo;26 ANUNOBY</button>
+        <button onclick="loadPreset('2004-05','Steve Nash','2025-26','Kon Knueppel')" class="font-mono-tabular text-[10px] font-bold px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] hover:bg-[#F3E1AF]">&rsquo;05 NASH vs &rsquo;26 KNUEPPEL</button>
+      </div>
+      <div class="font-mono-tabular text-[9.5px] font-bold text-[#555552]" id="catalogMatchCount">
+        636 PLAYER-SEASONS
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN STUDIO WORKSPACE: LEFT SWISS ARCHIVE PICKER + RIGHT GALLERY STAGE -->
+  <main id="vaultMain" class="flex-1 max-w-[1840px] w-full mx-auto grid grid-cols-1 xl:grid-cols-12 border-x border-[#111111]">
+
+    <!-- LEFT SIDEBAR: ALABASTER SWISS CARD NAVIGATION (Cols 1-3) -->
+    <aside class="xl:col-span-3 bg-[#FAF8F2] text-[#111111] border-b-2 xl:border-b-0 xl:border-r-2 border-[#111111] flex flex-col max-h-[600px] xl:max-h-[calc(100vh-120px)] xl:sticky xl:top-[106px]">
+
+      <!-- Target Slot Selector (Card A vs Card B) -->
+      <div class="p-3 bg-[#F4F1E8] border-b border-[#111111]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-mono-tabular text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#555552]">ACTIVE MINT SLOT</span>
+          <button onclick="swapCards()" class="font-mono-tabular text-[9.5px] font-bold uppercase px-1.5 py-0.5 border border-[#111111] bg-[#FAF8F2] text-[#111111] hover:bg-[#111111] hover:text-[#FAF8F2]">SWAP A &#8644; B</button>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button id="slotABtn" onclick="setActiveSlot('A')" class="text-left p-2 border-2 border-[#B8861A] bg-[#F6ECD2]">
+            <div class="font-mono-tabular text-[9px] font-extrabold text-[#9A6B0A] uppercase">SLOT A (LEFT)</div>
+            <div id="slotALabel" class="text-[11px] font-bold text-[#111111] truncate mt-0.5">&rsquo;91 Michael Jordan</div>
+          </button>
+          <button id="slotBBtn" onclick="setActiveSlot('B')" class="text-left p-2 border border-[#B8B3A5] bg-[#FAF8F2] hover:border-[#1D4ED8]">
+            <div class="font-mono-tabular text-[9px] font-extrabold text-[#1D4ED8] uppercase">SLOT B (RIGHT)</div>
+            <div id="slotBLabel" class="text-[11px] font-bold text-[#44433E] truncate mt-0.5">&rsquo;18 LeBron James</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Simplified Left-Side Card Navigation -->
+      <div class="p-3 border-b border-[#111111] space-y-2 bg-[#F4F1E8]">
+        <input id="cardSearchInput" type="text" oninput="filterCatalog()" placeholder="SEARCH PLAYER, TEAM, YEAR ('26)..."
+               class="w-full bg-[#FAF8F2] border border-[#111111] px-2.5 py-1.5 font-mono-tabular text-[11px] uppercase text-[#111111] placeholder:text-[#8C8B85] focus:outline-none focus:bg-white" />
+
+        <!-- Row 1: Seasons (as is) :: NBA | East | West -->
+        <div class="grid grid-cols-12 gap-1.5 items-stretch">
+          <select id="seasonFilter" onchange="filterCatalog()" class="col-span-5 bg-[#FAF8F2] border border-[#111111] px-2 py-1 font-mono-tabular text-[10px] font-bold text-[#111111] focus:outline-none">
+            <option value="ALL">ALL &rsquo;84&ndash;&rsquo;26</option>
+          </select>
+          <div class="col-span-7 grid grid-cols-3">
+            <button type="button" id="confBtnALL" onclick="setConfFilter('ALL')" class="nav-seg-btn active">NBA</button>
+            <button type="button" id="confBtnE" onclick="setConfFilter('E')" class="nav-seg-btn border-l-0">EAST</button>
+            <button type="button" id="confBtnW" onclick="setConfFilter('W')" class="nav-seg-btn border-l-0">WEST</button>
+          </div>
+        </div>
+
+        <!-- Row 2: 5-AWARD SWEEP | MVP | All-Conference | Bronze Bucket | Silver Scorer | Dead Eye -->
+        <div class="grid grid-cols-3 gap-1">
+          <button type="button" id="awBtnGS" onclick="toggleAwardFilter('GS')" class="nav-seg-btn !text-[8.5px]">5-AWARD SWEEP</button>
+          <button type="button" id="awBtnMVP" onclick="toggleAwardFilter('MVP')" class="nav-seg-btn !text-[8.5px]">MVP</button>
+          <button type="button" id="awBtnAC" onclick="toggleAwardFilter('AC')" class="nav-seg-btn !text-[8.5px]">ALL-CONFERENCE</button>
+          <button type="button" id="awBtnBB" onclick="toggleAwardFilter('BB')" class="nav-seg-btn !text-[8.5px]">BRONZE BUCKET</button>
+          <button type="button" id="awBtnSS" onclick="toggleAwardFilter('SS')" class="nav-seg-btn !text-[8.5px]">SILVER SCORER</button>
+          <button type="button" id="awBtnDE" onclick="toggleAwardFilter('DE')" class="nav-seg-btn !text-[8.5px]">DEAD EYE</button>
+        </div>
+
+        <!-- Randomized Serial Scarcity Controls -->
+        <div class="flex items-center justify-between pt-1 font-mono-tabular text-[9.5px] text-[#555552]">
+          <button onclick="rerollSerials()" class="px-2 py-0.5 border border-[#111111] bg-[#FAF8F2] text-[#111111] font-bold hover:bg-[#111111] hover:text-[#F2C96B]">
+            &#8635; RE-ROLL // 82
+          </button>
+          <div class="flex items-center gap-1.5">
+            <label class="text-[#9A6B0A] font-bold">A#</label>
+            <input id="copyNumA" type="number" min="1" max="82" value="1" oninput="updateCopyNumbers()"
+                   class="w-11 bg-[#FAF8F2] border border-[#111111] px-1 py-0.5 text-center text-[10px] font-bold text-[#111111] focus:outline-none" />
+            <label class="text-[#1D4ED8] font-bold">B#</label>
+            <input id="copyNumB" type="number" min="1" max="82" value="1" oninput="updateCopyNumbers()"
+                   class="w-11 bg-[#FAF8F2] border border-[#111111] px-1 py-0.5 text-center text-[10px] font-bold text-[#111111] focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable Player-Season Catalog List -->
+      <div id="catalogList" class="flex-1 overflow-y-auto divide-y divide-[#DDD8CA]"></div>
+    </aside>
+
+    <!-- RIGHT GALLERY STAGE: MATTE CHARCOAL EXHIBITION WALL + ALABASTER SWISS CARDS (Cols 4-12) -->
+    <section class="xl:col-span-9 gallery-stage p-5 sm:p-8 flex flex-col justify-between gap-6">
+
+      <!-- Card Rendering Arena -->
+      <div id="cardsArena" class="flex-1 flex flex-col lg:flex-row items-center justify-center gap-8 sm:gap-12 py-2">
+
+        <!-- CARD A CONTAINER -->
+        <div id="cardAContainer" class="flex flex-col items-center gap-3 w-full max-w-[445px]">
+          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#B8BCC6]">
+            <span id="metaTitleA" class="font-bold text-[#F2C96B] uppercase tracking-wider">SLOT A</span>
+            <div class="flex items-center gap-2">
+              <a id="posterLinkA" href="posters.html" class="hover:text-white underline">POSTER &rarr;</a>
+              <button onclick="downloadSingleCard('A')" class="px-2 py-0.5 border border-[#525763] bg-[#1E2128] text-[#FAF8F2] hover:border-[#F2C96B] hover:text-[#F2C96B]" title="Export Slot A as Instagram 4:5 PNG">4:5 PNG &darr;</button>
+            </div>
+          </div>
+          <div class="card-tilt-wrap w-full" data-slot="A">
+            <div id="tiltInnerA" class="card-tilt-inner w-full">
+              <canvas id="canvasA" width="1500" height="2100"></canvas>
+              <div id="glareA" class="foil-glare"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD B CONTAINER -->
+        <div id="cardBContainer" class="flex flex-col items-center gap-3 w-full max-w-[445px]">
+          <div class="w-full flex items-center justify-between font-mono-tabular text-[10px] text-[#B8BCC6]">
+            <span id="metaTitleB" class="font-bold text-[#93C5FD] uppercase tracking-wider">SLOT B</span>
+            <div class="flex items-center gap-2">
+              <a id="posterLinkB" href="posters.html" class="hover:text-white underline">POSTER &rarr;</a>
+              <button onclick="downloadSingleCard('B')" class="px-2 py-0.5 border border-[#525763] bg-[#1E2128] text-[#FAF8F2] hover:border-[#93C5FD] hover:text-[#93C5FD]" title="Export Slot B as Instagram 4:5 PNG">4:5 PNG &darr;</button>
+            </div>
+          </div>
+          <div class="card-tilt-wrap w-full" data-slot="B">
+            <div id="tiltInnerB" class="card-tilt-inner w-full">
+              <canvas id="canvasB" width="1500" height="2100"></canvas>
+              <div id="glareB" class="foil-glare"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- HEAD-TO-HEAD COMPARATIVE TELEMETRY RAIL -->
+      <div id="comparisonTelemetry" class="border border-[#434854] bg-[#1B1D23]/92 p-4 font-mono-tabular text-[10.5px] text-[#D4D7DF]">
+        <div id="deltaGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- SHARED COLOPHON FOOTER -->
+  <footer class="border-t-2 border-[#111111] bg-[#FAF8F2]">
+    <div class="max-w-[1840px] mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono-tabular text-[#555552]">
+      <div>
+        <strong class="text-[#111111]">WHERE BUCKETS REIGN // EXHIBIT 03 &middot; ALABASTER SWISS EDITORIAL CARD MINT (&rsquo;84&ndash;&rsquo;26)</strong><br/>
+        636 player-seasons extracted directly from all 43 Season Posters &middot; Instagram PNG exports: 4:5 single (1920&times;2400 px) &amp; 16:9 comparison (3840&times;2160 px).
+      </div>
+      <div class="sm:text-right">
+        <a href="index.html" class="underline hover:text-[#111111]">00 OVERVIEW</a> &middot;
+        <a href="posters.html" class="underline hover:text-[#111111]">01 POSTERS</a> &middot;
+        <a href="pantheon.html" class="underline hover:text-[#111111]">02 PANTHEON</a> &middot;
+        <a href="final-four.html" class="underline hover:text-[#111111]">04 FINAL FOUR</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. EMBEDDED AUTHORITATIVE DATASETS (100% SYNCED TO POSTERS & PANTHEON)
+    // =========================================================================
+    const SEASONS_DATA = [{"s": "1983-84", "em": ["Larry Bird", "BOS", 2540, 102], "wm": ["Adrian Dantley", "UTA", 2772, 90], "ae": [["Bernard King", "NYK", 2444, 89], ["Sidney Moncrief", "MIL", 1959, 95], ["Robert Parish", "BOS", 1862, 103], ["Marques Johnson", "MIL", 1859, 90], ["Isiah Thomas", "DET", 1855, 87]], "aw": [["Mark Aguirre", "DAL", 2550, 89], ["Kiki VanDeWeghe", "DEN", 2422, 83], ["Alex English", "DEN", 2312, 87], ["Kareem Abdul-Jabbar", "LAL", 2219, 101], ["Rolando Blackman", "DAL", 2054, 91]], "ebb": ["Bernard King", "NYK", 2027], "wbb": ["Adrian Dantley", "UTA", 2418], "ess": ["Larry Bird", "BOS", 632], "wss": ["Kareem Abdul-Jabbar", "LAL", 502], "sh": [["Adrian Dantley", "UTA", "W", 264.8], ["Kiki VanDeWeghe", "DEN", "W", 261.8], ["Bernard King", "NYK", "E", 213.3], ["Kareem Abdul-Jabbar", "LAL", "W", 182.3], ["Calvin Natt", "POR", "W", 163.7]], "de": ["Larry Bird", "BOS", "E", 60.3]}, {"s": "1984-85", "em": ["Larry Bird", "BOS", 2815, 100], "wm": ["Alex English", "DEN", 2685, 95], "ae": [["Michael Jordan", "CHI", 2430, 86], ["Dominique Wilkins", "ATL", 2217, 81], ["Moses Malone", "PHI", 2203, 92], ["Terry Cummings", "MIL", 2081, 87], ["Kevin McHale", "BOS", 2030, 100]], "aw": [["Purvis Short", "GSW", 2186, 78], ["Mark Aguirre", "DAL", 2171, 84], ["Kareem Abdul-Jabbar", "LAL", 2151, 98], ["Calvin Natt", "DEN", 2151, 93], ["Darrell Griffith", "UTA", 1939, 88]], "ebb": ["Michael Jordan", "CHI", 2313], "wbb": ["Alex English", "DEN", 2262], "ess": ["Larry Bird", "BOS", 520], "wss": ["Alex English", "DEN", 423], "sh": [["Kareem Abdul-Jabbar", "LAL", "W", 228.9], ["Larry Bird", "BOS", "E", 209.1], ["Artis Gilmore", "SAS", "W", 202.6], ["James Worthy", "LAL", "W", 160.0], ["Magic Johnson", "LAL", "W", 159.9]], "de": ["James Worthy", "LAL", "W", 55.1]}, {"s": "1985-86", "em": ["Dominique Wilkins", "ATL", 2623, 87], "wm": ["Alex English", "DEN", 2687, 91], "ae": [["Larry Bird", "BOS", 2581, 100], ["Terry Cummings", "MIL", 1930, 96], ["Jeff Malone", "WAS", 1905, 85], ["Charles Barkley", "PHI", 1903, 92], ["Kevin McHale", "BOS", 1896, 86]], "aw": [["Adrian Dantley", "UTA", 2267, 76], ["Kareem Abdul-Jabbar", "LAL", 2208, 93], ["Hakeem Olajuwon", "HOU", 2134, 88], ["Kiki VanDeWeghe", "POR", 2074, 83], ["Rolando Blackman", "DAL", 1970, 92]], "ebb": ["Dominique Wilkins", "ATL", 2366], "wbb": ["Alex English", "DEN", 2414], "ess": ["Larry Bird", "BOS", 466], "wss": ["Hakeem Olajuwon", "HOU", 537], "sh": [["Adrian Dantley", "UTA", "W", 228.3], ["Kareem Abdul-Jabbar", "LAL", "W", 189.8], ["James Worthy", "LAL", "W", 189.4], ["Kiki VanDeWeghe", "POR", "W", 189.3], ["Larry Bird", "BOS", "E", 180.9]], "de": ["Larry Bird", "BOS", "E", 56.8]}, {"s": "1986-87", "em": ["Michael Jordan", "CHI", 3148, 85], "wm": ["Alex English", "DEN", 2401, 85], "ae": [["Larry Bird", "BOS", 2698, 97], ["Dominique Wilkins", "ATL", 2535, 88], ["Kevin McHale", "BOS", 2452, 98], ["Adrian Dantley", "DET", 2050, 96], ["Isiah Thomas", "DET", 2032, 96]], "aw": [["Dale Ellis", "SEA", 2394, 96], ["Magic Johnson", "LAL", 2301, 98], ["Tom Chambers", "SEA", 2231, 96], ["Kiki VanDeWeghe", "POR", 2221, 83], ["Xavier McDaniel", "SEA", 2174, 96]], "ebb": ["Michael Jordan", "CHI", 3041], "wbb": ["Alex English", "DEN", 2345], "ess": ["Larry Bird", "BOS", 622], "wss": ["James Worthy", "LAL", 425], "sh": [["Kevin McHale", "BOS", "E", 336.7], ["Larry Bird", "BOS", "E", 279.0], ["Charles Barkley", "PHI", "E", 223.4], ["Kiki VanDeWeghe", "POR", "W", 211.8], ["Dale Ellis", "SEA", "W", 196.6]], "de": ["James Worthy", "LAL", "W", 54.0]}, {"s": "1987-88", "em": ["Michael Jordan", "CHI", 3231, 92], "wm": ["Karl Malone", "UTA", 2595, 93], "ae": [["Dominique Wilkins", "ATL", 2771, 90], ["Larry Bird", "BOS", 2692, 93], ["Charles Barkley", "PHI", 2264, 80], ["Isiah Thomas", "DET", 2081, 104], ["Kevin McHale", "BOS", 1878, 81]], "aw": [["Mark Aguirre", "DAL", 2299, 94], ["Clyde Drexler", "POR", 2273, 85], ["Alex English", "DEN", 2267, 91], ["Byron Scott", "LAL", 2224, 105], ["Dale Ellis", "SEA", 2042, 80]], "ebb": ["Michael Jordan", "CHI", 2868], "wbb": ["Karl Malone", "UTA", 2268], "ess": ["Isiah Thomas", "DET", 504], "wss": ["James Worthy", "LAL", 506], "sh": [["Larry Bird", "BOS", "E", 297.0], ["Charles Barkley", "PHI", "E", 283.3], ["Michael Jordan", "CHI", "E", 252.9], ["Kevin McHale", "BOS", "E", 220.7], ["Byron Scott", "LAL", "W", 195.7]], "de": ["Kevin McHale", "BOS", "E", 68.7]}, {"s": "1988-89", "em": ["Michael Jordan", "CHI", 3224, 98], "wm": ["Dale Ellis", "SEA", 2436, 90], "ae": [["Dominique Wilkins", "ATL", 2235, 85], ["Charles Barkley", "PHI", 2118, 82], ["Patrick Ewing", "NYK", 1994, 89], ["Terry Cummings", "MIL", 1893, 85], ["Kevin McHale", "BOS", 1815, 81]], "aw": [["Karl Malone", "UTA", 2418, 83], ["Chris Mullin", "GSW", 2411, 90], ["Tom Chambers", "PHX", 2397, 93], ["Alex English", "DEN", 2253, 85], ["Clyde Drexler", "POR", 2206, 81]], "ebb": ["Michael Jordan", "CHI", 2633], "wbb": ["Karl Malone", "UTA", 2326], "ess": ["Michael Jordan", "CHI", 591], "wss": ["James Worthy", "LAL", 372], "sh": [["Michael Jordan", "CHI", "E", 266.2], ["Charles Barkley", "PHI", "E", 241.9], ["Dale Ellis", "SEA", "W", 227.0], ["Mark Price", "CLE", "E", 206.7], ["Patrick Ewing", "NYK", "E", 187.1]], "de": ["James Worthy", "LAL", "W", 46.2]}, {"s": "1989-90", "em": ["Michael Jordan", "CHI", 3340, 98], "wm": ["Karl Malone", "UTA", 2666, 87], "ae": [["Patrick Ewing", "NYK", 2641, 92], ["Charles Barkley", "PHI", 2236, 89], ["Dominique Wilkins", "ATL", 2138, 80], ["Reggie Miller", "IND", 2078, 85], ["Larry Bird", "BOS", 1942, 80]], "aw": [["Tom Chambers", "PHX", 2556, 97], ["David Robinson", "SAS", 2236, 92], ["Clyde Drexler", "POR", 2152, 94], ["Hakeem Olajuwon", "HOU", 2069, 86], ["Terry Cummings", "SAS", 2067, 91]], "ebb": ["Michael Jordan", "CHI", 2753], "wbb": ["Karl Malone", "UTA", 2540], "ess": ["Michael Jordan", "CHI", 587], "wss": ["Clyde Drexler", "POR", 449], "sh": [["Michael Jordan", "CHI", "E", 297.8], ["Chris Mullin", "GSW", "W", 276.5], ["Reggie Miller", "IND", "E", 274.6], ["Charles Barkley", "PHI", "E", 270.3], ["Karl Malone", "UTA", "W", 253.8]], "de": ["Michael Jordan", "CHI", "E", 48.5]}, {"s": "1990-91", "em": ["Michael Jordan", "CHI", 3109, 99], "wm": ["Karl Malone", "UTA", 2649, 91], "ae": [["Dominique Wilkins", "ATL", 2205, 86], ["Patrick Ewing", "NYK", 2204, 84], ["Charles Barkley", "PHI", 2048, 75], ["Reggie Miller", "IND", 1963, 87], ["Joe Dumars", "DET", 1938, 95]], "aw": [["Chris Mullin", "GSW", 2297, 90], ["David Robinson", "SAS", 2204, 86], ["Clyde Drexler", "POR", 2114, 98], ["Tim Hardaway", "GSW", 2108, 91], ["James Worthy", "LAL", 2049, 96]], "ebb": ["Michael Jordan", "CHI", 2580], "wbb": ["Karl Malone", "UTA", 2382], "ess": ["Michael Jordan", "CHI", 529], "wss": ["Magic Johnson", "LAL", 414], "sh": [["Michael Jordan", "CHI", "E", 275.2], ["Reggie Miller", "IND", "E", 265.0], ["Chris Mullin", "GSW", "W", 251.2], ["Charles Barkley", "PHI", "E", 209.1], ["Terry Porter", "POR", "W", 205.2]], "de": ["Michael Jordan", "CHI", "E", 43.2]}, {"s": "1991-92", "em": ["Michael Jordan", "CHI", 3163, 102], "wm": ["Karl Malone", "UTA", 2737, 97], "ae": [["Patrick Ewing", "NYK", 2242, 94], ["Scottie Pippen", "CHI", 2148, 104], ["Reggie Lewis", "BOS", 1983, 92], ["Brad Daugherty", "CLE", 1932, 90], ["Glen Rice", "MIA", 1822, 82]], "aw": [["Clyde Drexler", "POR", 2456, 97], ["Chris Mullin", "GSW", 2145, 85], ["Tim Hardaway", "GSW", 1991, 85], ["Jeff Malone", "UTA", 1970, 97], ["Terry Porter", "POR", 1935, 103]], "ebb": ["Michael Jordan", "CHI", 2404], "wbb": ["Karl Malone", "UTA", 2272], "ess": ["Michael Jordan", "CHI", 759], "wss": ["Clyde Drexler", "POR", 553], "sh": [["Chris Mullin", "GSW", "W", 211.8], ["Reggie Miller", "IND", "E", 207.2], ["Dražen Petrović", "NJN", "E", 189.0], ["Michael Jordan", "CHI", "E", 186.9], ["Jeff Hornacek", "PHX", "W", 183.6]], "de": ["Terry Porter", "POR", "W", 58.2]}, {"s": "1992-93", "em": ["Michael Jordan", "CHI", 3207, 97], "wm": ["Charles Barkley", "PHX", 2582, 100], "ae": [["Patrick Ewing", "NYK", 2341, 96], ["Dominique Wilkins", "ATL", 2211, 74], ["Larry Johnson", "CHA", 1988, 91], ["Shaquille O'Neal", "ORL", 1893, 81], ["Scottie Pippen", "CHI", 1891, 100]], "aw": [["Hakeem Olajuwon", "HOU", 2448, 94], ["Karl Malone", "UTA", 2337, 87], ["David Robinson", "SAS", 2147, 92], ["Danny Manning", "LAC", 1891, 84], ["Dan Majerle", "PHX", 1758, 106]], "ebb": ["Michael Jordan", "CHI", 2541], "wbb": ["Karl Malone", "UTA", 2217], "ess": ["Michael Jordan", "CHI", 666], "wss": ["Charles Barkley", "PHX", 638], "sh": [["Reggie Miller", "IND", "E", 190.9], ["Dražen Petrović", "NJN", "E", 176.8], ["Karl Malone", "UTA", "W", 174.9], ["Brad Daugherty", "CLE", "E", 169.8], ["Kenny Smith", "HOU", "W", 163.3]], "de": ["B.J. Armstrong", "CHI", "E", 34.9]}, {"s": "1993-94", "em": ["Patrick Ewing", "NYK", 2486, 104], "wm": ["Hakeem Olajuwon", "HOU", 2848, 103], "ae": [["Shaquille O'Neal", "ORL", 2439, 84], ["Reggie Miller", "IND", 1945, 95], ["Scottie Pippen", "CHI", 1815, 82], ["Glen Rice", "MIA", 1773, 86], ["Kevin Willis", "ATL", 1665, 91]], "aw": [["Karl Malone", "UTA", 2497, 98], ["David Robinson", "SAS", 2463, 84], ["Mitch Richmond", "SAC", 1823, 78], ["Latrell Sprewell", "GSW", 1788, 85], ["Clifford Robinson", "POR", 1712, 86]], "ebb": ["Shaquille O'Neal", "ORL", 2377], "wbb": ["David Robinson", "SAS", 2383], "ess": ["Patrick Ewing", "NYK", 547], "wss": ["Hakeem Olajuwon", "HOU", 664], "sh": [["Reggie Miller", "IND", "E", 231.8], ["Shaquille O'Neal", "ORL", "E", 216.2], ["Hakeem Olajuwon", "HOU", "W", 149.1], ["Dale Ellis", "SAS", "W", 146.2], ["John Stockton", "UTA", "W", 144.5]], "de": ["Hakeem Olajuwon", "HOU", "W", 73.7]}, {"s": "1994-95", "em": ["Shaquille O'Neal", "ORL", 2854, 100], "wm": ["Hakeem Olajuwon", "HOU", 2730, 94], "ae": [["Patrick Ewing", "NYK", 2095, 90], ["Anfernee Hardaway", "ORL", 2025, 98], ["Reggie Miller", "IND", 2022, 98], ["Scottie Pippen", "CHI", 1870, 89], ["Glen Rice", "MIA", 1831, 82]], "aw": [["David Robinson", "SAS", 2618, 96], ["Karl Malone", "UTA", 2338, 87], ["Clyde Drexler", "2TM", 2103, 98], ["Jamal Mashburn", "DAL", 1926, 80], ["Mitch Richmond", "SAC", 1867, 82]], "ebb": ["Shaquille O'Neal", "ORL", 2315], "wbb": ["David Robinson", "SAS", 2238], "ess": ["Shaquille O'Neal", "ORL", 539], "wss": ["Hakeem Olajuwon", "HOU", 725], "sh": [["Dana Barros", "PHI", "E", 217.0], ["Detlef Schrempf", "SEA", "W", 191.6], ["John Stockton", "UTA", "W", 182.0], ["Jeff Hornacek", "UTA", "W", 158.6], ["Reggie Miller", "IND", "E", 156.2]], "de": ["Hakeem Olajuwon", "HOU", "W", 44.6]}, {"s": "1995-96", "em": ["Michael Jordan", "CHI", 3043, 100], "wm": ["Karl Malone", "UTA", 2583, 100], "ae": [["Anfernee Hardaway", "ORL", 2060, 94], ["Patrick Ewing", "NYK", 1883, 84], ["Scottie Pippen", "CHI", 1801, 95], ["Juwan Howard", "WAS", 1789, 81], ["Shaquille O'Neal", "ORL", 1744, 66]], "aw": [["David Robinson", "SAS", 2287, 92], ["Hakeem Olajuwon", "HOU", 2115, 80], ["Gary Payton", "SEA", 1997, 102], ["Shawn Kemp", "SEA", 1968, 99], ["Mitch Richmond", "SAC", 1956, 85]], "ebb": ["Michael Jordan", "CHI", 2491], "wbb": ["Karl Malone", "UTA", 2106], "ess": ["Michael Jordan", "CHI", 552], "wss": ["Karl Malone", "UTA", 477], "sh": [["John Stockton", "UTA", "W", 176.1], ["Michael Jordan", "CHI", "E", 173.0], ["Cedric Ceballos", "LAL", "W", 160.3], ["Reggie Miller", "IND", "E", 148.2], ["Jeff Hornacek", "UTA", "W", 148.1]], "de": ["Shawn Kemp", "SEA", "W", 55.9]}, {"s": "1996-97", "em": ["Michael Jordan", "CHI", 3021, 101], "wm": ["Karl Malone", "UTA", 2768, 102], "ae": [["Glen Rice", "CHA", 2198, 82], ["Scottie Pippen", "CHI", 2021, 101], ["Tim Hardaway", "MIA", 1962, 98], ["Patrick Ewing", "NYK", 1954, 87], ["Grant Hill", "DET", 1828, 85]], "aw": [["Hakeem Olajuwon", "HOU", 2180, 94], ["Mitch Richmond", "SAC", 2095, 81], ["Gary Payton", "SEA", 2070, 94], ["Latrell Sprewell", "GSW", 1938, 80], ["Shawn Kemp", "SEA", 1775, 93]], "ebb": ["Michael Jordan", "CHI", 2431], "wbb": ["Karl Malone", "UTA", 2249], "ess": ["Michael Jordan", "CHI", 590], "wss": ["Karl Malone", "UTA", 519], "sh": [["Karl Malone", "UTA", "W", 230.0], ["Glen Rice", "CHA", "E", 214.9], ["Chris Mullin", "GSW", "W", 201.2], ["John Stockton", "UTA", "W", 192.8], ["Michael Jordan", "CHI", "E", 153.9]], "de": ["Hakeem Olajuwon", "HOU", "W", 55.8]}, {"s": "1997-98", "em": ["Michael Jordan", "CHI", 3037, 103], "wm": ["Karl Malone", "UTA", 2716, 101], "ae": [["Glen Rice", "CHA", 2031, 91], ["Reggie Miller", "IND", 1897, 97], ["Antoine Walker", "BOS", 1840, 82], ["Allen Iverson", "PHI", 1758, 80], ["Allan Houston", "NYK", 1720, 92]], "aw": [["Shaquille O'Neal", "LAL", 2095, 73], ["Tim Duncan", "SAS", 1917, 91], ["Shareef Abdur-Rahim", "VAN", 1829, 82], ["Gary Payton", "SEA", 1811, 92], ["Michael Finley", "DAL", 1763, 82]], "ebb": ["Michael Jordan", "CHI", 2357], "wbb": ["Karl Malone", "UTA", 2190], "ess": ["Michael Jordan", "CHI", 680], "wss": ["Karl Malone", "UTA", 526], "sh": [["Reggie Miller", "IND", "E", 200.0], ["Karl Malone", "UTA", "W", 197.6], ["Tim Duncan", "SAS", "W", 165.1], ["Dale Ellis", "SEA", "W", 144.3], ["Eddie Jones", "LAL", "W", 142.6]], "de": ["Shaquille O'Neal", "LAL", "W", 36.7]}, {"s": "1998-99", "em": ["Allen Iverson", "PHI", 1512, 56], "wm": ["Shaquille O'Neal", "LAL", 1502, 57], "ae": [["Reggie Miller", "IND", 1183, 63], ["Allan Houston", "NYK", 1183, 70], ["Grant Hill", "DET", 1150, 55], ["Alonzo Mourning", "MIA", 1032, 51], ["Latrell Sprewell", "NYK", 1013, 57]], "aw": [["Tim Duncan", "SAS", 1479, 67], ["Karl Malone", "UTA", 1404, 60], ["Kobe Bryant", "LAL", 1154, 58], ["Shareef Abdur-Rahim", "VAN", 1152, 50], ["Gary Payton", "SEA", 1084, 50]], "ebb": ["Allen Iverson", "PHI", 1284], "wbb": ["Shaquille O'Neal", "LAL", 1289], "ess": ["Latrell Sprewell", "NYK", 407], "wss": ["Tim Duncan", "SAS", 395], "sh": [["Shaquille O'Neal", "LAL", "W", 117.5], ["Reggie Miller", "IND", "E", 98.4], ["Karl Malone", "UTA", "W", 85.9], ["Chris Mullin", "IND", "E", 84.7], ["Hakeem Olajuwon", "HOU", "W", 83.0]], "de": ["Tim Duncan", "SAS", "W", 35.2]}, {"s": "1999-00", "em": ["Allen Iverson", "PHI", 2251, 80], "wm": ["Shaquille O'Neal", "LAL", 3051, 102], "ae": [["Vince Carter", "TOR", 2165, 85], ["Jerry Stackhouse", "DET", 2013, 85], ["Reggie Miller", "IND", 1997, 103], ["Jalen Rose", "IND", 1936, 103], ["Alonzo Mourning", "MIA", 1934, 89]], "aw": [["Karl Malone", "UTA", 2367, 92], ["Gary Payton", "SEA", 2111, 87], ["Chris Webber", "SAC", 1956, 80], ["Kobe Bryant", "LAL", 1950, 88], ["Kevin Garnett", "MIN", 1932, 85]], "ebb": ["Vince Carter", "TOR", 2107], "wbb": ["Shaquille O'Neal", "LAL", 2344], "ess": ["Reggie Miller", "IND", 527], "wss": ["Shaquille O'Neal", "LAL", 707], "sh": [["Alonzo Mourning", "MIA", "E", 172.8], ["Shaquille O'Neal", "LAL", "W", 167.4], ["Karl Malone", "UTA", "W", 158.2], ["Allan Houston", "NYK", "E", 143.8], ["Reggie Miller", "IND", "E", 141.3]], "de": ["Reggie Miller", "IND", "E", 60.0]}, {"s": "2000-01", "em": ["Allen Iverson", "PHI", 2930, 93], "wm": ["Shaquille O'Neal", "LAL", 2612, 90], "ae": [["Vince Carter", "TOR", 2397, 87], ["Jerry Stackhouse", "DET", 2380, 80], ["Ray Allen", "MIL", 2258, 100], ["Tracy McGrady", "ORL", 2200, 81], ["Paul Pierce", "BOS", 2071, 82]], "aw": [["Kobe Bryant", "LAL", 2409, 84], ["Tim Duncan", "SAS", 2137, 95], ["Chris Webber", "SAC", 2084, 78], ["Antawn Jamison", "GSW", 2044, 82], ["Dirk Nowitzki", "DAL", 2018, 92]], "ebb": ["Jerry Stackhouse", "DET", 2380], "wbb": ["Shaquille O'Neal", "LAL", 2125], "ess": ["Allen Iverson", "PHI", 723], "wss": ["Shaquille O'Neal", "LAL", 487], "sh": [["Ray Allen", "MIL", "E", 240.3], ["Dirk Nowitzki", "DAL", "W", 177.1], ["Peja Stojaković", "SAC", "W", 148.8], ["Steve Nash", "DAL", "W", 138.0], ["Rashard Lewis", "SEA", "W", 133.8]], "de": ["Ray Allen", "MIL", "E", 70.6]}, {"s": "2001-02", "em": ["Paul Pierce", "BOS", 2538, 98], "wm": ["Kobe Bryant", "LAL", 2525, 99], "ae": [["Antoine Walker", "BOS", 2148, 97], ["Tracy McGrady", "ORL", 2071, 80], ["Allen Iverson", "PHI", 2033, 65], ["Jerry Stackhouse", "DET", 1805, 86], ["Jalen Rose", "2TM", 1696, 83]], "aw": [["Shaquille O'Neal", "LAL", 2363, 86], ["Tim Duncan", "SAS", 2337, 91], ["Dirk Nowitzki", "DAL", 2006, 84], ["Gary Payton", "SEA", 1926, 87], ["Karl Malone", "UTA", 1868, 84]], "ebb": ["Paul Pierce", "BOS", 2144], "wbb": ["Tim Duncan", "SAS", 2089], "ess": ["Paul Pierce", "BOS", 394], "wss": ["Shaquille O'Neal", "LAL", 541], "sh": [["Brent Barry", "SEA", "W", 202.2], ["Steve Nash", "DAL", "W", 188.4], ["Wally Szczerbiak", "MIN", "W", 185.1], ["Ray Allen", "MIL", "E", 181.3], ["Dirk Nowitzki", "DAL", "W", 174.7]], "de": ["Shaquille O'Neal", "LAL", "W", 36.4]}, {"s": "2002-03", "em": ["Allen Iverson", "PHI", 2642, 94], "wm": ["Kobe Bryant", "LAL", 2846, 94], "ae": [["Tracy McGrady", "ORL", 2629, 82], ["Paul Pierce", "BOS", 2319, 89], ["Richard Hamilton", "DET", 1995, 99], ["Jason Kidd", "NJN", 1897, 100], ["Jamal Mashburn", "NOH", 1871, 86]], "aw": [["Tim Duncan", "SAS", 2477, 105], ["Dirk Nowitzki", "DAL", 2441, 97], ["Shaquille O'Neal", "LAL", 2165, 79], ["Kevin Garnett", "MIN", 2045, 88], ["Stephon Marbury", "PHX", 1938, 87]], "ebb": ["Tracy McGrady", "ORL", 2407], "wbb": ["Kobe Bryant", "LAL", 2461], "ess": ["Jason Kidd", "NJN", 402], "wss": ["Tim Duncan", "SAS", 593], "sh": [["Peja Stojaković", "SAC", "W", 173.1], ["Shaquille O'Neal", "LAL", "W", 170.1], ["Dirk Nowitzki", "DAL", "W", 169.5], ["Matt Harpring", "UTA", "W", 155.1], ["Michael Redd", "MIL", "E", 151.1]], "de": ["Dirk Nowitzki", "DAL", "W", 48.1]}, {"s": "2003-04", "em": ["Paul Pierce", "BOS", 1919, 84], "wm": ["Kevin Garnett", "MIN", 2425, 100], "ae": [["Tracy McGrady", "ORL", 1878, 67], ["Jermaine O'Neal", "IND", 1873, 94], ["Richard Hamilton", "DET", 1869, 101], ["Michael Redd", "MIL", 1866, 87], ["Richard Jefferson", "NJN", 1733, 93]], "aw": [["Peja Stojakovic", "SAC", 2174, 93], ["Kobe Bryant", "LAL", 2096, 87], ["Shaquille O'Neal", "LAL", 1912, 89], ["Sam Cassell", "MIN", 1868, 97], ["Dirk Nowitzki", "DAL", 1813, 82]], "ebb": ["Tracy McGrady", "ORL", 1878], "wbb": ["Kevin Garnett", "MIN", 1987], "ess": ["Richard Hamilton", "DET", 494], "wss": ["Kobe Bryant", "LAL", 539], "sh": [["Peja Stojakovic", "SAC", "W", 302.1], ["Sam Cassell", "MIN", "W", 163.0], ["Yao Ming", "HOU", "W", 152.4], ["Kevin Garnett", "MIN", "W", 150.0], ["Antawn Jamison", "DAL", "W", 146.1]], "de": ["Sam Cassell", "MIN", "W", 36.0]}, {"s": "2004-05", "em": ["Allen Iverson", "PHI", 2458, 80], "wm": ["Amar'e Stoudemire", "PHX", 2529, 95], "ae": [["Gilbert Arenas", "WAS", 2274, 90], ["Dwyane Wade", "MIA", 2238, 91], ["LeBron James", "CLE", 2175, 80], ["Vince Carter", "2TM", 1993, 81], ["Paul Pierce", "BOS", 1929, 89]], "aw": [["Dirk Nowitzki", "DAL", 2340, 91], ["Tracy McGrady", "HOU", 2218, 85], ["Ray Allen", "SEA", 2158, 89], ["Tim Duncan", "SAS", 1884, 89], ["Shawn Marion", "PHX", 1833, 96]], "ebb": ["Allen Iverson", "PHI", 2302], "wbb": ["Amar'e Stoudemire", "PHX", 2080], "ess": ["Richard Hamilton", "DET", 501], "wss": ["Tim Duncan", "SAS", 542], "sh": [["Amar'e Stoudemire", "PHX", "W", 221.2], ["Yao Ming", "HOU", "W", 172.7], ["Steve Nash", "PHX", "W", 151.4], ["Mike Miller", "MEM", "W", 147.1], ["Damon Jones", "MIA", "E", 140.7]], "de": ["Manu Ginóbili", "SAS", "W", 57.8]}, {"s": "2005-06", "em": ["LeBron James", "CLE", 2878, 92], "wm": ["Kobe Bryant", "LAL", 3027, 87], "ae": [["Dwyane Wade", "MIA", 2694, 98], ["Gilbert Arenas", "WAS", 2550, 86], ["Allen Iverson", "PHI", 2377, 72], ["Vince Carter", "NJN", 2237, 90], ["Michael Redd", "MIL", 2164, 85]], "aw": [["Dirk Nowitzki", "DAL", 2771, 104], ["Elton Brand", "LAC", 2258, 91], ["Carmelo Anthony", "DEN", 2227, 85], ["Shawn Marion", "PHX", 2176, 101], ["Ray Allen", "SEA", 1955, 78]], "ebb": ["LeBron James", "CLE", 2478], "wbb": ["Kobe Bryant", "LAL", 2832], "ess": ["Dwyane Wade", "MIA", 654], "wss": ["Dirk Nowitzki", "DAL", 620], "sh": [["Steve Nash", "PHX", "W", 231.1], ["Shawn Marion", "PHX", "W", 207.8], ["Dirk Nowitzki", "DAL", "W", 178.1], ["Ray Allen", "SEA", "W", 176.3], ["Elton Brand", "LAC", "W", 157.6]], "de": ["Steve Nash", "PHX", "W", 46.5]}, {"s": "2006-07", "em": ["LeBron James", "CLE", 2633, 98], "wm": ["Kobe Bryant", "LAL", 2594, 82], "ae": [["Vince Carter", "NJN", 2338, 94], ["Gilbert Arenas", "WAS", 2105, 74], ["Ben Gordon", "CHI", 1957, 92], ["Richard Hamilton", "DET", 1786, 91], ["Luol Deng", "CHI", 1762, 92]], "aw": [["Tim Duncan", "SAS", 2043, 100], ["Dirk Nowitzki", "DAL", 2034, 84], ["Carmelo Anthony", "DEN", 2015, 70], ["Carlos Boozer", "UTA", 1949, 91], ["Amar'e Stoudemire", "PHX", 1924, 92]], "ebb": ["LeBron James", "CLE", 2132], "wbb": ["Kobe Bryant", "LAL", 2430], "ess": ["LeBron James", "CLE", 501], "wss": ["Tim Duncan", "SAS", 444], "sh": [["Steve Nash", "PHX", "W", 248.6], ["Amar'e Stoudemire", "PHX", "W", 207.3], ["Dirk Nowitzki", "DAL", "W", 182.7], ["Shawn Marion", "PHX", "W", 151.4], ["Carlos Boozer", "UTA", "W", 149.9]], "de": ["Carlos Boozer", "UTA", "W", 39.0]}, {"s": "2007-08", "em": ["LeBron James", "CLE", 2616, 88], "wm": ["Kobe Bryant", "LAL", 2956, 103], "ae": [["Paul Pierce", "BOS", 2081, 106], ["Joe Johnson", "ATL", 1919, 89], ["Dwight Howard", "ORL", 1884, 92], ["Kevin Garnett", "BOS", 1867, 97], ["Richard Jefferson", "NJN", 1857, 82]], "aw": [["Allen Iverson", "DEN", 2262, 86], ["Amar'e Stoudemire", "PHX", 2105, 84], ["Carmelo Anthony", "DEN", 2068, 81], ["Chris Paul", "NOH", 1973, 92], ["Dirk Nowitzki", "DAL", 1951, 82]], "ebb": ["LeBron James", "CLE", 2250], "wbb": ["Kobe Bryant", "LAL", 2323], "ess": ["Kevin Garnett", "BOS", 530], "wss": ["Kobe Bryant", "LAL", 633], "sh": [["Amar'e Stoudemire", "PHX", "W", 291.3], ["Steve Nash", "PHX", "W", 209.7], ["Carlos Boozer", "UTA", "W", 155.7], ["Mike Miller", "MEM", "W", 146.8], ["Mike Dunleavy", "IND", "E", 133.4]], "de": ["Kobe Bryant", "LAL", "W", 38.1]}, {"s": "2008-09", "em": ["LeBron James", "CLE", 2798, 95], "wm": ["Kobe Bryant", "LAL", 2896, 105], "ae": [["Dwyane Wade", "MIA", 2590, 86], ["Dwight Howard", "ORL", 2091, 102], ["Paul Pierce", "BOS", 1952, 95], ["Ben Gordon", "CHI", 1869, 89], ["Joe Johnson", "ATL", 1868, 90]], "aw": [["Dirk Nowitzki", "DAL", 2362, 91], ["Pau Gasol", "LAL", 1948, 104], ["Carmelo Anthony", "DEN", 1939, 82], ["Brandon Roy", "POR", 1925, 84], ["Kevin Durant", "OKC", 1871, 74]], "ebb": ["Dwyane Wade", "MIA", 2386], "wbb": ["Kobe Bryant", "LAL", 2201], "ess": ["LeBron James", "CLE", 494], "wss": ["Kobe Bryant", "LAL", 695], "sh": [["Pau Gasol", "LAL", "W", 175.4], ["Yao Ming", "HOU", "W", 173.4], ["Ray Allen", "BOS", "E", 169.5], ["Nenê", "DEN", "W", 150.9], ["Steve Nash", "PHX", "W", 140.2]], "de": ["Pau Gasol", "LAL", "W", 46.9]}, {"s": "2009-10", "em": ["LeBron James", "CLE", 2578, 87], "wm": ["Kobe Bryant", "LAL", 2641, 96], "ae": [["Dwyane Wade", "MIA", 2211, 82], ["Joe Johnson", "ATL", 1816, 87], ["Dwight Howard", "ORL", 1757, 96], ["Derrick Rose", "CHI", 1753, 83], ["Paul Pierce", "BOS", 1747, 95]], "aw": [["Kevin Durant", "OKC", 2622, 88], ["Amar'e Stoudemire", "PHX", 2251, 98], ["Dirk Nowitzki", "DAL", 2187, 87], ["Carmelo Anthony", "DEN", 2127, 75], ["Carlos Boozer", "UTA", 1716, 88]], "ebb": ["LeBron James", "CLE", 2258], "wbb": ["Kevin Durant", "OKC", 2472], "ess": ["Paul Pierce", "BOS", 451], "wss": ["Kobe Bryant", "LAL", 671], "sh": [["Amar'e Stoudemire", "PHX", "W", 172.1], ["Steve Nash", "PHX", "W", 169.3], ["Kevin Durant", "OKC", "W", 164.5], ["David Lee", "NYK", "E", 151.0], ["Carlos Boozer", "UTA", "W", 147.1]], "de": ["Jason Richardson", "PHX", "W", 47.9]}, {"s": "2010-11", "em": ["LeBron James", "MIA", 2608, 100], "wm": ["Kevin Durant", "OKC", 2648, 95], "ae": [["Derrick Rose", "CHI", 2460, 97], ["Dwyane Wade", "MIA", 2456, 97], ["Amar'e Stoudemire", "NYK", 2029, 82], ["Dwight Howard", "ORL", 1946, 84], ["Chris Bosh", "MIA", 1828, 98]], "aw": [["Kobe Bryant", "LAL", 2306, 92], ["Dirk Nowitzki", "DAL", 2263, 94], ["Russell Westbrook", "OKC", 2198, 99], ["Monta Ellis", "GSW", 1929, 80], ["LaMarcus Aldridge", "POR", 1894, 87]], "ebb": ["LeBron James", "MIA", 2111], "wbb": ["Kevin Durant", "OKC", 2161], "ess": ["Dwyane Wade", "MIA", 515], "wss": ["Dirk Nowitzki", "DAL", 582], "sh": [["Dirk Nowitzki", "DAL", "W", 177.6], ["Ray Allen", "BOS", "E", 163.5], ["Nenê", "DEN", "W", 146.8], ["Paul Pierce", "BOS", "E", 144.2], ["Stephen Curry", "GSW", "W", 139.7]], "de": ["Dirk Nowitzki", "DAL", "W", 62.9]}, {"s": "2011-12", "em": ["LeBron James", "MIA", 2380, 85], "wm": ["Kevin Durant", "OKC", 2420, 86], "ae": [["Dwyane Wade", "MIA", 1607, 72], ["Paul Pierce", "BOS", 1558, 81], ["Carmelo Anthony", "NYK", 1384, 60], ["Danny Granger", "IND", 1346, 73], ["Kevin Garnett", "BOS", 1331, 80]], "aw": [["Russell Westbrook", "OKC", 2019, 86], ["Kobe Bryant", "LAL", 1976, 70], ["Blake Griffin", "LAC", 1578, 77], ["Dirk Nowitzki", "DAL", 1449, 66], ["Kevin Love", "MIN", 1432, 55]], "ebb": ["LeBron James", "MIA", 1683], "wbb": ["Kevin Durant", "OKC", 1850], "ess": ["LeBron James", "MIA", 697], "wss": ["Kevin Durant", "OKC", 570], "sh": [["Kevin Durant", "OKC", "W", 203.8], ["LeBron James", "MIA", "E", 176.2], ["James Harden", "OKC", "W", 139.2], ["Tyson Chandler", "NYK", "E", 123.4], ["Steve Nash", "PHX", "W", 122.5]], "de": ["Kevin Durant", "OKC", "W", 87.8]}, {"s": "2012-13", "em": ["LeBron James", "MIA", 2632, 99], "wm": ["Kevin Durant", "OKC", 2619, 92], "ae": [["Carmelo Anthony", "NYK", 2266, 79], ["Dwyane Wade", "MIA", 1812, 91], ["Paul George", "IND", 1742, 98], ["Monta Ellis", "MIL", 1634, 86], ["Deron Williams", "BKN", 1620, 85]], "aw": [["James Harden", "HOU", 2181, 84], ["Kobe Bryant", "LAL", 2133, 78], ["Stephen Curry", "GSW", 2067, 90], ["Russell Westbrook", "OKC", 1951, 84], ["Tony Parker", "SAS", 1773, 87]], "ebb": ["LeBron James", "MIA", 2036], "wbb": ["Kevin Durant", "OKC", 2280], "ess": ["LeBron James", "MIA", 596], "wss": ["Tony Parker", "SAS", 432], "sh": [["LeBron James", "MIA", "E", 296.9], ["Kevin Durant", "OKC", "W", 293.7], ["Stephen Curry", "GSW", "W", 159.4], ["Serge Ibaka", "OKC", "W", 153.4], ["Kyle Korver", "ATL", "E", 124.7]], "de": ["LeBron James", "MIA", "E", 46.2]}, {"s": "2013-14", "em": ["LeBron James", "MIA", 2637, 97], "wm": ["Kevin Durant", "OKC", 3156, 100], "ae": [["Paul George", "IND", 2166, 99], ["Carmelo Anthony", "NYK", 2112, 77], ["DeMar DeRozan", "TOR", 1958, 86], ["John Wall", "WAS", 1762, 93], ["Al Jefferson", "CHA", 1650, 76]], "aw": [["Blake Griffin", "LAC", 2236, 93], ["Stephen Curry", "GSW", 2034, 85], ["James Harden", "HOU", 2012, 79], ["Kevin Love", "MIN", 2010, 77], ["Damian Lillard", "POR", 1947, 93]], "ebb": ["Carmelo Anthony", "NYK", 2112], "wbb": ["Kevin Durant", "OKC", 2593], "ess": ["LeBron James", "MIA", 548], "wss": ["Kevin Durant", "OKC", 563], "sh": [["LeBron James", "MIA", "E", 294.4], ["Kevin Durant", "OKC", "W", 285.8], ["Stephen Curry", "GSW", "W", 196.1], ["Dirk Nowitzki", "DAL", "W", 173.9], ["Kyle Korver", "ATL", "E", 143.8]], "de": ["LeBron James", "MIA", "E", 83.5]}, {"s": "2014-15", "em": ["LeBron James", "CLE", 2344, 89], "wm": ["James Harden", "HOU", 2679, 98], "ae": [["Kyrie Irving", "CLE", 1875, 88], ["Pau Gasol", "CHI", 1590, 88], ["Jimmy Butler III", "CHI", 1576, 77], ["John Wall", "WAS", 1509, 86], ["Paul Millsap", "ATL", 1461, 89]], "aw": [["Stephen Curry", "GSW", 2494, 101], ["Klay Thompson", "GSW", 2059, 98], ["Russell Westbrook", "OKC", 1886, 67], ["Chris Paul", "LAC", 1829, 94], ["Damian Lillard", "POR", 1828, 87]], "ebb": ["LeBron James", "CLE", 1743], "wbb": ["James Harden", "HOU", 2217], "ess": ["LeBron James", "CLE", 601], "wss": ["Stephen Curry", "GSW", 594], "sh": [["Stephen Curry", "GSW", "W", 294.7], ["Kyle Korver", "ATL", "E", 204.6], ["JJ Redick", "LAC", "W", 178.2], ["Klay Thompson", "GSW", "W", 172.4], ["Chris Paul", "LAC", "W", 160.3]], "de": ["Stephen Curry", "GSW", "W", 74.4]}, {"s": "2015-16", "em": ["LeBron James", "CLE", 2472, 97], "wm": ["Stephen Curry", "GSW", 2827, 97], "ae": [["DeMar DeRozan", "TOR", 2248, 98], ["Paul George", "IND", 2065, 88], ["Kyle Lowry", "TOR", 2016, 97], ["Isaiah Thomas", "BOS", 1968, 88], ["Kemba Walker", "CHA", 1848, 88]], "aw": [["Kevin Durant", "OKC", 2540, 90], ["James Harden", "HOU", 2509, 87], ["Klay Thompson", "GSW", 2353, 104], ["Russell Westbrook", "OKC", 2346, 98], ["Damian Lillard", "POR", 2170, 86]], "ebb": ["LeBron James", "CLE", 1920], "wbb": ["James Harden", "HOU", 2376], "ess": ["LeBron James", "CLE", 552], "wss": ["Klay Thompson", "GSW", 582], "sh": [["Stephen Curry", "GSW", "W", 432.0], ["Kevin Durant", "OKC", "W", 257.3], ["Klay Thompson", "GSW", "W", 190.6], ["Kawhi Leonard", "SAS", "W", 176.3], ["JJ Redick", "LAC", "W", 172.9]], "de": ["Klay Thompson", "GSW", "W", 52.6]}, {"s": "2016-17", "em": ["Isaiah Thomas", "BOS", 2548, 91], "wm": ["Russell Westbrook", "OKC", 2745, 86], "ae": [["LeBron James", "CLE", 2545, 92], ["Kyrie Irving", "CLE", 2282, 90], ["DeMar DeRozan", "TOR", 2244, 84], ["John Wall", "WAS", 2158, 91], ["Bradley Beal", "WAS", 2102, 90]], "aw": [["James Harden", "HOU", 2669, 92], ["Stephen Curry", "GSW", 2476, 96], ["Kawhi Leonard", "SAS", 2220, 86], ["Damian Lillard", "POR", 2135, 79], ["Anthony Davis", "NOP", 2099, 75]], "ebb": ["Isaiah Thomas", "BOS", 2199], "wbb": ["Russell Westbrook", "OKC", 2558], "ess": ["LeBron James", "CLE", 591], "wss": ["Stephen Curry", "GSW", 477], "sh": [["Karl-Anthony Towns", "MIN", "W", 222.8], ["Stephen Curry", "GSW", "W", 214.1], ["Kevin Durant", "GSW", "W", 205.1], ["Nikola Jokić", "DEN", "W", 176.4], ["Isaiah Thomas", "BOS", "E", 172.0]], "de": ["Kevin Durant", "GSW", "W", 68.0]}, {"s": "2017-18", "em": ["LeBron James", "CLE", 2999, 104], "wm": ["James Harden", "HOU", 2677, 89], "ae": [["Giannis Antetokounmpo", "MIL", 2194, 82], ["DeMar DeRozan", "TOR", 2067, 90], ["Bradley Beal", "WAS", 1996, 88], ["Victor Oladipo", "IND", 1894, 82], ["Khris Middleton", "MIL", 1825, 89]], "aw": [["Kevin Durant", "GSW", 2400, 89], ["Anthony Davis", "NOP", 2381, 84], ["Russell Westbrook", "OKC", 2204, 86], ["Damian Lillard", "POR", 2036, 77], ["Donovan Mitchell", "UTA", 1884, 90]], "ebb": ["LeBron James", "CLE", 2251], "wbb": ["James Harden", "HOU", 2191], "ess": ["LeBron James", "CLE", 748], "wss": ["Kevin Durant", "GSW", 608], "sh": [["Karl-Anthony Towns", "MIN", "W", 220.2], ["Kevin Durant", "GSW", "W", 208.3], ["LeBron James", "CLE", "E", 205.3], ["Stephen Curry", "GSW", "W", 199.9], ["Anthony Davis", "NOP", "W", 149.4]], "de": ["LeBron James", "CLE", "E", 58.8]}, {"s": "2018-19", "em": ["Giannis Antetokounmpo", "MIL", 2377, 87], "wm": ["James Harden", "HOU", 3166, 89], "ae": [["Kawhi Leonard", "TOR", 2328, 84], ["Kemba Walker", "CHA", 2102, 82], ["Bradley Beal", "WAS", 2099, 82], ["Joel Embiid", "PHI", 1983, 75], ["Blake Griffin", "DET", 1890, 77]], "aw": [["Stephen Curry", "GSW", 2501, 91], ["Damian Lillard", "POR", 2497, 96], ["Kevin Durant", "GSW", 2414, 90], ["Paul George", "OKC", 2302, 82], ["Klay Thompson", "GSW", 2115, 99]], "ebb": ["Kemba Walker", "CHA", 2102], "wbb": ["James Harden", "HOU", 2818], "ess": ["Kawhi Leonard", "TOR", 732], "wss": ["Stephen Curry", "GSW", 620], "sh": [["Stephen Curry", "GSW", "W", 247.1], ["Kevin Durant", "GSW", "W", 191.4], ["Giannis Antetokounmpo", "MIL", "E", 166.7], ["Karl-Anthony Towns", "MIN", "W", 159.8], ["Clint Capela", "HOU", "W", 152.8]], "de": ["Kawhi Leonard", "TOR", "E", 60.0]}, {"s": "2019-20", "em": ["Giannis Antetokounmpo", "MIL", 2097, 72], "wm": ["James Harden", "HOU", 2690, 80], "ae": [["Jayson Tatum", "BOS", 1984, 83], ["Trae Young", "ATL", 1778, 60], ["Bradley Beal", "WAS", 1741, 57], ["Jimmy Butler III", "MIA", 1624, 79], ["Pascal Siakam", "TOR", 1558, 71]], "aw": [["LeBron James", "LAL", 2278, 88], ["Anthony Davis", "LAL", 2200, 83], ["Damian Lillard", "POR", 2075, 70], ["Luka Dončić", "DAL", 1945, 67], ["Nikola Jokić", "DEN", 1920, 92]], "ebb": ["Giannis Antetokounmpo", "MIL", 1857], "wbb": ["James Harden", "HOU", 2335], "ess": ["Jimmy Butler III", "MIA", 467], "wss": ["Anthony Davis", "LAL", 582], "sh": [["Duncan Robinson", "MIA", "E", 191.5], ["Damian Lillard", "POR", "W", 146.2], ["John Collins", "ATL", "E", 131.1], ["Rudy Gobert", "UTA", "W", 130.7], ["Khris Middleton", "MIL", "E", 119.8]], "de": ["Anthony Davis", "LAL", "W", 59.7]}, {"s": "2020-21", "em": ["Giannis Antetokounmpo", "MIL", 2351, 82], "wm": ["Devin Booker", "PHX", 2313, 89], "ae": [["Trae Young", "ATL", 2055, 79], ["Bradley Beal", "WAS", 2028, 65], ["Khris Middleton", "MIL", 1927, 91], ["Jayson Tatum", "BOS", 1845, 69], ["Julius Randle", "NYK", 1802, 76]], "aw": [["Nikola Jokić", "DEN", 2196, 82], ["Damian Lillard", "POR", 2134, 73], ["Luka Dončić", "DAL", 2080, 73], ["Stephen Curry", "GSW", 2015, 63], ["Paul George", "LAC", 1770, 73]], "ebb": ["Bradley Beal", "WAS", 1878], "wbb": ["Stephen Curry", "GSW", 2015], "ess": ["Giannis Antetokounmpo", "MIL", 634], "wss": ["Devin Booker", "PHX", 601], "sh": [["Stephen Curry", "GSW", "W", 227.7], ["Nikola Jokić", "DEN", "W", 211.0], ["Michael Porter Jr.", "DEN", "W", 176.0], ["Joe Harris", "BRK", "E", 157.3], ["Zach LaVine", "CHI", "E", 149.1]], "de": ["Deandre Ayton", "PHX", "W", 58.7]}, {"s": "2021-22", "em": ["Jayson Tatum", "BOS", 2661, 100], "wm": ["Luka Dončić", "DAL", 2322, 80], "ae": [["Giannis Antetokounmpo", "MIL", 2382, 79], ["Joel Embiid", "PHI", 2315, 78], ["Trae Young", "ATL", 2232, 81], ["DeMar DeRozan", "CHI", 2222, 81], ["Jaylen Brown", "BOS", 2113, 90]], "aw": [["Stephen Curry", "GSW", 2232, 86], ["Nikola Jokić", "DEN", 2159, 79], ["Devin Booker", "PHX", 2055, 78], ["Karl-Anthony Towns", "MIN", 1949, 80], ["Donovan Mitchell", "UTA", 1886, 73]], "ebb": ["Trae Young", "ATL", 2155], "wbb": ["Nikola Jokić", "DEN", 2004], "ess": ["Jayson Tatum", "BOS", 615], "wss": ["Stephen Curry", "GSW", 602], "sh": [["Nikola Jokić", "DEN", "W", 244.9], ["Karl-Anthony Towns", "MIN", "W", 163.3], ["Rudy Gobert", "UTA", "W", 145.3], ["Deandre Ayton", "PHX", "W", 144.0], ["Jarrett Allen", "CLE", "E", 142.5]], "de": ["Jordan Poole", "GSW", "W", 47.9]}, {"s": "2022-23", "em": ["Jayson Tatum", "BOS", 2768, 94], "wm": ["Nikola Jokić", "DEN", 2290, 89], "ae": [["Joel Embiid", "PHI", 2396, 75], ["Jaylen Brown", "BOS", 2237, 87], ["Julius Randle", "NYK", 2102, 87], ["Trae Young", "ATL", 2089, 79], ["Jimmy Butler III", "MIA", 2058, 86]], "aw": [["Luka Dončić", "DAL", 2138, 66], ["Shai Gilgeous-Alexander", "OKC", 2135, 68], ["Anthony Edwards", "MIN", 2104, 84], ["Stephen Curry", "GSW", 2044, 69], ["De'Aaron Fox", "SAC", 2018, 80]], "ebb": ["Jayson Tatum", "BOS", 2225], "wbb": ["Luka Dončić", "DAL", 2138], "ess": ["Jimmy Butler III", "MIA", 592], "wss": ["Nikola Jokić", "DEN", 600], "sh": [["Nikola Jokić", "DEN", "W", 247.1], ["Stephen Curry", "GSW", "W", 194.6], ["Kevin Durant", "2TM", "W", 163.0], ["Domantas Sabonis", "SAC", "W", 140.5], ["Lauri Markkanen", "UTA", "W", 130.5]], "de": ["Devin Booker", "PHX", "W", 61.9]}, {"s": "2023-24", "em": ["Jalen Brunson", "NYK", 2633, 90], "wm": ["Luka Dončić", "DAL", 3005, 92], "ae": [["Jayson Tatum", "BOS", 2462, 93], ["Giannis Antetokounmpo", "MIL", 2222, 73], ["Pascal Siakam", "2TM", 2104, 97], ["Jaylen Brown", "BOS", 2064, 89], ["Tyrese Maxey", "PHI", 1995, 76]], "aw": [["Shai Gilgeous-Alexander", "OKC", 2556, 85], ["Anthony Edwards", "MIN", 2490, 95], ["Nikola Jokić", "DEN", 2429, 91], ["Kevin Durant", "PHX", 2139, 79], ["Anthony Davis", "LAL", 2015, 81]], "ebb": ["Giannis Antetokounmpo", "MIL", 2222], "wbb": ["Luka Dončić", "DAL", 2370], "ess": ["Jayson Tatum", "BOS", 475], "wss": ["Luka Dončić", "DAL", 635], "sh": [["Nikola Jokić", "DEN", "W", 206.0], ["Grayson Allen", "PHX", "W", 159.7], ["Daniel Gafford", "2TM", "W", 153.6], ["Kevin Durant", "PHX", "W", 139.0], ["Obi Toppin", "IND", "E", 135.9]], "de": ["Andrew Nembhard", "IND", "E", 39.0]}, {"s": "2024-25", "em": ["Jalen Brunson", "NYK", 2220, 83], "wm": ["Shai Gilgeous-Alexander", "OKC", 3172, 99], "ae": [["Giannis Antetokounmpo", "MIL", 2201, 72], ["Jayson Tatum", "BOS", 2157, 80], ["Karl-Anthony Towns", "NYK", 2145, 90], ["Pascal Siakam", "IND", 2050, 101], ["Cade Cunningham", "DET", 1980, 76]], "aw": [["Anthony Edwards", "MIN", 2557, 94], ["Nikola Jokić", "DEN", 2438, 84], ["Jalen Williams", "OKC", 1982, 92], ["James Harden", "LAC", 1933, 86], ["Devin Booker", "PHX", 1923, 75]], "ebb": ["Giannis Antetokounmpo", "MIL", 2036], "wbb": ["Shai Gilgeous-Alexander", "OKC", 2484], "ess": ["Jalen Brunson", "NYK", 530], "wss": ["Shai Gilgeous-Alexander", "OKC", 688], "sh": [["Nikola Jokić", "DEN", "W", 235.7], ["Jarrett Allen", "CLE", "E", 189.4], ["Zach LaVine", "2TM", "W", 173.9], ["Shai Gilgeous-Alexander", "OKC", "W", 161.4], ["Christian Braun", "DEN", "W", 158.2]], "de": ["Aaron Nesmith", "IND", "E", 38.9]}, {"s": "2025-26", "em": ["Jalen Brunson", "NYK", 2466, 93], "wm": ["Shai Gilgeous-Alexander", "OKC", 2531, 83], "ae": [["Donovan Mitchell", "CLE", 2420, 88], ["Tyrese Maxey", "PHI", 2241, 81], ["Jaylen Brown", "BOS", 2218, 78], ["Cade Cunningham", "DET", 1925, 78], ["Karl-Anthony Towns", "NYK", 1806, 94]], "aw": [["Luka Dončić", "LAL", 2143, 64], ["Victor Wembanyama", "SAS", 2124, 86], ["Kevin Durant", "HOU", 2049, 79], ["Jamal Murray", "DEN", 2047, 81], ["Anthony Edwards", "MIN", 1973, 71]], "ebb": ["Jaylen Brown", "BOS", 2038], "wbb": ["Luka Dončić", "LAL", 2143], "ess": ["Jalen Brunson", "NYK", 539], "wss": ["Victor Wembanyama", "SAS", 524], "sh": [["Shai Gilgeous-Alexander", "OKC", "W", 189.0], ["Nikola Jokić", "DEN", "W", 183.8], ["Kevin Durant", "HOU", "W", 155.6], ["Jalen Duren", "DET", "E", 145.1], ["Kon Knueppel", "CHA", "E", 141.4]], "de": ["OG Anunoby", "NYK", "E", 66.8]}];
+    const PANTHEON_MAP = {"dwight howard": {"min": ":01", "num": 1, "q": "1Q", "mvp": 0, "ac": 4}, "mitch richmond": {"min": ":02", "num": 2, "q": "1Q", "mvp": 0, "ac": 4}, "terry cummings": {"min": ":03", "num": 3, "q": "1Q", "mvp": 0, "ac": 4}, "trae young": {"min": ":04", "num": 4, "q": "1Q", "mvp": 0, "ac": 4}, "jaylen brown": {"min": ":05", "num": 5, "q": "1Q", "mvp": 0, "ac": 4}, "anthony davis": {"min": ":06", "num": 6, "q": "1Q", "mvp": 0, "ac": 4}, "anthony edwards": {"min": ":07", "num": 7, "q": "1Q", "mvp": 0, "ac": 4}, "glen rice": {"min": ":08", "num": 8, "q": "1Q", "mvp": 0, "ac": 5}, "bradley beal": {"min": ":09", "num": 9, "q": "1Q", "mvp": 0, "ac": 5}, "paul george": {"min": ":10", "num": 10, "q": "1Q", "mvp": 0, "ac": 5}, "kevin mchale": {"min": ":11", "num": 11, "q": "1Q", "mvp": 0, "ac": 5}, "demar derozan": {"min": ":12", "num": 12, "q": "1Q", "mvp": 0, "ac": 5}, "vince carter": {"min": ":13", "num": 13, "q": "2Q", "mvp": 0, "ac": 5}, "tracy mcgrady": {"min": ":14", "num": 14, "q": "2Q", "mvp": 0, "ac": 5}, "gary payton": {"min": ":15", "num": 15, "q": "2Q", "mvp": 0, "ac": 6}, "scottie pippen": {"min": ":16", "num": 16, "q": "2Q", "mvp": 0, "ac": 6}, "clyde drexler": {"min": ":17", "num": 17, "q": "2Q", "mvp": 0, "ac": 6}, "david robinson": {"min": ":18", "num": 18, "q": "2Q", "mvp": 0, "ac": 6}, "reggie miller": {"min": ":19", "num": 19, "q": "2Q", "mvp": 0, "ac": 7}, "tim duncan": {"min": ":20", "num": 20, "q": "2Q", "mvp": 0, "ac": 7}, "dwyane wade": {"min": ":21", "num": 21, "q": "2Q", "mvp": 0, "ac": 7}, "carmelo anthony": {"min": ":22", "num": 22, "q": "2Q", "mvp": 0, "ac": 8}, "damian lillard": {"min": ":23", "num": 23, "q": "2Q", "mvp": 0, "ac": 8}, "dirk nowitzki": {"min": ":24", "num": 24, "q": "2Q", "mvp": 0, "ac": 12}, "isaiah thomas": {"min": ":25", "num": 25, "q": "3Q", "mvp": 1, "ac": 1}, "devin booker": {"min": ":26", "num": 26, "q": "3Q", "mvp": 1, "ac": 2}, "dale ellis": {"min": ":27", "num": 27, "q": "3Q", "mvp": 1, "ac": 2}, "adrian dantley": {"min": ":28", "num": 28, "q": "3Q", "mvp": 1, "ac": 2}, "amar'e stoudemire": {"min": ":29", "num": 29, "q": "3Q", "mvp": 1, "ac": 4}, "kevin garnett": {"min": ":30", "num": 30, "q": "3Q", "mvp": 1, "ac": 4}, "charles barkley": {"min": ":31", "num": 31, "q": "3Q", "mvp": 1, "ac": 5}, "nikola jokic": {"min": ":32", "num": 32, "q": "3Q", "mvp": 1, "ac": 5}, "russell westbrook": {"min": ":33", "num": 33, "q": "3Q", "mvp": 1, "ac": 6}, "dominique wilkins": {"min": ":34", "num": 34, "q": "3Q", "mvp": 1, "ac": 7}, "patrick ewing": {"min": ":35", "num": 35, "q": "3Q", "mvp": 1, "ac": 8}, "stephen curry": {"min": ":36", "num": 36, "q": "3Q", "mvp": 1, "ac": 8}, "shai gilgeous-alexander": {"min": ":37", "num": 37, "q": "4Q", "mvp": 2, "ac": 2}, "luka doncic": {"min": ":38", "num": 38, "q": "4Q", "mvp": 2, "ac": 4}, "jayson tatum": {"min": ":39", "num": 39, "q": "4Q", "mvp": 2, "ac": 4}, "larry bird": {"min": ":40", "num": 40, "q": "4Q", "mvp": 2, "ac": 4}, "hakeem olajuwon": {"min": ":41", "num": 41, "q": "4Q", "mvp": 2, "ac": 5}, "paul pierce": {"min": ":42", "num": 42, "q": "4Q", "mvp": 2, "ac": 7}, "jalen brunson": {"min": ":43", "num": 43, "q": "4Q", "mvp": 3, "ac": 0}, "alex english": {"min": ":44", "num": 44, "q": "4Q", "mvp": 3, "ac": 3}, "giannis antetokounmpo": {"min": ":45", "num": 45, "q": "4Q", "mvp": 3, "ac": 4}, "james harden": {"min": ":46", "num": 46, "q": "4Q", "mvp": 4, "ac": 5}, "shaquille o'neal": {"min": ":47", "num": 47, "q": "4Q", "mvp": 4, "ac": 7}, "kevin durant": {"min": ":48", "num": 48, "q": "4Q", "mvp": 4, "ac": 7}, "allen iverson": {"min": ":49", "num": 49, "q": "OT", "mvp": 5, "ac": 4}, "kobe bryant": {"min": ":50", "num": 50, "q": "OT", "mvp": 7, "ac": 7}, "karl malone": {"min": ":51", "num": 51, "q": "OT", "mvp": 7, "ac": 7}, "michael jordan": {"min": ":52", "num": 52, "q": "OT", "mvp": 10, "ac": 1}, "lebron james": {"min": ":53", "num": 53, "q": "OT", "mvp": 12, "ac": 3}};
+
+    // Exact 43-Season Modern-Era Archival Maximums (for true 0-100% ruler calibration)
+    const ARCHIVE_APEX = {
+      pts: 3340,   // '90 Michael Jordan
+      g: 106,      // '93 Dan Majerle / '08 Paul Pierce
+      ppg: 37.04,  // '87 Michael Jordan (3148 / 85)
+      bb: 3041,    // '87 Michael Jordan
+      ss: 759,     // '92 Michael Jordan
+      sh: 432.0,   // '16 Stephen Curry
+      de: 87.8     // '12 Kevin Durant
+    };
+
+    function normalizeStr(s) {
+      return (s || "").replace(/\u2019/g, "'").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    function hasDiacritic(s) {
+      return /[\u00C0-\u024F]/.test(s || "");
+    }
+
+    function randomSerialCopy() {
+      return Math.floor(Math.random() * 82) + 1;
+    }
+
+    // Build all 636 player-season card records
+    const ALL_CARDS = [];
+    SEASONS_DATA.forEach((s, idx) => {
+      const ed = idx + 1;
+      const endYr = parseInt(s.s.split("-")[0], 10) + 1;
+      const yy = String(endYr).slice(2);
+      const decade = Math.floor(endYr / 10) * 10;
+      const psMap = {};
+
+      function getRec(name, team, conf) {
+        const k = normalizeStr(name);
+        if (!psMap[k]) {
+          const pan = PANTHEON_MAP[k] || null;
+          psMap[k] = {
+            id: `${yy}_${k.replace(/[^a-z0-9]+/g, "_")}`,
+            s: s.s, // internal URL deep-link only, NEVER rendered on card
+            ed,
+            yr: endYr,
+            yy,
+            decade,
+            name,
+            team,
+            conf,
+            rank: null,
+            pts: null,
+            g: null,
+            ppg: null,
+            isMvp: false,
+            isAc: false,
+            bb: null,
+            ss: null,
+            shRank: null,
+            shVal: null,
+            deVal: null,
+            pantheon: pan
+          };
+        }
+        return psMap[k];
+      }
+
+      let r = getRec(s.em[0], s.em[1], "E");
+      r.rank = 1; r.pts = s.em[2]; r.g = s.em[3]; r.ppg = s.em[2] / s.em[3]; r.isMvp = true;
+      s.ae.forEach((p, i) => {
+        const x = getRec(p[0], p[1], "E");
+        x.rank = i + 2; x.pts = p[2]; x.g = p[3]; x.ppg = p[2] / p[3]; x.isAc = true;
+      });
+
+      r = getRec(s.wm[0], s.wm[1], "W");
+      r.rank = 1; r.pts = s.wm[2]; r.g = s.wm[3]; r.ppg = s.wm[2] / s.wm[3]; r.isMvp = true;
+      s.aw.forEach((p, i) => {
+        const x = getRec(p[0], p[1], "W");
+        x.rank = i + 2; x.pts = p[2]; x.g = p[3]; x.ppg = p[2] / p[3]; x.isAc = true;
+      });
+
+      getRec(s.ebb[0], s.ebb[1], "E").bb = s.ebb[2];
+      getRec(s.wbb[0], s.wbb[1], "W").bb = s.wbb[2];
+      getRec(s.ess[0], s.ess[1], "E").ss = s.ess[2];
+      getRec(s.wss[0], s.wss[1], "W").ss = s.wss[2];
+      s.sh.forEach((sh, i) => {
+        const x = getRec(sh[0], sh[1], sh[2]);
+        x.shRank = i + 1;
+        x.shVal = sh[3];
+      });
+      getRec(s.de[0], s.de[1], s.de[2]).deVal = s.de[3];
+
+      Object.values(psMap).forEach(rec => {
+        const secAwards = [];
+        if (rec.bb !== null) {
+          secAwards.push({
+            key: "BB",
+            label: "BRONZE BUCKET",
+            val: String(rec.bb),
+            ratio: rec.bb / ARCHIVE_APEX.bb
+          });
+        }
+        if (rec.ss !== null) {
+          secAwards.push({
+            key: "SS",
+            label: "SILVER SCORER",
+            val: String(rec.ss),
+            ratio: rec.ss / ARCHIVE_APEX.ss
+          });
+        }
+        if (rec.shVal !== null) {
+          secAwards.push({
+            key: "SH",
+            label: "SHARP SHOOTER",
+            subRank: `#${rec.shRank}`,
+            val: `+${rec.shVal.toFixed(1)}`,
+            ratio: rec.shVal / ARCHIVE_APEX.sh
+          });
+        }
+        if (rec.deVal !== null) {
+          secAwards.push({
+            key: "DE",
+            label: "DEAD EYE",
+            val: `+${rec.deVal.toFixed(1)}`,
+            ratio: rec.deVal / ARCHIVE_APEX.de
+          });
+        }
+        rec.secAwards = secAwards;
+        rec.honors = secAwards.map(a => a.key);
+
+        if (rec.isMvp && secAwards.length === 4) {
+          rec.tier = "GS";
+          rec.primaryLabel = rec.conf === "E" ? "EAST MVP" : "WEST MVP";
+        } else if (rec.isMvp) {
+          rec.tier = "MVP";
+          rec.primaryLabel = rec.conf === "E" ? "EAST MVP" : "WEST MVP";
+        } else if (rec.isAc && secAwards.length > 0) {
+          rec.tier = "AC_PLUS";
+          rec.primaryLabel = rec.conf === "E" ? "ALL-EAST" : "ALL-WEST";
+        } else if (rec.isAc) {
+          rec.tier = "AC_PURE";
+          rec.primaryLabel = rec.conf === "E" ? "ALL-EAST" : "ALL-WEST";
+        } else {
+          rec.tier = "SPEC";
+          rec.primaryLabel = secAwards[0] ? secAwards[0].label : "";
+        }
+
+        if (rec.tier === "GS") {
+          rec.serialCode = "MVP·4";
+        } else if (rec.isMvp) {
+          rec.serialCode = rec.honors.length ? `MVP·${rec.honors.join("")}` : "MVP";
+        } else if (rec.isAc) {
+          rec.serialCode = rec.honors.length ? rec.honors.join("·") : "AC";
+        } else {
+          rec.serialCode = rec.honors.join("·");
+        }
+
+        if (rec.rank !== null) rec.serialRank = String(rec.rank).padStart(2, "0");
+        else if (rec.deVal !== null) rec.serialRank = "DE";
+        else if (rec.ss !== null) rec.serialRank = "SS";
+        else if (rec.shRank !== null) rec.serialRank = "S" + rec.shRank;
+        else rec.serialRank = "00";
+
+        ALL_CARDS.push(rec);
+      });
+    });
+
+    // =========================================================================
+    // 2. OFFICIAL NBA TEAM LOGOS — DISTINCT NEW JERSEY NETS (1990-97 & 1997-2012)
+    //    VS BROOKLYN NETS (BKN / BRK) — NEVER FALLS BACK TO BROOKLYN FOR NJN!
+    // =========================================================================
+    const NJN_1998_SVG_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+        <defs>
+          <linearGradient id="njBevel" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#F1F5F9"/>
+            <stop offset="45%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="njNavy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B2249"/>
+            <stop offset="100%" stop-color="#041029"/>
+          </linearGradient>
+          <radialGradient id="njBall" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#E2E8F0"/>
+            <stop offset="55%" stop-color="#94A3B8"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </radialGradient>
+        </defs>
+        <path d="M58 104 L442 46 L422 252 C408 352 332 426 250 462 C168 426 92 352 78 252 Z" fill="url(#njBevel)"/>
+        <path d="M74 118 L426 65 L408 248 C395 338 325 408 250 442 C175 408 105 338 92 248 Z" fill="url(#njNavy)" stroke="#C8102E" stroke-width="8"/>
+        <circle cx="294" cy="296" r="88" fill="url(#njBall)" stroke="#0A1B3D" stroke-width="5"/>
+        <path d="M214 274 Q294 294 374 268 M218 326 Q294 304 372 332 M294 208 Q272 296 294 384" fill="none" stroke="#1E293B" stroke-width="5"/>
+        <ellipse cx="294" cy="340" rx="68" ry="13" fill="none" stroke="#C8102E" stroke-width="9"/>
+        <path d="M236 346 L256 414 M262 350 L276 418 M294 352 L294 422 M326 350 L312 418 M352 346 L332 414 M244 372 L344 372 M252 396 L336 396" stroke="#F8FAFC" stroke-width="4.5" stroke-linecap="round"/>
+        <g transform="rotate(-11 250 220)">
+          <rect x="76" y="138" width="234" height="34" fill="#C8102E"/>
+          <text x="193" y="162" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="24" letter-spacing="3" fill="#FFFFFF">NEW JERSEY</text>
+          <text x="248" y="264" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="126" fill="#0B1B3D" stroke="#C8102E" stroke-width="18" paint-order="stroke">NETS</text>
+          <text x="248" y="264" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-style="italic" font-size="126" fill="#FFFFFF" stroke="#94A3B8" stroke-width="5" paint-order="stroke">NETS</text>
+        </g>
+      </svg>
+    `);
+
+    const NJN_1991_SVG_URI = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+        <circle cx="250" cy="250" r="218" fill="#1D428A" stroke="#FFFFFF" stroke-width="14"/>
+        <circle cx="250" cy="250" r="196" fill="none" stroke="#C8102E" stroke-width="10"/>
+        <circle cx="250" cy="242" r="132" fill="#C8102E" stroke="#FFFFFF" stroke-width="7"/>
+        <path d="M126 242 H374 M250 110 V374 M156 150 Q218 242 156 334 M344 150 Q282 242 344 334" fill="none" stroke="#FFFFFF" stroke-width="7"/>
+        <g transform="rotate(-10 250 250)">
+          <rect x="34" y="184" width="432" height="122" rx="14" fill="#0B2249" stroke="#FFFFFF" stroke-width="10"/>
+          <text x="250" y="220" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="28" letter-spacing="5" fill="#F8FAFC">NEW JERSEY</text>
+          <text x="250" y="288" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="88" letter-spacing="4" fill="#FFFFFF" stroke="#C8102E" stroke-width="5" paint-order="stroke">NETS</text>
+        </g>
+      </svg>
+    `);
+
+    const NBA_TEAM_META = {
+      "2TM": { urls: [
+        "https://a.espncdn.com/i/teamlogos/leagues/500/nba.png",
+        "https://en.wikipedia.org/wiki/Special:FilePath/National_Basketball_Association_logo.svg"
+      ]},
+      ATL: { nbaId: "1610612737", espn: "atl" },
+      BOS: { nbaId: "1610612738", espn: "bos" },
+      CLE: { nbaId: "1610612739", espn: "cle" },
+      NOP: { nbaId: "1610612740", espn: "no" },
+      CHI: { nbaId: "1610612741", espn: "chi" },
+      DAL: { nbaId: "1610612742", espn: "dal" },
+      DEN: { nbaId: "1610612743", espn: "den" },
+      GSW: { nbaId: "1610612744", espn: "gs" },
+      HOU: { nbaId: "1610612745", espn: "hou" },
+      LAC: { nbaId: "1610612746", espn: "lac" },
+      LAL: { nbaId: "1610612747", espn: "lal" },
+      MIA: { nbaId: "1610612748", espn: "mia" },
+      MIL: { nbaId: "1610612749", espn: "mil" },
+      MIN: { nbaId: "1610612750", espn: "min" },
+      BKN: { nbaId: "1610612751", espn: "bkn" },
+      BRK: { nbaId: "1610612751", espn: "bkn" },
+      NYK: { nbaId: "1610612752", espn: "ny" },
+      ORL: { nbaId: "1610612753", espn: "orl" },
+      IND: { nbaId: "1610612754", espn: "ind" },
+      PHI: { nbaId: "1610612755", espn: "phi" },
+      PHX: { nbaId: "1610612756", espn: "phx" },
+      POR: { nbaId: "1610612757", espn: "por" },
+      SAC: { nbaId: "1610612758", espn: "sac" },
+      SAS: { nbaId: "1610612759", espn: "sa" },
+      OKC: { nbaId: "1610612760", espn: "okc" },
+      TOR: { nbaId: "1610612761", espn: "tor" },
+      UTA: { nbaId: "1610612762", espn: "utah" },
+      MEM: { nbaId: "1610612763", espn: "mem" },
+      WAS: { nbaId: "1610612764", espn: "wsh" },
+      DET: { nbaId: "1610612765", espn: "det" },
+      CHA: { nbaId: "1610612766", espn: "cha" },
+      NJN_90S: { urls: [ NJN_1991_SVG_URI ] },
+      NJN: { urls: [
+        "https://de.wikipedia.org/wiki/Special:FilePath/New_Jersey_Nets_logo.svg",
+        "https://it.wikipedia.org/wiki/Special:FilePath/New_Jersey_Nets_logo.png",
+        NJN_1998_SVG_URI
+      ]},
+      SEA: { urls: [
+        "https://en.wikipedia.org/wiki/Special:FilePath/Seattle_SuperSonics_logo.svg",
+        "https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg"
+      ]},
+      VAN: { urls: [
+        "https://en.wikipedia.org/wiki/Special:FilePath/Vancouver_Grizzlies_logo.svg",
+        "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+      ]},
+      NOH: { urls: [
+        "https://en.wikipedia.org/wiki/Special:FilePath/New_Orleans_Hornets_logo.svg",
+        "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+      ]}
+    };
+
+    function getLogoKey(card) {
+      if (card.team === "NJN" && card.yr <= 1997) return "NJN_90S";
+      return card.team;
+    }
+
+    function getLogoUrls(logoKey) {
+      const m = NBA_TEAM_META[logoKey];
+      if (!m) return [];
+      if (m.urls) return m.urls;
+      const list = [];
+      if (m.espn) list.push(`https://a.espncdn.com/i/teamlogos/nba/500/${m.espn}.png`);
+      if (m.nbaId) list.push(`https://cdn.nba.com/logos/nba/${m.nbaId}/primary/L/logo.svg`);
+      return list;
+    }
+
+    const LOGO_CACHE = {};
+
+    function ensureLogoLoaded(logoKey, onReady) {
+      if (LOGO_CACHE[logoKey]) {
+        if (LOGO_CACHE[logoKey].status === "ok" && onReady) onReady();
+        return LOGO_CACHE[logoKey];
+      }
+      const urls = getLogoUrls(logoKey);
+      const entry = { status: "loading", img: null, corsClean: true };
+      LOGO_CACHE[logoKey] = entry;
+
+      const attempts = [];
+      urls.forEach(u => {
+        if (u.startsWith("data:")) attempts.push({ url: u, cors: false, isData: true });
+        else attempts.push({ url: u, cors: true, isData: false });
+      });
+      urls.forEach(u => {
+        if (!u.startsWith("data:")) attempts.push({ url: u, cors: false, isData: false });
+      });
+
+      function tryNext(idx) {
+        if (idx >= attempts.length) {
+          entry.status = "fail";
+          if (onReady) onReady();
+          return;
+        }
+        const { url, cors, isData } = attempts[idx];
+        const img = new Image();
+        if (cors) img.crossOrigin = "anonymous";
+        img.onload = () => {
+          if (img.naturalWidth > 0) {
+            entry.status = "ok";
+            entry.img = img;
+            entry.corsClean = cors || isData;
+            if (onReady) onReady();
+          } else {
+            tryNext(idx + 1);
+          }
+        };
+        img.onerror = () => tryNext(idx + 1);
+        img.src = url;
+      }
+
+      tryNext(0);
+      return entry;
+    }
+
+    // Authentic Franchise Accent Strip Palettes (for the Swiss horizontal accent bar)
+    function getFranchiseTheme(team, yr) {
+      if (team === "2TM") {
+        return { name: "NBA", bar: "#1D428A", bar2: "#C8102E" };
+      }
+      const T = {
+        ATL: { name: "ATLANTA HAWKS", bar: "#C8102E", bar2: "#FDB927" },
+        BKN: { name: "BROOKLYN NETS", bar: "#1B1D21", bar2: "#8E94A0" },
+        BRK: { name: "BROOKLYN NETS", bar: "#1B1D21", bar2: "#8E94A0" },
+        BOS: { name: "BOSTON CELTICS", bar: "#007A33", bar2: "#BA9653" },
+        CHA: yr <= 2002 || yr >= 2015
+          ? { name: "CHARLOTTE HORNETS", bar: "#00788C", bar2: "#1D1160" }
+          : { name: "CHARLOTTE BOBCATS", bar: "#D9531E", bar2: "#132240" },
+        CHI: { name: "CHICAGO BULLS", bar: "#BA0C2F", bar2: "#111111" },
+        CLE: yr < 1995
+          ? { name: "CLEVELAND CAVALIERS", bar: "#E35205", bar2: "#1D428A" }
+          : { name: "CLEVELAND CAVALIERS", bar: "#860038", bar2: "#FDBB30" },
+        DAL: yr < 2002
+          ? { name: "DALLAS MAVERICKS", bar: "#006BB6", bar2: "#00843D" }
+          : { name: "DALLAS MAVERICKS", bar: "#00538C", bar2: "#002B5E" },
+        DEN: yr < 1994
+          ? { name: "DENVER NUGGETS", bar: "#1D428A", bar2: "#FEC524" }
+          : yr < 2019
+          ? { name: "DENVER NUGGETS", bar: "#2D77B8", bar2: "#FDB927" }
+          : { name: "DENVER NUGGETS", bar: "#0E2240", bar2: "#FEC524" },
+        DET: yr >= 1997 && yr <= 2001
+          ? { name: "DETROIT PISTONS", bar: "#006272", bar2: "#C8102E" }
+          : { name: "DETROIT PISTONS", bar: "#1D42BA", bar2: "#C8102E" },
+        GSW: { name: "GOLDEN STATE WARRIORS", bar: "#1D428A", bar2: "#FFC72C" },
+        HOU: { name: "HOUSTON ROCKETS", bar: "#CE1141", bar2: "#111111" },
+        IND: { name: "INDIANA PACERS", bar: "#002D62", bar2: "#FDBB30" },
+        LAC: { name: "LA CLIPPERS", bar: "#C8102E", bar2: "#1D428A" },
+        LAL: { name: "LOS ANGELES LAKERS", bar: "#552583", bar2: "#FDB927" },
+        MEM: { name: "MEMPHIS GRIZZLIES", bar: "#223A5E", bar2: "#5D76A9" },
+        MIA: { name: "MIAMI HEAT", bar: "#98002E", bar2: "#F9A01B" },
+        MIL: yr >= 1994 && yr <= 2006
+          ? { name: "MILWAUKEE BUCKS", bar: "#00471B", bar2: "#702F8A" }
+          : { name: "MILWAUKEE BUCKS", bar: "#00471B", bar2: "#C9B892" },
+        MIN: { name: "MINNESOTA TIMBERWOLVES", bar: "#0C2340", bar2: "#236192" },
+        NJN: { name: "NEW JERSEY NETS", bar: "#0B2559", bar2: "#C8102E" },
+        NOH: { name: "NEW ORLEANS HORNETS", bar: "#00778B", bar2: "#FDB927" },
+        NOP: { name: "NEW ORLEANS PELICANS", bar: "#0C2340", bar2: "#C8102E" },
+        NYK: { name: "NEW YORK KNICKS", bar: "#006BB6", bar2: "#F58426" },
+        OKC: { name: "OKLAHOMA CITY THUNDER", bar: "#007AC1", bar2: "#EF3B24" },
+        ORL: { name: "ORLANDO MAGIC", bar: "#0057B8", bar2: "#111111" },
+        PHI: yr >= 1998 && yr <= 2009
+          ? { name: "PHILADELPHIA 76ERS", bar: "#1C1E24", bar2: "#C8102E" }
+          : { name: "PHILADELPHIA 76ERS", bar: "#006BB6", bar2: "#ED174C" },
+        PHX: { name: "PHOENIX SUNS", bar: "#3E1F6D", bar2: "#E56020" },
+        POR: { name: "PORTLAND TRAIL BLAZERS", bar: "#C8102E", bar2: "#111111" },
+        SAC: { name: "SACRAMENTO KINGS", bar: "#5A2D81", bar2: "#63727A" },
+        SAS: yr <= 2002
+          ? { name: "SAN ANTONIO SPURS", bar: "#1F2227", bar2: "#00B2A9" }
+          : { name: "SAN ANTONIO SPURS", bar: "#22252A", bar2: "#8A8D8F" },
+        SEA: { name: "SEATTLE SUPERSONICS", bar: "#00653A", bar2: "#FFC200" },
+        TOR: yr < 2007
+          ? { name: "TORONTO RAPTORS", bar: "#6B21A8", bar2: "#CE1141" }
+          : { name: "TORONTO RAPTORS", bar: "#CE1141", bar2: "#111111" },
+        UTA: yr < 2005
+          ? { name: "UTAH JAZZ", bar: "#4A2376", bar2: "#00A9E0" }
+          : { name: "UTAH JAZZ", bar: "#002B5C", bar2: "#F9A01B" },
+        VAN: { name: "VANCOUVER GRIZZLIES", bar: "#00B2A9", bar2: "#E43C40" },
+        WAS: yr < 1998
+          ? { name: "WASHINGTON BULLETS", bar: "#C8102E", bar2: "#1D428A" }
+          : { name: "WASHINGTON WIZARDS", bar: "#002B5C", bar2: "#E31837" }
+      };
+      return T[team] || { name: team, bar: "#22252A", bar2: "#D4A13E" };
+    }
+
+    // =========================================================================
+    // 3. ALABASTER SWISS EDITORIAL CANVAS ENGINE (1500 x 2100 px)
+    // =========================================================================
+    const W = 1500, H = 2100;
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function draw5PointStar(ctx, cx, cy, outerR, innerR) {
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const rad = i % 2 === 0 ? outerR : innerR;
+        const ang = (i * Math.PI) / 5 - Math.PI / 2;
+        const px = cx + Math.cos(ang) * rad;
+        const py = cy + Math.sin(ang) * rad;
+        i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+    }
+
+    // Reusable Brushed 24K Gold Foil Gradient
+    function makeGoldFoil(ctx, x1, y1, x2, y2) {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0.0, "#F5E7B8");
+      g.addColorStop(0.24, "#D2A346");
+      g.addColorStop(0.50, "#FAF0CC");
+      g.addColorStop(0.76, "#B9872A");
+      g.addColorStop(1.0, "#EED894");
+      return g;
+    }
+
+    // Reusable Brushed Sterling Silver Foil Gradient
+    function makeSilverFoil(ctx, x1, y1, x2, y2) {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0.0, "#F3F4F6");
+      g.addColorStop(0.28, "#C2C6CE");
+      g.addColorStop(0.54, "#FAFBFD");
+      g.addColorStop(0.80, "#9FA5B0");
+      g.addColorStop(1.0, "#E3E6EC");
+      return g;
+    }
+
+    // Blind-Debossed Recessed Empty Progress Channel (for unearned Alabaster slots)
+    function drawDebossedChannel(ctx, x, y, w, h) {
+      ctx.save();
+      drawRoundRect(ctx, x, y, w, h, h / 2);
+      ctx.fillStyle = "#EAE5D9";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(150, 142, 125, 0.42)";
+      ctx.stroke();
+
+      // Subtle inner letterpress highlight along lower lip
+      ctx.beginPath();
+      ctx.moveTo(x + h / 2, y + h - 1);
+      ctx.lineTo(x + w - h / 2, y + h - 1);
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Calibrated Swiss Ruler Bar (Row 3: PTS | G | PPG)
+    function drawSwissRulerBar(ctx, x, y, w, h, ratio, isGold, theme) {
+      const pct = Math.min(100, Math.max(1, Math.round(ratio * 100)));
+      const endW = 136;
+      const trackW = w - endW;
+
+      ctx.save();
+      // Fine millimeter Swiss graduation ruler ticks along top edge
+      const tickCount = 50;
+      for (let i = 0; i <= tickCount; i++) {
+        const tx = x + (trackW * i) / tickCount;
+        const isMajor = i % 5 === 0;
+        const th = isMajor ? 16 : 9;
+        ctx.strokeStyle = isMajor ? "#1E1E1C" : "rgba(30, 30, 28, 0.55)";
+        ctx.lineWidth = isMajor ? 2 : 1.25;
+        ctx.beginPath();
+        ctx.moveTo(tx, y - th);
+        ctx.lineTo(tx, y + 6);
+        ctx.stroke();
+      }
+
+      // Solid Obsidian Ruler Housing
+      ctx.fillStyle = "#18191C";
+      ctx.fillRect(x, y, w, h);
+
+      // Metallic Gradient Progress Fill inside track
+      const pad = 6;
+      const fillMaxW = trackW - pad * 2;
+      const fillW = Math.max(14, fillMaxW * Math.min(1, ratio));
+
+      const barGrad = ctx.createLinearGradient(x + pad, y, x + pad + fillMaxW, y + h);
+      if (isGold) {
+        barGrad.addColorStop(0.0, "#9E7322");
+        barGrad.addColorStop(0.32, "#E5BD60");
+        barGrad.addColorStop(0.55, "#FFF2C2");
+        barGrad.addColorStop(0.82, "#C89531");
+        barGrad.addColorStop(1.0, "#F6DF98");
+      } else {
+        barGrad.addColorStop(0.0, "#757D8A");
+        barGrad.addColorStop(0.35, "#CFD4DC");
+        barGrad.addColorStop(0.56, "#F7F9FC");
+        barGrad.addColorStop(0.84, "#9BA2AE");
+        barGrad.addColorStop(1.0, "#E4E7ED");
+      }
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(x + pad, y + pad, fillW, h - pad * 2);
+
+      // Subtle vertical calibration notch ticks overlaid across upper inside of bar
+      ctx.strokeStyle = "rgba(18, 19, 22, 0.36)";
+      ctx.lineWidth = 1.5;
+      for (let i = 1; i < tickCount; i++) {
+        const tx = x + (trackW * i) / tickCount;
+        const th = i % 5 === 0 ? 11 : 6;
+        ctx.beginPath();
+        ctx.moveTo(tx, y + pad);
+        ctx.lineTo(tx, y + pad + th);
+        ctx.stroke();
+      }
+
+      // Clean separator hairline before % readout
+      ctx.fillStyle = "rgba(255,255,255,0.14)";
+      ctx.fillRect(x + trackW, y + 8, 1.5, h - 16);
+
+      // Crisp % Value in Right Endcap
+      ctx.font = `700 32px "JetBrains Mono", monospace`;
+      ctx.fillStyle = "#F5F2E8";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${pct}%`, x + trackW + endW / 2, y + h / 2 + 1);
+      ctx.restore();
+    }
+
+    // Bottom Progress Meter inside each Earned 2x2 Award Plate
+    function drawAwardMeter(ctx, x, y, w, h, ratio, style) {
+      const pct = Math.min(100, Math.max(1, Math.round(ratio * 100)));
+      const endW = 114;
+      const trackW = w - endW;
+
+      ctx.save();
+      // Dark obsidian housing
+      ctx.fillStyle = "#14161A";
+      ctx.fillRect(x, y, w, h);
+
+      const pad = 5;
+      const maxFill = trackW - pad * 2;
+      const fillW = Math.max(12, maxFill * Math.min(1, ratio));
+      const g = ctx.createLinearGradient(x + pad, y, x + pad + maxFill, y);
+
+      if (style === "BB") {
+        g.addColorStop(0, "#A4592B");
+        g.addColorStop(0.55, "#F2C39E");
+        g.addColorStop(1, "#D28958");
+      } else if (style === "SS") {
+        g.addColorStop(0, "#8B93A0");
+        g.addColorStop(0.55, "#F8FAFC");
+        g.addColorStop(1, "#B8C0CC");
+      } else if (style === "SH") {
+        g.addColorStop(0, "#1D4ED8");
+        g.addColorStop(0.55, "#7DD3FC");
+        g.addColorStop(1, "#E0F2FE");
+      } else {
+        // DE
+        g.addColorStop(0, "#9E6D18");
+        g.addColorStop(0.52, "#FFF0B3");
+        g.addColorStop(1, "#D9A136");
+      }
+
+      ctx.fillStyle = g;
+      ctx.fillRect(x + pad, y + pad, fillW, h - pad * 2);
+
+      // Endcap % label
+      ctx.font = `700 28px "JetBrains Mono", monospace`;
+      ctx.fillStyle = style === "DE" ? "#F4D178" : (style === "SH" ? "#BAE6FD" : "#ECE9DF");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`${pct}%`, x + trackW + endW / 2, y + h / 2 + 1);
+      ctx.restore();
+    }
+
+    // Blind-Debossed Basketball Half-Court Arc (Specialist Row 3 Left)
+    function drawDebossedCourt(ctx, cx, cy) {
+      ctx.save();
+      ctx.lineCap = "round";
+      const drawArcs = (dx, dy, stroke, lw, dashed = false) => {
+        ctx.save();
+        ctx.translate(dx, dy);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        // Outer 3-pt arc
+        ctx.beginPath();
+        ctx.arc(cx, cy + 28, 178, Math.PI, 0, false);
+        ctx.stroke();
+        // Dashed inner arc
+        ctx.save();
+        ctx.setLineDash([8, 10]);
+        ctx.beginPath();
+        ctx.arc(cx, cy + 28, 134, Math.PI, 0, false);
+        ctx.stroke();
+        // Inner restricted circle
+        ctx.beginPath();
+        ctx.arc(cx, cy + 28, 66, Math.PI, 0, false);
+        ctx.stroke();
+        ctx.restore();
+        // Top key tick
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 150);
+        ctx.lineTo(cx, cy - 106);
+        ctx.stroke();
+        ctx.restore();
+      };
+      // Bottom-right paper highlight + top-left deboss shadow
+      drawArcs(2, 2, "rgba(255, 255, 255, 0.90)", 5);
+      drawArcs(-1, -1, "rgba(155, 148, 132, 0.48)", 4.5);
+      ctx.restore();
+    }
+
+    // Blind-Debossed Basketball (Unearned Bronze Bucket Q1)
+    function drawDebossedBasketball(ctx, cx, cy, r) {
+      ctx.save();
+      const renderBall = (dx, dy, fill, stroke, lw) => {
+        ctx.save();
+        ctx.translate(dx, dy);
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        ctx.clip();
+        ctx.beginPath();
+        // Vertical & diagonal realistic seams
+        ctx.moveTo(cx - r * 0.85, cy - r * 0.55);
+        ctx.quadraticCurveTo(cx + r * 0.1, cy - r * 0.05, cx + r * 0.72, cy + r * 0.85);
+        ctx.moveTo(cx - r * 0.95, cy + r * 0.32);
+        ctx.quadraticCurveTo(cx + r * 0.08, cy - r * 0.18, cx + r * 0.85, cy - r * 0.52);
+        ctx.moveTo(cx - r * 0.25, cy - r);
+        ctx.quadraticCurveTo(cx - r * 0.05, cy + r * 0.15, cx - r * 0.52, cy + r);
+        ctx.moveTo(cx + r * 0.45, cy - r * 0.95);
+        ctx.quadraticCurveTo(cx + r * 0.15, cy + r * 0.1, cx + r * 0.98, cy + r * 0.35);
+        ctx.stroke();
+        ctx.restore();
+        ctx.restore();
+      };
+      renderBall(2, 2, null, "rgba(255, 255, 255, 0.92)", 5);
+      renderBall(0, 0, "#EEEAE0", "rgba(155, 148, 132, 0.50)", 4.5);
+      ctx.restore();
+    }
+
+    // Blind-Debossed Basketball Rim & Lattice Net (Unearned Silver Scorer Q2)
+    function drawDebossedHoop(ctx, cx, cy) {
+      ctx.save();
+      const renderHoop = (dx, dy, stroke, lw) => {
+        ctx.save();
+        ctx.translate(dx, dy);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        // Top rim oval
+        ctx.beginPath();
+        ctx.ellipse(cx, cy - 82, 114, 22, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        // Outer net taper
+        ctx.beginPath();
+        ctx.moveTo(cx - 106, cy - 72);
+        ctx.lineTo(cx - 64, cy + 92);
+        ctx.moveTo(cx + 106, cy - 72);
+        ctx.lineTo(cx + 64, cy + 92);
+        ctx.stroke();
+        // Diagonal diamond mesh lines
+        const topXs = [-96, -58, -19, 19, 58, 96];
+        const botXs = [-60, -36, -12, 12, 36, 60];
+        ctx.beginPath();
+        for (let i = 0; i < topXs.length - 1; i++) {
+          ctx.moveTo(cx + topXs[i], cy - 64);
+          ctx.lineTo(cx + botXs[i + 1], cy + 88);
+          ctx.moveTo(cx + topXs[i + 1], cy - 64);
+          ctx.lineTo(cx + botXs[i], cy + 88);
+        }
+        // Horizontal woven diamond knots
+        ctx.moveTo(cx - 88, cy - 8); ctx.lineTo(cx + 88, cy - 8);
+        ctx.moveTo(cx - 76, cy + 42); ctx.lineTo(cx + 76, cy + 42);
+        ctx.stroke();
+        ctx.restore();
+      };
+      renderHoop(2, 2, "rgba(255, 255, 255, 0.92)", 5);
+      renderHoop(0, 0, "rgba(155, 148, 132, 0.48)", 4.5);
+      ctx.restore();
+    }
+
+    // Blind-Debossed Row of Four 5-Point Stars (Unearned Sharp Shooter Q3)
+    function drawDebossedStars(ctx, cx, cy) {
+      ctx.save();
+      const spacing = 114;
+      const startX = cx - spacing * 1.5;
+      for (let i = 0; i < 4; i++) {
+        const sx = startX + i * spacing;
+        draw5PointStar(ctx, sx + 2, cy + 2, 44, 18);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+        ctx.fill();
+
+        draw5PointStar(ctx, sx, cy, 44, 18);
+        ctx.fillStyle = "#E6E1D4";
+        ctx.fill();
+        ctx.strokeStyle = "rgba(152, 145, 128, 0.42)";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Blind-Debossed Optical Crosshair Target (Unearned Dead Eye Q4)
+    function drawDebossedTarget(ctx, cx, cy) {
+      ctx.save();
+      const drawRet = (dx, dy, stroke, lw) => {
+        ctx.save();
+        ctx.translate(dx, dy);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 94, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 50, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(cx - 126, cy); ctx.lineTo(cx - 24, cy);
+        ctx.moveTo(cx + 24, cy); ctx.lineTo(cx + 126, cy);
+        ctx.moveTo(cx, cy - 126); ctx.lineTo(cx, cy - 24);
+        ctx.moveTo(cx, cy + 24); ctx.lineTo(cx, cy + 126);
+        ctx.stroke();
+        ctx.restore();
+      };
+      drawRet(2, 2, "rgba(255, 255, 255, 0.90)", 4.5);
+      drawRet(0, 0, "rgba(155, 148, 132, 0.44)", 4);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // MAIN ALABASTER SWISS EDITORIAL CARD RENDERER (1500 x 2100 px)
+    // =========================================================================
+    function renderCardToCanvas(canvas, card, copyNum) {
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, W, H);
+
+      const isEast = card.conf === "E";
+      const isGS = card.tier === "GS";
+      const isMVP = card.isMvp;
+      const isAc = card.isAc;
+      const theme = getFranchiseTheme(card.team, card.yr);
+      const logoKey = getLogoKey(card);
+      const logoEntry = LOGO_CACHE[logoKey];
+
+      // =====================================================================
+      // LAYER 1: OUTER METALLIC FOIL RIM (24K GOLD FOR MVP/GS | PLATINUM SILVER FOR ALL OTHERS)
+      // =====================================================================
+      ctx.fillStyle = (isMVP || isGS)
+        ? makeGoldFoil(ctx, 0, 0, W, H)
+        : makeSilverFoil(ctx, 0, 0, W, H);
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle foil inner edge bevel
+      const rim = 24;
+      ctx.strokeStyle = "rgba(0, 0, 0, 0.16)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(rim - 1, rim - 1, W - rim * 2 + 2, H - rim * 2 + 2);
+
+      // =====================================================================
+      // LAYER 2: WARM ALABASTER MUSEUM STOCK PAPER
+      // =====================================================================
+      const paperGrad = ctx.createLinearGradient(0, rim, W, H - rim);
+      paperGrad.addColorStop(0.0, "#F8F5EE");
+      paperGrad.addColorStop(0.55, "#F2EFE6");
+      paperGrad.addColorStop(1.0, "#ECE8DD");
+      ctx.fillStyle = paperGrad;
+      ctx.fillRect(rim, rim, W - rim * 2, H - rim * 2);
+
+      // Ultra-subtle woven archival paper grain
+      ctx.save();
+      ctx.strokeStyle = "rgba(130, 120, 98, 0.028)";
+      ctx.lineWidth = 1.5;
+      for (let y = rim; y < H - rim; y += 6) {
+        ctx.beginPath(); ctx.moveTo(rim, y); ctx.lineTo(W - rim, y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // =====================================================================
+      // LAYER 3: SWISS ARCHITECTURAL GRID SKELETON (IDENTICAL ACROSS ALL 636 CARDS!)
+      // =====================================================================
+      const gx = 86, gy = 86, gw = W - 172; // 86 .. 1414 (width 1328)
+      const yRow1 = 290;
+      const yRow2 = 648;
+      const yAccentBot = 674;
+      const yRow3 = 1044;
+      const yRow4 = 1493;
+      const yRow5 = 1942;
+      const xHeaderSplit = 588;
+      const xMid = W / 2; // 750
+
+      // Main black architectural lines
+      ctx.strokeStyle = "#181816";
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(gx, gy, gw, yRow5 - gy);
+
+      // Horizontal band dividers
+      [yRow1, yRow2, yAccentBot, yRow3, yRow4].forEach(ly => {
+        ctx.beginPath(); ctx.moveTo(gx, ly); ctx.lineTo(gx + gw, ly); ctx.stroke();
+      });
+
+      // Vertical dividers (Row 1 header split & 2x2 Award Vault center split)
+      ctx.beginPath();
+      ctx.moveTo(xHeaderSplit, gy); ctx.lineTo(xHeaderSplit, yRow1);
+      ctx.moveTo(xMid, yRow3); ctx.lineTo(xMid, yRow5);
+      ctx.stroke();
+
+      // =====================================================================
+      // LAYER 4: ROW 1 — FULL-COLOR OFFICIAL LOGO + BOLD SWISS YEAR + PANTHEON COIN
+      // =====================================================================
+      // Full-color official team logo on left of Row 1
+      const logoCx = 216, logoCy = 188, logoMax = 158;
+      if (logoEntry && logoEntry.status === "ok" && logoEntry.img) {
+        const img = logoEntry.img;
+        const asp = img.naturalWidth / img.naturalHeight;
+        let dw = logoMax, dh = logoMax;
+        if (asp > 1) dh = dw / asp;
+        else dw = dh * asp;
+        if (card.team === "2TM") {
+          dh = logoMax;
+          dw = dh * asp;
+        }
+        ctx.save();
+        ctx.shadowColor = "rgba(0,0,0,0.14)";
+        ctx.shadowBlur = 8;
+        ctx.shadowOffsetY = 3;
+        ctx.drawImage(img, logoCx - dw / 2, logoCy - dh / 2, dw, dh);
+        ctx.restore();
+      } else {
+        ctx.save();
+        ctx.font = `900 58px "Inter", sans-serif`;
+        ctx.fillStyle = "#141414";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(card.team === "2TM" ? "NBA" : card.team, logoCx, logoCy + 2);
+        ctx.restore();
+      }
+
+      // Bold Swiss Year ('91, '93) right next to team logo
+      ctx.save();
+      ctx.font = `900 144px "Inter", sans-serif`;
+      ctx.fillStyle = "#111111";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(`\u2019${card.yy}`, 318, 196);
+      ctx.restore();
+
+      // Top-Right Pantheon Medallion (straddling Row 1 bottom hairline just like reference!)
+      const coinCx = 1266, coinCy = 204, coinR = 110;
+      if (card.pantheon) {
+        const isOT = card.pantheon.q === "OT";
+        ctx.save();
+        // Soft physical paper cast shadow
+        ctx.shadowColor = "rgba(0, 0, 0, 0.24)";
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 7;
+
+        ctx.beginPath();
+        ctx.arc(coinCx, coinCy, coinR, 0, Math.PI * 2);
+        ctx.fillStyle = (isOT || isMVP || isGS)
+          ? makeGoldFoil(ctx, coinCx - coinR, coinCy - coinR, coinCx + coinR, coinCy + coinR)
+          : makeSilverFoil(ctx, coinCx - coinR, coinCy - coinR, coinCx + coinR, coinCy + coinR);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+
+        // Outer metallic rim bevel + fine inner coin groove
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = (isOT || isMVP || isGS) ? "#9E7322" : "#8F96A2";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(coinCx, coinCy, coinR - 11, 0, Math.PI * 2);
+        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.55)";
+        ctx.stroke();
+
+        // Stamped Pantheon index (N° 52)
+        ctx.font = `800 54px "Inter", sans-serif`;
+        ctx.fillStyle = "#141414";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`N\u00B0 ${String(card.pantheon.num).padStart(2, "0")}`, coinCx, coinCy + 3);
+        ctx.restore();
+      } else {
+        // Blind-Debossed Empty Coin Recess with Embossed Star (for non-Pantheon players like '93 B.J. Armstrong)
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(coinCx, coinCy, coinR, 0, Math.PI * 2);
+        ctx.fillStyle = "#F0ECE2";
+        ctx.fill();
+
+        // Subtle recessed letterpress rim (shadow top-left, highlight bottom-right)
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "rgba(155, 148, 132, 0.45)";
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(coinCx + 2, coinCy + 2, coinR - 10, 0, Math.PI * 2);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.stroke();
+
+        // Blind-embossed small 5-point star centered in coin
+        draw5PointStar(ctx, coinCx + 1.5, coinCy + 1.5, 32, 13);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.90)";
+        ctx.fill();
+        draw5PointStar(ctx, coinCx, coinCy, 32, 13);
+        ctx.fillStyle = "#E1DCCE";
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // LAYER 5: ROW 2 — DIACRITIC-SAFE SWISS TYPOGRAPHY + RIGHT-BLEED HONOR TAB
+      // =====================================================================
+      const hasRightTab = isMVP || isAc;
+      const parts = card.name.trim().split(" ");
+      let firstLine = parts[0];
+      let lastLine = parts.slice(1).join(" ");
+      if (!lastLine) { firstLine = ""; lastLine = parts[0]; }
+
+      const firstUpper = firstLine.toUpperCase();
+      const lastUpper = lastLine.toUpperCase();
+      const lastHasAccent = hasDiacritic(lastUpper);
+
+      const nameX = 122;
+      const maxFirstW = hasRightTab ? 1000 : 1240;
+      const maxLastW = hasRightTab ? 1010 : 1255;
+
+      // Dynamic vertical spacing so tall Slavic/Romance uppercase diacritics (Č, Ć, Ž, Ó, Ê) never collide!
+      const firstY = lastHasAccent ? 388 : 400;
+      const lastY = lastHasAccent ? 548 : 540;
+
+      ctx.save();
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+
+      // First Name — crisp light/regular Swiss uppercase
+      if (firstUpper) {
+        let fSize = 118;
+        ctx.font = `400 ${fSize}px "Inter", sans-serif`;
+        while (ctx.measureText(firstUpper).width > maxFirstW && fSize > 64) {
+          fSize -= 4;
+          ctx.font = `400 ${fSize}px "Inter", sans-serif`;
+        }
+        ctx.fillStyle = "#141414";
+        ctx.fillText(firstUpper, nameX, firstY);
+      }
+
+      // Last Name — monumental heavy Swiss uppercase with automatic width fit
+      let lSize = 148;
+      ctx.font = `900 ${lSize}px "Inter", sans-serif`;
+      while (ctx.measureText(lastUpper).width > maxLastW && lSize > 78) {
+        lSize -= 4;
+        ctx.font = `900 ${lSize}px "Inter", sans-serif`;
+      }
+      ctx.fillStyle = "#111111";
+      ctx.fillText(lastUpper, nameX, lastY);
+      ctx.restore();
+
+      // Right-Edge Bleed Conference Honor Tab (MVP = Gold Foil | All-Conference = Silver Foil)
+      if (hasRightTab) {
+        const tabX = 1166;
+        const tabY = 448;
+        const tabW = W - rim - tabX; // bleeds cleanly right to the outer foil rim!
+        const tabH = 154;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.22)";
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetX = -4;
+        ctx.shadowOffsetY = 5;
+
+        ctx.fillStyle = (isMVP || isGS)
+          ? makeGoldFoil(ctx, tabX, tabY, tabX + tabW, tabY + tabH)
+          : makeSilverFoil(ctx, tabX, tabY, tabX + tabW, tabY + tabH);
+        ctx.fillRect(tabX, tabY, tabW, tabH);
+        ctx.shadowColor = "transparent";
+
+        // Subtle metallic edge highlight on top & left of tab
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.fillRect(tabX, tabY, tabW, 2.5);
+
+        // Conference subtle indicator bar on left edge of All-Conference tab (cobalt East / vermilion West)
+        if (!isMVP && !isGS) {
+          ctx.fillStyle = isEast ? "#1D4ED8" : "#C8102E";
+          ctx.fillRect(tabX, tabY, 8, tabH);
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#111111";
+        const tabCx = tabX + tabW / 2 - 4;
+        if (isMVP || isGS) {
+          ctx.font = `800 50px "Inter", sans-serif`;
+          ctx.fillText(isEast ? "EAST" : "WEST", tabCx, tabY + 50);
+          ctx.font = `900 52px "Inter", sans-serif`;
+          ctx.fillText("MVP", tabCx, tabY + 106);
+        } else {
+          ctx.font = `800 44px "Inter", sans-serif`;
+          ctx.fillText("ALL-", tabCx, tabY + 50);
+          ctx.font = `900 48px "Inter", sans-serif`;
+          ctx.fillText(isEast ? "EAST" : "WEST", tabCx, tabY + 104);
+        }
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // LAYER 6: FRANCHISE ACCENT HORIZON BAR (Y = 648 .. 674)
+      // =====================================================================
+      ctx.save();
+      if (card.team === "2TM") {
+        // Dual NBA Red/Blue split for traded 2TM seasons
+        ctx.fillStyle = theme.bar;
+        ctx.fillRect(gx + 1.5, yRow2 + 1.5, gw / 2 - 1.5, yAccentBot - yRow2 - 3);
+        ctx.fillStyle = theme.bar2;
+        ctx.fillRect(gx + gw / 2, yRow2 + 1.5, gw / 2 - 1.5, yAccentBot - yRow2 - 3);
+      } else if (card.team === "NJN") {
+        // Distinct New Jersey Nets Navy + Crimson accent stripe
+        ctx.fillStyle = theme.bar;
+        ctx.fillRect(gx + 1.5, yRow2 + 1.5, gw - 3, yAccentBot - yRow2 - 3);
+        ctx.fillStyle = theme.bar2;
+        ctx.fillRect(gx + 1.5, yRow2 + 1.5, 220, yAccentBot - yRow2 - 3);
+      } else {
+        ctx.fillStyle = theme.bar;
+        ctx.fillRect(gx + 1.5, yRow2 + 1.5, gw - 3, yAccentBot - yRow2 - 3);
+      }
+      ctx.restore();
+
+      // =====================================================================
+      // LAYER 7: ROW 3 — CORE SCORING TELEMETRY RULER BAND (OR DEBOSSED COURT)
+      // =====================================================================
+      const barX = 526;
+      const barW = 856;
+      const barH = 58;
+      const rowYs = [722, 834, 946];
+
+      if (card.pts !== null) {
+        const rows = [
+          { val: String(card.pts), unit: "PTS", ratio: card.pts / ARCHIVE_APEX.pts },
+          { val: String(card.g),   unit: "G",   ratio: card.g / ARCHIVE_APEX.g },
+          { val: card.ppg.toFixed(1), unit: "PPG", ratio: card.ppg / ARCHIVE_APEX.ppg }
+        ];
+
+        rows.forEach((r, i) => {
+          const ry = rowYs[i];
+          const midY = ry + barH / 2 + 2;
+
+          // Bold metric number (right-aligned) + clean unit label (left-aligned)
+          ctx.save();
+          ctx.textBaseline = "middle";
+          ctx.font = `800 72px "Inter", sans-serif`;
+          ctx.fillStyle = "#111111";
+          ctx.textAlign = "right";
+          ctx.fillText(r.val, 376, midY);
+
+          ctx.font = `500 46px "Inter", sans-serif`;
+          ctx.fillStyle = "#262624";
+          ctx.textAlign = "left";
+          ctx.fillText(r.unit, 392, midY + 4);
+          ctx.restore();
+
+          drawSwissRulerBar(ctx, barX, ry, barW, barH, r.ratio, isMVP || isGS, theme);
+        });
+      } else {
+        // Specialist-Only Card (e.g. '93 B.J. Armstrong): Blind-debossed half-court + 3 recessed empty channels!
+        drawDebossedCourt(ctx, 304, 882);
+        rowYs.forEach(ry => {
+          drawDebossedChannel(ctx, barX, ry + 14, barW, 30);
+        });
+      }
+
+      // =====================================================================
+      // LAYER 8: ROWS 4 & 5 — FIXED 2×2 SWISS AWARD VAULT (4 PERMANENT CHAMBERS)
+      //   Q1: BRONZE BUCKET (BB)  | Q2: SILVER SCORER (SS)
+      //   Q3: SHARP SHOOTER (SH)  | Q4: DEAD EYE (DE)
+      // =====================================================================
+      const qPad = 24;
+      const qW = (gw / 2) - qPad * 2;        // 664 - 48 = 616 px
+      const qH = (yRow4 - yRow3) - qPad * 2; // 449 - 48 = 401 px
+
+      // --- Q1 TOP-LEFT: BRONZE BUCKET ---
+      const bbX = gx + qPad, bbY = yRow3 + qPad;
+      if (card.bb !== null) {
+        ctx.save();
+        const bg = ctx.createLinearGradient(bbX, bbY, bbX + qW, bbY + qH);
+        bg.addColorStop(0.0, "#CE8F66");
+        bg.addColorStop(0.42, "#F2C6A5");
+        bg.addColorStop(0.74, "#B56F44");
+        bg.addColorStop(1.0, "#DFA67F");
+        ctx.fillStyle = bg;
+        ctx.fillRect(bbX, bbY, qW, qH);
+        ctx.strokeStyle = "#593017";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bbX, bbY, qW, qH);
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `800 44px "Inter", sans-serif`;
+        ctx.fillStyle = "#141414";
+        ctx.fillText("BRONZE", bbX + 28, bbY + 26);
+        ctx.fillText("BUCKET", bbX + 28, bbY + 76);
+
+        ctx.font = `900 112px "Inter", sans-serif`;
+        ctx.fillStyle = "#111111";
+        ctx.fillText(String(card.bb), bbX + 26, bbY + 178);
+
+        drawAwardMeter(ctx, bbX + 24, bbY + qH - 74, qW - 48, 52, card.bb / ARCHIVE_APEX.bb, "BB");
+        ctx.restore();
+      } else {
+        drawDebossedBasketball(ctx, bbX + qW * 0.66, bbY + qH * 0.44, 152);
+        drawDebossedChannel(ctx, bbX + 12, bbY + qH - 54, qW - 24, 30);
+      }
+
+      // --- Q2 TOP-RIGHT: SILVER SCORER ---
+      const ssX = xMid + qPad, ssY = yRow3 + qPad;
+      if (card.ss !== null) {
+        ctx.save();
+        const bg = ctx.createLinearGradient(ssX, ssY, ssX + qW, ssY + qH);
+        bg.addColorStop(0.0, "#C9CFD8");
+        bg.addColorStop(0.44, "#F2F5F9");
+        bg.addColorStop(0.78, "#9CA4B1");
+        bg.addColorStop(1.0, "#DDE2EA");
+        ctx.fillStyle = bg;
+        ctx.fillRect(ssX, ssY, qW, qH);
+        ctx.strokeStyle = "#4B525E";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(ssX, ssY, qW, qH);
+
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `800 44px "Inter", sans-serif`;
+        ctx.fillStyle = "#141414";
+        ctx.fillText("SILVER", ssX + 28, ssY + 26);
+        ctx.fillText("SCORER", ssX + 28, ssY + 76);
+
+        ctx.font = `900 112px "Inter", sans-serif`;
+        ctx.fillStyle = "#111111";
+        ctx.fillText(String(card.ss), ssX + 26, ssY + 178);
+
+        drawAwardMeter(ctx, ssX + 24, ssY + qH - 74, qW - 48, 52, card.ss / ARCHIVE_APEX.ss, "SS");
+        ctx.restore();
+      } else {
+        drawDebossedHoop(ctx, ssX + qW * 0.34, ssY + qH * 0.44);
+        drawDebossedChannel(ctx, ssX + 12, ssY + qH - 54, qW - 24, 30);
+      }
+
+      // --- Q3 BOTTOM-LEFT: SHARP SHOOTER ---
+      const shX = gx + qPad, shY = yRow4 + qPad;
+      if (card.shVal !== null) {
+        ctx.save();
+        const bg = ctx.createLinearGradient(shX, shY, shX + qW, shY + qH);
+        bg.addColorStop(0.0, "#101E34");
+        bg.addColorStop(0.55, "#192D4D");
+        bg.addColorStop(1.0, "#0D182A");
+        ctx.fillStyle = bg;
+        ctx.fillRect(shX, shY, qW, qH);
+        ctx.strokeStyle = "#09111E";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(shX, shY, qW, qH);
+
+        // Ice-Blue Top-Right Rank Badge (#1 - #5)
+        const rbW = 130, rbH = 122;
+        const rbX = shX + qW - rbW, rbY = shY;
+        const rbGrad = ctx.createLinearGradient(rbX, rbY, rbX + rbW, rbY + rbH);
+        rbGrad.addColorStop(0, "#A5E2FC");
+        rbGrad.addColorStop(1, "#6CC3EB");
+        ctx.fillStyle = rbGrad;
+        ctx.fillRect(rbX, rbY, rbW, rbH);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `900 66px "Inter", sans-serif`;
+        ctx.fillStyle = "#111827";
+        ctx.fillText(`#${card.shRank}`, rbX + rbW / 2, rbY + rbH / 2 + 2);
+
+        // Crisp sky-blue SHARP SHOOTER title
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `700 42px "Inter", sans-serif`;
+        ctx.fillStyle = "#8CD6FA";
+        ctx.fillText("SHARP", shX + 28, shY + 26);
+        ctx.fillText("SHOOTER", shX + 28, shY + 74);
+
+        // Monumental ice-blue/white value
+        ctx.font = `800 104px "Inter", sans-serif`;
+        ctx.fillStyle = "#BBE9FF";
+        ctx.fillText(`+${card.shVal.toFixed(1)}`, shX + 24, shY + 180);
+
+        drawAwardMeter(ctx, shX + 24, shY + qH - 74, qW - 48, 52, card.shVal / ARCHIVE_APEX.sh, "SH");
+        ctx.restore();
+      } else {
+        drawDebossedStars(ctx, shX + qW / 2, shY + qH * 0.44);
+        drawDebossedChannel(ctx, shX + 12, shY + qH - 54, qW - 24, 30);
+      }
+
+      // --- Q4 BOTTOM-RIGHT: DEAD EYE ---
+      const deX = xMid + qPad, deY = yRow4 + qPad;
+      if (card.deVal !== null) {
+        ctx.save();
+        const bg = ctx.createLinearGradient(deX, deY, deX + qW, deY + qH);
+        bg.addColorStop(0.0, "#1C1D20");
+        bg.addColorStop(0.55, "#141518");
+        bg.addColorStop(1.0, "#1E1F22");
+        ctx.fillStyle = bg;
+        ctx.fillRect(deX, deY, qW, qH);
+        ctx.strokeStyle = "#0B0C0E";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(deX, deY, qW, qH);
+
+        // 24K Gold Corner Sniper Brackets (┌ ┐ └ ┘)
+        const bp = 24, arm = 36;
+        ctx.strokeStyle = "#E9BD5C";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(deX + bp, deY + bp + arm); ctx.lineTo(deX + bp, deY + bp); ctx.lineTo(deX + bp + arm, deY + bp);
+        ctx.moveTo(deX + qW - bp - arm, deY + bp); ctx.lineTo(deX + qW - bp, deY + bp); ctx.lineTo(deX + qW - bp, deY + bp + arm);
+        ctx.moveTo(deX + bp, deY + qH - bp - arm); ctx.lineTo(deX + bp, deY + qH - bp); ctx.lineTo(deX + bp + arm, deY + qH - bp);
+        ctx.moveTo(deX + qW - bp - arm, deY + qH - bp); ctx.lineTo(deX + qW - bp, deY + qH - bp); ctx.lineTo(deX + qW - bp, deY + qH - bp - arm);
+        ctx.stroke();
+
+        // Precision 24K Gold Optical Crosshair Reticle on Left
+        const rcx = deX + 124, rcy = deY + 190;
+        ctx.strokeStyle = "#E8BC5A";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(rcx, rcy, 72, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(rcx, rcy, 38, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "#F5D076";
+        ctx.beginPath(); ctx.arc(rcx, rcy, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(rcx - 98, rcy); ctx.lineTo(rcx - 24, rcy);
+        ctx.moveTo(rcx + 24, rcy); ctx.lineTo(rcx + 98, rcy);
+        ctx.moveTo(rcx, rcy - 98); ctx.lineTo(rcx, rcy - 24);
+        ctx.moveTo(rcx, rcy + 24); ctx.lineTo(rcx, rcy + 98);
+        ctx.stroke();
+
+        // Crisp Gold DEAD EYE Title + Monumental Value
+        ctx.textAlign = "right";
+        ctx.textBaseline = "top";
+        ctx.font = `800 44px "Inter", sans-serif`;
+        ctx.fillStyle = "#F3CB70";
+        ctx.fillText("DEAD EYE", deX + qW - 76, deY + 32);
+
+        const deStr = `+${card.deVal.toFixed(1)}`;
+        ctx.font = `800 106px "Inter", sans-serif`;
+        ctx.fillStyle = "#F6D178";
+        ctx.fillText(deStr, deX + qW - 32, deY + 148);
+
+        drawAwardMeter(ctx, deX + 34, deY + qH - 76, qW - 68, 50, card.deVal / ARCHIVE_APEX.de, "DE");
+        ctx.restore();
+      } else {
+        drawDebossedTarget(ctx, deX + qW / 2, deY + qH * 0.44);
+        drawDebossedChannel(ctx, deX + 12, deY + qH - 54, qW - 24, 30);
+      }
+
+      // =====================================================================
+      // LAYER 9: SWISS ARCHIVAL COLOPHON FOOTER (FRANCHISE LEFT | SERIAL RIGHT)
+      // =====================================================================
+      const footY = 2006;
+      ctx.save();
+      ctx.textBaseline = "middle";
+
+      // Franchise Name Left
+      ctx.textAlign = "left";
+      ctx.font = `800 42px "Inter", sans-serif`;
+      ctx.fillStyle = "#111111";
+      ctx.fillText(theme.name, gx, footY);
+
+      // Randomized // 82 Serial Right
+      const copyStr = String(Math.max(1, Math.min(82, parseInt(copyNum, 10) || 1))).padStart(2, "0");
+      const serialStr = `${card.yy}${card.conf} : ${card.serialRank} : ${card.serialCode} : ${copyStr} // 82`;
+      ctx.textAlign = "right";
+      ctx.font = `600 35px "JetBrains Mono", monospace`;
+      ctx.fillStyle = "#181818";
+      ctx.fillText(serialStr, gx + gw, footY + 1);
+      ctx.restore();
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE STUDIO STATE, FILTERING, 3D TILT & INSTAGRAM PNG EXPORTS
+    // =========================================================================
+    const studio = {
+      mode: "dual",
+      activeSlot: "A",
+      slab: false,
+      tilt: true,
+      confFilter: "ALL",   // 'ALL' (NBA) | 'E' (East) | 'W' (West)
+      awardFilter: "ALL",  // 'ALL' | 'GS' | 'MVP' | 'AC' | 'BB' | 'SS' | 'DE'
+      cardA: null,
+      cardB: null,
+      copyA: randomSerialCopy(),
+      copyB: randomSerialCopy()
+    };
+
+    function setConfFilter(conf) {
+      studio.confFilter = conf;
+      ["ALL", "E", "W"].forEach(k => {
+        const el = document.getElementById("confBtn" + k);
+        if (el) el.classList.toggle("active", k === conf);
+      });
+      filterCatalog();
+    }
+
+    function toggleAwardFilter(aw) {
+      studio.awardFilter = (studio.awardFilter === aw) ? "ALL" : aw;
+      ["GS", "MVP", "AC", "BB", "SS", "DE"].forEach(k => {
+        const el = document.getElementById("awBtn" + k);
+        if (el) el.classList.toggle("active", k === studio.awardFilter);
+      });
+      filterCatalog();
+    }
+
+    function findCard(seasonStr, playerName) {
+      const pn = normalizeStr(playerName);
+      return ALL_CARDS.find(c => (!seasonStr || c.s === seasonStr || c.yy === seasonStr) && normalizeStr(c.name) === pn)
+        || ALL_CARDS.find(c => normalizeStr(c.name).includes(pn) && (!seasonStr || c.s === seasonStr || c.yy === seasonStr))
+        || ALL_CARDS[0];
+    }
+
+    function populateSeasonSelect() {
+      const sel = document.getElementById("seasonFilter");
+      SEASONS_DATA.forEach(s => {
+        const endYr = parseInt(s.s.split("-")[0], 10) + 1;
+        const yy = String(endYr).slice(2);
+        const opt = document.createElement("option");
+        opt.value = s.s;
+        opt.textContent = `\u2019${yy}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function filterCatalog() {
+      const q = normalizeStr(document.getElementById("cardSearchInput").value);
+      const sVal = document.getElementById("seasonFilter").value;
+      const cVal = studio.confFilter;
+      const tVal = studio.awardFilter;
+
+      const filtered = ALL_CARDS.filter(c => {
+        if (sVal !== "ALL" && c.s !== sVal) return false;
+        if (cVal !== "ALL" && c.conf !== cVal) return false;
+        if (tVal === "GS" && c.tier !== "GS") return false;
+        if (tVal === "MVP" && !c.isMvp) return false;
+        if (tVal === "AC" && !c.isAc) return false;
+        if (tVal === "BB" && c.bb === null) return false;
+        if (tVal === "SS" && c.ss === null) return false;
+        if (tVal === "DE" && c.deVal === null) return false;
+
+        if (q) {
+          const hay = `${normalizeStr(c.name)} ${normalizeStr(c.team)} '${c.yy} ${c.yy} ${normalizeStr(c.primaryLabel)} ${normalizeStr(c.serialCode)}`;
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("catalogMatchCount").textContent = `${filtered.length} / ${ALL_CARDS.length} ISSUES`;
+
+      const listEl = document.getElementById("catalogList");
+      listEl.innerHTML = filtered.map(c => {
+        const isA = studio.cardA && studio.cardA.id === c.id;
+        const isB = studio.cardB && studio.cardB.id === c.id;
+        const cls = isA ? "is-slot-a" : (isB ? "is-slot-b" : "");
+
+        const badges = [];
+        if (c.isMvp) badges.push(`<span class="badge-chip bg-[#D4A13E] text-[#111111] border border-[#9A6B0A]">${c.primaryLabel}</span>`);
+        else if (c.isAc) badges.push(`<span class="badge-chip bg-[#E2DFD5] text-[#111111] border border-[#9E9A8E]">${c.primaryLabel}</span>`);
+        if (c.bb !== null) badges.push(`<span class="badge-chip bg-[#C98559] text-white">BB</span>`);
+        if (c.ss !== null) badges.push(`<span class="badge-chip bg-[#64748B] text-white">SS</span>`);
+        if (c.shVal !== null) badges.push(`<span class="badge-chip bg-[#14233C] text-[#93C5FD]">SH#${c.shRank}</span>`);
+        if (c.deVal !== null) badges.push(`<span class="badge-chip bg-[#141518] text-[#F2C96B]">DE</span>`);
+
+        const statHint = c.pts !== null
+          ? `${c.pts} · ${c.g}G`
+          : c.secAwards.map(a => a.val).join(" · ");
+
+        return `
+          <div onclick="selectCatalogCard('${c.id}')" class="catalog-item ${cls} px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono-tabular text-[10px] font-bold ${c.conf === 'E' ? 'text-[#1D4ED8]' : 'text-[#C8102E]'}">&rsquo;${c.yy}</span>
+                <span class="text-[11.5px] font-bold text-[#111111] truncate">${c.name}</span>
+                <span class="font-mono-tabular text-[9.5px] text-[#666560]">${c.team}</span>
+              </div>
+              <div class="mt-1 flex flex-wrap items-center gap-1">${badges.join("")}</div>
+            </div>
+            <div class="font-mono-tabular text-[9.5px] text-[#666560] text-right shrink-0">
+              <div>${statHint}</div>
+              ${isA ? '<div class="text-[#9A6B0A] font-extrabold">SLOT A</div>' : (isB ? '<div class="text-[#1D4ED8] font-extrabold">SLOT B</div>' : '')}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectCatalogCard(id) {
+      const card = ALL_CARDS.find(c => c.id === id);
+      if (!card) return;
+      if (studio.activeSlot === "A" || studio.mode === "single") {
+        studio.cardA = card;
+        studio.copyA = randomSerialCopy();
+        document.getElementById("copyNumA").value = studio.copyA;
+      } else {
+        studio.cardB = card;
+        studio.copyB = randomSerialCopy();
+        document.getElementById("copyNumB").value = studio.copyB;
+      }
+      renderAll();
+    }
+
+    function setActiveSlot(slot) {
+      studio.activeSlot = slot;
+      document.getElementById("slotABtn").className = slot === "A"
+        ? "text-left p-2 border-2 border-[#B8861A] bg-[#F6ECD2]"
+        : "text-left p-2 border border-[#B8B3A5] bg-[#FAF8F2] hover:border-[#B8861A]";
+      document.getElementById("slotBBtn").className = slot === "B"
+        ? "text-left p-2 border-2 border-[#1D4ED8] bg-[#E2EBF8]"
+        : "text-left p-2 border border-[#B8B3A5] bg-[#FAF8F2] hover:border-[#1D4ED8]";
+    }
+
+    function setViewMode(mode) {
+      studio.mode = mode;
+      document.getElementById("modeDualBtn").classList.toggle("active", mode === "dual");
+      document.getElementById("modeSingleBtn").classList.toggle("active", mode === "single");
+      const bCont = document.getElementById("cardBContainer");
+      const aCont = document.getElementById("cardAContainer");
+      const cmpBtn = document.getElementById("exportCompareBtn");
+      const sglBtn = document.getElementById("exportSingleBtn");
+
+      if (mode === "single") {
+        bCont.classList.add("hidden");
+        aCont.classList.remove("max-w-[445px]");
+        aCont.classList.add("max-w-[520px]");
+        cmpBtn.classList.add("hidden");
+        sglBtn.className = "ctrl-btn !bg-[#111111] !text-[#F2C96B] hover:!bg-[#D4A13E] hover:!text-[#111111]";
+        setActiveSlot("A");
+      } else {
+        bCont.classList.remove("hidden");
+        aCont.classList.remove("max-w-[520px]");
+        aCont.classList.add("max-w-[445px]");
+        cmpBtn.classList.remove("hidden");
+        sglBtn.className = "ctrl-btn";
+      }
+      renderDeltaTelemetry();
+    }
+
+    function toggleSlab() {
+      studio.slab = !studio.slab;
+      document.getElementById("slabToggleBtn").textContent = `SLAB: ${studio.slab ? "ON" : "OFF"}`;
+      document.getElementById("slabToggleBtn").classList.toggle("active", studio.slab);
+      ["tiltInnerA", "tiltInnerB"].forEach(id => {
+        document.getElementById(id).classList.toggle("slab-shell", studio.slab);
+      });
+    }
+
+    function toggleTilt() {
+      studio.tilt = !studio.tilt;
+      document.getElementById("tiltToggleBtn").textContent = `3D FOIL: ${studio.tilt ? "ON" : "OFF"}`;
+      document.getElementById("tiltToggleBtn").classList.toggle("active", studio.tilt);
+      if (!studio.tilt) {
+        ["tiltInnerA", "tiltInnerB"].forEach(id => document.getElementById(id).style.transform = "");
+      }
+    }
+
+    function swapCards() {
+      [studio.cardA, studio.cardB] = [studio.cardB, studio.cardA];
+      [studio.copyA, studio.copyB] = [studio.copyB, studio.copyA];
+      document.getElementById("copyNumA").value = studio.copyA;
+      document.getElementById("copyNumB").value = studio.copyB;
+      renderAll();
+    }
+
+    function rerollSerials() {
+      studio.copyA = randomSerialCopy();
+      studio.copyB = randomSerialCopy();
+      document.getElementById("copyNumA").value = studio.copyA;
+      document.getElementById("copyNumB").value = studio.copyB;
+      renderCanvases();
+      renderDeltaTelemetry();
+    }
+
+    function updateCopyNumbers() {
+      studio.copyA = parseInt(document.getElementById("copyNumA").value, 10) || 1;
+      studio.copyB = parseInt(document.getElementById("copyNumB").value, 10) || 1;
+      renderCanvases();
+      renderDeltaTelemetry();
+    }
+
+    function loadPreset(sA, pA, sB, pB) {
+      studio.cardA = findCard(sA, pA);
+      studio.cardB = findCard(sB, pB);
+      studio.copyA = randomSerialCopy();
+      studio.copyB = randomSerialCopy();
+      document.getElementById("copyNumA").value = studio.copyA;
+      document.getElementById("copyNumB").value = studio.copyB;
+      if (studio.mode !== "dual") setViewMode("dual");
+      renderAll();
+    }
+
+    function mintRandomPair() {
+      const iA = Math.floor(Math.random() * ALL_CARDS.length);
+      let iB = Math.floor(Math.random() * ALL_CARDS.length);
+      if (iB === iA) iB = (iA + 1) % ALL_CARDS.length;
+      studio.cardA = ALL_CARDS[iA];
+      studio.cardB = ALL_CARDS[iB];
+      studio.copyA = randomSerialCopy();
+      studio.copyB = randomSerialCopy();
+      document.getElementById("copyNumA").value = studio.copyA;
+      document.getElementById("copyNumB").value = studio.copyB;
+      renderAll();
+    }
+
+    function renderCanvases() {
+      if (studio.cardA) {
+        ensureLogoLoaded(getLogoKey(studio.cardA), () => renderCardToCanvas(document.getElementById("canvasA"), studio.cardA, studio.copyA));
+        renderCardToCanvas(document.getElementById("canvasA"), studio.cardA, studio.copyA);
+      }
+      if (studio.cardB) {
+        ensureLogoLoaded(getLogoKey(studio.cardB), () => renderCardToCanvas(document.getElementById("canvasB"), studio.cardB, studio.copyB));
+        renderCardToCanvas(document.getElementById("canvasB"), studio.cardB, studio.copyB);
+      }
+    }
+
+    function cardAwardsSummary(c) {
+      const parts = [];
+      if (c.isMvp || c.isAc) parts.push(c.primaryLabel);
+      c.secAwards.forEach(a => parts.push(`${a.label} (${a.val})`));
+      return parts.join(" · ");
+    }
+
+    function renderDeltaTelemetry() {
+      const grid = document.getElementById("deltaGrid");
+      const a = studio.cardA, b = studio.cardB;
+      if (!a) return;
+
+      if (studio.mode === "single" || !b) {
+        const serA = `${a.yy}${a.conf} : ${a.serialRank} : ${a.serialCode} : ${String(studio.copyA).padStart(2, "0")} // 82`;
+        grid.innerHTML = `
+          <div class="border border-[#363B46] p-3 bg-[#15171C]">
+            <div class="text-[#F2C96B] text-[9.5px] font-bold uppercase">&rsquo;${a.yy} ${a.name} (${a.team})</div>
+            <div class="text-white font-bold mt-1">${cardAwardsSummary(a)}</div>
+          </div>
+          <div class="border border-[#363B46] p-3 bg-[#15171C]">
+            <div class="text-[#9BA1AE] text-[9.5px] uppercase">VALUES</div>
+            <div class="text-white font-bold mt-1">${a.pts !== null ? `${a.pts} PTS · ${a.g} G · ${a.ppg.toFixed(1)} PPG` : a.secAwards.map(x => `${x.label}: ${x.val}`).join(" · ")}</div>
+          </div>
+          <div class="border border-[#363B46] p-3 bg-[#15171C]">
+            <div class="text-[#9BA1AE] text-[9.5px] uppercase">SERIAL${a.pantheon ? ` · PANTHEON N° ${String(a.pantheon.num).padStart(2,"0")}` : ""}</div>
+            <div class="text-[#F2C96B] font-bold mt-1">${serA}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const ptsDiff = (a.pts !== null && b.pts !== null)
+        ? `${a.pts - b.pts >= 0 ? "+" : ""}${a.pts - b.pts} PTS`
+        : "—";
+      const ppgDiff = (a.ppg !== null && b.ppg !== null)
+        ? `${a.ppg - b.ppg >= 0 ? "+" : ""}${(a.ppg - b.ppg).toFixed(1)} PPG`
+        : "—";
+      const gDiff = (a.g !== null && b.g !== null)
+        ? `${a.g - b.g >= 0 ? "+" : ""}${a.g - b.g} G`
+        : "—";
+
+      grid.innerHTML = `
+        <div class="border border-[#363B46] p-3 bg-[#15171C]">
+          <div class="text-[#F2C96B] text-[9.5px] font-bold uppercase">SLOT A // &rsquo;${a.yy} ${a.name} (${a.team})</div>
+          <div class="text-white font-bold mt-1">${cardAwardsSummary(a)}</div>
+          <div class="text-[#9BA1AE] text-[9.5px] mt-0.5">${a.pts !== null ? `${a.pts} PTS · ${a.g}G · ${a.ppg.toFixed(1)} PPG` : ""}</div>
+        </div>
+        <div class="border border-[#363B46] p-3 bg-[#20232B] text-center flex flex-col justify-center">
+          <div class="text-[#9BA1AE] text-[9.5px] uppercase">DELTA (A &minus; B)</div>
+          <div class="text-[#FAF8F2] font-bold mt-1">${ptsDiff} &middot; ${gDiff} &middot; ${ppgDiff}</div>
+        </div>
+        <div class="border border-[#363B46] p-3 bg-[#15171C] md:text-right">
+          <div class="text-[#93C5FD] text-[9.5px] font-bold uppercase">SLOT B // &rsquo;${b.yy} ${b.name} (${b.team})</div>
+          <div class="text-white font-bold mt-1">${cardAwardsSummary(b)}</div>
+          <div class="text-[#9BA1AE] text-[9.5px] mt-0.5">${b.pts !== null ? `${b.pts} PTS · ${b.g}G · ${b.ppg.toFixed(1)} PPG` : ""}</div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const a = studio.cardA, b = studio.cardB;
+      document.getElementById("slotALabel").textContent = `\u2019${a.yy} ${a.name} (${a.team})`;
+      document.getElementById("slotBLabel").textContent = `\u2019${b.yy} ${b.name} (${b.team})`;
+      document.getElementById("metaTitleA").textContent = `SLOT A // \u2019${a.yy} ${a.name.toUpperCase()} (${a.team})`;
+      document.getElementById("metaTitleB").textContent = `SLOT B // \u2019${b.yy} ${b.name.toUpperCase()} (${b.team})`;
+      document.getElementById("posterLinkA").href = `posters.html?season=${encodeURIComponent(a.s)}&player=${encodeURIComponent(a.name.replace(/\u2019/g, "'"))}`;
+      document.getElementById("posterLinkB").href = `posters.html?season=${encodeURIComponent(b.s)}&player=${encodeURIComponent(b.name.replace(/\u2019/g, "'"))}`;
+
+      renderCanvases();
+      renderDeltaTelemetry();
+      filterCatalog();
+    }
+
+    // Draw matte charcoal museum wall backdrop for Instagram PNG exports
+    function fillGalleryBackdrop(ctx, width, height) {
+      const bg = ctx.createRadialGradient(width * 0.5, height * 0.25, 120, width * 0.5, height * 0.5, Math.max(width, height) * 0.78);
+      bg.addColorStop(0.0, "#333740");
+      bg.addColorStop(0.55, "#262930");
+      bg.addColorStop(1.0, "#1C1E24");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, width, height);
+    }
+
+    // Draw staged card with studio museum drop shadow (and optional acrylic slab)
+    function drawStagedCardForExport(ctx, cardCanvas, x, y, cw, ch, withSlab) {
+      ctx.save();
+      if (withSlab) {
+        const padX = Math.round(cw * 0.028);
+        const padTop = Math.round(cw * 0.036);
+        const padBot = Math.round(cw * 0.028);
+        const sx = x - padX, sy = y - padTop, sw = cw + padX * 2, sh = ch + padTop + padBot;
+
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.72)";
+        ctx.shadowBlur = 84;
+        ctx.shadowOffsetY = 36;
+        ctx.fillStyle = "#2A2D35";
+        ctx.fillRect(sx, sy, sw, sh);
+        ctx.restore();
+
+        const slabGrad = ctx.createLinearGradient(sx, sy, sx + sw, sy + sh);
+        slabGrad.addColorStop(0.0, "rgba(255, 255, 255, 0.22)");
+        slabGrad.addColorStop(0.35, "rgba(255, 255, 255, 0.06)");
+        slabGrad.addColorStop(0.68, "rgba(255, 255, 255, 0.14)");
+        slabGrad.addColorStop(1.0, "rgba(255, 255, 255, 0.05)");
+        ctx.fillStyle = slabGrad;
+        ctx.fillRect(sx, sy, sw, sh);
+
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.lineWidth = 3;
+        ctx.strokeRect(sx + 1.5, sy + 1.5, sw - 3, sh - 3);
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(cardCanvas, x, y, cw, ch);
+
+        const magX = sx + sw / 2, magY = sy + padTop * 0.48, magR = Math.max(12, Math.round(padTop * 0.30));
+        const magGrad = ctx.createRadialGradient(magX - magR * 0.3, magY - magR * 0.3, 2, magX, magY, magR);
+        magGrad.addColorStop(0, "#FAF0C8");
+        magGrad.addColorStop(0.55, "#B8913D");
+        magGrad.addColorStop(1, "#5A4212");
+        ctx.beginPath();
+        ctx.arc(magX, magY, magR, 0, Math.PI * 2);
+        ctx.fillStyle = magGrad;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+        ctx.stroke();
+      } else {
+        ctx.save();
+        ctx.shadowColor = "rgba(0, 0, 0, 0.68)";
+        ctx.shadowBlur = 84;
+        ctx.shadowOffsetY = 34;
+        ctx.fillStyle = "#1E2026";
+        ctx.fillRect(x, y, cw, ch);
+        ctx.restore();
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.drawImage(cardCanvas, x, y, cw, ch);
+      }
+      ctx.restore();
+    }
+
+    // INSTAGRAM 4:5 SINGLE CARD PNG EXPORT (1920 x 2400 px)
+    function downloadSingleCard(slot) {
+      const card = slot === "A" ? studio.cardA : studio.cardB;
+      const srcCanvas = document.getElementById(slot === "A" ? "canvasA" : "canvasB");
+      const slug = `${card.yy}${card.conf}_${card.name.toLowerCase().replace(/[^a-z0-9]+/g, "_")}_${card.team.toLowerCase()}`;
+      try {
+        const out = document.createElement("canvas");
+        out.width = 1920;
+        out.height = 2400; // Exact 4:5 Instagram portrait
+        const ctx = out.getContext("2d");
+
+        fillGalleryBackdrop(ctx, out.width, out.height);
+
+        const cw = 1500, ch = 2100;
+        drawStagedCardForExport(ctx, srcCanvas, (out.width - cw) / 2, (out.height - ch) / 2, cw, ch, studio.slab);
+        if (window.BSG && window.BSG.colophon) {
+          window.BSG.colophon.stampCanvas(ctx, out.width, out.height, {
+            code: "EX. 01",
+            rightText: `WHERE BUCKETS REIGN // ’${card.yy} ${card.name}`,
+            theme: "obsidian",
+            padX: 110,
+            padBottom: 38,
+            showRule: false
+          });
+        }
+
+        const a = document.createElement("a");
+        a.download = `ig_4x5_${slug}.png`;
+        a.href = out.toDataURL("image/png");
+        a.click();
+      } catch (err) {
+        alert("PNG export blocked by browser local-file CORS on an external logo image. Serve this folder over localhost or a static host for direct PNG export.");
+      }
+    }
+
+    // INSTAGRAM 16:9 SIDE-BY-SIDE COMPARISON PNG EXPORT (3840 x 2160 px)
+    function exportComparisonPNG() {
+      if (studio.mode === "single") {
+        downloadSingleCard("A");
+        return;
+      }
+      try {
+        const out = document.createElement("canvas");
+        out.width = 3840;
+        out.height = 2160; // Exact 16:9 widescreen
+        const ctx = out.getContext("2d");
+
+        fillGalleryBackdrop(ctx, out.width, out.height);
+
+        const cw = 1320, ch = 1848, gap = 260;
+        const xA = (out.width - (cw * 2 + gap)) / 2;
+        const xB = xA + cw + gap;
+        const yCard = (out.height - ch) / 2;
+
+        drawStagedCardForExport(ctx, document.getElementById("canvasA"), xA, yCard, cw, ch, studio.slab);
+        drawStagedCardForExport(ctx, document.getElementById("canvasB"), xB, yCard, cw, ch, studio.slab);
+        if (window.BSG && window.BSG.colophon) {
+          window.BSG.colophon.stampCanvas(ctx, out.width, out.height, {
+            code: "EX. 01",
+            rightText: `WHERE BUCKETS REIGN // ’${studio.cardA.yy} ${studio.cardA.name.split(" ").pop()} vs ’${studio.cardB.yy} ${studio.cardB.name.split(" ").pop()}`,
+            theme: "obsidian",
+            padX: 140,
+            padBottom: 42,
+            showRule: false
+          });
+        }
+
+        const a = document.createElement("a");
+        const sA = `${studio.cardA.yy}${studio.cardA.name.split(" ").pop().toLowerCase()}`;
+        const sB = `${studio.cardB.yy}${studio.cardB.name.split(" ").pop().toLowerCase()}`;
+        a.download = `ig_16x9_${sA}_vs_${sB}.png`;
+        a.href = out.toDataURL("image/png");
+        a.click();
+      } catch (err) {
+        alert("Comparison PNG export blocked by browser local-file CORS on an external logo image. Serve this folder over localhost or a static host for direct PNG export.");
+      }
+    }
+
+    function setupTiltHandlers() {
+      document.querySelectorAll(".card-tilt-wrap").forEach(wrap => {
+        const slot = wrap.getAttribute("data-slot");
+        const inner = document.getElementById("tiltInner" + slot);
+        const glare = document.getElementById("glare" + slot);
+
+        wrap.addEventListener("mousemove", (e) => {
+          if (!studio.tilt) return;
+          const rect = wrap.getBoundingClientRect();
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          const rx = (0.5 - py) * 12;
+          const ry = (px - 0.5) * 12;
+          inner.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale(1.014)`;
+          glare.style.background = `radial-gradient(circle at ${px * 100}% ${py * 100}%, rgba(255,250,235,0.42) 0%, rgba(255,255,255,0.12) 32%, rgba(0,0,0,0) 64%)`;
+        });
+        wrap.addEventListener("mouseleave", () => {
+          inner.style.transform = "";
+        });
+      });
+    }
+
+    // Explicitly preload latin + latin-ext WOFF2 glyphs for Canvas so Č, Ć, Ž, Ó, Ê never fall back!
+    async function preloadAllCardFonts() {
+      if (!document.fonts) return;
+      const sample = "LUKA DONČIĆ NIKOLA JOKIĆ DRAŽEN PETROVIĆ PEJA STOJAKOVIĆ MANU GINÓBILI NENÊ ’84–’26 N° 0123456789%";
+      const loads = [
+        document.fonts.load('400 118px "Inter"', sample),
+        document.fonts.load('500 46px "Inter"', sample),
+        document.fonts.load('700 42px "Inter"', sample),
+        document.fonts.load('800 106px "Inter"', sample),
+        document.fonts.load('900 148px "Inter"', sample),
+        document.fonts.load('600 35px "JetBrains Mono"', sample),
+        document.fonts.load('700 32px "JetBrains Mono"', sample)
+      ];
+      try {
+        await Promise.all(loads);
+        await document.fonts.ready;
+      } catch (e) {
+        await document.fonts.ready;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      populateSeasonSelect();
+      setupTiltHandlers();
+
+      const params = new URLSearchParams(window.location.search);
+      const sA = params.get("season");
+      const pA = params.get("player");
+      const sB = params.get("compareSeason");
+      const pB = params.get("comparePlayer");
+
+      if (sA || pA) {
+        studio.cardA = findCard(sA, pA || "");
+        if (sB || pB) {
+          studio.cardB = findCard(sB, pB || "");
+        } else {
+          const alt = ALL_CARDS.find(c => normalizeStr(c.name) === normalizeStr(studio.cardA.name) && c.id !== studio.cardA.id);
+          studio.cardB = alt || findCard("2017-18", "LeBron James");
+          if (!alt) setViewMode("single");
+        }
+      } else {
+        studio.cardA = findCard("1990-91", "Michael Jordan");
+        studio.cardB = findCard("2017-18", "LeBron James");
+      }
+
+      const cA = parseInt(params.get("copyA") || params.get("copy"), 10);
+      const cB = parseInt(params.get("copyB"), 10);
+      studio.copyA = (cA >= 1 && cA <= 82) ? cA : randomSerialCopy();
+      studio.copyB = (cB >= 1 && cB <= 82) ? cB : randomSerialCopy();
+      document.getElementById("copyNumA").value = studio.copyA;
+      document.getElementById("copyNumB").value = studio.copyB;
+
+      await preloadAllCardFonts();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

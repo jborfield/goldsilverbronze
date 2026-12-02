@@ -1,0 +1,2165 @@
+<!DOCTYPE html>
+<html lang="en" data-bsg-theme="alabaster">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 NFL // Net Touchdown Differential — BRONZESILVERGOLD</title>
+<link rel="stylesheet" href="../../assets/tokens.css">
+<script src="../../assets/nav.js" data-root="../../" data-domain="NFL" data-exhibit="2026 NET TOUCHDOWN DIFFERENTIAL" data-exhibit-id="nfl-2026-net-td" data-exhibit-code="EX. 02" data-theme-default="alabaster" defer></script>
+<script src="../../assets/colophon.js" defer></script>
+<style>
+  /* ==========================================================================
+     MINIMALIST SWISS GRID DESIGN SYSTEM (International Typographic Style)
+     Alabaster (#F7F6F2) · White (#FFFFFF) · Ink (#111111) · Vermilion (#D62828)
+     ========================================================================== */
+  :root,
+  [data-bsg-theme="alabaster"] {
+    --bg-canvas: #F7F6F2;
+    --bg-panel: #FFFFFF;
+    --bg-subtle: #EFEEE8;
+    --ink: #111111;
+    --vermilion: #D62828;
+    --vermilion-tint: #FEF2F2;
+    --forest: #166534;
+    --forest-tint: #F0FDF4;
+    --ochre: #B45309;
+    --ochre-tint: #FEF3C7;
+    --slate: #6B6A65;
+    --slate-light: #9A9992;
+    --hairline: #DDDCD5;
+    --hairline-strong: #C4C2B8;
+    --inter-dash: #4B5563;
+    --row-sched: #FCFCFC;
+    --opp-neutral: #73726C;
+    --matrix-active-diff: #D4D4CE;
+    --svg-grid: #E5E7EB;
+    --svg-muted: #6B7280;
+    --svg-bye: #9CA3AF;
+    --svg-neg: #D62828;
+    --svg-stroke: #FFFFFF;
+    --font-sans: var(--bsg-font-sans, 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif);
+  }
+
+  [data-bsg-theme="obsidian"] {
+    --bg-canvas: #0B0C0E;
+    --bg-panel: #121418;
+    --bg-subtle: #191C22;
+    --ink: #F2F1EC;
+    --vermilion: #F05248;
+    --vermilion-tint: rgba(240, 82, 72, 0.14);
+    --forest: #34C77B;
+    --forest-tint: rgba(52, 199, 123, 0.14);
+    --ochre: #E5A93B;
+    --ochre-tint: rgba(229, 169, 59, 0.14);
+    --slate: #9A9CA4;
+    --slate-light: #6C6F78;
+    --hairline: #252830;
+    --hairline-strong: #3A3E4A;
+    --inter-dash: #8B909D;
+    --row-sched: #0F1115;
+    --opp-neutral: #8C8F98;
+    --matrix-active-diff: #4A4945;
+    --svg-grid: #252830;
+    --svg-muted: #9A9CA4;
+    --svg-bye: #6C6F78;
+    --svg-neg: #F05248;
+    --svg-stroke: #121418;
+  }
+
+  .app-shell, .app-shell *, .app-shell *::before, .app-shell *::after {
+    box-sizing: border-box;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-canvas);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  .micro-label {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+  }
+
+  .app-shell button {
+    font-family: inherit;
+    cursor: pointer;
+    background: var(--bg-panel);
+    color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+  }
+
+  .app-shell button:hover:not(:disabled) {
+    border-color: var(--ink);
+  }
+
+  .app-shell button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .app-shell button:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+  }
+
+  /* ==========================================================================
+     APP SHELL & MASTHEAD
+     ========================================================================== */
+  .app-shell {
+    max-width: 1420px;
+    margin: 0 auto;
+    padding: 20px 24px 52px;
+  }
+
+  .masthead {
+    border-top: 3px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 14px 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  .masthead-brand {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .masthead-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+
+  .masthead-scope {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    border-left: 1px solid var(--hairline-strong);
+    padding-left: 10px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+  }
+
+  .nav-btn {
+    border: none;
+    border-right: 1px solid var(--ink);
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--bg-panel);
+    color: var(--ink);
+  }
+
+  .nav-btn:last-child {
+    border-right: none;
+  }
+
+  .nav-btn:hover {
+    background: var(--bg-subtle);
+  }
+
+  .nav-btn.active {
+    background: var(--ink);
+    color: var(--bg-panel);
+  }
+
+  /* ==========================================================================
+     CONTROL STRIPS & 4-CELL TELEMETRY STRIP
+     ========================================================================== */
+  .control-strip {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .control-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .scrubber-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .wk-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--hairline-strong);
+    margin: 0 5px;
+  }
+
+  .wk-btn {
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    min-width: 36px;
+    text-align: center;
+    border-color: var(--hairline);
+  }
+
+  .wk-btn.active {
+    background: var(--ink);
+    color: var(--bg-panel);
+    border-color: var(--ink);
+  }
+
+  .wk-btn.upcoming {
+    color: var(--slate-light);
+    background: var(--bg-canvas);
+    border-style: dashed;
+  }
+
+  .wk-btn.upcoming.active {
+    background: var(--slate);
+    color: var(--bg-panel);
+    border-color: var(--slate);
+    border-style: solid;
+  }
+
+  .ctrl-btn {
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-color: var(--hairline-strong);
+  }
+
+  .ctrl-btn.active {
+    background: var(--ink);
+    color: var(--bg-panel);
+    border-color: var(--ink);
+  }
+
+  .ctrl-btn.play-active {
+    background: var(--vermilion);
+    color: var(--bg-panel);
+    border-color: var(--vermilion);
+  }
+
+  .seg-inline {
+    display: inline-flex;
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .seg-inline button {
+    border: none;
+    border-right: 1px solid var(--hairline-strong);
+  }
+
+  .seg-inline button:last-child {
+    border-right: none;
+  }
+
+  .telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    margin-bottom: 18px;
+  }
+
+  .telemetry-strip.team-telemetry {
+    grid-template-columns: 0.85fr 1fr 1.6fr 1.15fr;
+  }
+
+  .tel-cell {
+    padding: 14px 16px;
+    border-right: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .tel-cell:last-child {
+    border-right: none;
+  }
+
+  .tel-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    color: var(--slate);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .tel-primary {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .tel-secondary {
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--slate);
+    line-height: 1.35;
+    margin-top: 4px;
+    white-space: nowrap;
+  }
+
+  .text-pos { color: var(--ink); }
+  .text-neg { color: var(--vermilion); }
+  .text-win { color: var(--forest); }
+  .text-ochre { color: var(--ochre); }
+  .text-muted { color: var(--slate); }
+
+  /* ==========================================================================
+     BADGES & TAGS
+     ========================================================================== */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .badge-div {
+    background: var(--ink);
+    color: var(--bg-panel);
+    border-color: var(--ink);
+  }
+
+  .badge-inter {
+    background: var(--bg-panel);
+    color: var(--ink);
+    border: 1px dashed var(--inter-dash);
+  }
+
+  .badge-eq {
+    background: var(--ochre-tint);
+    color: var(--ochre);
+    border-color: var(--ochre);
+  }
+
+  .badge-upset {
+    background: var(--vermilion-tint);
+    color: var(--vermilion);
+    border-color: var(--vermilion);
+  }
+
+  .badge-sched {
+    background: var(--bg-canvas);
+    color: var(--slate);
+    border-color: var(--hairline-strong);
+  }
+
+  .inline-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+    height: 16px;
+    font-size: 10px;
+    font-weight: 800;
+    margin-left: 5px;
+    vertical-align: middle;
+    cursor: help;
+  }
+
+  .inline-chip-eq {
+    background: var(--ochre-tint);
+    color: var(--ochre);
+    border: 1px solid var(--ochre);
+  }
+
+  .inline-chip-upset {
+    background: var(--vermilion-tint);
+    color: var(--vermilion);
+    border: 1px solid var(--vermilion);
+  }
+
+  /* ==========================================================================
+     VIEW 01: DIVISION STANDINGS (2x4 OR 2x2 SWISS GRID)
+     ========================================================================== */
+  .standings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  .conf-column {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .single-conf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .conf-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+  }
+
+  .conf-banner h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .div-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    border-top: 2px solid var(--ink);
+  }
+
+  .div-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--bg-canvas);
+  }
+
+  .div-name {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Razor-clean 4-part row: Franchise | Diverging Bar | Net + F-A | Wk Opp */
+  .div-col-heads, .team-row {
+    display: grid;
+    grid-template-columns: 108px 1fr 86px 90px;
+    align-items: center;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .div-col-heads {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .axis-ticks-head {
+    position: relative;
+    height: 13px;
+    margin: 0 8px;
+  }
+
+  .axis-ticks-head span {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--slate-light);
+  }
+
+  .axis-ticks-head span.zero-tick {
+    color: var(--ink);
+    font-weight: 800;
+  }
+
+  .team-row {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--hairline);
+    cursor: pointer;
+    transition: background-color 0.08s ease;
+  }
+
+  .team-row:last-child {
+    border-bottom: none;
+  }
+
+  .team-row:hover {
+    background-color: var(--bg-canvas);
+  }
+
+  .cell-team {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .team-row:hover .cell-team {
+    text-decoration: underline;
+  }
+
+  .bar-track {
+    position: relative;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+  }
+
+  .grid-tick-line {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    width: 1px;
+    background: var(--hairline);
+    pointer-events: none;
+  }
+
+  .grid-zero-line {
+    position: absolute;
+    top: -8px;
+    bottom: -8px;
+    left: 50%;
+    width: 1px;
+    background: var(--ink);
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .diff-bar {
+    position: absolute;
+    height: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    transition: width 0.2s ease, left 0.2s ease;
+  }
+
+  .diff-bar.pos { background: var(--ink); }
+  .diff-bar.neg { background: var(--vermilion); }
+
+  .diff-zero-sq {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--slate);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+
+  .cell-net-fa {
+    text-align: right;
+    white-space: nowrap;
+    padding-right: 6px;
+  }
+
+  .net-num {
+    font-weight: 800;
+    font-size: 13px;
+  }
+
+  .fa-num {
+    font-size: 11px;
+    color: var(--slate);
+    margin-left: 5px;
+  }
+
+  .cell-wk-opp {
+    text-align: right;
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .opp-win { color: var(--forest); font-weight: 600; }
+  .opp-loss { color: var(--vermilion); font-weight: 600; }
+  .opp-neutral { color: var(--opp-neutral); font-weight: 500; }
+
+  /* ==========================================================================
+     VIEW 02: WEEKLY SCHEDULE
+     ========================================================================== */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .game-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .game-card.is-div {
+    border-left: 3px solid var(--ink);
+  }
+
+  .game-card.is-inter {
+    border-left: 3px dashed var(--inter-dash);
+  }
+
+  .game-card.is-upcoming {
+    background: var(--bg-canvas);
+  }
+
+  .game-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--bg-canvas);
+    min-height: 30px;
+    gap: 6px;
+  }
+
+  .game-body {
+    padding: 4px 12px;
+    flex: 1;
+  }
+
+  .game-col-labels {
+    display: grid;
+    grid-template-columns: 1fr 38px 42px;
+    padding: 4px 12px 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate-light);
+  }
+
+  .game-col-labels span:not(:first-child) {
+    text-align: right;
+  }
+
+  .game-team-row {
+    display: grid;
+    grid-template-columns: 1fr 38px 42px;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .game-team-row:last-child {
+    border-bottom: none;
+  }
+
+  .game-team-link {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    cursor: pointer;
+    min-width: 0;
+  }
+
+  .game-team-link:hover .gt-name {
+    text-decoration: underline;
+  }
+
+  .gt-name {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .gt-winner .gt-name {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .gt-loser .gt-name {
+    color: var(--slate);
+  }
+
+  .gt-div {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .gt-td {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .gt-loser .gt-td {
+    color: var(--slate);
+    font-weight: 600;
+  }
+
+  .gt-pts {
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate);
+  }
+
+  .gt-winner .gt-pts {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  .game-note {
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .game-note.upset {
+    background: var(--vermilion-tint);
+    color: var(--vermilion);
+  }
+
+  .game-note.eq {
+    background: var(--ochre-tint);
+    color: var(--ochre);
+  }
+
+  .bye-strip {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bye-chip {
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--bg-canvas);
+    border: 1px solid var(--hairline-strong);
+    color: var(--ink);
+  }
+
+  .bye-chip:hover {
+    background: var(--ink);
+    color: var(--bg-panel);
+  }
+
+  /* ==========================================================================
+     VIEW 03: TEAM VIEWS — 4x2 ARCHITECTURAL NAVIGATION MATRIX
+     ========================================================================== */
+  .team-matrix {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border: 1px solid var(--ink);
+    background: var(--bg-panel);
+    margin-bottom: 16px;
+  }
+
+  .matrix-cell {
+    border-right: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 2px vertical center divider separating AFC (cols 1-2) from NFC (cols 3-4) */
+  .matrix-cell:nth-child(4n + 2) {
+    border-right: 2px solid var(--ink);
+  }
+
+  .matrix-cell:nth-child(4n) {
+    border-right: none;
+  }
+
+  .matrix-cell:nth-child(n + 5) {
+    border-bottom: none;
+  }
+
+  .matrix-head {
+    padding: 6px 10px;
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--hairline);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .matrix-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .matrix-team-btn {
+    width: 100%;
+    border: none;
+    border-bottom: 1px solid var(--hairline);
+    background: var(--bg-panel);
+    color: var(--ink);
+    padding: 6px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .matrix-team-btn:last-child {
+    border-bottom: none;
+  }
+
+  .matrix-team-btn:hover {
+    background: var(--bg-subtle);
+  }
+
+  .matrix-team-btn.active {
+    background: var(--ink);
+    color: var(--bg-panel);
+  }
+
+  .matrix-team-diff {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--slate);
+  }
+
+  .matrix-team-btn.active .matrix-team-diff {
+    color: var(--matrix-active-diff);
+  }
+
+  .team-masthead {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    border-top: 3px solid var(--ink);
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .team-masthead h2 {
+    margin: 2px 0 0 0;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  .team-masthead-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .scope-badge {
+    padding: 4px 10px;
+    border: 1px solid var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: var(--bg-canvas);
+  }
+
+  .record-badge {
+    padding: 4px 10px;
+    background: var(--ink);
+    color: var(--bg-panel);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .td-breakdown-top {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+
+  .td-breakdown-bottom {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--slate);
+    line-height: 1.3;
+    margin-top: 2px;
+  }
+
+  .chart-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .chart-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .chart-tooltip-bar {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--bg-canvas);
+    border: 1px solid var(--hairline);
+    padding: 4px 10px;
+    min-height: 26px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .svg-wrap {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .traj-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-width: 580px;
+  }
+
+  .log-panel {
+    background: var(--bg-panel);
+    border: 1px solid var(--hairline);
+    overflow-x: auto;
+  }
+
+  .log-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 760px;
+  }
+
+  .log-table th {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--bg-canvas);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  .log-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: middle;
+  }
+
+  .log-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .log-table tr.row-bye {
+    background: var(--bg-canvas);
+    color: var(--slate);
+  }
+
+  .log-table tr.row-sched {
+    background: var(--row-sched);
+    color: var(--slate-light);
+  }
+
+  .opp-link {
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .opp-link:hover {
+    text-decoration: underline;
+  }
+
+  .opp-div-sub {
+    font-size: 10px;
+    color: var(--slate);
+    margin-left: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  /* Visual Unit-Box Differential Column (Zero Numeric Values) */
+  .unit-diff-wrap {
+    display: inline-flex;
+    align-items: center;
+    height: 16px;
+    cursor: help;
+  }
+
+  .unit-side {
+    width: 90px; /* Fits up to 8 boxes (8*9 + 7*2 = 86px) cleanly */
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .unit-side.left {
+    justify-content: flex-end;
+    padding-right: 4px;
+  }
+
+  .unit-side.right {
+    justify-content: flex-start;
+    padding-left: 4px;
+  }
+
+  .unit-zero {
+    width: 1px;
+    height: 16px;
+    background: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .unit-box {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+  }
+
+  .unit-box.scored {
+    background: var(--ink);
+  }
+
+  .unit-box.allowed {
+    background: var(--vermilion);
+  }
+
+  /* ==========================================================================
+     RESPONSIVE BREAKPOINTS
+     ========================================================================== */
+  @media (max-width: 1120px) {
+    .standings-grid, .single-conf-grid {
+      grid-template-columns: 1fr;
+    }
+    .schedule-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .telemetry-strip,
+    .telemetry-strip.team-telemetry {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .tel-cell {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .team-matrix {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .matrix-cell:nth-child(4n + 2) {
+      border-right: none;
+    }
+    .matrix-cell:nth-child(2n) {
+      border-right: none;
+    }
+    .matrix-cell:nth-child(n + 5) {
+      border-bottom: 1px solid var(--hairline);
+    }
+    .matrix-cell:nth-child(n + 7) {
+      border-bottom: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .app-shell {
+      padding: 12px 12px 36px;
+    }
+    .schedule-grid {
+      grid-template-columns: 1fr;
+    }
+    .telemetry-strip,
+    .telemetry-strip.team-telemetry {
+      grid-template-columns: 1fr;
+    }
+    .tel-cell {
+      border-right: none;
+    }
+    .div-col-heads, .team-row {
+      grid-template-columns: 88px 1fr 76px 76px;
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+    .nav-btn {
+      padding: 7px 10px;
+      font-size: 10px;
+    }
+  }
+  .data-status { padding: 36px 24px; border: 1px solid var(--hairline); background: var(--bg-panel); font-family: var(--bsg-font-mono, monospace); font-size: 12px; color: var(--slate); text-align: center; }
+  .plate-colophon { margin-top: 28px; padding-top: 12px; border-top: 1px solid var(--hairline); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--bsg-font-mono, monospace); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
+  @media print { .app-shell { padding: 0; max-width: 100%; } .nav-tabs, .control-strip, .filter-bar, .team-matrix { display: none !important; } .div-card, .game-card, .chart-panel { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP SWISS MASTHEAD -->
+  <header class="masthead">
+    <div class="masthead-brand">
+      <h1 class="masthead-title">2026 NFL // NET TOUCHDOWN DIFFERENTIAL</h1>
+      <span class="masthead-scope tabular" id="masthead-scope">thru Week 12</span>
+    </div>
+    <nav class="nav-tabs" aria-label="Dashboard Views">
+      <button class="nav-btn active" data-view="standings">01 / Division Standings</button>
+      <button class="nav-btn" data-view="schedule">02 / Weekly Schedule</button>
+      <button class="nav-btn" data-view="team">03 / Team Views</button>
+    </nav>
+  </header>
+
+  <!-- DYNAMIC VIEW CONTAINER -->
+  <main id="app-root"><div class="data-status">LOADING 2026 NFL TELEMETRY…</div></main>
+  <footer class="plate-colophon"><span>BRONZESILVERGOLD.COM // EX. 02</span><span id="colophon-meta">2026 NFL // NET TOUCHDOWN DIFFERENTIAL</span></footer>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ==========================================================================
+     1. VERIFIED 2026 NFL DATASET (EXACT — W01–W12 PLAYED, W13–W18 SCHEDULED)
+     ========================================================================== */
+  let DIVISIONS = [];
+  let TEAM_META = {};
+  let ALL_TEAMS = [];
+  let GAMES = [];
+  let UPCOMING_GAMES = [];
+  let ALL_GAMES = [];
+  let BYES_BY_WEEK = {};
+  let LATEST_WEEK = 12;
+  let TOTAL_WEEKS = 18;
+
+  function matchupType(a, b) {
+    const ma = TEAM_META[a], mb = TEAM_META[b];
+    if (ma.div === mb.div) return 'DIV';
+    if (ma.conf === mb.conf) return 'CONF';
+    return 'INTERCONF';
+  }
+
+  function hydrateDataset(raw) {
+    DIVISIONS = raw.divisions || [];
+    TEAM_META = {};
+    ALL_TEAMS = [];
+    DIVISIONS.forEach(d => {
+      d.teams.forEach(t => {
+        TEAM_META[t] = { name: t, conf: d.conf, div: d.name };
+        ALL_TEAMS.push(t);
+      });
+    });
+    GAMES = (raw.played || []).map((g, idx) => {
+      const [wk, a, b, tdA, tdB, ptsA, ptsB, passA, rushA, retA, passB, rushB, retB] = g;
+      const isEqualTD = tdA === tdB;
+      const isTie = ptsA === ptsB;
+      const winner = ptsA > ptsB ? a : (ptsB > ptsA ? b : null);
+      const isUpset = (tdA < tdB && ptsA > ptsB) || (tdB < tdA && ptsB > ptsA);
+      return { id: idx, wk, played: true, a, b, tdA, tdB, ptsA, ptsB, passA, rushA, retA, passB, rushB, retB, type: matchupType(a, b), isEqualTD, isUpset, isTie, winner };
+    });
+    UPCOMING_GAMES = (raw.upcoming || []).map((g, idx) => {
+      const [wk, a, b] = g;
+      return { id: 1000 + idx, wk, played: false, a, b, type: matchupType(a, b), isEqualTD: false, isUpset: false, isTie: false, winner: null };
+    });
+    ALL_GAMES = GAMES.concat(UPCOMING_GAMES);
+    LATEST_WEEK = GAMES.reduce((m, g) => Math.max(m, g.wk), 1);
+    TOTAL_WEEKS = ALL_GAMES.reduce((m, g) => Math.max(m, g.wk), LATEST_WEEK);
+    BYES_BY_WEEK = {};
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      const active = new Set();
+      ALL_GAMES.filter(g => g.wk === w).forEach(g => { active.add(g.a); active.add(g.b); });
+      BYES_BY_WEEK[w] = ALL_TEAMS.filter(t => !active.has(t)).sort();
+    }
+    state.standingsWeek = LATEST_WEEK;
+    state.scheduleWeek = LATEST_WEEK;
+    const cm = document.getElementById('colophon-meta');
+    if (cm) cm.textContent = `2026 NFL // THRU WEEK ${LATEST_WEEK}` + (raw.meta && raw.meta.updated ? ` · UPDATED ${raw.meta.updated}` : '');
+  }
+
+  function fmtSigned(n) {
+    if (n > 0) return '+' + n;
+    if (n < 0) return '−' + Math.abs(n);
+    return '0';
+  }
+
+  function fmtRecord(w, l, t) {
+    return t > 0 ? `${w}–${l}–${t}` : `${w}–${l}`;
+  }
+
+  function computeTeamStats(maxWeek) {
+    const stats = {};
+    ALL_TEAMS.forEach(t => {
+      stats[t] = {
+        team: t, ...TEAM_META[t],
+        gp: 0, w: 0, l: 0, t: 0,
+        pf: 0, pa: 0,
+        tdFor: 0, tdAg: 0, diff: 0,
+        passFor: 0, rushFor: 0, retFor: 0,
+        passAg: 0, rushAg: 0, retAg: 0,
+        afcFor: 0, afcAg: 0, afcNet: 0,
+        nfcFor: 0, nfcAg: 0, nfcNet: 0,
+        eqCount: 0, upsetCount: 0,
+        currWkGame: null
+      };
+    });
+
+    GAMES.forEach(g => {
+      if (g.wk > maxWeek) return;
+      const applySide = (team, opp, tdF, tdA, ptsF, ptsA, pF, rF, rtF, pA, rA, rtA) => {
+        const s = stats[team];
+        const oppConf = TEAM_META[opp].conf;
+        s.gp++;
+        s.pf += ptsF;
+        s.pa += ptsA;
+        if (ptsF > ptsA) s.w++;
+        else if (ptsF < ptsA) s.l++;
+        else s.t++;
+
+        s.tdFor += tdF;
+        s.tdAg += tdA;
+        s.diff += (tdF - tdA);
+
+        s.passFor += pF; s.rushFor += rF; s.retFor += rtF;
+        s.passAg += pA;  s.rushAg += rA;  s.retAg += rtA;
+
+        if (g.wk === maxWeek) {
+          s.currWkGame = { opp, outcome: ptsF > ptsA ? 'W' : (ptsF < ptsA ? 'L' : 'T') };
+        }
+
+        if (oppConf === 'AFC') {
+          s.afcFor += tdF; s.afcAg += tdA; s.afcNet += (tdF - tdA);
+        } else {
+          s.nfcFor += tdF; s.nfcAg += tdA; s.nfcNet += (tdF - tdA);
+        }
+
+        if (g.isEqualTD) s.eqCount++;
+        if (g.isUpset) s.upsetCount++;
+      };
+      applySide(g.a, g.b, g.tdA, g.tdB, g.ptsA, g.ptsB, g.passA, g.rushA, g.retA, g.passB, g.rushB, g.retB);
+      applySide(g.b, g.a, g.tdB, g.tdA, g.ptsB, g.ptsA, g.passB, g.rushB, g.retB, g.passA, g.rushA, g.retA);
+    });
+
+    return stats;
+  }
+
+  /* ==========================================================================
+     3. APPLICATION STATE & NAVIGATION
+     ========================================================================== */
+  const state = {
+    view: 'standings', // 'standings' | 'schedule' | 'team'
+    standingsWeek: 12,
+    standingsConf: 'ALL', // 'ALL' | 'AFC' | 'NFC'
+    playing: false,
+    playTimer: null,
+    scheduleWeek: 12,     // 1..18
+    scheduleFilter: 'ALL', // 'ALL' | 'EQ' | 'UPSET' | 'DIV' | 'INTERCONF'
+    selectedTeam: '49ers'
+  };
+
+  function stopPlayback() {
+    if (state.playTimer) {
+      clearInterval(state.playTimer);
+      state.playTimer = null;
+    }
+    state.playing = false;
+  }
+
+  function jumpToTeam(teamName) {
+    stopPlayback();
+    state.selectedTeam = teamName;
+    state.view = 'team';
+    updateNavButtons();
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateNavButtons() {
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === state.view);
+    });
+  }
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopPlayback();
+      state.view = btn.dataset.view;
+      updateNavButtons();
+      render();
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!GAMES.length) return;
+    const bsgDrawer = document.getElementById('bsg-drawer');
+    if (bsgDrawer && bsgDrawer.classList.contains('is-open')) return;
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if (state.view === 'standings') {
+      if (e.key === 'ArrowLeft' && state.standingsWeek > 1) {
+        stopPlayback(); state.standingsWeek--; render();
+      } else if (e.key === 'ArrowRight' && state.standingsWeek < LATEST_WEEK) {
+        stopPlayback(); state.standingsWeek++; render();
+      }
+    } else if (state.view === 'schedule') {
+      if (e.key === 'ArrowLeft' && state.scheduleWeek > 1) {
+        state.scheduleWeek--; render();
+      } else if (e.key === 'ArrowRight' && state.scheduleWeek < TOTAL_WEEKS) {
+        state.scheduleWeek++; render();
+      }
+    }
+  });
+
+  /* ==========================================================================
+     4. VIEW 01: DIVISION STANDINGS (CUMULATIVE ONLY)
+     ========================================================================== */
+  function renderStandings() {
+    const wk = state.standingsWeek;
+    const stats = computeTeamStats(wk);
+    const scopedGames = GAMES.filter(g => g.wk <= wk);
+
+    let totPass = 0, totRush = 0, totRet = 0;
+    let eqCount = 0, upsetCount = 0;
+    let nfcForInter = 0, afcForInter = 0, interGames = 0;
+
+    scopedGames.forEach(g => {
+      totPass += g.passA + g.passB;
+      totRush += g.rushA + g.rushB;
+      totRet += g.retA + g.retB;
+      if (g.isEqualTD) eqCount++;
+      if (g.isUpset) upsetCount++;
+
+      const ca = TEAM_META[g.a].conf;
+      const cb = TEAM_META[g.b].conf;
+      if (ca !== cb) {
+        interGames++;
+        if (ca === 'NFC') { nfcForInter += g.tdA; afcForInter += g.tdB; }
+        else { nfcForInter += g.tdB; afcForInter += g.tdA; }
+      }
+    });
+
+    const totalTDs = totPass + totRush + totRet;
+    const nfcNetInter = nfcForInter - afcForInter;
+    const confBalLabel = nfcNetInter > 0
+      ? `NFC +${nfcNetInter}`
+      : (nfcNetInter < 0 ? `AFC +${Math.abs(nfcNetInter)}` : 'Even 0');
+    const confBalSub = nfcNetInter >= 0
+      ? `${nfcForInter}–${afcForInter} vs. AFC · ${interGames} Games`
+      : `${afcForInter}–${nfcForInter} vs. NFC · ${interGames} Games`;
+
+    // Fixed symmetric -22 to +22 scale
+    const maxObserved = ALL_TEAMS.reduce((m, t) => Math.max(m, Math.abs(stats[t].diff)), 0);
+    const maxScale = Math.max(22, Math.ceil(maxObserved / 4) * 4 + 2);
+    const majorTick = Math.floor((maxScale - 2) / 10) * 10 || 20;
+    const midTick = Math.round(majorTick / 2);
+    const ticks = [-majorTick, -midTick, 0, midTick, majorTick];
+
+    const scopeEl = document.getElementById('masthead-scope');
+    if (scopeEl) scopeEl.textContent = `thru Week ${wk}`;
+
+    let wkBtnsHtml = '';
+    for (let i = 1; i <= LATEST_WEEK; i++) {
+      wkBtnsHtml += `<button class="wk-btn tabular ${i === wk ? 'active' : ''}" data-st-wk="${i}">W${String(i).padStart(2,'0')}</button>`;
+    }
+
+    const renderDivCard = (d) => {
+      const divTeams = d.teams.map(t => stats[t]).sort((a, b) =>
+        b.diff - a.diff || b.tdFor - a.tdFor || a.team.localeCompare(b.team)
+      );
+      const divNet = divTeams.reduce((sum, s) => sum + s.diff, 0);
+
+      const ticksHeadHtml = ticks.map(tk => {
+        const pct = 50 + (tk / maxScale) * 46;
+        return `<span class="tabular ${tk === 0 ? 'zero-tick' : ''}" style="left:${pct}%">${tk === 0 ? '0' : fmtSigned(tk)}</span>`;
+      }).join('');
+
+      const tickLinesHtml = ticks.filter(tk => tk !== 0).map(tk => {
+        const pct = 50 + (tk / maxScale) * 46;
+        return `<div class="grid-tick-line" style="left:${pct}%"></div>`;
+      }).join('');
+
+      const rowsHtml = divTeams.map(s => {
+        const barWidthPct = (Math.abs(s.diff) / maxScale) * 46;
+        let barHtml = '';
+        if (s.diff > 0) {
+          barHtml = `<div class="diff-bar pos" style="left:50%;width:${barWidthPct.toFixed(2)}%"></div>`;
+        } else if (s.diff < 0) {
+          barHtml = `<div class="diff-bar neg" style="left:${(50 - barWidthPct).toFixed(2)}%;width:${barWidthPct.toFixed(2)}%"></div>`;
+        } else {
+          barHtml = `<div class="diff-zero-sq" title="Even (0)"></div>`;
+        }
+
+        let wkOppHtml = `<span class="opp-neutral">BYE</span>`;
+        if (s.currWkGame) {
+          const cg = s.currWkGame;
+          if (cg.outcome === 'W') wkOppHtml = `<span class="opp-win">${cg.opp}</span>`;
+          else if (cg.outcome === 'L') wkOppHtml = `<span class="opp-loss">${cg.opp}</span>`;
+          else wkOppHtml = `<span class="opp-neutral">${cg.opp}</span>`;
+        }
+
+        const netCls = s.diff > 0 ? 'text-pos' : (s.diff < 0 ? 'text-neg' : 'text-muted');
+
+        return `
+          <div class="team-row" data-jump-team="${s.team}">
+            <div class="cell-team">${s.team}</div>
+            <div class="bar-track">
+              ${tickLinesHtml}
+              <div class="grid-zero-line"></div>
+              ${barHtml}
+            </div>
+            <div class="cell-net-fa tabular">
+              <span class="net-num ${netCls}">${fmtSigned(s.diff)}</span>
+              <span class="fa-num">${s.tdFor}–${s.tdAg}</span>
+            </div>
+            <div class="cell-wk-opp">${wkOppHtml}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <section class="div-card">
+          <div class="div-header">
+            <span class="div-name">${d.name}</span>
+            <span class="micro-label tabular" style="color:${divNet < 0 ? 'var(--vermilion)' : 'var(--ink)'};">${fmtSigned(divNet)}</span>
+          </div>
+          <div class="div-col-heads">
+            <span>Franchise</span>
+            <div class="axis-ticks-head">${ticksHeadHtml}</div>
+            <span style="text-align:right;padding-right:6px;">Net (F–A)</span>
+            <span style="text-align:right;">Wk ${wk}</span>
+          </div>
+          ${rowsHtml}
+        </section>
+      `;
+    };
+
+    let gridHtml = '';
+    if (state.standingsConf === 'ALL') {
+      const renderCol = (conf) => {
+        const divs = DIVISIONS.filter(d => d.conf === conf);
+        const confNet = divs.reduce((acc, d) => acc + d.teams.reduce((a2, t) => a2 + stats[t].diff, 0), 0);
+        return `
+          <div class="conf-column">
+            <div class="conf-banner">
+              <h2>${conf} Conference</h2>
+              <span class="micro-label tabular">${conf} NET: <strong class="${confNet < 0 ? 'text-neg' : 'text-pos'}">${fmtSigned(confNet)}</strong></span>
+            </div>
+            ${divs.map(renderDivCard).join('')}
+          </div>
+        `;
+      };
+      gridHtml = `<div class="standings-grid">${renderCol('AFC')}${renderCol('NFC')}</div>`;
+    } else {
+      const conf = state.standingsConf;
+      const divs = DIVISIONS.filter(d => d.conf === conf);
+      const confNet = divs.reduce((acc, d) => acc + d.teams.reduce((a2, t) => a2 + stats[t].diff, 0), 0);
+      gridHtml = `
+        <div class="conf-banner" style="margin-bottom:14px;">
+          <h2>${conf} Conference</h2>
+          <span class="micro-label tabular">${conf} NET: <strong class="${confNet < 0 ? 'text-neg' : 'text-pos'}">${fmtSigned(confNet)}</strong></span>
+        </div>
+        <div class="single-conf-grid">${divs.map(renderDivCard).join('')}</div>
+      `;
+    }
+
+    const html = `
+      <div class="control-strip">
+        <div class="control-group">
+          <button class="ctrl-btn ${state.playing ? 'play-active' : ''}" id="btn-play-wk">${state.playing ? '❚❚ PAUSE' : '▶ PLAY'}</button>
+          <div class="scrubber-bar">${wkBtnsHtml}</div>
+        </div>
+        <div class="control-group">
+          <div class="seg-inline">
+            <button class="ctrl-btn ${state.standingsConf === 'ALL' ? 'active' : ''}" data-st-conf="ALL">All</button>
+            <button class="ctrl-btn ${state.standingsConf === 'AFC' ? 'active' : ''}" data-st-conf="AFC">AFC</button>
+            <button class="ctrl-btn ${state.standingsConf === 'NFC' ? 'active' : ''}" data-st-conf="NFC">NFC</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="tel-cell">
+          <span class="tel-label">Season Scope</span>
+          <span class="tel-primary tabular">thru Week ${wk}</span>
+          <span class="tel-secondary tabular">${scopedGames.length} Games · 32 Franchises</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Total Touchdowns</span>
+          <span class="tel-primary tabular">${totalTDs}</span>
+          <span class="tel-secondary tabular">Pass: ${totPass} · Rush: ${totRush} · Return: ${totRet}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Equal-TD &amp; Upsets</span>
+          <span class="tel-primary tabular"><span class="text-ochre">=</span> ${eqCount} Equal TDs</span>
+          <span class="tel-secondary tabular"><span class="text-neg">▲</span> ${upsetCount} TD ${upsetCount === 1 ? 'Upset' : 'Upsets'}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Conference Balance</span>
+          <span class="tel-primary tabular ${nfcNetInter < 0 ? 'text-neg' : 'text-pos'}">${confBalLabel}</span>
+          <span class="tel-secondary tabular">${confBalSub}</span>
+        </div>
+      </div>
+
+      ${gridHtml}
+    `;
+
+    document.getElementById('app-root').innerHTML = html;
+
+    document.querySelectorAll('[data-st-wk]').forEach(b => {
+      b.addEventListener('click', () => {
+        stopPlayback();
+        state.standingsWeek = Number(b.dataset.stWk);
+        render();
+      });
+    });
+
+    document.getElementById('btn-play-wk').addEventListener('click', () => {
+      if (state.playing) {
+        stopPlayback();
+        render();
+      } else {
+        state.playing = true;
+        if (state.standingsWeek >= LATEST_WEEK) state.standingsWeek = 1;
+        render();
+        state.playTimer = setInterval(() => {
+          if (state.standingsWeek < LATEST_WEEK) {
+            state.standingsWeek++;
+            render();
+          } else {
+            stopPlayback();
+            render();
+          }
+        }, 900);
+      }
+    });
+
+    document.querySelectorAll('[data-st-conf]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.standingsConf = b.dataset.stConf;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-jump-team]').forEach(el => {
+      el.addEventListener('click', () => jumpToTeam(el.dataset.jumpTeam));
+    });
+  }
+
+  /* ==========================================================================
+     5. VIEW 02: WEEKLY SCHEDULE
+     ========================================================================== */
+  function renderSchedule() {
+    const wk = state.scheduleWeek;
+    const filter = state.scheduleFilter;
+    const weekGames = ALL_GAMES.filter(g => g.wk === wk);
+    const byes = BYES_BY_WEEK[wk] || [];
+    const isCompleted = wk <= LATEST_WEEK;
+
+    const scopeEl = document.getElementById('masthead-scope');
+    if (scopeEl) scopeEl.textContent = `Week ${wk}`;
+
+    let wkPass = 0, wkRush = 0, wkRet = 0;
+    let eqCount = 0, upsetCount = 0, divCount = 0, interCount = 0;
+
+    weekGames.forEach(g => {
+      if (g.played) {
+        wkPass += g.passA + g.passB;
+        wkRush += g.rushA + g.rushB;
+        wkRet += g.retA + g.retB;
+        if (g.isEqualTD) eqCount++;
+        if (g.isUpset) upsetCount++;
+      }
+      if (g.type === 'DIV') divCount++;
+      if (g.type === 'INTERCONF') interCount++;
+    });
+
+    const weekTDs = wkPass + wkRush + wkRet;
+
+    // Apply single merged 5-toggle filter
+    let displayGames = weekGames;
+    if (filter === 'EQ') displayGames = weekGames.filter(g => g.isEqualTD);
+    else if (filter === 'UPSET') displayGames = weekGames.filter(g => g.isUpset);
+    else if (filter === 'DIV') displayGames = weekGames.filter(g => g.type === 'DIV');
+    else if (filter === 'INTERCONF') displayGames = weekGames.filter(g => g.type === 'INTERCONF');
+
+    // Week selector W01-W12 | W13-W18
+    let wkBtns = '';
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      if (w === LATEST_WEEK + 1) wkBtns += `<span class="wk-divider" aria-hidden="true"></span>`;
+      wkBtns += `<button class="wk-btn tabular ${w > LATEST_WEEK ? 'upcoming' : ''} ${wk === w ? 'active' : ''}" data-sc-wk="${w}">W${String(w).padStart(2,'0')}</button>`;
+    }
+
+    const cardsHtml = displayGames.length === 0
+      ? `<div style="grid-column:1/-1;padding:28px;background:var(--bg-panel);border:1px solid var(--hairline);text-align:center;color:var(--slate);">No games match this filter in Week ${wk}.</div>`
+      : displayGames.map(g => {
+          const cardCls = ['game-card'];
+          if (!g.played) cardCls.push('is-upcoming');
+          if (g.type === 'DIV') cardCls.push('is-div');
+          else if (g.type === 'INTERCONF') cardCls.push('is-inter');
+
+          let matchupTag = '';
+          if (g.type === 'DIV') matchupTag = `<span class="badge badge-div">◆ Division</span>`;
+          else if (g.type === 'INTERCONF') matchupTag = `<span class="badge badge-inter">AFC × NFC</span>`;
+
+          const statusTags = [];
+          if (g.isEqualTD) statusTags.push(`<span class="badge badge-eq">= Equal TDs</span>`);
+          if (g.isUpset) statusTags.push(`<span class="badge badge-upset">▲ TD Upset</span>`);
+          if (!g.played) statusTags.push(`<span class="badge badge-sched">Scheduled</span>`);
+
+          const rowClsA = !g.played ? '' : (g.ptsA > g.ptsB ? 'gt-winner' : (g.ptsA < g.ptsB ? 'gt-loser' : ''));
+          const rowClsB = !g.played ? '' : (g.ptsB > g.ptsA ? 'gt-winner' : (g.ptsB < g.ptsA ? 'gt-loser' : ''));
+
+          let noteHtml = '';
+          if (g.isUpset) {
+            const winTeam = g.ptsA > g.ptsB ? g.a : g.b;
+            const winPts = Math.max(g.ptsA, g.ptsB);
+            const losePts = Math.min(g.ptsA, g.ptsB);
+            const winTD = g.ptsA > g.ptsB ? g.tdA : g.tdB;
+            const loseTD = g.ptsA > g.ptsB ? g.tdB : g.tdA;
+            noteHtml = `<div class="game-note upset tabular">${winTeam} won ${winPts}–${losePts} with ${winTD} TD${winTD === 1 ? '' : 's'} vs ${loseTD} TD${loseTD === 1 ? '' : 's'}</div>`;
+          } else if (g.isEqualTD) {
+            const outcomeText = g.isTie
+              ? `Tied ${g.ptsA}–${g.ptsB}`
+              : `${g.winner} won ${Math.max(g.ptsA, g.ptsB)}–${Math.min(g.ptsA, g.ptsB)}`;
+            noteHtml = `<div class="game-note eq tabular">Both teams scored ${g.tdA} TD${g.tdA === 1 ? '' : 's'} — ${outcomeText}</div>`;
+          }
+
+          return `
+            <article class="${cardCls.join(' ')}">
+              <div class="game-head">
+                <div>${matchupTag}</div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">${statusTags.join('')}</div>
+              </div>
+              <div class="game-col-labels">
+                <span>Franchise</span>
+                <span>TD</span>
+                <span>PTS</span>
+              </div>
+              <div class="game-body">
+                <div class="game-team-row ${rowClsA}">
+                  <div class="game-team-link" data-jump-team="${g.a}">
+                    <span class="gt-name">${g.a}</span>
+                    <span class="gt-div">${TEAM_META[g.a].div}</span>
+                  </div>
+                  <div class="gt-td tabular">${g.played ? g.tdA : '—'}</div>
+                  <div class="gt-pts tabular">${g.played ? g.ptsA : '—'}</div>
+                </div>
+                <div class="game-team-row ${rowClsB}">
+                  <div class="game-team-link" data-jump-team="${g.b}">
+                    <span class="gt-name">${g.b}</span>
+                    <span class="gt-div">${TEAM_META[g.b].div}</span>
+                  </div>
+                  <div class="gt-td tabular">${g.played ? g.tdB : '—'}</div>
+                  <div class="gt-pts tabular">${g.played ? g.ptsB : '—'}</div>
+                </div>
+              </div>
+              ${noteHtml}
+            </article>
+          `;
+        }).join('');
+
+    const byeHtml = byes.length > 0 ? `
+      <div class="bye-strip">
+        <span class="micro-label">Week ${wk} Byes (${byes.length}):</span>
+        ${byes.map(t => `<button class="bye-chip" data-jump-team="${t}">${t} <span style="color:var(--slate);font-weight:500;">${TEAM_META[t].div}</span></button>`).join('')}
+      </div>
+    ` : '';
+
+    const html = `
+      <div class="control-strip">
+        <div class="scrubber-bar">${wkBtns}</div>
+      </div>
+
+      <div class="telemetry-strip">
+        <div class="tel-cell">
+          <span class="tel-label">Slate &amp; Byes</span>
+          <span class="tel-primary tabular">${weekGames.length} Games</span>
+          <span class="tel-secondary tabular">${byes.length} ${byes.length === 1 ? 'Bye' : 'Byes'}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Weekly Touchdowns</span>
+          <span class="tel-primary tabular">${isCompleted ? weekTDs : 'Scheduled'}</span>
+          <span class="tel-secondary tabular">${isCompleted ? `Pass: ${wkPass} · Rush: ${wkRush} · Return: ${wkRet}` : '0 Games Played'}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Matchup Mix</span>
+          <span class="tel-primary tabular">${divCount} ◆ Division</span>
+          <span class="tel-secondary tabular">${interCount} AFC × NFC</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Anomalies</span>
+          <span class="tel-primary tabular">${isCompleted ? `<span class="text-ochre">=</span> ${eqCount} Equal TDs` : '—'}</span>
+          <span class="tel-secondary tabular">${isCompleted ? `<span class="text-neg">▲</span> ${upsetCount} TD ${upsetCount === 1 ? 'Upset' : 'Upsets'}` : 'Pending Kickoff'}</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="seg-inline">
+          <button class="ctrl-btn tabular ${filter === 'ALL' ? 'active' : ''}" data-sc-filter="ALL">All (${weekGames.length})</button>
+          <button class="ctrl-btn tabular ${filter === 'EQ' ? 'active' : ''}" data-sc-filter="EQ">Equal TDs (${eqCount})</button>
+          <button class="ctrl-btn tabular ${filter === 'UPSET' ? 'active' : ''}" data-sc-filter="UPSET">TD Upsets (${upsetCount})</button>
+          <button class="ctrl-btn tabular ${filter === 'DIV' ? 'active' : ''}" data-sc-filter="DIV">Divisional (${divCount})</button>
+          <button class="ctrl-btn tabular ${filter === 'INTERCONF' ? 'active' : ''}" data-sc-filter="INTERCONF">AFC × NFC (${interCount})</button>
+        </div>
+      </div>
+
+      <div class="schedule-grid">${cardsHtml}</div>
+      ${byeHtml}
+    `;
+
+    document.getElementById('app-root').innerHTML = html;
+
+    document.querySelectorAll('[data-sc-wk]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.scheduleWeek = Number(b.dataset.scWk);
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-sc-filter]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.scheduleFilter = b.dataset.scFilter;
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-jump-team]').forEach(el => {
+      el.addEventListener('click', () => jumpToTeam(el.dataset.jumpTeam));
+    });
+  }
+
+  /* ==========================================================================
+     6. VIEW 03: TEAM VIEWS
+     ========================================================================== */
+  function renderTeamView() {
+    const team = state.selectedTeam;
+    const scopeWk = state.standingsWeek; // Synchronized with Division Standings week (default 12)
+    const statsAll = computeTeamStats(scopeWk);
+    const statsW12 = computeTeamStats(LATEST_WEEK);
+    const s = statsAll[team];
+
+    const scopeEl = document.getElementById('masthead-scope');
+    if (scopeEl) scopeEl.textContent = `thru Week ${scopeWk}`;
+
+    // Exact 4x2 Swiss Navigation Matrix:
+    // Top row: AFC North | AFC East | NFC North | NFC East
+    // Bottom row: AFC West | AFC South | NFC West | NFC South
+    const MATRIX_ORDER = [
+      'AFC North', 'AFC East', 'NFC North', 'NFC East',
+      'AFC West',  'AFC South', 'NFC West',  'NFC South'
+    ];
+
+    const matrixHtml = `
+      <section class="team-matrix" aria-label="Franchise Selector Matrix">
+        ${MATRIX_ORDER.map(divName => {
+          const divObj = DIVISIONS.find(d => d.name === divName);
+          const sortedTeams = divObj.teams.slice().sort((a, b) =>
+            statsW12[b].diff - statsW12[a].diff || statsW12[b].tdFor - statsW12[a].tdFor || a.localeCompare(b)
+          );
+          return `
+            <div class="matrix-cell">
+              <div class="matrix-head">${divName}</div>
+              <div class="matrix-list">
+                ${sortedTeams.map(t => {
+                  const diffVal = statsW12[t].diff;
+                  const diffCls = t === team ? '' : (diffVal < 0 ? 'text-neg' : (diffVal > 0 ? 'text-pos' : ''));
+                  return `
+                    <button class="matrix-team-btn ${t === team ? 'active' : ''}" data-select-team="${t}">
+                      <span>${t}</span>
+                      <span class="matrix-team-diff tabular ${diffCls}">${fmtSigned(diffVal)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </section>
+    `;
+
+    // Build full 18-week season log
+    let cumDiff = 0;
+    const logRows = [];
+    for (let w = 1; w <= TOTAL_WEEKS; w++) {
+      const g = ALL_GAMES.find(x => x.wk === w && (x.a === team || x.b === team));
+      if (!g) {
+        logRows.push({ wk: w, status: 'BYE', cumDiff });
+      } else if (!g.played) {
+        const opp = g.a === team ? g.b : g.a;
+        logRows.push({ wk: w, status: 'SCHED', opp, oppDiv: TEAM_META[opp].div, type: g.type });
+      } else {
+        const isA = g.a === team;
+        const opp = isA ? g.b : g.a;
+        const tdF = isA ? g.tdA : g.tdB;
+        const tdA = isA ? g.tdB : g.tdA;
+        const ptsF = isA ? g.ptsA : g.ptsB;
+        const ptsA = isA ? g.ptsB : g.ptsA;
+        const p = isA ? g.passA : g.passB;
+        const r = isA ? g.rushA : g.rushB;
+        const rt = isA ? g.retA : g.retB;
+        const wkDiff = tdF - tdA;
+        cumDiff += wkDiff;
+        const res = ptsF > ptsA ? 'W' : (ptsF < ptsA ? 'L' : 'T');
+        logRows.push({
+          wk: w, status: 'PLAYED', opp, oppDiv: TEAM_META[opp].div, type: g.type,
+          tdF, tdA, ptsF, ptsA, p, r, rt, wkDiff, cumDiff, res,
+          isEqualTD: g.isEqualTD, isUpset: g.isUpset
+        });
+      }
+    }
+
+    // SVG Trajectory Chart (W01-W12)
+    const w12Log = logRows.slice(0, LATEST_WEEK);
+    const allVals = [0];
+    w12Log.forEach(r => { if (r.status === 'PLAYED') allVals.push(r.wkDiff, r.cumDiff); });
+    const yBound = Math.ceil(Math.max(6, ...allVals.map(v => Math.abs(v))) / 2) * 2;
+
+    const svgW = 760, svgH = 200;
+    const padL = 38, padR = 20, padT = 16, padB = 28;
+    const plotW = svgW - padL - padR;
+    const plotH = svgH - padT - padB;
+    const yScale = (v) => padT + ((yBound - v) / (2 * yBound)) * plotH;
+    const zeroY = yScale(0);
+    const stepX = plotW / LATEST_WEEK;
+
+    const yTicks = [yBound, Math.round(yBound / 2), 0, -Math.round(yBound / 2), -yBound];
+    const gridLinesSvg = yTicks.map(v => {
+      const y = yScale(v);
+      const isZero = v === 0;
+      return `
+        <line x1="${padL}" y1="${y}" x2="${svgW - padR}" y2="${y}" stroke="${isZero ? 'var(--ink)' : 'var(--svg-grid)'}" stroke-width="${isZero ? 1.5 : 1}" />
+        <text x="${padL - 8}" y="${y + 3.5}" text-anchor="end" font-size="10" font-weight="${isZero ? 800 : 500}" fill="${isZero ? 'var(--ink)' : 'var(--svg-muted)'}">${v === 0 ? '0' : fmtSigned(v)}</text>
+      `;
+    }).join('');
+
+    let polyPts = [], barsSvg = '', nodesSvg = '', xLabelsSvg = '';
+    let gpRunning = 0;
+
+    w12Log.forEach((r, i) => {
+      const cx = padL + stepX * i + stepX / 2;
+      const isBye = r.status === 'BYE';
+      xLabelsSvg += `<text x="${cx}" y="${svgH - 8}" text-anchor="middle" font-size="10" font-weight="${isBye ? 600 : 700}" fill="${isBye ? 'var(--svg-bye)' : 'var(--ink)'}">${isBye ? 'BYE' : 'W' + String(r.wk).padStart(2,'0')}</text>`;
+
+      if (r.status === 'PLAYED') {
+        gpRunning++;
+        const barW = 16;
+        const barTop = r.wkDiff >= 0 ? yScale(r.wkDiff) : zeroY;
+        const barH = Math.max(2, Math.abs(yScale(r.wkDiff) - zeroY));
+        const barFill = r.wkDiff > 0 ? 'var(--ink)' : (r.wkDiff < 0 ? 'var(--svg-neg)' : 'var(--svg-bye)');
+        barsSvg += `<rect x="${cx - barW / 2}" y="${barTop}" width="${barW}" height="${barH}" fill="${barFill}" fill-opacity="0.18" stroke="${barFill}" stroke-width="1" />`;
+
+        const cy = yScale(r.cumDiff);
+        polyPts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
+        const avgStr = (r.cumDiff / gpRunning).toFixed(1);
+        const tipText = `W${String(r.wk).padStart(2,'0')} vs ${r.opp}: ${r.res} ${r.ptsF}–${r.ptsA} | TDs ${r.tdF}–${r.tdA} (${fmtSigned(r.wkDiff)}) | Cum: ${fmtSigned(r.cumDiff)} (${r.cumDiff > 0 ? '+' : ''}${avgStr}/G)`;
+        nodesSvg += `
+          <g class="traj-node" data-tip="${tipText}" style="cursor:pointer;">
+            <rect x="${cx - stepX/2}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" />
+            <circle cx="${cx}" cy="${cy}" r="4" fill="${r.cumDiff < 0 ? 'var(--svg-neg)' : 'var(--ink)'}" stroke="var(--svg-stroke)" stroke-width="1.5" />
+          </g>
+        `;
+      } else {
+        const cy = yScale(r.cumDiff);
+        polyPts.push(`${cx.toFixed(1)},${cy.toFixed(1)}`);
+        const tipText = `W${String(r.wk).padStart(2,'0')}: BYE | Cum: ${fmtSigned(r.cumDiff)}`;
+        nodesSvg += `
+          <g class="traj-node" data-tip="${tipText}" style="cursor:pointer;">
+            <rect x="${cx - stepX/2}" y="${padT}" width="${stepX}" height="${plotH}" fill="transparent" />
+            <circle cx="${cx}" cy="${cy}" r="3.5" fill="var(--svg-stroke)" stroke="var(--svg-muted)" stroke-width="1.5" />
+          </g>
+        `;
+      }
+    });
+
+    const polySvg = `<polyline points="${polyPts.join(' ')}" fill="none" stroke="var(--ink)" stroke-width="2" />`;
+
+    const renderMatchupBadge = (type) => {
+      if (type === 'DIV') return `<span class="badge badge-div">◆ Division</span>`;
+      if (type === 'INTERCONF') return `<span class="badge badge-inter">AFC × NFC</span>`;
+      return `<span class="text-muted">—</span>`;
+    };
+
+    const renderUnitBoxes = (scored, allowed) => {
+      const leftBoxes = Array.from({ length: scored }, () => `<span class="unit-box scored"></span>`).join('');
+      const rightBoxes = Array.from({ length: allowed }, () => `<span class="unit-box allowed"></span>`).join('');
+      const net = scored - allowed;
+      return `
+        <div class="unit-diff-wrap" title="TDs Scored ${scored} – Allowed ${allowed} (${fmtSigned(net)})">
+          <div class="unit-side left">${leftBoxes}</div>
+          <div class="unit-zero"></div>
+          <div class="unit-side right">${rightBoxes}</div>
+        </div>
+      `;
+    };
+
+    // 7-Column Game Log: Week | Opponent | Result | Matchup | P/R/Ret | Differential | Cumulative
+    const tableRowsHtml = logRows.map(r => {
+      const wkLabel = `W${String(r.wk).padStart(2,'0')}`;
+      if (r.status === 'BYE') {
+        return `
+          <tr class="row-bye">
+            <td class="tabular" style="font-weight:700;">${wkLabel}</td>
+            <td style="font-weight:600;">BYE</td>
+            <td>BYE</td>
+            <td>—</td>
+            <td class="tabular">—</td>
+            <td style="text-align:center;">—</td>
+            <td class="tabular text-muted" style="text-align:right;font-weight:600;">${fmtSigned(r.cumDiff)}</td>
+          </tr>
+        `;
+      }
+      if (r.status === 'SCHED') {
+        return `
+          <tr class="row-sched">
+            <td class="tabular" style="font-weight:700;">${wkLabel}</td>
+            <td><span class="opp-link" style="color:var(--slate);" data-jump-team="${r.opp}">${r.opp}</span><span class="opp-div-sub">${r.oppDiv}</span></td>
+            <td>Scheduled</td>
+            <td>${renderMatchupBadge(r.type)}</td>
+            <td class="tabular">—</td>
+            <td style="text-align:center;">—</td>
+            <td class="tabular" style="text-align:right;">—</td>
+          </tr>
+        `;
+      }
+
+      const resCls = r.res === 'W' ? 'text-win' : (r.res === 'L' ? 'text-neg' : 'text-muted');
+      let inlineBadge = '';
+      if (r.isEqualTD) {
+        inlineBadge += `<span class="inline-chip inline-chip-eq" title="Equal TDs: Both teams scored ${r.tdF} TD${r.tdF === 1 ? '' : 's'}">=</span>`;
+      }
+      if (r.isUpset) {
+        const upMsg = r.res === 'W'
+          ? `TD Upset Win: Won ${r.ptsF}–${r.ptsA} with ${r.tdF} TD${r.tdF === 1 ? '' : 's'} vs ${r.tdA}`
+          : `TD Upset Loss: Lost ${r.ptsF}–${r.ptsA} despite ${r.tdF} TD${r.tdF === 1 ? '' : 's'} vs ${r.tdA}`;
+        inlineBadge += `<span class="inline-chip inline-chip-upset" title="${upMsg}">▲</span>`;
+      }
+
+      const cumCls = r.cumDiff < 0 ? 'text-neg' : (r.cumDiff > 0 ? 'text-pos' : 'text-muted');
+
+      return `
+        <tr>
+          <td class="tabular" style="font-weight:700;">${wkLabel}</td>
+          <td><span class="opp-link" data-jump-team="${r.opp}">${r.opp}</span><span class="opp-div-sub">${r.oppDiv}</span></td>
+          <td class="tabular"><span class="${resCls}" style="font-weight:700;">${r.res} ${r.ptsF}–${r.ptsA}</span>${inlineBadge}</td>
+          <td>${renderMatchupBadge(r.type)}</td>
+          <td class="tabular text-muted">${r.p} / ${r.r} / ${r.rt}</td>
+          <td style="text-align:center;">${renderUnitBoxes(r.tdF, r.tdA)}</td>
+          <td class="tabular ${cumCls}" style="text-align:right;font-weight:800;">${fmtSigned(r.cumDiff)}</td>
+        </tr>
+      `;
+    }).join('');
+
+    const netCls = s.diff > 0 ? 'text-pos' : (s.diff < 0 ? 'text-neg' : 'text-muted');
+
+    // Conference Splits: primary = own conference, secondary = opposing conference
+    const isAFC = s.conf === 'AFC';
+    const ownConfLabel = isAFC ? 'vs AFC' : 'vs NFC';
+    const ownConfNet = isAFC ? s.afcNet : s.nfcNet;
+    const ownConfFor = isAFC ? s.afcFor : s.nfcFor;
+    const ownConfAg  = isAFC ? s.afcAg  : s.nfcAg;
+
+    const oppConfLabel = isAFC ? 'vs NFC' : 'vs AFC';
+    const oppConfNet = isAFC ? s.nfcNet : s.afcNet;
+    const oppConfFor = isAFC ? s.nfcFor : s.afcFor;
+    const oppConfAg  = isAFC ? s.nfcAg  : s.afcAg;
+
+    const html = `
+      ${matrixHtml}
+
+      <section class="team-masthead">
+        <div>
+          <div class="micro-label">${s.conf} · ${s.div}</div>
+          <h2>${s.team}</h2>
+        </div>
+        <div class="team-masthead-right">
+          <span class="scope-badge tabular">thru Week ${scopeWk}</span>
+          <span class="record-badge tabular">${fmtRecord(s.w, s.l, s.t)}</span>
+        </div>
+      </section>
+
+      <div class="telemetry-strip team-telemetry">
+        <div class="tel-cell">
+          <span class="tel-label">Record</span>
+          <span class="tel-primary tabular">${fmtRecord(s.w, s.l, s.t)}</span>
+          <span class="tel-secondary tabular">Points: ${s.pf}–${s.pa}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Net TD Differential</span>
+          <span class="tel-primary tabular ${netCls}">${fmtSigned(s.diff)} <span style="font-weight:500;color:var(--slate);">(${s.tdFor}–${s.tdAg})</span></span>
+          <span class="tel-secondary tabular">thru Week ${scopeWk}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Touchdown Breakdown</span>
+          <span class="tel-primary tabular">Pass: ${s.passFor} · Rush: ${s.rushFor} · Return: ${s.retFor}</span>
+          <span class="tel-secondary tabular">Pass: ${s.passAg} · Rush: ${s.rushAg} · Return: ${s.retAg}</span>
+        </div>
+        <div class="tel-cell">
+          <span class="tel-label">Conference Splits</span>
+          <span class="tel-primary tabular">${ownConfLabel}: <span class="${ownConfNet < 0 ? 'text-neg' : 'text-pos'}">${fmtSigned(ownConfNet)}</span> <span style="font-weight:500;color:var(--slate);">(${ownConfFor}–${ownConfAg})</span></span>
+          <span class="tel-secondary tabular">${oppConfLabel}: <span class="${oppConfNet < 0 ? 'text-neg' : 'text-pos'}" style="font-weight:600;">${fmtSigned(oppConfNet)}</span> (${oppConfFor}–${oppConfAg})</span>
+        </div>
+      </div>
+
+      <section class="chart-panel">
+        <div class="chart-header">
+          <span class="micro-label" style="color:var(--ink);">Cumulative Net TD Trajectory (W01–W${String(LATEST_WEEK).padStart(2,'0')})</span>
+          <div class="chart-tooltip-bar tabular" id="traj-tip">Hover any week node for details</div>
+        </div>
+        <div class="svg-wrap">
+          <svg class="traj-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${s.team} Net Touchdown Differential Trajectory">
+            ${gridLinesSvg}
+            ${barsSvg}
+            ${polySvg}
+            ${nodesSvg}
+            ${xLabelsSvg}
+          </svg>
+        </div>
+      </section>
+
+      <section class="log-panel">
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Opponent</th>
+              <th>Result</th>
+              <th>Matchup</th>
+              <th>P/R/Ret</th>
+              <th style="text-align:center;">Differential</th>
+              <th style="text-align:right;">Cumulative</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${tableRowsHtml}
+          </tbody>
+        </table>
+      </section>
+    `;
+
+    document.getElementById('app-root').innerHTML = html;
+
+    document.querySelectorAll('[data-select-team]').forEach(b => {
+      b.addEventListener('click', () => {
+        state.selectedTeam = b.dataset.selectTeam;
+        renderTeamView();
+      });
+    });
+
+    document.querySelectorAll('[data-jump-team]').forEach(el => {
+      el.addEventListener('click', () => jumpToTeam(el.dataset.jumpTeam));
+    });
+
+    const tipEl = document.getElementById('traj-tip');
+    document.querySelectorAll('.traj-node').forEach(node => {
+      node.addEventListener('mouseenter', () => {
+        if (tipEl) tipEl.textContent = node.dataset.tip;
+      });
+      node.addEventListener('mouseleave', () => {
+        if (tipEl) tipEl.textContent = 'Hover any week node for details';
+      });
+    });
+  }
+
+  /* ==========================================================================
+     7. MAIN RENDER ROUTER
+     ========================================================================== */
+  function render() {
+    if (state.view === 'standings') renderStandings();
+    else if (state.view === 'schedule') renderSchedule();
+    else renderTeamView();
+  }
+
+  window.addEventListener('bsg:themechange', () => { if (GAMES.length && state.view === 'team') renderTeamView(); });
+  fetch('./data.json', { cache: 'no-store' })
+    .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+    .then(raw => { hydrateDataset(raw); render(); })
+    .catch(() => {
+      document.getElementById('masthead-scope').textContent = 'Data Offline';
+      document.getElementById('app-root').innerHTML = '<div class="data-status">UNABLE TO LOAD ./data.json — RUN VIA HTTPS OR A LOCAL SERVER (python3 -m http.server 8080).</div>';
+    });
+})();
+</script>
+</body>
+</html>
