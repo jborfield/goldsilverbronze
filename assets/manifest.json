@@ -1,0 +1,116 @@
+{
+  "site": {
+    "name": "BRONZESILVERGOLD",
+    "thesis": "Visualizing hidden patterns across sport mechanics, structural differentials, and demographic cohorts.",
+    "updated": "2026-12-01"
+  },
+  "domains": [
+    "ALL",
+    "NBA",
+    "NFL",
+    "DEMOGRAPHICS",
+    "CROSS-DOMAIN"
+  ],
+  "exhibits": [
+    {
+      "id": "where-buckets-reign",
+      "code": "EX. 01",
+      "domain": "NBA",
+      "title": "Where Buckets Reign",
+      "subtitle": "43 Season Posters, the 53-Minute Extra Period Pantheon, 636-Issue Card Mint, and 70-Season Final Four Studio.",
+      "signal": "POSTSEASON RELATIVE STRENGTH & SCORING",
+      "window": "1957–2026",
+      "status": "STUDIO",
+      "cadence": "SEASONAL",
+      "updated": "2026-11-30",
+      "featured": true,
+      "accent": "gold",
+      "path": "nba/where-buckets-reign/",
+      "artifacts": [
+        "5-ROOM STUDIO",
+        "4:5 / 16:9 PNG",
+        "SVG / CSV"
+      ],
+      "rooms": [
+        {
+          "label": "00 Overview",
+          "path": "nba/where-buckets-reign/"
+        },
+        {
+          "label": "01 Posters",
+          "path": "nba/where-buckets-reign/posters.html"
+        },
+        {
+          "label": "02 Pantheon",
+          "path": "nba/where-buckets-reign/pantheon.html"
+        },
+        {
+          "label": "03 Card Mint",
+          "path": "nba/where-buckets-reign/cards.html"
+        },
+        {
+          "label": "04 Final Four",
+          "path": "nba/where-buckets-reign/final-four.html"
+        }
+      ]
+    },
+    {
+      "id": "nfl-2026-net-td",
+      "code": "EX. 02",
+      "domain": "NFL",
+      "title": "2026 NFL // Net Touchdown Differential",
+      "subtitle": "Cumulative division standings, pass/rush/return splits, and weekly touchdown-upset telemetry.",
+      "signal": "NET TOUCHDOWN DIFFERENTIAL",
+      "window": "2026 SEASON",
+      "status": "LIVE",
+      "cadence": "WEEKLY",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "bronze",
+      "path": "nfl/2026-net-td/",
+      "artifacts": [
+        "LIVE DASHBOARD",
+        "DECOUPLED JSON",
+        "PRINT PLATE"
+      ]
+    },
+    {
+      "id": "us-demographic-cohorts",
+      "code": "EX. 03",
+      "domain": "DEMOGRAPHICS",
+      "title": "U.S. Demographic Telemetry",
+      "subtitle": "Fertility, General Fertility Rates, adult marriage (20–44), and completed childlessness cohorts.",
+      "signal": "COHORT & CALENDAR TRAJECTORIES",
+      "window": "1901–2025",
+      "status": "ARCHIVE",
+      "cadence": "ANNUAL",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "silver",
+      "path": "demographics/us-cohorts/",
+      "artifacts": [
+        "4-TRACK ENGINE",
+        "ANNUAL AUDIT"
+      ]
+    },
+    {
+      "id": "big3-roster-scarcity",
+      "code": "EX. 04",
+      "domain": "CROSS-DOMAIN",
+      "title": "U.S. Men's Big 3 Roster Scarcity",
+      "subtitle": "High school varsity, NCAA, and pro roster capacity mapped against lagged male natal cohorts.",
+      "signal": "PARTICIPATION FUNNEL & SCARCITY ODDS",
+      "window": "1962–2026",
+      "status": "ARCHIVE",
+      "cadence": "ANNUAL",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "gold",
+      "path": "demographics/roster-scarcity/",
+      "artifacts": [
+        "SCARCITY MATRIX",
+        "AUDIT LEDGER"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-bsg-theme="alabaster">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXHIBIT TITLE — BRONZESILVERGOLD</title>
+  <!-- Duplicate this folder into domain/exhibit-slug/ so ../../assets/ resolves cleanly -->
+  <link rel="stylesheet" href="../../assets/tokens.css">
+  <script
+    src="../../assets/nav.js"
+    data-root="../../"
+    data-domain="DOMAIN"
+    data-exhibit="EXHIBIT TITLE"
+    data-exhibit-id="exhibit-slug"
+    data-exhibit-code="EX. 05"
+    data-theme-default="alabaster"
+    defer
+  ></script>
+  <script src="../../assets/colophon.js" defer></script>
+  <style>
+    .ex-wrap { max-width: var(--bsg-max-width); margin: 0 auto; padding: var(--bsg-space-6) var(--bsg-space-4) var(--bsg-space-12); }
+    .ex-header { padding-bottom: var(--bsg-space-4); border-bottom: 2px solid var(--bsg-rule-strong); margin-bottom: var(--bsg-space-6); }
+    .ex-title { font-size: clamp(22px, 3vw, 32px); font-weight: 700; letter-spacing: -0.025em; margin: var(--bsg-space-2) 0 0; }
+    .ex-colophon { margin-top: var(--bsg-space-8); padding-top: var(--bsg-space-3); border-top: 1px solid var(--bsg-rule); display: flex; justify-content: space-between; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bsg-ink-3); }
+    @media print { .ex-wrap { padding: 0; } }
+  </style>
+</head>
+<body class="bsg-page">
+  <main class="ex-wrap">
+    <header class="ex-header">
+      <div class="bsg-eyebrow">EX. 05 // DOMAIN // TIME WINDOW</div>
+      <h1 class="ex-title">Exhibit Title</h1>
+    </header>
+    <section id="exhibit-stage"></section>
+    <footer class="ex-colophon">
+      <span>BRONZESILVERGOLD.COM // EX. 05</span>
+      <span>SIGNAL DESCRIPTION</span>
+    </footer>
+  </main>
+  <script>
+    window.addEventListener("bsg:themechange", function (e) {
+      /* Redraw Canvas / SVG charts when theme switches between "alabaster" and "obsidian" */
+    });
+  </script>
+</body>
+</html>

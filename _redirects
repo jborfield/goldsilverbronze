@@ -1,0 +1,17 @@
+# Legacy Where Buckets Reign root URLs (preserve existing bookmarks & shares)
+/posters.html       /nba/where-buckets-reign/posters.html      301
+/posters            /nba/where-buckets-reign/posters.html      301
+/pantheon.html      /nba/where-buckets-reign/pantheon.html     301
+/pantheon           /nba/where-buckets-reign/pantheon.html     301
+/cards.html         /nba/where-buckets-reign/cards.html        301
+/cards              /nba/where-buckets-reign/cards.html        301
+/final-four.html    /nba/where-buckets-reign/final-four.html   301
+/final-four         /nba/where-buckets-reign/final-four.html   301
+
+# Clean Exhibit Shortlinks
+/buckets            /nba/where-buckets-reign/                  301
+/wbr                /nba/where-buckets-reign/                  301
+/nfl                /nfl/2026-net-td/                          302
+/2026-nfl           /nfl/2026-net-td/                          301
+/cohorts            /demographics/us-cohorts/                  301
+/scarcity           /demographics/roster-scarcity/             301

@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian" data-bsg-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>U.S. MEN'S BIG-3 // CAPACITY &amp; SCARCITY (1962–2026) — BRONZESILVERGOLD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/tokens.css" />
+  <script src="../../assets/nav.js" data-root="../../" data-domain="CROSS-DOMAIN" data-exhibit="BIG 3 ROSTER SCARCITY" data-exhibit-id="big3-roster-scarcity" data-exhibit-code="EX. 04" data-theme-default="obsidian" defer></script>
+  <script src="../../assets/colophon.js" defer></script>
+  <style>
+    /* ==========================================================================
+       SWISS-GRID EDITORIAL TELEMETRY — DESIGN TOKENS
+       ========================================================================== */
+    :root,
+    [data-theme="obsidian"],
+    [data-bsg-theme="obsidian"] {
+      --bg: #0c0d0f;
+      --surface: #131519;
+      --surface-alt: #181b21;
+      --hover: #1e222a;
+      --border: #262930;
+      --border-strong: #3c414d;
+      --text: #f0f1f4;
+      --text-sec: #c3c8d2;
+      --muted: #8b919e;
+      --faint: #5b616e;
+
+      /* Distinct Muted Swiss Sport Accents — Obsidian */
+      --c-bsb: #2d9d78;
+      --c-mbb: #d9822b;
+      --c-fb: #4b83d6;
+
+      /* Bars, Tracks & Reference Ghosts */
+      --track-bg: #1a1d24;
+      --ref-ghost: #f0f1f4;
+      --ref-accent: #e5c07b;
+      --rep-line: rgba(240, 241, 244, 0.55);
+      --sub-tint: rgba(75, 131, 214, 0.08);
+      --above-tint: rgba(217, 130, 43, 0.07);
+      --backdrop: rgba(5, 6, 8, 0.72);
+    }
+
+    [data-theme="alabaster"],
+    [data-bsg-theme="alabaster"] {
+      --bg: #f5f4f0;
+      --surface: #ffffff;
+      --surface-alt: #eeece5;
+      --hover: #e6e3da;
+      --border: #d8d5cc;
+      --border-strong: #9f9b90;
+      --text: #141518;
+      --text-sec: #343740;
+      --muted: #62666f;
+      --faint: #8f939c;
+
+      /* Distinct Muted Swiss Sport Accents — Alabaster */
+      --c-bsb: #1f7a5c;
+      --c-mbb: #b86214;
+      --c-fb: #2c5ca8;
+
+      /* Bars, Tracks & Reference Ghosts */
+      --track-bg: #eae8e1;
+      --ref-ghost: #141518;
+      --ref-accent: #8f4700;
+      --rep-line: rgba(20, 21, 24, 0.52);
+      --sub-tint: rgba(44, 92, 168, 0.07);
+      --above-tint: rgba(184, 98, 20, 0.06);
+      --backdrop: rgba(20, 21, 24, 0.44);
+    }
+
+    /* ==========================================================================
+       RESET & TYPOGRAPHIC FOUNDATION
+       ========================================================================== */
+    .shell, .shell *, .shell *::before, .shell *::after, .drawer, .drawer *, .drawer *::before, .drawer *::after, .drawer-backdrop {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shell {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 0 24px 36px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* ==========================================================================
+       1. HEADER BAR
+       ========================================================================== */
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 0 16px 0;
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-sec);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 8px 13px;
+      cursor: pointer;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 100ms ease, border-color 100ms ease, color 100ms ease;
+    }
+
+    .ctrl-btn:hover {
+      background: var(--hover);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .ctrl-btn.pinned {
+      border-color: var(--ref-accent);
+      color: var(--ref-accent);
+      background: var(--surface-alt);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .segmented button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: background-color 100ms ease, color 100ms ease;
+    }
+
+    .segmented button + button {
+      border-left: 1px solid var(--border);
+    }
+
+    .segmented button:hover {
+      background: var(--hover);
+      color: var(--text);
+    }
+
+    .segmented button.active {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    /* ==========================================================================
+       2. TIMELINE SCRUBBER STRIP
+       ========================================================================== */
+    .scrubber-strip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scrubber-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .season-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .season-year {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      padding: 3px 8px;
+      border: 1px solid var(--border-strong);
+      color: var(--text-sec);
+      background: var(--surface-alt);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .tag.cohort {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .tag.m-bsb { border-color: var(--c-bsb); color: var(--c-bsb); }
+    .tag.m-mbb { border-color: var(--c-mbb); color: var(--c-mbb); }
+    .tag.m-fb  { border-color: var(--c-fb);  color: var(--c-fb); }
+
+    .denom-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .denom-label {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .denom-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .denom-value {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .denom-ref {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+      color: var(--ref-accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Slider Middle Row */
+    .scrubber-mid {
+      padding: 18px 20px 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-stage {
+      position: relative;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Cohort Span Background Ticks (aligned to thumb travel inset: 8px left/right) */
+    .cohort-track-layer {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 2px;
+      height: 10px;
+      pointer-events: none;
+    }
+
+    .cohort-seg {
+      position: absolute;
+      top: 0;
+      height: 4px;
+      border-left: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cohort-seg:last-child {
+      border-right: 1px solid var(--border-strong);
+    }
+
+    .cohort-seg-lbl {
+      position: absolute;
+      top: 5px;
+      left: 4px;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 8px;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Reference Year Pin Marker on Scrubber */
+    .ref-pin-layer {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 12px;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ref-pin-marker {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ref-accent);
+      transform: translateX(-50%);
+      display: none;
+    }
+
+    .ref-pin-marker::before {
+      content: attr(data-ref-year);
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--ref-accent);
+      background: var(--surface);
+      padding: 0 3px;
+      white-space: nowrap;
+    }
+
+    /* Native Range Input Styled with Swiss Precision */
+    input[type="range"].year-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      margin-top: 10px;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      z-index: 5;
+    }
+
+    input[type="range"].year-slider:focus {
+      outline: none;
+    }
+
+    input[type="range"].year-slider::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 0;
+    }
+
+    input[type="range"].year-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 20px;
+      margin-top: -8px;
+      background: var(--text);
+      border: 1px solid var(--bg);
+      border-radius: 0;
+      cursor: ew-resize;
+    }
+
+    input[type="range"].year-slider::-moz-range-track {
+      height: 4px;
+      background: var(--border-strong);
+      border-radius: 0;
+    }
+
+    input[type="range"].year-slider::-moz-range-thumb {
+      width: 16px;
+      height: 20px;
+      background: var(--text);
+      border: 1px solid var(--bg);
+      border-radius: 0;
+      cursor: ew-resize;
+    }
+
+    .decade-ticks {
+      position: relative;
+      height: 16px;
+      margin: 0 8px;
+    }
+
+    .decade-tick {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      user-select: none;
+      transition: color 90ms ease;
+    }
+
+    .decade-tick:first-child {
+      transform: translateX(0);
+    }
+
+    .decade-tick:last-child {
+      transform: translateX(-100%);
+    }
+
+    .decade-tick:hover {
+      color: var(--text);
+    }
+
+    /* Presets Bottom Row */
+    .scrubber-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 20px;
+      background: var(--surface-alt);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 100ms ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: var(--hover);
+    }
+
+    .preset-btn.active {
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .key-hint {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--faint);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       3. PRIMARY STAGE — THREE SIDE-BY-SIDE SPORT COLUMNS
+       ========================================================================== */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sport-col {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      border-top-width: 3px;
+    }
+
+    .sport-col.bsb { border-top-color: var(--c-bsb); }
+    .sport-col.mbb { border-top-color: var(--c-mbb); }
+    .sport-col.fb  { border-top-color: var(--c-fb); }
+
+    .sport-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sport-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .sport-col.bsb .sport-name { color: var(--c-bsb); }
+    .sport-col.mbb .sport-name { color: var(--c-mbb); }
+    .sport-col.fb  .sport-name { color: var(--c-fb); }
+
+    .sport-scope {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .rung {
+      padding: 18px 18px 20px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rung:last-child {
+      border-bottom: none;
+    }
+
+    .rung-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rung-kicker {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .rung-inverse {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rung-hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rung-hero {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rung-ref-delta {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      color: var(--ref-accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .rung-sub {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text-sec);
+      font-variant-numeric: tabular-nums;
+      min-height: 16px;
+    }
+
+    /* Shared-Scale Capacity / Representation Bar */
+    .bar-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 2px;
+    }
+
+    .bar-track {
+      position: relative;
+      height: 10px;
+      background: var(--track-bg);
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      transition: width 110ms ease;
+    }
+
+    .sport-col.bsb .bar-fill { background: var(--c-bsb); }
+    .sport-col.mbb .bar-fill { background: var(--c-mbb); }
+    .sport-col.fb  .bar-fill { background: var(--c-fb); }
+
+    .bar-ref-tick {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--ref-accent);
+      transform: translateX(-50%);
+      z-index: 3;
+      display: none;
+      transition: left 110ms ease;
+    }
+
+    .bar-scale {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 8.5px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       4. SECONDARY DOCK — SYNCHRONIZED LAGGED NATAL STRIP
+       ========================================================================== */
+    .natal-dock {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .natal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .natal-title-grp {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .natal-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .natal-birth-yr {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .natal-lag-grp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .natal-lag-lbl {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      color: var(--faint);
+      text-transform: uppercase;
+    }
+
+    .natal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .natal-cell {
+      padding: 16px 18px 18px 18px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .natal-cell:last-child {
+      border-right: none;
+    }
+
+    .natal-cell-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .natal-kicker {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .natal-sub {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .natal-val-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .natal-val {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .natal-ref {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--ref-accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Historical 1944-2010 Range Track */
+    .range-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .range-track {
+      position: relative;
+      height: 12px;
+      background: var(--track-bg);
+      border: 1px solid var(--border);
+    }
+
+    .range-zone-sub {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--sub-tint);
+    }
+
+    .range-zone-above {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background: var(--above-tint);
+    }
+
+    .range-rep-line {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 1px;
+      background: var(--rep-line);
+      z-index: 2;
+    }
+
+    .range-marker {
+      position: absolute;
+      top: -3px;
+      bottom: -3px;
+      width: 4px;
+      background: var(--text);
+      transform: translateX(-50%);
+      z-index: 4;
+      transition: left 110ms ease;
+    }
+
+    .range-ref-tick {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--ref-accent);
+      transform: translateX(-50%);
+      z-index: 3;
+      display: none;
+      transition: left 110ms ease;
+    }
+
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 8.5px;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       5. SLIDE-OVER AUDIT LEDGER DRAWER
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      top: var(--bsg-nav-height, 40px);
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: var(--backdrop);
+      z-index: 9980;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: var(--bsg-nav-height, 40px);
+      right: 0;
+      bottom: 0;
+      width: min(1220px, 96vw);
+      background: var(--bg);
+      border-left: 1px solid var(--border-strong);
+      z-index: 9985;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-strong);
+      background: var(--surface);
+    }
+
+    .drawer-title-grp {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .drawer-sub {
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--muted);
+    }
+
+    .drawer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .drawer-search {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      padding: 7px 10px;
+      width: 210px;
+    }
+
+    .drawer-search:focus {
+      outline: none;
+      border-color: var(--text);
+    }
+
+    .drawer-table-wrap {
+      flex: 1;
+      overflow: auto;
+      background: var(--surface);
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.ledger-table thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 8.8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      text-align: right;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border-strong);
+      border-right: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    table.ledger-table thead th:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      z-index: 6;
+    }
+
+    table.ledger-table thead th:hover,
+    table.ledger-table thead th.sorted {
+      color: var(--text);
+    }
+
+    table.ledger-table thead th.th-bsb { border-top: 2px solid var(--c-bsb); }
+    table.ledger-table thead th.th-mbb { border-top: 2px solid var(--c-mbb); }
+    table.ledger-table thead th.th-fb  { border-top: 2px solid var(--c-fb); }
+
+    table.ledger-table tbody tr {
+      height: 36px;
+      cursor: pointer;
+      border-bottom: 1px solid var(--border);
+      transition: background-color 65ms ease;
+    }
+
+    table.ledger-table tbody tr:hover {
+      background: var(--hover);
+    }
+
+    table.ledger-table tbody tr.active-row {
+      background: var(--surface-alt);
+      outline: 1px solid var(--text);
+      outline-offset: -1px;
+    }
+
+    table.ledger-table tbody tr.ref-row td:first-child {
+      color: var(--ref-accent);
+    }
+
+    table.ledger-table tbody td {
+      padding: 0 8px;
+      text-align: right;
+      color: var(--text-sec);
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ledger-table tbody td:first-child {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text);
+      position: sticky;
+      left: 0;
+      background: inherit;
+      z-index: 2;
+    }
+
+    table.ledger-table tbody tr:not(.active-row):not(:hover) td:first-child {
+      background: var(--surface);
+    }
+
+    table.ledger-table tbody td.em {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. MINIMAL FOOTER
+       ========================================================================== */
+    .footer-line {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+      font-size: 9.5px;
+      color: var(--faint);
+      letter-spacing: 0.03em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .stage-grid {
+        grid-template-columns: 1fr;
+      }
+      .natal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .natal-cell:nth-child(2n) {
+        border-right: none;
+      }
+      .natal-cell:nth-child(1),
+      .natal-cell:nth-child(2) {
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        padding: 0 12px 28px 12px;
+        gap: 14px;
+      }
+      .scrubber-top {
+        padding: 14px;
+      }
+      .denom-block {
+        align-items: flex-start;
+      }
+      .natal-grid {
+        grid-template-columns: 1fr;
+      }
+      .natal-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .natal-cell:last-child {
+        border-bottom: none;
+      }
+      .cohort-seg-lbl {
+        display: none;
+      }
+    }
+    .plate-colophon { padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+    @media print { .shell { padding: 0; max-width: 100%; } .header-controls, .scrubber-mid, .scrubber-bottom, .natal-lag-grp, .drawer, .drawer-backdrop { display: none !important; } .sport-col, .natal-dock { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- ====================================================================
+         1. HEADER BAR
+         ==================================================================== -->
+    <header class="header-bar">
+      <div class="brand">
+        <h1 class="brand-title">U.S. MEN'S BIG-3 // CAPACITY &amp; SCARCITY</h1>
+        <p class="brand-sub">1962–2026 OBSERVED · GRADES 10–12 · HS VARSITY · NCAA · PRO ACTIVE</p>
+      </div>
+      <div class="header-controls">
+        <button id="btnPinRef" class="ctrl-btn" title="Pin current year as Reference Year ghost marker">PIN REF</button>
+        <button id="btnAuditDrawer" class="ctrl-btn">AUDIT LEDGER</button>
+        <div class="segmented" role="group" aria-label="Theme Switch">
+          <button id="btnThemeObs" class="active" data-theme-btn="obsidian">OBSIDIAN</button>
+          <button id="btnThemeAla" data-theme-btn="alabaster">ALABASTER</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ====================================================================
+         2. TIMELINE SCRUBBER STRIP
+         ==================================================================== -->
+    <section class="scrubber-strip" aria-label="Season Timeline Scrubber">
+      <!-- Top Row: Season + Tags + Grades 10-12 Male Denominator -->
+      <div class="scrubber-top">
+        <div class="season-block">
+          <div class="season-year" id="seasonReadout">2025–26</div>
+          <div class="tag-row" id="seasonTags"></div>
+        </div>
+        <div class="denom-block">
+          <span class="denom-label">GRADES 10–12 MALES</span>
+          <div class="denom-value-row">
+            <span class="denom-value" id="denomValue">6,380,000</span>
+            <span class="denom-ref" id="denomRef"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Middle Row: Tactile Full-Width Slider + Decade Ticks + Ref Pin -->
+      <div class="scrubber-mid">
+        <div class="slider-stage">
+          <div class="cohort-track-layer" id="cohortTrackLayer"></div>
+          <div class="ref-pin-layer">
+            <div class="ref-pin-marker" id="refPinMarker"></div>
+          </div>
+          <input
+            type="range"
+            id="yearSlider"
+            class="year-slider"
+            min="1962"
+            max="2026"
+            step="1"
+            value="2026"
+            aria-label="Select Academic Season Ending Year (1962 to 2026)"
+          />
+        </div>
+        <div class="decade-ticks" id="decadeTicks"></div>
+      </div>
+
+      <!-- Bottom Row: Quick Jump Presets -->
+      <div class="scrubber-bottom">
+        <div class="preset-row" id="presetRow"></div>
+        <div class="key-hint">← / → 1 YR · SHIFT + ← / → 5 YRS · ESC CLOSE LEDGER</div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PRIMARY STAGE — THREE SIDE-BY-SIDE SPORT COLUMNS
+         ==================================================================== -->
+    <main class="stage-grid" id="stageGrid" aria-label="Side-by-Side Sport Comparison">
+      <!-- Baseball Column -->
+      <article class="sport-col bsb" id="col-bsb">
+        <div class="sport-head">
+          <h2 class="sport-name">BASEBALL</h2>
+          <span class="sport-scope">MLB ACTIVE</span>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">01 // HS VARSITY SCARCITY</span>
+            <span class="rung-inverse" id="bsb-r1-pct"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="bsb-r1-hero"></span>
+            <span class="rung-ref-delta" id="bsb-r1-ref"></span>
+          </div>
+          <div class="rung-sub" id="bsb-r1-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="bsb-r1-bar"></div>
+              <div class="bar-ref-tick" id="bsb-r1-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>4%</span><span>8%</span><span>13% OF 10–12 BOYS</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">02 // NCAA REPRESENTATION</span>
+            <span class="rung-inverse" id="bsb-r2-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="bsb-r2-hero"></span>
+            <span class="rung-ref-delta" id="bsb-r2-ref"></span>
+          </div>
+          <div class="rung-sub" id="bsb-r2-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="bsb-r2-bar"></div>
+              <div class="bar-ref-tick" id="bsb-r2-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>5%</span><span>10%</span><span>16% OF HS VARSITY</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">03 // PRO REPRESENTATION</span>
+            <span class="rung-inverse" id="bsb-r3-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="bsb-r3-hero"></span>
+            <span class="rung-ref-delta" id="bsb-r3-ref"></span>
+          </div>
+          <div class="rung-sub" id="bsb-r3-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="bsb-r3-bar"></div>
+              <div class="bar-ref-tick" id="bsb-r3-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>2%</span><span>4%</span><span>6.0% OF NCAA</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Basketball Column -->
+      <article class="sport-col mbb" id="col-mbb">
+        <div class="sport-head">
+          <h2 class="sport-name">BASKETBALL</h2>
+          <span class="sport-scope">NBA + ABA ACTIVE</span>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">01 // HS VARSITY SCARCITY</span>
+            <span class="rung-inverse" id="mbb-r1-pct"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="mbb-r1-hero"></span>
+            <span class="rung-ref-delta" id="mbb-r1-ref"></span>
+          </div>
+          <div class="rung-sub" id="mbb-r1-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="mbb-r1-bar"></div>
+              <div class="bar-ref-tick" id="mbb-r1-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>4%</span><span>8%</span><span>13% OF 10–12 BOYS</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">02 // NCAA REPRESENTATION</span>
+            <span class="rung-inverse" id="mbb-r2-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="mbb-r2-hero"></span>
+            <span class="rung-ref-delta" id="mbb-r2-ref"></span>
+          </div>
+          <div class="rung-sub" id="mbb-r2-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="mbb-r2-bar"></div>
+              <div class="bar-ref-tick" id="mbb-r2-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>5%</span><span>10%</span><span>16% OF HS VARSITY</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">03 // PRO REPRESENTATION</span>
+            <span class="rung-inverse" id="mbb-r3-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="mbb-r3-hero"></span>
+            <span class="rung-ref-delta" id="mbb-r3-ref"></span>
+          </div>
+          <div class="rung-sub" id="mbb-r3-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="mbb-r3-bar"></div>
+              <div class="bar-ref-tick" id="mbb-r3-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>2%</span><span>4%</span><span>6.0% OF NCAA</span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Football Column -->
+      <article class="sport-col fb" id="col-fb">
+        <div class="sport-head">
+          <h2 class="sport-name">FOOTBALL</h2>
+          <span class="sport-scope">NFL + AFL + USFL ACTIVE</span>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">01 // HS VARSITY SCARCITY</span>
+            <span class="rung-inverse" id="fb-r1-pct"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="fb-r1-hero"></span>
+            <span class="rung-ref-delta" id="fb-r1-ref"></span>
+          </div>
+          <div class="rung-sub" id="fb-r1-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="fb-r1-bar"></div>
+              <div class="bar-ref-tick" id="fb-r1-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>4%</span><span>8%</span><span>13% OF 10–12 BOYS</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">02 // NCAA REPRESENTATION</span>
+            <span class="rung-inverse" id="fb-r2-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="fb-r2-hero"></span>
+            <span class="rung-ref-delta" id="fb-r2-ref"></span>
+          </div>
+          <div class="rung-sub" id="fb-r2-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="fb-r2-bar"></div>
+              <div class="bar-ref-tick" id="fb-r2-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>5%</span><span>10%</span><span>16% OF HS VARSITY</span></div>
+          </div>
+        </div>
+
+        <div class="rung">
+          <div class="rung-head">
+            <span class="rung-kicker">03 // PRO REPRESENTATION</span>
+            <span class="rung-inverse" id="fb-r3-inv"></span>
+          </div>
+          <div class="rung-hero-row">
+            <span class="rung-hero" id="fb-r3-hero"></span>
+            <span class="rung-ref-delta" id="fb-r3-ref"></span>
+          </div>
+          <div class="rung-sub" id="fb-r3-sub"></div>
+          <div class="bar-block">
+            <div class="bar-track">
+              <div class="bar-fill" id="fb-r3-bar"></div>
+              <div class="bar-ref-tick" id="fb-r3-ghost"></div>
+            </div>
+            <div class="bar-scale"><span>0%</span><span>2%</span><span>4%</span><span>6.0% OF NCAA</span></div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- ====================================================================
+         4. SECONDARY DOCK — SYNCHRONIZED LAGGED NATAL STRIP
+         ==================================================================== -->
+    <section class="natal-dock" aria-label="Synchronized Lagged Natal Regime">
+      <div class="natal-head">
+        <div class="natal-title-grp">
+          <h2 class="natal-title">LAGGED NATAL REGIME</h2>
+          <span class="natal-birth-yr" id="natalBirthLabel">BIRTH YEAR 2010</span>
+        </div>
+        <div class="natal-lag-grp">
+          <span class="natal-lag-lbl">COHORT LAG</span>
+          <div class="segmented" role="group" aria-label="Natal Lag Selector">
+            <button class="active" data-lag="16">t−16</button>
+            <button data-lag="17">t−17</button>
+            <button data-lag="18">t−18</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="natal-grid">
+        <!-- Cell 1: Delta TFR vs 2.10 -->
+        <div class="natal-cell">
+          <div class="natal-cell-top">
+            <span class="natal-kicker">ΔTFR VS. 2.10</span>
+            <span class="natal-sub" id="nat-tfr-raw"></span>
+          </div>
+          <div class="natal-val-row">
+            <span class="natal-val" id="nat-dtfr-val"></span>
+            <span class="natal-ref" id="nat-dtfr-ref"></span>
+          </div>
+          <div class="range-block">
+            <div class="range-track" id="nat-tfr-track">
+              <div class="range-zone-sub" id="nat-tfr-subzone"></div>
+              <div class="range-zone-above" id="nat-tfr-abovezone"></div>
+              <div class="range-rep-line" id="nat-tfr-repline" title="2.10 Replacement"></div>
+              <div class="range-ref-tick" id="nat-tfr-ghost"></div>
+              <div class="range-marker" id="nat-tfr-mark"></div>
+            </div>
+            <div class="range-labels">
+              <span>1.74</span>
+              <span>2.10 REPL.</span>
+              <span>3.68</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cell 2: Natal GFR -->
+        <div class="natal-cell">
+          <div class="natal-cell-top">
+            <span class="natal-kicker">NATAL GFR</span>
+            <span class="natal-sub">PER 1,000 WOMEN 15–44</span>
+          </div>
+          <div class="natal-val-row">
+            <span class="natal-val" id="nat-gfr-val"></span>
+            <span class="natal-ref" id="nat-gfr-ref"></span>
+          </div>
+          <div class="range-block">
+            <div class="range-track">
+              <div class="range-ref-tick" id="nat-gfr-ghost"></div>
+              <div class="range-marker" id="nat-gfr-mark"></div>
+            </div>
+            <div class="range-labels">
+              <span>64.1</span>
+              <span>1944–2010 SPAN</span>
+              <span>122.9</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cell 3: M/U Ratio -->
+        <div class="natal-cell">
+          <div class="natal-cell-top">
+            <span class="natal-kicker">M/U RATIO</span>
+            <span class="natal-sub">MARITAL ÷ UNMARRIED GFR</span>
+          </div>
+          <div class="natal-val-row">
+            <span class="natal-val" id="nat-mu-val"></span>
+            <span class="natal-ref" id="nat-mu-ref"></span>
+          </div>
+          <div class="range-block">
+            <div class="range-track">
+              <div class="range-ref-tick" id="nat-mu-ghost"></div>
+              <div class="range-marker" id="nat-mu-mark"></div>
+            </div>
+            <div class="range-labels">
+              <span>1.69×</span>
+              <span>1944–2010 SPAN</span>
+              <span>12.6×</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cell 4: Married Birth Share -->
+        <div class="natal-cell">
+          <div class="natal-cell-top">
+            <span class="natal-kicker">MARRIED BIRTH SHARE</span>
+            <span class="natal-sub">% BORN TO MARRIED MOTHERS</span>
+          </div>
+          <div class="natal-val-row">
+            <span class="natal-val" id="nat-mar-val"></span>
+            <span class="natal-ref" id="nat-mar-ref"></span>
+          </div>
+          <div class="range-block">
+            <div class="range-track">
+              <div class="range-ref-tick" id="nat-mar-ghost"></div>
+              <div class="range-marker" id="nat-mar-mark"></div>
+            </div>
+            <div class="range-labels">
+              <span>59.0%</span>
+              <span>1944–2010 SPAN</span>
+              <span>96.0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. MINIMAL METHODOLOGY FOOTER
+         ==================================================================== -->
+    <footer class="footer-line">
+      <span>SOURCES: NCES GRADES 10–12 MALE ENROLLMENT · NFHS VARSITY CAPACITY (EXCL. JV/FROSH) · NCAA D-I/II/III PARTICIPATION · MLB / NBA+ABA / NFL+AFL+USFL (83–85) ACTIVE ROSTERS · CDC/NCHS NATAL VITAL STATS (1944–2010).</span>
+      <span>NO COMBINED SUMMATIONS · STRICTLY OBSERVED 1962–2026</span>
+    </footer>
+    <div class="plate-colophon"><span>BRONZESILVERGOLD.COM // EX. 04</span><span>U.S. MEN'S BIG-3 // CAPACITY &amp; SCARCITY (1962–2026)</span></div>
+  </div>
+
+  <!-- ======================================================================
+       5. SLIDE-OVER AUDIT LEDGER DRAWER
+       ====================================================================== -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="drawer" id="auditDrawer" role="dialog" aria-modal="true" aria-label="Per-Sport Audit Ledger">
+    <div class="drawer-head">
+      <div class="drawer-title-grp">
+        <h2 class="drawer-title">AUDIT LEDGER // 1962–2026 PER-SPORT TELEMETRY</h2>
+        <span class="drawer-sub" id="drawerMeta">65 OBSERVED SEASONS · CLICK ANY ROW TO JUMP SCRUBBER</span>
+      </div>
+      <button id="btnCloseDrawer" class="ctrl-btn">CLOSE ×</button>
+    </div>
+
+    <div class="drawer-controls">
+      <div class="segmented" id="drawerSportFilter" role="group" aria-label="Filter Sport Columns">
+        <button class="active" data-filter="all">ALL 3 SPORTS</button>
+        <button data-filter="bsb">BASEBALL</button>
+        <button data-filter="mbb">BASKETBALL</button>
+        <button data-filter="fb">FOOTBALL</button>
+      </div>
+      <input type="text" id="drawerSearch" class="drawer-search" placeholder="Search year (e.g. 1974)..." aria-label="Search year in audit ledger" />
+    </div>
+
+    <div class="drawer-table-wrap">
+      <table class="ledger-table" id="ledgerTable">
+        <thead id="ledgerHead"></thead>
+        <tbody id="ledgerBody"></tbody>
+      </table>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. EXACT OBSERVED DATASET (1962–2026) — VERBATIM
+         [year, males10_12, vBsb, vMbb, vFb, nBsb, nMbb, nFb]
+         ====================================================================== */
+      const CORE_DATA = [
+        [1962, 3760000, 204800, 210000, 453600, 11200, 8100, 31500],
+        [1963, 4060000, 207400, 211200, 462400, 11500, 8300, 32400],
+        [1964, 4380000, 210000, 212400, 471800, 11900, 8500, 33300],
+        [1965, 4620000, 212600, 213600, 482000, 12300, 8700, 34600],
+        [1966, 4700000, 215200, 214200, 491500, 12700, 8900, 35700],
+        [1967, 4810000, 217800, 214800, 501000, 13100, 9200, 36800],
+        [1968, 4940000, 220400, 215400, 510800, 13500, 9400, 37800],
+        [1969, 5080000, 223000, 216000, 520500, 13900, 9600, 38700],
+        [1970, 5220000, 225500, 216600, 530200, 14200, 9900, 39600],
+        [1971, 5350000, 228000, 217200, 539800, 14600, 10100, 40500],
+        [1972, 5480000, 230200, 218400, 548500, 14900, 10300, 41500],
+        [1973, 5580000, 232100, 219600, 556000, 15300, 10500, 42800],
+        [1974, 5650000, 234000, 220500, 563200, 15600, 10700, 43600],
+        [1975, 5710000, 235600, 221200, 569400, 15800, 10800, 44300],
+        [1976, 5750000, 237000, 221800, 574500, 16000, 10900, 45000],
+        [1977, 5770000, 238200, 222000, 578000, 16200, 11000, 45600],
+        [1978, 5740000, 239000, 221500, 576200, 16400, 11100, 46200],
+        [1979, 5650000, 239500, 220200, 568400, 16600, 11300, 46800],
+        [1980, 5530000, 240100, 218500, 558600, 16800, 11400, 47400],
+        [1981, 5390000, 240800, 216800, 549200, 17000, 11500, 48100],
+        [1982, 5220000, 241500, 215200, 540500, 17229, 11648, 48795],
+        [1983, 5040000, 242200, 213800, 534000, 17800, 11800, 49300],
+        [1984, 4920000, 243000, 212600, 528500, 18400, 11900, 49800],
+        [1985, 4890000, 243800, 211800, 524200, 19000, 12000, 50300],
+        [1986, 4920000, 244600, 211400, 521000, 19600, 12100, 50800],
+        [1987, 4940000, 245400, 211200, 518400, 20100, 12200, 51200],
+        [1988, 4870000, 246200, 210800, 514000, 20600, 12300, 51600],
+        [1989, 4730000, 247000, 210400, 509200, 21100, 12400, 52000],
+        [1990, 4610000, 247800, 210000, 504500, 21600, 12600, 52500],
+        [1991, 4590000, 248600, 210400, 503800, 22100, 12800, 52800],
+        [1992, 4650000, 250000, 211200, 507600, 22500, 13100, 53000],
+        [1993, 4740000, 251600, 212200, 512500, 22900, 13400, 53200],
+        [1994, 4850000, 253200, 213200, 518400, 23300, 13700, 53500],
+        [1995, 4960000, 254800, 214400, 524800, 23700, 14100, 53900],
+        [1996, 5070000, 256500, 215600, 531500, 24100, 14400, 54400],
+        [1997, 5180000, 258200, 216800, 538400, 24500, 14700, 55000],
+        [1998, 5260000, 260000, 218000, 545200, 24900, 15000, 55700],
+        [1999, 5330000, 262000, 219200, 552000, 25300, 15300, 56500],
+        [2000, 5400000, 264000, 220500, 559000, 25600, 15600, 57300],
+        [2001, 5470000, 266200, 221800, 565500, 26000, 15800, 58000],
+        [2002, 5550000, 268400, 223000, 571800, 26500, 16000, 58800],
+        [2003, 5650000, 270800, 224200, 578000, 27000, 16200, 59700],
+        [2004, 5760000, 273200, 225500, 584500, 27500, 16400, 60700],
+        [2005, 5880000, 275800, 226800, 591000, 28100, 16600, 61800],
+        [2006, 6000000, 278400, 228100, 597500, 28600, 16800, 62900],
+        [2007, 6090000, 281000, 229400, 604000, 29200, 17000, 64100],
+        [2008, 6130000, 283600, 230800, 610000, 29800, 17200, 65400],
+        [2009, 6140000, 286000, 232000, 613400, 30300, 17400, 66600],
+        [2010, 6120000, 287600, 233000, 611000, 30800, 17500, 67800],
+        [2011, 6100000, 288800, 234000, 608200, 31400, 17700, 69000],
+        [2012, 6070000, 289800, 235000, 604500, 32000, 17900, 70100],
+        [2013, 6060000, 290800, 235800, 600200, 32700, 18100, 71200],
+        [2014, 6070000, 291800, 236600, 596500, 33400, 18400, 72400],
+        [2015, 6100000, 292800, 237400, 593000, 34200, 18600, 73600],
+        [2016, 6150000, 293800, 238200, 587500, 34600, 18700, 73700],
+        [2017, 6190000, 294600, 239000, 581000, 35000, 18700, 73600],
+        [2018, 6210000, 295200, 239600, 574500, 35500, 18800, 73700],
+        [2019, 6220000, 295600, 240200, 567000, 36000, 18800, 73700],
+        [2020, 6240000, 294000, 239800, 558000, 36700, 18900, 73700],
+        [2021, 6290000, 292500, 239000, 548500, 38500, 18700, 69800],
+        [2022, 6340000, 294000, 240000, 551500, 39500, 19200, 75600],
+        [2023, 6380000, 296000, 241000, 564000, 39900, 19400, 78200],
+        [2024, 6410000, 297500, 241600, 571500, 40247, 19500, 81300],
+        [2025, 6420000, 298200, 243200, 573500, 41580, 19617, 83794],
+        [2026, 6380000, 297800, 244400, 577000, 40200, 19400, 81500]
+      ];
+
+      /* ======================================================================
+         2. HARD-LOCKED PRO ACTIVE ROSTER TABLES (1962–2026, NO USFL II)
+         ====================================================================== */
+      function getProMlb(y) {
+        if (y <= 1968) return { total: 500, detail: 'MLB (20×25)' };
+        if (y <= 1976) return { total: 600, detail: 'MLB (24×25)' };
+        if (y <= 1985) return { total: 650, detail: 'MLB (26×25)' };
+        if (y <= 1989) return { total: 624, detail: 'MLB (26×24)' };
+        if (y <= 1992) return { total: 650, detail: 'MLB (26×25)' };
+        if (y <= 1997) return { total: 700, detail: 'MLB (28×25)' };
+        if (y <= 2019) return { total: 750, detail: 'MLB (30×25)' };
+        return { total: 780, detail: 'MLB (30×26)' };
+      }
+
+      function getProMbb(y) {
+        if (y <= 1966) return { total: 108, detail: 'NBA (9×12)', aba: 0 };
+        if (y === 1967) return { total: 120, detail: 'NBA (10×12)', aba: 0 };
+        if (y === 1968) return { total: 276, detail: '144 NBA + 132 ABA', aba: 132 };
+        if (y <= 1970) return { total: 300, detail: '168 NBA + 132 ABA', aba: 132 };
+        if (y <= 1972) return { total: 336, detail: '204 NBA + 132 ABA', aba: 132 };
+        if (y <= 1975) return { total: 324, detail: '204 NBA + 120 ABA', aba: 120 };
+        if (y === 1976) return { total: 300, detail: '216 NBA + 84 ABA', aba: 84 };
+        if (y <= 1980) return { total: 264, detail: 'NBA (22×12)', aba: 0 };
+        if (y <= 1988) return { total: 276, detail: 'NBA (23×12)', aba: 0 };
+        if (y === 1989) return { total: 300, detail: 'NBA (25×12)', aba: 0 };
+        if (y <= 1995) return { total: 324, detail: 'NBA (27×12)', aba: 0 };
+        if (y <= 2004) return { total: 348, detail: 'NBA (29×12)', aba: 0 };
+        if (y === 2005) return { total: 360, detail: 'NBA (30×12)', aba: 0 };
+        return { total: 450, detail: 'NBA (30×15)', aba: 0 };
+      }
+
+      function getProFb(y) {
+        if (y <= 1963) return { total: 768,  detail: '504 NFL + 264 AFL', afl: 264, usfl: 0 };
+        if (y === 1964) return { total: 782, detail: '518 NFL + 264 AFL', afl: 264, usfl: 0 };
+        if (y === 1965) return { total: 832, detail: '560 NFL + 272 AFL', afl: 272, usfl: 0 };
+        if (y === 1966) return { total: 864, detail: '560 NFL + 304 AFL', afl: 304, usfl: 0 };
+        if (y === 1967) return { total: 960, detail: '600 NFL + 360 AFL', afl: 360, usfl: 0 };
+        if (y === 1968) return { total: 1000, detail: '640 NFL + 360 AFL', afl: 360, usfl: 0 };
+        if (y <= 1970) return { total: 1040, detail: '640 NFL + 400 AFL', afl: 400, usfl: 0 };
+        if (y <= 1974) return { total: 1040, detail: 'NFL (26×40)', afl: 0, usfl: 0 };
+        if (y === 1975) return { total: 1222, detail: 'NFL (26×47)', afl: 0, usfl: 0 };
+        if (y === 1976) return { total: 1118, detail: 'NFL (26×43)', afl: 0, usfl: 0 };
+        if (y <= 1978) return { total: 1204, detail: 'NFL (28×43)', afl: 0, usfl: 0 };
+        if (y <= 1982) return { total: 1260, detail: 'NFL (28×45)', afl: 0, usfl: 0 };
+        if (y === 1983) return { total: 1852, detail: '1,372 NFL + 480 USFL', afl: 0, usfl: 480 };
+        if (y === 1984) return { total: 2182, detail: '1,372 NFL + 810 USFL', afl: 0, usfl: 810 };
+        if (y === 1985) return { total: 2002, detail: '1,372 NFL + 630 USFL', afl: 0, usfl: 630 };
+        if (y <= 1990) return { total: 1260, detail: 'NFL (28×45)', afl: 0, usfl: 0 };
+        if (y <= 1993) return { total: 1316, detail: 'NFL (28×47)', afl: 0, usfl: 0 };
+        if (y <= 1995) return { total: 1484, detail: 'NFL (28×53)', afl: 0, usfl: 0 };
+        if (y <= 1999) return { total: 1590, detail: 'NFL (30×53)', afl: 0, usfl: 0 };
+        if (y <= 2002) return { total: 1643, detail: 'NFL (31×53)', afl: 0, usfl: 0 };
+        return { total: 1696, detail: 'NFL (32×53)', afl: 0, usfl: 0 };
+      }
+
+      /* ======================================================================
+         3. LAGGED NATAL DEMOGRAPHICS (1944–2010 BIRTH YEARS) — VERBATIM ANCHORS
+         [birthYear, TFR, GFR, muRatio, marriedBirthSharePct]
+         ====================================================================== */
+      const NATAL_ANCHORS = [
+        [1944, 2.57, 88.8,  12.6, 95.8],
+        [1945, 2.49, 85.9,  12.3, 95.7],
+        [1946, 2.94, 101.9, 11.4, 96.2],
+        [1947, 3.27, 113.3, 10.8, 96.4],
+        [1950, 3.09, 106.2, 10.2, 96.0],
+        [1955, 3.58, 118.5, 8.0,  95.5],
+        [1957, 3.68, 122.9, 7.5,  95.3],
+        [1960, 3.65, 118.0, 7.2,  94.7],
+        [1965, 2.91, 96.3,  5.6,  92.3],
+        [1970, 2.48, 87.9,  4.6,  89.3],
+        [1973, 1.88, 68.8,  4.1,  87.0],
+        [1976, 1.74, 65.0,  4.0,  85.2],
+        [1980, 1.84, 68.4,  3.30, 81.6],
+        [1985, 1.84, 66.3,  2.85, 78.0],
+        [1990, 2.08, 70.9,  2.12, 72.0],
+        [1995, 1.98, 64.6,  1.92, 67.8],
+        [2000, 2.06, 65.9,  1.98, 66.8],
+        [2005, 2.05, 66.7,  1.81, 63.1],
+        [2007, 2.12, 69.3,  1.71, 60.3],
+        [2008, 2.07, 68.1,  1.69, 59.4],
+        [2009, 2.00, 66.2,  1.72, 59.0],
+        [2010, 1.93, 64.1,  1.77, 59.2]
+      ];
+
+      // Build exact linearly interpolated natal table for every birth year 1944..2010
+      const NATAL_BY_YEAR = {};
+      for (let i = 0; i < NATAL_ANCHORS.length; i++) {
+        const cur = NATAL_ANCHORS[i];
+        NATAL_BY_YEAR[cur[0]] = {
+          birthYear: cur[0],
+          tfr: cur[1],
+          deltaTfr: Number((cur[1] - 2.10).toFixed(2)),
+          gfr: cur[2],
+          mu: cur[3],
+          mar: cur[4]
+        };
+        if (i < NATAL_ANCHORS.length - 1) {
+          const nxt = NATAL_ANCHORS[i + 1];
+          const span = nxt[0] - cur[0];
+          for (let y = cur[0] + 1; y < nxt[0]; y++) {
+            const t = (y - cur[0]) / span;
+            const tfr = Number((cur[1] + t * (nxt[1] - cur[1])).toFixed(2));
+            const gfr = Number((cur[2] + t * (nxt[2] - cur[2])).toFixed(1));
+            const mu  = Number((cur[3] + t * (nxt[3] - cur[3])).toFixed(2));
+            const mar = Number((cur[4] + t * (nxt[4] - cur[4])).toFixed(1));
+            NATAL_BY_YEAR[y] = {
+              birthYear: y,
+              tfr,
+              deltaTfr: Number((tfr - 2.10).toFixed(2)),
+              gfr,
+              mu,
+              mar
+            };
+          }
+        }
+      }
+
+      // Build unified 65-year season lookup (strictly per-sport, zero combined summations)
+      const SEASONS = CORE_DATA.map(row => {
+        const [year, m1012, vBsb, vMbb, vFb, nBsb, nMbb, nFb] = row;
+        const pBsb = getProMlb(year);
+        const pMbb = getProMbb(year);
+        const pFb  = getProFb(year);
+
+        return {
+          year,
+          seasonLabel: `${year - 1}–${String(year).slice(2)}`,
+          m1012,
+          bsb: {
+            varsity: vBsb,
+            ratio: m1012 / vBsb,
+            capPct: (vBsb / m1012) * 100,
+            ncaa: nBsb,
+            ncaaPct: (nBsb / vBsb) * 100,
+            ncaaInv: vBsb / nBsb,
+            pro: pBsb.total,
+            proDetail: pBsb.detail,
+            proPct: (pBsb.total / nBsb) * 100,
+            proInv: nBsb / pBsb.total
+          },
+          mbb: {
+            varsity: vMbb,
+            ratio: m1012 / vMbb,
+            capPct: (vMbb / m1012) * 100,
+            ncaa: nMbb,
+            ncaaPct: (nMbb / vMbb) * 100,
+            ncaaInv: vMbb / nMbb,
+            pro: pMbb.total,
+            proDetail: pMbb.detail,
+            aba: pMbb.aba,
+            proPct: (pMbb.total / nMbb) * 100,
+            proInv: nMbb / pMbb.total
+          },
+          fb: {
+            varsity: vFb,
+            ratio: m1012 / vFb,
+            capPct: (vFb / m1012) * 100,
+            ncaa: nFb,
+            ncaaPct: (nFb / vFb) * 100,
+            ncaaInv: vFb / nFb,
+            pro: pFb.total,
+            proDetail: pFb.detail,
+            afl: pFb.afl,
+            usfl: pFb.usfl,
+            proPct: (pFb.total / nFb) * 100,
+            proInv: nFb / pFb.total
+          }
+        };
+      });
+
+      const SEASON_BY_YEAR = {};
+      SEASONS.forEach(s => { SEASON_BY_YEAR[s.year] = s; });
+
+      /* ======================================================================
+         4. PRESETS, COHORTS, SCALES & STATE
+         ====================================================================== */
+      const PRESETS = [
+        { year: 1962, label: '1962 START' },
+        { year: 1974, label: '1974 BIRD / ABA' },
+        { year: 1984, label: '1984 USFL PEAK' },
+        { year: 1991, label: '1991 GEN X TROUGH' },
+        { year: 2009, label: '2009 HS PEAK' },
+        { year: 2025, label: '2025 NCAA PEAK' },
+        { year: 2026, label: '2026 LATEST' }
+      ];
+
+      const DECADE_TICKS = [1962, 1970, 1980, 1990, 2000, 2010, 2020, 2026];
+
+      const COHORT_SPANS = [
+        { label: 'BOOMERS',     start: 1962, end: 1980 },
+        { label: 'GEN X',       start: 1981, end: 1996 },
+        { label: 'MILLENNIALS', start: 1997, end: 2012 },
+        { label: 'GEN Z',       start: 2013, end: 2026 }
+      ];
+
+      // Shared fixed scales for cross-sport proportionality
+      const SCALE_R1_MAX = 13.0;  // 0% to 13% of Grades 10-12 Boys
+      const SCALE_R2_MAX = 16.0;  // 0% to 16% of HS Varsity
+      const SCALE_R3_MAX = 6.0;   // 0% to 6.0% of NCAA
+
+      // Natal range track domains (1944–2010)
+      const NATAL_DOMAINS = {
+        tfr: { min: 1.74, max: 3.68, rep: 2.10 },
+        gfr: { min: 64.1, max: 122.9 },
+        mu:  { min: 1.69, max: 12.60 },
+        mar: { min: 59.0, max: 96.0 }
+      };
+
+      const state = {
+        activeYear: 2026,
+        refYear: null,
+        lag: 16,
+        theme: 'obsidian',
+        drawerOpen: false,
+        drawerSport: 'all',     // 'all' | 'bsb' | 'mbb' | 'fb'
+        drawerSearch: '',
+        sortCol: 'year',
+        sortDir: 'desc'
+      };
+
+      /* ======================================================================
+         5. DOM REFERENCES & FORMAT HELPERS
+         ====================================================================== */
+      const elBtnPinRef     = document.getElementById('btnPinRef');
+      const elBtnAudit      = document.getElementById('btnAuditDrawer');
+      const elBtnCloseDraw  = document.getElementById('btnCloseDrawer');
+      const elDrawer        = document.getElementById('auditDrawer');
+      const elBackdrop      = document.getElementById('drawerBackdrop');
+      const elYearSlider    = document.getElementById('yearSlider');
+      const elSeasonReadout = document.getElementById('seasonReadout');
+      const elSeasonTags    = document.getElementById('seasonTags');
+      const elDenomValue    = document.getElementById('denomValue');
+      const elDenomRef      = document.getElementById('denomRef');
+      const elRefPinMarker  = document.getElementById('refPinMarker');
+      const elPresetRow     = document.getElementById('presetRow');
+      const elCohortTrack   = document.getElementById('cohortTrackLayer');
+      const elDecadeTicks   = document.getElementById('decadeTicks');
+      const elNatalBirthLbl = document.getElementById('natalBirthLabel');
+      const elDrawerMeta    = document.getElementById('drawerMeta');
+      const elDrawerSearch  = document.getElementById('drawerSearch');
+      const elLedgerHead    = document.getElementById('ledgerHead');
+      const elLedgerBody    = document.getElementById('ledgerBody');
+
+      function fmtInt(n) {
+        return Math.round(n).toLocaleString('en-US');
+      }
+
+      function fmtSigned(n, dec, suffix) {
+        const s = (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(dec);
+        return suffix ? s + suffix : s;
+      }
+
+      function fmtSignedInt(n) {
+        return (n >= 0 ? '+' : '−') + Math.abs(Math.round(n)).toLocaleString('en-US');
+      }
+
+      function clampPct(val, min, max) {
+        return Math.max(0, Math.min(100, ((val - min) / (max - min)) * 100));
+      }
+
+      function getBirthCohortLabel(birthYear) {
+        if (birthYear <= 1945) return 'SILENT';
+        if (birthYear <= 1964) return 'BOOMERS';
+        if (birthYear <= 1980) return 'GEN X';
+        if (birthYear <= 1996) return 'MILLENNIALS';
+        return 'GEN Z';
+      }
+
+      function getLeagueMilestones(s) {
+        const tags = [];
+        if (s.fb.afl > 0) tags.push({ text: 'AFL ACTIVE', cls: 'm-fb' });
+        if (s.mbb.aba > 0) tags.push({ text: 'ABA ACTIVE', cls: 'm-mbb' });
+        if (s.fb.usfl > 0) tags.push({ text: 'USFL ACTIVE', cls: 'm-fb' });
+        if (s.year >= 1986 && s.year <= 1989) tags.push({ text: 'MLB 24-MAN', cls: 'm-bsb' });
+        if (s.year === 1994) tags.push({ text: 'NFL 53-MAN', cls: 'm-fb' });
+        if (s.year === 2006) tags.push({ text: 'NBA 15-MAN', cls: 'm-mbb' });
+        if (s.year === 2020) tags.push({ text: 'MLB 26-MAN', cls: 'm-bsb' });
+        if (s.year === 2025) tags.push({ text: 'NCAA PEAK', cls: '' });
+        if (s.year === 2026) tags.push({ text: 'D-I ROSTER CAPS', cls: '' });
+        return tags;
+      }
+
+      /* ======================================================================
+         6. STATIC TIMELINE SCAFFOLD (COHORT TICKS, DECADE TICKS, PRESETS)
+         ====================================================================== */
+      function initTimelineScaffold() {
+        // Cohort spans on slider track
+        elCohortTrack.innerHTML = COHORT_SPANS.map(c => {
+          const left = clampPct(c.start, 1962, 2026);
+          const right = clampPct(c.end, 1962, 2026);
+          const width = right - left;
+          return `
+            <div class="cohort-seg" style="left:${left.toFixed(3)}%; width:${width.toFixed(3)}%;">
+              <span class="cohort-seg-lbl">${c.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        // Decade ticks clickable
+        elDecadeTicks.innerHTML = DECADE_TICKS.map(yr => {
+          const left = clampPct(yr, 1962, 2026);
+          return `<span class="decade-tick" data-jump="${yr}" style="left:${left.toFixed(3)}%;">${yr}</span>`;
+        }).join('');
+
+        elDecadeTicks.querySelectorAll('.decade-tick').forEach(el => {
+          el.addEventListener('click', () => setYear(Number(el.dataset.jump)));
+        });
+
+        // Preset buttons
+        elPresetRow.innerHTML = PRESETS.map(p =>
+          `<button class="preset-btn" data-preset="${p.year}">${p.label}</button>`
+        ).join('');
+
+        elPresetRow.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.addEventListener('click', () => setYear(Number(btn.dataset.preset)));
+        });
+
+        // Static 2.10 replacement line position on TFR track
+        const repPct = clampPct(NATAL_DOMAINS.tfr.rep, NATAL_DOMAINS.tfr.min, NATAL_DOMAINS.tfr.max);
+        document.getElementById('nat-tfr-repline').style.left = repPct.toFixed(2) + '%';
+        document.getElementById('nat-tfr-subzone').style.width = repPct.toFixed(2) + '%';
+        document.getElementById('nat-tfr-abovezone').style.width = (100 - repPct).toFixed(2) + '%';
+      }
+
+      /* ======================================================================
+         7. PRIMARY STAGE & NATAL DOCK RENDERING
+         ====================================================================== */
+      function renderAll() {
+        const s = SEASON_BY_YEAR[state.activeYear];
+        const r = state.refYear !== null ? SEASON_BY_YEAR[state.refYear] : null;
+        if (!s) return;
+
+        // Sync slider & presets
+        elYearSlider.value = String(state.activeYear);
+        elPresetRow.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.preset) === state.activeYear);
+        });
+
+        // Pin Ref Button & Scrubber Ref Pin Marker
+        if (r) {
+          elBtnPinRef.textContent = `REF: ${r.year} ×`;
+          elBtnPinRef.classList.add('pinned');
+          const refLeft = clampPct(r.year, 1962, 2026);
+          elRefPinMarker.style.display = 'block';
+          elRefPinMarker.style.left = refLeft.toFixed(3) + '%';
+          elRefPinMarker.setAttribute('data-ref-year', `REF ${r.year}`);
+        } else {
+          elBtnPinRef.textContent = 'PIN REF';
+          elBtnPinRef.classList.remove('pinned');
+          elRefPinMarker.style.display = 'none';
+        }
+
+        // Active Season & Tags
+        const natal = NATAL_BY_YEAR[s.year - state.lag];
+        const refNatal = r ? NATAL_BY_YEAR[r.year - state.lag] : null;
+        const cohortLbl = getBirthCohortLabel(natal.birthYear);
+        const milestones = getLeagueMilestones(s);
+
+        elSeasonReadout.textContent = s.seasonLabel;
+        elSeasonTags.innerHTML =
+          `<span class="tag cohort">${cohortLbl}</span>` +
+          milestones.map(m => `<span class="tag ${m.cls}">${m.text}</span>`).join('');
+
+        // Shared Denominator: Grades 10-12 Males
+        elDenomValue.textContent = fmtInt(s.m1012);
+        if (r) {
+          const diff = s.m1012 - r.m1012;
+          const pctDiff = (diff / r.m1012) * 100;
+          elDenomRef.textContent = `REF ${r.year}: ${fmtInt(r.m1012)} (${fmtSigned(pctDiff, 1, '%')})`;
+        } else {
+          elDenomRef.textContent = '';
+        }
+
+        // Render Three Side-by-Side Sport Columns
+        ['bsb', 'mbb', 'fb'].forEach(key => {
+          const cur = s[key];
+          const ref = r ? r[key] : null;
+
+          // Rung 01 — HS Varsity Scarcity (Competition Ratio XX.X : 1; bar = capacity % on 0–13%)
+          document.getElementById(`${key}-r1-hero`).textContent = `${cur.ratio.toFixed(1)} : 1`;
+          document.getElementById(`${key}-r1-pct`).textContent = `${cur.capPct.toFixed(2)}% CAPACITY`;
+          document.getElementById(`${key}-r1-sub`).textContent = `${fmtInt(cur.varsity)} varsity spots`;
+          document.getElementById(`${key}-r1-bar`).style.width = clampPct(cur.capPct, 0, SCALE_R1_MAX).toFixed(2) + '%';
+
+          const r1RefEl = document.getElementById(`${key}-r1-ref`);
+          const r1Ghost = document.getElementById(`${key}-r1-ghost`);
+          if (ref) {
+            r1RefEl.textContent = `REF ${r.year}: ${ref.ratio.toFixed(1)} : 1`;
+            r1Ghost.style.display = 'block';
+            r1Ghost.style.left = clampPct(ref.capPct, 0, SCALE_R1_MAX).toFixed(2) + '%';
+          } else {
+            r1RefEl.textContent = '';
+            r1Ghost.style.display = 'none';
+          }
+
+          // Rung 02 — NCAA Representation (% of HS Varsity on 0–16%)
+          document.getElementById(`${key}-r2-hero`).textContent = `${cur.ncaaPct.toFixed(2)}%`;
+          document.getElementById(`${key}-r2-inv`).textContent = `1 per ${cur.ncaaInv.toFixed(1)} varsity`;
+          document.getElementById(`${key}-r2-sub`).textContent = `${fmtInt(cur.ncaa)} NCAA spots`;
+          document.getElementById(`${key}-r2-bar`).style.width = clampPct(cur.ncaaPct, 0, SCALE_R2_MAX).toFixed(2) + '%';
+
+          const r2RefEl = document.getElementById(`${key}-r2-ref`);
+          const r2Ghost = document.getElementById(`${key}-r2-ghost`);
+          if (ref) {
+            const dPct = cur.ncaaPct - ref.ncaaPct;
+            r2RefEl.textContent = `REF ${r.year}: ${ref.ncaaPct.toFixed(2)}% (${fmtSigned(dPct, 2, '')})`;
+            r2Ghost.style.display = 'block';
+            r2Ghost.style.left = clampPct(ref.ncaaPct, 0, SCALE_R2_MAX).toFixed(2) + '%';
+          } else {
+            r2RefEl.textContent = '';
+            r2Ghost.style.display = 'none';
+          }
+
+          // Rung 03 — Pro Representation (% of NCAA on 0–6.0%)
+          document.getElementById(`${key}-r3-hero`).textContent = `${cur.proPct.toFixed(2)}%`;
+          document.getElementById(`${key}-r3-inv`).textContent = `1 per ${cur.proInv.toFixed(1)} NCAA`;
+          document.getElementById(`${key}-r3-sub`).textContent = `${fmtInt(cur.pro)} Pro · ${cur.proDetail}`;
+          document.getElementById(`${key}-r3-bar`).style.width = clampPct(cur.proPct, 0, SCALE_R3_MAX).toFixed(2) + '%';
+
+          const r3RefEl = document.getElementById(`${key}-r3-ref`);
+          const r3Ghost = document.getElementById(`${key}-r3-ghost`);
+          if (ref) {
+            const dPct = cur.proPct - ref.proPct;
+            r3RefEl.textContent = `REF ${r.year}: ${ref.proPct.toFixed(2)}% (${fmtSigned(dPct, 2, '')})`;
+            r3Ghost.style.display = 'block';
+            r3Ghost.style.left = clampPct(ref.proPct, 0, SCALE_R3_MAX).toFixed(2) + '%';
+          } else {
+            r3RefEl.textContent = '';
+            r3Ghost.style.display = 'none';
+          }
+        });
+
+        // Render Secondary Dock: Synchronized Lagged Natal Strip
+        elNatalBirthLbl.textContent = `BIRTH YEAR ${natal.birthYear} (${s.year} − ${state.lag})`;
+
+        // 1. Delta TFR vs 2.10
+        document.getElementById('nat-dtfr-val').textContent = fmtSigned(natal.deltaTfr, 2, '');
+        document.getElementById('nat-tfr-raw').textContent = `TFR ${natal.tfr.toFixed(2)}`;
+        document.getElementById('nat-tfr-mark').style.left = clampPct(natal.tfr, NATAL_DOMAINS.tfr.min, NATAL_DOMAINS.tfr.max).toFixed(2) + '%';
+        if (refNatal) {
+          document.getElementById('nat-dtfr-ref').textContent = `REF ${refNatal.birthYear}: ${fmtSigned(refNatal.deltaTfr, 2, '')}`;
+          const g = document.getElementById('nat-tfr-ghost');
+          g.style.display = 'block';
+          g.style.left = clampPct(refNatal.tfr, NATAL_DOMAINS.tfr.min, NATAL_DOMAINS.tfr.max).toFixed(2) + '%';
+        } else {
+          document.getElementById('nat-dtfr-ref').textContent = '';
+          document.getElementById('nat-tfr-ghost').style.display = 'none';
+        }
+
+        // 2. Natal GFR
+        document.getElementById('nat-gfr-val').textContent = natal.gfr.toFixed(1);
+        document.getElementById('nat-gfr-mark').style.left = clampPct(natal.gfr, NATAL_DOMAINS.gfr.min, NATAL_DOMAINS.gfr.max).toFixed(2) + '%';
+        if (refNatal) {
+          document.getElementById('nat-gfr-ref').textContent = `REF ${refNatal.birthYear}: ${refNatal.gfr.toFixed(1)} (${fmtSigned(natal.gfr - refNatal.gfr, 1, '')})`;
+          const g = document.getElementById('nat-gfr-ghost');
+          g.style.display = 'block';
+          g.style.left = clampPct(refNatal.gfr, NATAL_DOMAINS.gfr.min, NATAL_DOMAINS.gfr.max).toFixed(2) + '%';
+        } else {
+          document.getElementById('nat-gfr-ref').textContent = '';
+          document.getElementById('nat-gfr-ghost').style.display = 'none';
+        }
+
+        // 3. M/U Ratio
+        document.getElementById('nat-mu-val').textContent = `${natal.mu.toFixed(2)}×`;
+        document.getElementById('nat-mu-mark').style.left = clampPct(natal.mu, NATAL_DOMAINS.mu.min, NATAL_DOMAINS.mu.max).toFixed(2) + '%';
+        if (refNatal) {
+          document.getElementById('nat-mu-ref').textContent = `REF ${refNatal.birthYear}: ${refNatal.mu.toFixed(2)}×`;
+          const g = document.getElementById('nat-mu-ghost');
+          g.style.display = 'block';
+          g.style.left = clampPct(refNatal.mu, NATAL_DOMAINS.mu.min, NATAL_DOMAINS.mu.max).toFixed(2) + '%';
+        } else {
+          document.getElementById('nat-mu-ref').textContent = '';
+          document.getElementById('nat-mu-ghost').style.display = 'none';
+        }
+
+        // 4. Married Birth Share
+        document.getElementById('nat-mar-val').textContent = `${natal.mar.toFixed(1)}%`;
+        document.getElementById('nat-mar-mark').style.left = clampPct(natal.mar, NATAL_DOMAINS.mar.min, NATAL_DOMAINS.mar.max).toFixed(2) + '%';
+        if (refNatal) {
+          document.getElementById('nat-mar-ref').textContent = `REF ${refNatal.birthYear}: ${refNatal.mar.toFixed(1)}% (${fmtSigned(natal.mar - refNatal.mar, 1, '')})`;
+          const g = document.getElementById('nat-mar-ghost');
+          g.style.display = 'block';
+          g.style.left = clampPct(refNatal.mar, NATAL_DOMAINS.mar.min, NATAL_DOMAINS.mar.max).toFixed(2) + '%';
+        } else {
+          document.getElementById('nat-mar-ref').textContent = '';
+          document.getElementById('nat-mar-ghost').style.display = 'none';
+        }
+
+        // Update drawer if currently open
+        if (state.drawerOpen) {
+          renderAuditDrawer();
+        }
+      }
+
+      /* ======================================================================
+         8. SLIDE-OVER AUDIT LEDGER DRAWER (STRICTLY NO COMBINED SUMMATIONS)
+         ====================================================================== */
+      function getVisibleLedgerCols() {
+        const baseCols = [
+          { key: 'year',     label: 'YEAR',        cls: '' },
+          { key: 'natalYr',  label: 'NATAL YR',    cls: '' },
+          { key: 'deltaTfr', label: 'ΔTFR',        cls: '' },
+          { key: 'gfr',      label: 'GFR',         cls: '' },
+          { key: 'mu',       label: 'M/U',         cls: '' },
+          { key: 'mar',      label: 'MAR%',        cls: '' },
+          { key: 'm1012',    label: '10–12 MALES', cls: '' }
+        ];
+
+        const sports = state.drawerSport === 'all' ? ['bsb', 'mbb', 'fb'] : [state.drawerSport];
+        const sportMap = { bsb: 'BSB', mbb: 'MBB', fb: 'FB' };
+
+        sports.forEach(sp => {
+          const pfx = sportMap[sp];
+          const cls = 'th-' + sp;
+          baseCols.push(
+            { key: `${sp}_var`,     label: `${pfx} VAR`,    cls },
+            { key: `${sp}_ratio`,   label: `${pfx} :1`,     cls },
+            { key: `${sp}_ncaa`,    label: `${pfx} NCAA`,   cls },
+            { key: `${sp}_ncaaPct`, label: `${pfx} NCAA%`,  cls },
+            { key: `${sp}_pro`,     label: `${pfx} PRO`,    cls },
+            { key: `${sp}_proPct`,  label: `${pfx} PRO%`,   cls }
+          );
+        });
+
+        return baseCols;
+      }
+
+      function buildFlatLedgerRows() {
+        return SEASONS.map(s => {
+          const n = NATAL_BY_YEAR[s.year - state.lag];
+          return {
+            year: s.year,
+            seasonLabel: s.seasonLabel,
+            natalYr: n.birthYear,
+            deltaTfr: n.deltaTfr,
+            gfr: n.gfr,
+            mu: n.mu,
+            mar: n.mar,
+            m1012: s.m1012,
+            bsb_var: s.bsb.varsity,     bsb_ratio: s.bsb.ratio,     bsb_ncaa: s.bsb.ncaa,
+            bsb_ncaaPct: s.bsb.ncaaPct, bsb_pro: s.bsb.pro,         bsb_proPct: s.bsb.proPct,
+            mbb_var: s.mbb.varsity,     mbb_ratio: s.mbb.ratio,     mbb_ncaa: s.mbb.ncaa,
+            mbb_ncaaPct: s.mbb.ncaaPct, mbb_pro: s.mbb.pro,         mbb_proPct: s.mbb.proPct,
+            fb_var: s.fb.varsity,       fb_ratio: s.fb.ratio,       fb_ncaa: s.fb.ncaa,
+            fb_ncaaPct: s.fb.ncaaPct,   fb_pro: s.fb.pro,           fb_proPct: s.fb.proPct
+          };
+        });
+      }
+
+      function formatLedgerCell(colKey, row) {
+        const v = row[colKey];
+        if (colKey === 'year') return row.seasonLabel;
+        if (colKey === 'natalYr') return String(v);
+        if (colKey === 'deltaTfr') return fmtSigned(v, 2, '');
+        if (colKey === 'gfr') return v.toFixed(1);
+        if (colKey === 'mu') return v.toFixed(2) + '×';
+        if (colKey === 'mar') return v.toFixed(1) + '%';
+        if (colKey === 'm1012') return fmtInt(v);
+        if (colKey.endsWith('_ratio')) return v.toFixed(1) + ':1';
+        if (colKey.endsWith('_ncaaPct') || colKey.endsWith('_proPct')) return v.toFixed(2) + '%';
+        return fmtInt(v);
+      }
+
+      function renderAuditDrawer() {
+        const cols = getVisibleLedgerCols();
+        // Reset sort column if hidden by sport filter
+        if (!cols.some(c => c.key === state.sortCol)) {
+          state.sortCol = 'year';
+          state.sortDir = 'desc';
+        }
+
+        // Render sortable header
+        elLedgerHead.innerHTML = '<tr>' + cols.map(c => {
+          const isSorted = state.sortCol === c.key;
+          const arrow = isSorted ? (state.sortDir === 'asc' ? ' ▲' : ' ▼') : '';
+          return `<th data-col="${c.key}" class="${c.cls} ${isSorted ? 'sorted' : ''}">${c.label}${arrow}</th>`;
+        }).join('') + '</tr>';
+
+        elLedgerHead.querySelectorAll('th').forEach(th => {
+          th.addEventListener('click', () => {
+            const col = th.dataset.col;
+            if (state.sortCol === col) {
+              state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+            } else {
+              state.sortCol = col;
+              state.sortDir = 'desc';
+            }
+            renderAuditDrawer();
+          });
+        });
+
+        // Filter & sort rows
+        const q = state.drawerSearch.trim().toLowerCase();
+        let rows = buildFlatLedgerRows().filter(r => {
+          if (!q) return true;
+          return String(r.year).includes(q)
+            || r.seasonLabel.toLowerCase().includes(q)
+            || String(r.natalYr).includes(q);
+        });
+
+        rows.sort((a, b) => {
+          const diff = a[state.sortCol] - b[state.sortCol];
+          return state.sortDir === 'asc' ? diff : -diff;
+        });
+
+        elDrawerMeta.textContent = `${rows.length} OBSERVED SEASONS · LAG t−${state.lag} · CLICK ANY ROW TO JUMP SCRUBBER`;
+
+        elLedgerBody.innerHTML = rows.map(r => {
+          const cls = [
+            r.year === state.activeYear ? 'active-row' : '',
+            r.year === state.refYear ? 'ref-row' : ''
+          ].filter(Boolean).join(' ');
+
+          const tds = cols.map(c => {
+            const em = c.key.endsWith('_ratio') || c.key.endsWith('_ncaaPct') || c.key.endsWith('_proPct') ? ' class="em"' : '';
+            return `<td${em}>${formatLedgerCell(c.key, r)}</td>`;
+          }).join('');
+
+          return `<tr data-yr="${r.year}" class="${cls}">${tds}</tr>`;
+        }).join('');
+
+        elLedgerBody.querySelectorAll('tr').forEach(tr => {
+          tr.addEventListener('click', () => {
+            setYear(Number(tr.dataset.yr));
+          });
+        });
+      }
+
+      /* ======================================================================
+         9. ACTIONS, EVENT LISTENERS & KEYBOARD CONTROLS
+         ====================================================================== */
+      function setYear(yr) {
+        state.activeYear = Math.max(1962, Math.min(2026, yr));
+        renderAll();
+      }
+
+      function openDrawer() {
+        state.drawerOpen = true;
+        elDrawer.classList.add('open');
+        elBackdrop.classList.add('open');
+        elBackdrop.setAttribute('aria-hidden', 'false');
+        renderAuditDrawer();
+      }
+
+      function closeDrawer() {
+        state.drawerOpen = false;
+        elDrawer.classList.remove('open');
+        elBackdrop.classList.remove('open');
+        elBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      // Slider live scrub
+      elYearSlider.addEventListener('input', e => {
+        setYear(Number(e.target.value));
+      });
+
+      // Pin / Clear Reference Year
+      elBtnPinRef.addEventListener('click', () => {
+        if (state.refYear !== null) {
+          state.refYear = null;
+        } else {
+          state.refYear = state.activeYear;
+        }
+        renderAll();
+      });
+
+      function applyScarcityTheme(theme, syncShell) {
+        const next = theme === 'alabaster' ? 'alabaster' : 'obsidian';
+        state.theme = next;
+        document.documentElement.setAttribute('data-theme', next);
+        document.querySelectorAll('[data-theme-btn]').forEach(b => b.classList.toggle('active', b.dataset.themeBtn === next));
+        if (syncShell && window.BSG && window.BSG.getTheme() !== next) window.BSG.setTheme(next);
+      }
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => btn.addEventListener('click', () => applyScarcityTheme(btn.dataset.themeBtn, true)));
+      window.addEventListener('bsg:themechange', e => { if (e.detail && e.detail.theme) applyScarcityTheme(e.detail.theme, false); });
+      window.addEventListener('DOMContentLoaded', () => applyScarcityTheme(window.BSG ? window.BSG.getTheme() : 'obsidian', false));
+
+      // Lag Pill Selector (t-16 / t-17 / t-18)
+      document.querySelectorAll('[data-lag]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.lag = Number(btn.dataset.lag);
+          document.querySelectorAll('[data-lag]').forEach(b => b.classList.toggle('active', b === btn));
+          renderAll();
+        });
+      });
+
+      // Audit Drawer Open / Close & Filter Controls
+      elBtnAudit.addEventListener('click', openDrawer);
+      elBtnCloseDraw.addEventListener('click', closeDrawer);
+      elBackdrop.addEventListener('click', closeDrawer);
+
+      document.querySelectorAll('#drawerSportFilter button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.drawerSport = btn.dataset.filter;
+          document.querySelectorAll('#drawerSportFilter button').forEach(b => b.classList.toggle('active', b === btn));
+          renderAuditDrawer();
+        });
+      });
+
+      elDrawerSearch.addEventListener('input', e => {
+        state.drawerSearch = e.target.value;
+        renderAuditDrawer();
+      });
+
+      // Keyboard Navigation: Left/Right (1 yr), Shift+Left/Right (5 yrs), Esc (close drawer)
+      window.addEventListener('keydown', e => {
+        const bsgDrawer = document.getElementById('bsg-drawer');
+        if (bsgDrawer && bsgDrawer.classList.contains('is-open')) return;
+        if (e.key === 'Escape' && state.drawerOpen) {
+          closeDrawer();
+          return;
+        }
+        if (document.activeElement === elDrawerSearch) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          // Avoid double-stepping when the range input itself has focus
+          if (document.activeElement === elYearSlider && !e.shiftKey) return;
+          e.preventDefault();
+          const step = e.shiftKey ? 5 : 1;
+          const delta = e.key === 'ArrowLeft' ? -step : step;
+          setYear(state.activeYear + delta);
+        }
+      });
+
+      // Initialize & Boot
+      initTimelineScaffold();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

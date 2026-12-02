@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-bsg-theme="alabaster">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BRONZESILVERGOLD — Pattern Archive</title>
+  <meta name="description" content="Visualizing hidden patterns across sport mechanics, structural differentials, and demographic cohorts.">
+  <link rel="stylesheet" href="./assets/tokens.css">
+  <script src="./assets/nav.js" data-root="./" data-theme-default="alabaster" defer></script>
+  <style>
+    .bsg-index-wrap { max-width: var(--bsg-max-width); margin: 0 auto; padding: var(--bsg-space-8) var(--bsg-space-4) var(--bsg-space-12); }
+    .bsg-mast { display: grid; grid-template-columns: 1fr auto; gap: var(--bsg-space-6); align-items: end; padding-bottom: var(--bsg-space-6); border-bottom: 2px solid var(--bsg-rule-strong); }
+    .bsg-mast-kicker { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bsg-ink-3); margin: 0 0 var(--bsg-space-2); }
+    .bsg-mast-title { font-size: clamp(28px, 4.4vw, 48px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; margin: 0 0 var(--bsg-space-3); }
+    .bsg-mast-thesis { font-size: var(--bsg-text-base); line-height: 1.45; color: var(--bsg-ink-2); max-width: 62ch; margin: 0; }
+    .bsg-mast-stats { display: grid; grid-template-columns: repeat(3, minmax(84px, auto)); border-top: 1px solid var(--bsg-rule); border-left: 1px solid var(--bsg-rule); }
+    .bsg-stat { padding: var(--bsg-space-2) var(--bsg-space-3); border-right: 1px solid var(--bsg-rule); border-bottom: 1px solid var(--bsg-rule); background: var(--bsg-surface); }
+    .bsg-stat-val { display: block; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-lg); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .bsg-stat-lbl { display: block; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bsg-ink-3); margin-top: 4px; }
+    .bsg-lead-section { margin-top: var(--bsg-space-6); }
+    .bsg-lead-card { display: grid; grid-template-columns: 1.35fr 1fr; border: 1px solid var(--bsg-rule-strong); background: var(--bsg-surface); color: inherit; position: relative; }
+    .bsg-lead-card::before { content: ""; position: absolute; top: 0; left: 0; bottom: 0; width: 4px; background: var(--bsg-gold); }
+    .bsg-lead-card[data-accent="bronze"]::before { background: var(--bsg-bronze); }
+    .bsg-lead-card[data-accent="silver"]::before { background: var(--bsg-silver); }
+    .bsg-lead-main { padding: var(--bsg-space-6) var(--bsg-space-6) var(--bsg-space-6) calc(var(--bsg-space-6) + 4px); border-right: 1px solid var(--bsg-rule); display: flex; flex-direction: column; justify-content: space-between; gap: var(--bsg-space-4); }
+    .bsg-meta-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bsg-ink-3); font-variant-numeric: tabular-nums; }
+    .bsg-meta-dot { opacity: 0.5; }
+    .bsg-lead-title { font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin: var(--bsg-space-2) 0 var(--bsg-space-2); }
+    .bsg-lead-title a { color: inherit; text-decoration: none; }
+    .bsg-lead-title a:hover { text-decoration: underline; }
+    .bsg-lead-sub { font-size: var(--bsg-text-base); line-height: 1.45; color: var(--bsg-ink-2); margin: 0; max-width: 54ch; }
+    .bsg-rooms { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bsg-room-pill { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bsg-ink); background: var(--bsg-bg); border: 1px solid var(--bsg-rule-strong); padding: 5px 9px; text-decoration: none; transition: background-color 110ms ease, color 110ms ease; }
+    .bsg-room-pill:hover { background: var(--bsg-ink); color: var(--bsg-bg); }
+    .bsg-lead-side { padding: var(--bsg-space-6); display: flex; flex-direction: column; justify-content: space-between; gap: var(--bsg-space-4); }
+    .bsg-spec-rows { display: grid; gap: 0; border-top: 1px solid var(--bsg-rule); }
+    .bsg-spec-row { display: flex; justify-content: space-between; gap: var(--bsg-space-3); padding: var(--bsg-space-2) 0; border-bottom: 1px solid var(--bsg-rule); font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); }
+    .bsg-spec-key { color: var(--bsg-ink-3); text-transform: uppercase; letter-spacing: 0.08em; }
+    .bsg-spec-val { color: var(--bsg-ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+    .bsg-enter-cta { display: flex; align-items: center; justify-content: space-between; padding: var(--bsg-space-3) var(--bsg-space-4); background: var(--bsg-ink); color: var(--bsg-bg); text-decoration: none; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; transition: opacity 120ms ease; }
+    .bsg-enter-cta:hover { opacity: 0.86; }
+    .bsg-toolbar { margin-top: var(--bsg-space-8); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--bsg-space-3); border-top: 1px solid var(--bsg-rule-strong); border-bottom: 1px solid var(--bsg-rule); }
+    .bsg-filters { display: flex; flex-wrap: wrap; align-items: center; }
+    .bsg-filter-btn { appearance: none; background: transparent; border: 0; border-right: 1px solid var(--bsg-rule); color: var(--bsg-ink-2); font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background-color 120ms ease, color 120ms ease; }
+    .bsg-filter-btn:hover { background: var(--bsg-surface-alt); color: var(--bsg-ink); }
+    .bsg-filter-btn.is-active { background: var(--bsg-ink); color: var(--bsg-bg); }
+    .bsg-filter-count { opacity: 0.6; font-variant-numeric: tabular-nums; }
+    .bsg-view-switch { display: inline-flex; border-left: 1px solid var(--bsg-rule); }
+    .bsg-view-btn { appearance: none; background: transparent; border: 0; color: var(--bsg-ink-3); font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); letter-spacing: 0.1em; text-transform: uppercase; padding: 11px 14px; cursor: pointer; }
+    .bsg-view-btn + .bsg-view-btn { border-left: 1px solid var(--bsg-rule); }
+    .bsg-view-btn.is-active { background: var(--bsg-surface-alt); color: var(--bsg-ink); font-weight: 700; }
+    .bsg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-left: 1px solid var(--bsg-rule); }
+    .bsg-card { display: flex; flex-direction: column; justify-content: space-between; gap: var(--bsg-space-4); padding: var(--bsg-space-6); background: var(--bsg-surface); border-right: 1px solid var(--bsg-rule); border-bottom: 1px solid var(--bsg-rule); color: inherit; text-decoration: none; position: relative; transition: background-color 120ms ease; }
+    .bsg-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: transparent; transition: background-color 120ms ease; }
+    .bsg-card[data-accent="gold"]:hover::before   { background: var(--bsg-gold); }
+    .bsg-card[data-accent="silver"]:hover::before { background: var(--bsg-silver); }
+    .bsg-card[data-accent="bronze"]:hover::before { background: var(--bsg-bronze); }
+    .bsg-card:hover { background: var(--bsg-surface-alt); }
+    .bsg-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--bsg-space-3); }
+    .bsg-badge { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; border: 1px solid var(--bsg-rule); color: var(--bsg-ink-2); white-space: nowrap; flex-shrink: 0; }
+    .bsg-badge[data-status="LIVE"] { border-color: var(--bsg-pos); color: var(--bsg-pos); font-weight: 700; }
+    .bsg-badge[data-status="STUDIO"] { border-color: var(--bsg-gold); color: var(--bsg-gold); font-weight: 700; }
+    .bsg-card-title { font-size: var(--bsg-text-lg); font-weight: 700; letter-spacing: -0.02em; line-height: 1.18; margin: var(--bsg-space-2) 0 var(--bsg-space-2); }
+    .bsg-card-sub { font-size: var(--bsg-text-sm); line-height: 1.5; color: var(--bsg-ink-2); margin: 0; }
+    .bsg-card-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--bsg-space-3); padding-top: var(--bsg-space-3); border-top: 1px solid var(--bsg-rule); }
+    .bsg-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .bsg-chip { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.08em; text-transform: uppercase; color: var(--bsg-ink-3); background: var(--bsg-bg); padding: 3px 6px; border: 1px solid var(--bsg-rule); }
+    .bsg-arrow { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-sm); color: var(--bsg-ink); transition: transform 120ms ease; }
+    .bsg-card:hover .bsg-arrow { transform: translateX(3px); }
+    .bsg-ledger { width: 100%; border-collapse: collapse; background: var(--bsg-surface); border-left: 1px solid var(--bsg-rule); border-right: 1px solid var(--bsg-rule); }
+    .bsg-ledger th { text-align: left; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bsg-ink-3); padding: 10px 14px; border-bottom: 1px solid var(--bsg-rule-strong); background: var(--bsg-bg); font-weight: 600; }
+    .bsg-ledger td { padding: 13px 14px; border-bottom: 1px solid var(--bsg-rule); vertical-align: middle; font-size: var(--bsg-text-sm); }
+    .bsg-ledger tbody tr { cursor: pointer; transition: background-color 100ms ease; }
+    .bsg-ledger tbody tr:hover { background: var(--bsg-surface-alt); }
+    .bsg-ledger-link { color: var(--bsg-ink); text-decoration: none; font-weight: 600; }
+    .bsg-ledger-mono { font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); font-variant-numeric: tabular-nums; color: var(--bsg-ink-2); white-space: nowrap; }
+    .bsg-colophon { margin-top: var(--bsg-space-12); padding-top: var(--bsg-space-4); border-top: 1px solid var(--bsg-rule); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--bsg-space-3); font-family: var(--bsg-font-mono); font-size: var(--bsg-text-2xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--bsg-ink-3); }
+    .bsg-empty { padding: var(--bsg-space-8); text-align: center; font-family: var(--bsg-font-mono); font-size: var(--bsg-text-xs); color: var(--bsg-ink-3); border: 1px solid var(--bsg-rule); border-top: 0; }
+    @media (max-width: 900px) {
+      .bsg-mast, .bsg-lead-card, .bsg-grid { grid-template-columns: 1fr; }
+      .bsg-lead-main { border-right: 0; border-bottom: 1px solid var(--bsg-rule); }
+      .bsg-view-switch { border-left: 0; border-top: 1px solid var(--bsg-rule); width: 100%; }
+      .bsg-view-btn { flex: 1; }
+      .bsg-col-hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body class="bsg-page">
+  <main class="bsg-index-wrap">
+    <section class="bsg-mast" aria-label="Archive Overview">
+      <div>
+        <p class="bsg-mast-kicker">BRONZESILVERGOLD.COM // PATTERN INDEX</p>
+        <h1 class="bsg-mast-title">Hidden Patterns, Isolated.</h1>
+        <p class="bsg-mast-thesis" id="bsg-site-thesis">
+          Visualizing hidden patterns across sport mechanics, structural differentials, and demographic cohorts.
+        </p>
+      </div>
+      <div class="bsg-mast-stats" aria-label="Archive Telemetry">
+        <div class="bsg-stat"><span class="bsg-stat-val" id="stat-exhibits">04</span><span class="bsg-stat-lbl">Exhibits</span></div>
+        <div class="bsg-stat"><span class="bsg-stat-val" id="stat-live">01</span><span class="bsg-stat-lbl">Live</span></div>
+        <div class="bsg-stat"><span class="bsg-stat-val" id="stat-domains">04</span><span class="bsg-stat-lbl">Domains</span></div>
+      </div>
+    </section>
+
+    <section class="bsg-lead-section" id="bsg-lead-slot" aria-label="Featured Exhibit"></section>
+
+    <section class="bsg-toolbar" aria-label="Filter Exhibits">
+      <div class="bsg-filters" id="bsg-domain-filters" role="tablist"></div>
+      <div class="bsg-view-switch" role="group" aria-label="Layout Mode">
+        <button type="button" class="bsg-view-btn is-active" data-view="grid" aria-pressed="true">GRID</button>
+        <button type="button" class="bsg-view-btn" data-view="ledger" aria-pressed="false">LEDGER</button>
+      </div>
+    </section>
+
+    <section id="bsg-directory" aria-live="polite"></section>
+
+    <footer class="bsg-colophon">
+      <span>BRONZESILVERGOLD.COM // SWISS EDITORIAL ARCHIVE</span>
+      <span id="bsg-last-sync">UPDATED 2026-12-01</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var FALLBACK_MANIFEST = {
+  "site": {
+    "name": "BRONZESILVERGOLD",
+    "thesis": "Visualizing hidden patterns across sport mechanics, structural differentials, and demographic cohorts.",
+    "updated": "2026-12-01"
+  },
+  "domains": [
+    "ALL",
+    "NBA",
+    "NFL",
+    "DEMOGRAPHICS",
+    "CROSS-DOMAIN"
+  ],
+  "exhibits": [
+    {
+      "id": "where-buckets-reign",
+      "code": "EX. 01",
+      "domain": "NBA",
+      "title": "Where Buckets Reign",
+      "subtitle": "43 Season Posters, the 53-Minute Extra Period Pantheon, 636-Issue Card Mint, and 70-Season Final Four Studio.",
+      "signal": "POSTSEASON RELATIVE STRENGTH & SCORING",
+      "window": "1957–2026",
+      "status": "STUDIO",
+      "cadence": "SEASONAL",
+      "updated": "2026-11-30",
+      "featured": true,
+      "accent": "gold",
+      "path": "nba/where-buckets-reign/",
+      "artifacts": [
+        "5-ROOM STUDIO",
+        "4:5 / 16:9 PNG",
+        "SVG / CSV"
+      ],
+      "rooms": [
+        {
+          "label": "00 Overview",
+          "path": "nba/where-buckets-reign/"
+        },
+        {
+          "label": "01 Posters",
+          "path": "nba/where-buckets-reign/posters.html"
+        },
+        {
+          "label": "02 Pantheon",
+          "path": "nba/where-buckets-reign/pantheon.html"
+        },
+        {
+          "label": "03 Card Mint",
+          "path": "nba/where-buckets-reign/cards.html"
+        },
+        {
+          "label": "04 Final Four",
+          "path": "nba/where-buckets-reign/final-four.html"
+        }
+      ]
+    },
+    {
+      "id": "nfl-2026-net-td",
+      "code": "EX. 02",
+      "domain": "NFL",
+      "title": "2026 NFL // Net Touchdown Differential",
+      "subtitle": "Cumulative division standings, pass/rush/return splits, and weekly touchdown-upset telemetry.",
+      "signal": "NET TOUCHDOWN DIFFERENTIAL",
+      "window": "2026 SEASON",
+      "status": "LIVE",
+      "cadence": "WEEKLY",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "bronze",
+      "path": "nfl/2026-net-td/",
+      "artifacts": [
+        "LIVE DASHBOARD",
+        "DECOUPLED JSON",
+        "PRINT PLATE"
+      ]
+    },
+    {
+      "id": "us-demographic-cohorts",
+      "code": "EX. 03",
+      "domain": "DEMOGRAPHICS",
+      "title": "U.S. Demographic Telemetry",
+      "subtitle": "Fertility, General Fertility Rates, adult marriage (20–44), and completed childlessness cohorts.",
+      "signal": "COHORT & CALENDAR TRAJECTORIES",
+      "window": "1901–2025",
+      "status": "ARCHIVE",
+      "cadence": "ANNUAL",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "silver",
+      "path": "demographics/us-cohorts/",
+      "artifacts": [
+        "4-TRACK ENGINE",
+        "ANNUAL AUDIT"
+      ]
+    },
+    {
+      "id": "big3-roster-scarcity",
+      "code": "EX. 04",
+      "domain": "CROSS-DOMAIN",
+      "title": "U.S. Men's Big 3 Roster Scarcity",
+      "subtitle": "High school varsity, NCAA, and pro roster capacity mapped against lagged male natal cohorts.",
+      "signal": "PARTICIPATION FUNNEL & SCARCITY ODDS",
+      "window": "1962–2026",
+      "status": "ARCHIVE",
+      "cadence": "ANNUAL",
+      "updated": "2026-12-01",
+      "featured": false,
+      "accent": "gold",
+      "path": "demographics/roster-scarcity/",
+      "artifacts": [
+        "SCARCITY MATRIX",
+        "AUDIT LEDGER"
+      ]
+    }
+  ]
+};
+      var state = { manifest: FALLBACK_MANIFEST, domain: "ALL", view: "grid" };
+
+      function esc(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+      function renderStats() {
+        var exhibits = state.manifest.exhibits || [];
+        var liveCount = exhibits.filter(function (e) { return e.status === "LIVE"; }).length;
+        var domainSet = {};
+        exhibits.forEach(function (e) { domainSet[e.domain] = true; });
+        document.getElementById("stat-exhibits").textContent = pad2(exhibits.length);
+        document.getElementById("stat-live").textContent = pad2(liveCount);
+        document.getElementById("stat-domains").textContent = pad2(Object.keys(domainSet).length);
+        if (state.manifest.site) {
+          if (state.manifest.site.thesis) document.getElementById("bsg-site-thesis").textContent = state.manifest.site.thesis;
+          if (state.manifest.site.updated) document.getElementById("bsg-last-sync").textContent = "UPDATED " + state.manifest.site.updated;
+        }
+      }
+
+      function renderLead() {
+        var slot = document.getElementById("bsg-lead-slot");
+        var exhibits = state.manifest.exhibits || [];
+        var lead = exhibits.find(function (e) { return e.featured; }) || exhibits[0];
+        if (!lead) { slot.innerHTML = ""; return; }
+
+        var roomsHTML = Array.isArray(lead.rooms) && lead.rooms.length
+          ? '<div class="bsg-rooms" aria-label="Direct Room Links">' +
+              lead.rooms.map(function (r) {
+                return '<a class="bsg-room-pill" href="' + esc(r.path) + '">' + esc(r.label) + '</a>';
+              }).join("") +
+            '</div>'
+          : '<div class="bsg-chips">' +
+              (lead.artifacts || []).map(function (a) { return '<span class="bsg-chip">' + esc(a) + '</span>'; }).join("") +
+            '</div>';
+
+        slot.innerHTML =
+          '<div class="bsg-lead-card" data-accent="' + esc(lead.accent || "gold") + '">' +
+            '<div class="bsg-lead-main">' +
+              '<div>' +
+                '<div class="bsg-meta-line">' +
+                  '<span>FEATURED EXHIBIT</span><span class="bsg-meta-dot">&middot;</span>' +
+                  '<span>' + esc(lead.code) + '</span><span class="bsg-meta-dot">&middot;</span>' +
+                  '<span>' + esc(lead.domain) + '</span><span class="bsg-meta-dot">&middot;</span>' +
+                  '<span>' + esc(lead.window) + '</span>' +
+                '</div>' +
+                '<h2 class="bsg-lead-title"><a href="' + esc(lead.path) + '">' + esc(lead.title) + '</a></h2>' +
+                '<p class="bsg-lead-sub">' + esc(lead.subtitle) + '</p>' +
+              '</div>' +
+              roomsHTML +
+            '</div>' +
+            '<div class="bsg-lead-side">' +
+              '<div class="bsg-spec-rows">' +
+                '<div class="bsg-spec-row"><span class="bsg-spec-key">Signal</span><span class="bsg-spec-val">' + esc(lead.signal) + '</span></div>' +
+                '<div class="bsg-spec-row"><span class="bsg-spec-key">Status</span><span class="bsg-spec-val">' + esc(lead.status) + '</span></div>' +
+                '<div class="bsg-spec-row"><span class="bsg-spec-key">Cadence</span><span class="bsg-spec-val">' + esc(lead.cadence || "EVERGREEN") + '</span></div>' +
+                '<div class="bsg-spec-row"><span class="bsg-spec-key">Updated</span><span class="bsg-spec-val">' + esc(lead.updated || "") + '</span></div>' +
+              '</div>' +
+              '<a class="bsg-enter-cta" href="' + esc(lead.path) + '"><span>OPEN EXHIBIT</span><span>&rarr;</span></a>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderFilters() {
+        var el = document.getElementById("bsg-domain-filters");
+        var exhibits = state.manifest.exhibits || [];
+        var domains = state.manifest.domains || ["ALL"];
+        el.innerHTML = domains.map(function (d) {
+          var count = d === "ALL" ? exhibits.length : exhibits.filter(function (e) { return e.domain === d; }).length;
+          if (d !== "ALL" && count === 0) return "";
+          var active = state.domain === d ? " is-active" : "";
+          return '<button type="button" class="bsg-filter-btn' + active + '" role="tab" aria-selected="' + (state.domain === d) + '" data-domain="' + esc(d) + '"><span>' + esc(d) + '</span><span class="bsg-filter-count">' + pad2(count) + '</span></button>';
+        }).join("");
+
+        el.querySelectorAll(".bsg-filter-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            state.domain = btn.getAttribute("data-domain");
+            renderFilters();
+            renderDirectory();
+          });
+        });
+      }
+
+      function renderDirectory() {
+        var el = document.getElementById("bsg-directory");
+        var exhibits = (state.manifest.exhibits || []).filter(function (e) {
+          return state.domain === "ALL" || e.domain === state.domain;
+        });
+        if (!exhibits.length) {
+          el.innerHTML = '<div class="bsg-empty">NO EXHIBITS MATCH THIS DOMAIN.</div>';
+          return;
+        }
+        if (state.view === "ledger") {
+          el.innerHTML =
+            '<table class="bsg-ledger"><thead><tr><th>No.</th><th>Exhibit</th><th class="bsg-col-hide-sm">Domain</th><th class="bsg-col-hide-sm">Signal</th><th>Window</th><th>Status</th></tr></thead><tbody>' +
+            exhibits.map(function (ex) {
+              return '<tr data-href="' + esc(ex.path) + '"><td class="bsg-ledger-mono">' + esc(ex.code) + '</td><td><a class="bsg-ledger-link" href="' + esc(ex.path) + '">' + esc(ex.title) + '</a></td><td class="bsg-ledger-mono bsg-col-hide-sm">' + esc(ex.domain) + '</td><td class="bsg-ledger-mono bsg-col-hide-sm">' + esc(ex.signal) + '</td><td class="bsg-ledger-mono">' + esc(ex.window) + '</td><td><span class="bsg-badge" data-status="' + esc(ex.status) + '">' + esc(ex.status) + '</span></td></tr>';
+            }).join("") +
+            '</tbody></table>';
+          el.querySelectorAll("tbody tr").forEach(function (row) {
+            row.addEventListener("click", function (e) {
+              if (e.target.tagName !== "A") window.location.href = row.getAttribute("data-href");
+            });
+          });
+          return;
+        }
+        el.innerHTML = '<div class="bsg-grid">' + exhibits.map(function (ex) {
+          return '<a class="bsg-card" href="' + esc(ex.path) + '" data-accent="' + esc(ex.accent || "gold") + '">' +
+            '<div><div class="bsg-card-top"><div class="bsg-meta-line"><span>' + esc(ex.code) + '</span><span class="bsg-meta-dot">&middot;</span><span>' + esc(ex.domain) + '</span><span class="bsg-meta-dot">&middot;</span><span>' + esc(ex.window) + '</span></div><span class="bsg-badge" data-status="' + esc(ex.status) + '">' + esc(ex.status) + '</span></div>' +
+            '<h3 class="bsg-card-title">' + esc(ex.title) + '</h3><p class="bsg-card-sub">' + esc(ex.subtitle) + '</p></div>' +
+            '<div class="bsg-card-foot"><div class="bsg-chips">' + (ex.artifacts || []).map(function (a) { return '<span class="bsg-chip">' + esc(a) + '</span>'; }).join("") + '</div><span class="bsg-arrow" aria-hidden="true">&rarr;</span></div>' +
+          '</a>';
+        }).join("") + '</div>';
+      }
+
+      document.querySelectorAll(".bsg-view-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.view = btn.getAttribute("data-view");
+          document.querySelectorAll(".bsg-view-btn").forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+          renderDirectory();
+        });
+      });
+
+      function renderAll() { renderStats(); renderLead(); renderFilters(); renderDirectory(); }
+      renderAll();
+      fetch("./assets/manifest.json", { cache: "no-cache" })
+        .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+        .then(function (data) { if (data && Array.isArray(data.exhibits)) { state.manifest = data; renderAll(); } })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>
