@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v50 · Galleries Crash & Glitch Fix + Spurs vs. Knicks Default Random Final + Refined Tournaments Hub Copy & Russell 16 Finals Five Pool + West-to-East Color-Coded 16 American Terrains -->
+  <!-- NBA Almanac v52 · Tightened Player Dossier Legend (MVP | All-NBA | All-Star | Captain | Sharpshooter | SS#1 | Dead Eye) + SHIFT+G Collective Effort Genesis Slide-Out Drawer -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11159,6 +11159,453 @@
       background: color-mix(in srgb, var(--bg-elevated) 92%, var(--reg-col, transparent) 8%);
     }
 
+
+    /* =========================================================================
+       7U. V51: UNIFIED HONORS PILL REGISTERS & PEAK CONFERENCE DISPARITY BADGES
+       ========================================================================= */
+    .mh-tag.h-MVP,
+    .mh-tag.h-NBA,
+    .mh-tag.h-AC {
+      color: var(--reg-comb);
+      border-color: color-mix(in srgb, var(--reg-comb) 46%, transparent);
+    }
+
+    .mh-tag.h-MVP {
+      background: color-mix(in srgb, var(--reg-comb) 10%, transparent);
+      font-weight: 700;
+    }
+
+    .mh-tag.h-SS1 {
+      color: var(--reg-eff);
+      border-color: color-mix(in srgb, var(--reg-eff) 55%, transparent);
+      background: color-mix(in srgb, var(--reg-eff) 10%, transparent);
+      font-weight: 700;
+    }
+
+    .env-spec-ew.is-peak-east {
+      color: var(--champ);
+      border-color: var(--champ);
+      background: var(--champ-bg);
+      font-weight: 800;
+    }
+
+    .env-spec-ew.is-peak-west {
+      color: var(--full-as);
+      border-color: var(--full-as);
+      background: var(--full-as-bg);
+      font-weight: 800;
+    }
+
+    .env-ew-peak-tag {
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      margin-left: 5px;
+      padding: 0.5px 4px;
+      border-radius: 2px;
+      background: currentColor;
+      color: var(--bg-canvas);
+      vertical-align: middle;
+    }
+
+    .env-spec-ew.is-peak-east .env-ew-peak-tag {
+      background: var(--champ);
+      color: #111111;
+    }
+
+    .env-spec-ew.is-peak-west .env-ew-peak-tag {
+      background: var(--full-as);
+      color: var(--bg-canvas);
+    }
+
+    .as-cap-name-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      text-align: left;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .as-cap-name-btn:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+
+    /* =========================================================================
+       7V. V52: TIGHTENED DOSSIER LEGEND & SHIFT+G GENESIS COLLECTIVE SLIDE-OUT
+       ========================================================================= */
+    .pd-mx-legend {
+      justify-content: center;
+      gap: 4px 7px;
+      padding: 6px 8px;
+      font-size: 8px;
+      letter-spacing: 0.025em;
+    }
+
+    .pd-lg-sep {
+      color: var(--border-strong);
+      opacity: 0.7;
+      user-select: none;
+    }
+
+    /* SHIFT + G Genesis Slide-Out Drawer (Mirrors Player Dossier & Calipari's Cats) */
+    .gen-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 10, 14, 0.60);
+      backdrop-filter: blur(2px);
+      z-index: 124;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .gen-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .gen-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(1080px, 96vw);
+      background: var(--bg-surface);
+      border-left: 3.5px solid var(--champ);
+      z-index: 128;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(104%);
+      transition: transform 0.24s cubic-bezier(0.22, 0.85, 0.32, 1);
+      box-shadow: -18px 0 54px rgba(0, 0, 0, 0.42);
+    }
+
+    [data-theme="alabaster"] .gen-drawer {
+      box-shadow: -14px 0 42px rgba(20, 20, 19, 0.16);
+    }
+
+    .gen-drawer.open { transform: translateX(0); }
+
+    .gen-head {
+      padding: 16px 22px 13px;
+      border-bottom: 1.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .gen-eyebrow {
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--champ);
+      font-weight: 700;
+    }
+
+    .gen-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      color: var(--ink-primary);
+    }
+
+    .gen-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+      max-width: 760px;
+      line-height: 1.45;
+    }
+
+    .gen-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 0 22px;
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .gen-kpi { padding: 10px 12px 10px 0; border-right: 1px solid var(--border-hairline); }
+    .gen-kpi:not(:first-child) { padding-left: 12px; }
+    .gen-kpi:last-child { border-right: none; padding-right: 0; }
+    .gen-kl { font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-dim); font-weight: 700; }
+    .gen-kv { font-size: 18px; font-weight: 800; margin-top: 2px; color: var(--ink-primary); }
+    .gen-ks { font-size: 10px; color: var(--ink-muted); margin-top: 1px; }
+
+    @media (max-width: 820px) {
+      .gen-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gen-kpi:nth-child(2) { border-right: none; }
+      .gen-kpi:nth-child(3), .gen-kpi:nth-child(4) { border-top: 1px solid var(--border-hairline); }
+    }
+
+    .gen-controls {
+      padding: 9px 22px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--bg-elevated);
+      flex-shrink: 0;
+    }
+
+    .gen-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 22px 26px;
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+    }
+
+    .gen-viz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .gen-viz-head {
+      padding: 8px 14px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .gen-viz-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .gen-svg-track {
+      cursor: pointer;
+      transition: opacity 0.14s ease;
+    }
+
+    .gen-svg-track:hover { opacity: 1 !important; }
+
+    .gen-table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .gen-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    .gen-table th {
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      text-align: left;
+      padding: 8px 12px;
+      border-bottom: 1.5px solid var(--border-strong);
+      background: var(--bg-elevated);
+      white-space: nowrap;
+    }
+
+    .gen-table th.r, .gen-table td.r { text-align: right; }
+
+    .gen-table tr.gen-row {
+      cursor: pointer;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: background-color 0.1s ease;
+    }
+
+    .gen-table tr.gen-row:hover td { background: var(--bg-hover); }
+    .gen-table tr.gen-row.is-open td { background: var(--bg-elevated); }
+
+    .gen-table tr.gen-row td {
+      padding: 8px 12px;
+      vertical-align: middle;
+      color: var(--ink-secondary);
+    }
+
+    .gen-table tr.gen-detail td {
+      padding: 10px 14px 12px 34px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
+      font-size: 11.5px;
+      line-height: 1.5;
+    }
+
+    .gen-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1.5px 6px;
+      border-radius: 2.5px;
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid currentColor;
+    }
+
+    .gen-badge.t-direct { color: var(--champ); background: var(--champ-bg); }
+    .gen-badge.t-audit  { color: var(--full-as); background: var(--full-as-bg); }
+    .gen-badge.t-lab    { color: var(--reg-comb); background: color-mix(in srgb, var(--reg-comb) 12%, transparent); }
+    .gen-badge.t-sister { color: var(--reg-eff); background: color-mix(in srgb, var(--reg-eff) 12%, transparent); }
+
+    .gen-item-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .gen-item-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .gen-jump-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 2.5px 7px;
+      border-radius: 3px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+
+    .gen-jump-btn:hover {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: var(--ink-primary);
+    }
+
+    .gen-arch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .gen-arch-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .gen-track-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 3px solid var(--trk-col, var(--champ));
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gen-track-head {
+      padding: 10px 14px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .gen-track-list {
+      padding: 8px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .gen-track-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .gen-track-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .gen-inv-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 6px;
+    }
+
+    @media (max-width: 820px) {
+      .gen-inv-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .gen-inv-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gen-inv-v { font-size: 15px; font-weight: 800; color: var(--ink-primary); }
+    .gen-inv-l { font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-dim); }
+
+    .gen-foot {
+      padding: 9px 22px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 9.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.06em;
+      flex-shrink: 0;
+    }
+
   </style>
 </head>
 <body>
@@ -11275,6 +11722,10 @@
   <!-- Secret Ledger: Calipari's Cats (Shift + K or UK // 37·25) -->
   <div id="pk-uk-backdrop" class="pk-uk-backdrop pk-uk-drawer-root" aria-hidden="true"></div>
   <aside id="pk-uk-drawer" class="pk-uk-drawer pk-uk-drawer-root" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Calipari's Cats"></aside>
+
+  <!-- Secret Genesis Chronicle: Collective Effort & Builds (Shift + G) -->
+  <div id="gen-backdrop" class="gen-backdrop" aria-hidden="true"></div>
+  <aside id="gen-drawer" class="gen-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Almanac Genesis · Collective Effort"></aside>
 
   <!-- Floating Tooltip & Non-blocking Toast -->
   <div id="tooltip" class="tooltip mono" role="tooltip" aria-hidden="true"></div>
@@ -12248,8 +12699,7 @@
         chronoDir: (function () { try { return localStorage.getItem('almanac_chrono_dir_v2') === 'desc' ? 'desc' : 'asc'; } catch (e) { return 'asc'; } })(), // global 'asc' ('56 -> '26 default) | 'desc' ('26 -> '56)
         asBadgeMode: 'running',   // 'running' | 'career'
         asTierFilter: null,       // null | '1' | '2' | '3' | '4' | '5+'
-        asTracedPlayer: null,     // null | canonical player name
-        asOnlyTraced: false,
+        // All-Stars opens Player Dossier directly in one click (trace/isolate retired in v51)
         asBoardOpen: true,
         asOpenYear: null,         // strictly ONE expanded season roster in All-Stars (collapsed to captains by default)
         asLbSortCol: 'as',        // 'name' | 'as' | 'starts' | 'mt'
@@ -12277,6 +12727,10 @@
         pkCmpPoSort: 'none',       // 'none' | 'desc' | 'asc' (left-side Playoff Share header sort)
         pkFranchise: null,         // null | franchise id (e.g. 'LAL', 'BOS')
         pkVaultOpen: false,
+        genOpen: false,
+        genTrack: 'all',          // 'all' | 'direct' | 'audit' | 'lab' | 'sister'
+        genView: 'chronicle',     // 'chronicle' | 'architecture'
+        genExpandedId: null,
         pkVSort: 'deb',
         pkExpandedCat: null,
         storyTab: 'cosmic16',     // 'cosmic16' (Tournaments default) | 'cards' (Editions) | 'xj9000' (Galleries)
@@ -12378,6 +12832,8 @@
         pkDossier: document.getElementById('pk-dossier'),
         pkUkBackdrop: document.getElementById('pk-uk-backdrop'),
         pkUkDrawer: document.getElementById('pk-uk-drawer'),
+        genBackdrop: document.getElementById('gen-backdrop'),
+        genDrawer: document.getElementById('gen-drawer'),
         viewStoryteller: document.getElementById('view-storyteller'),
         viewFinalFour: document.getElementById('view-final-four'),
 
@@ -12542,19 +12998,46 @@
         <circle cx="22" cy="16.5" r="1.8" stroke="currentColor" stroke-width="1" />
       </svg>`;
 
-      function computeEastWestLabel(ledger) {
-        if (!ledger || !ledger.conferences || ledger.conferences.length !== 2) return '';
+      // Compute 71-season peak East and West interconference disparity years dynamically
+      const EW_PEAK_DISPARITY = (() => {
+        let bestEast = { yr: 1998, net: -Infinity };
+        let bestWest = { yr: 2014, net: Infinity };
+        Object.values(SEASON_LEDGERS).forEach(l => {
+          if (!l || !l.conferences || l.conferences.length !== 2) return;
+          const eTeams = l.conferences[0].divisions.flatMap(d => d.teams);
+          const eW = eTeams.reduce((s, t) => s + t.w, 0);
+          const eL = eTeams.reduce((s, t) => s + t.l, 0);
+          const net = Math.round((eW - eL) / 2);
+          if (net > bestEast.net) bestEast = { yr: l.year, net };
+          if (net < bestWest.net) bestWest = { yr: l.year, net };
+        });
+        return { eastYr: bestEast.yr, eastNet: bestEast.net, westYr: bestWest.yr, westNet: Math.abs(bestWest.net) };
+      })();
+
+      function computeEastWestMeta(ledger) {
+        if (!ledger || !ledger.conferences || ledger.conferences.length !== 2) return null;
         const eTeams = ledger.conferences[0].divisions.flatMap(d => d.teams);
         const wTeams = ledger.conferences[1].divisions.flatMap(d => d.teams);
         const eW = eTeams.reduce((s, t) => s + t.w, 0);
         const eL = eTeams.reduce((s, t) => s + t.l, 0);
         const net = Math.round((eW - eL) / 2);
-        if (ledger.year <= 1959 && eTeams.length === 4 && wTeams.length === 4 && ledger.meta.games === 72) {
-          return `E v W · East ${72 + net}–${72 - net}`;
-        }
-        if (net > 0) return `E v W · East +${net}`;
-        if (net < 0) return `E v W · West +${Math.abs(net)}`;
-        return 'E v W · Even';
+        const label = net > 0 ? `East +${net}` : (net < 0 ? `West +${Math.abs(net)}` : 'Even');
+        const isPeakEast = ledger.year === EW_PEAK_DISPARITY.eastYr;
+        const isPeakWest = ledger.year === EW_PEAK_DISPARITY.westYr;
+        const extra = (ledger.year <= 1959 && eTeams.length === 4 && wTeams.length === 4 && ledger.meta.games === 72)
+          ? ` (East ${72 + net}–${72 - net} vs. West)`
+          : '';
+        const tip = isPeakEast
+          ? `71-Year Maximum East Disparity ('56–'26) · ${label}${extra}`
+          : (isPeakWest
+              ? `71-Year Maximum West Disparity ('56–'26) · ${label}${extra}`
+              : `Interconference Net Wins · ${label}${extra}`);
+        return { label, net, isPeakEast, isPeakWest, tip };
+      }
+
+      function computeEastWestLabel(ledger) {
+        const m = computeEastWestMeta(ledger);
+        return m ? m.label : '';
       }
 
       function buildEnv3x3GridData(ledger) {
@@ -12657,7 +13140,7 @@
           `;
         }).join('');
 
-        return { cellsHtml, hasExtreme, ewLabel: computeEastWestLabel(ledger) };
+        return { cellsHtml, hasExtreme, ewLabel: computeEastWestLabel(ledger), ewMeta: computeEastWestMeta(ledger) };
       }
 
       /* =========================================================================
@@ -13009,14 +13492,13 @@
         const count = bounds.max - bounds.min + 1;
         els.tcPulseStrip.style.gridTemplateColumns = `repeat(${count}, minmax(0, 1fr))`;
 
-        const tracedRec = (state.mainView === 'all-stars' && state.asTracedPlayer) ? AS_PLAYER_INDEX.get(state.asTracedPlayer) : null;
         const frRec = state.mainView === 'franchises' ? FRANCHISE_INDEX.get(state.selectedFranchise) : null;
         const ticks = [];
         for (let y = bounds.min; y <= bounds.max; y++) {
           const isAct = y === activeYr;
           const isBreak = (y === 1956 && bounds.min < 1956) || y === 1977 || y === 1984;
           const isDecade = y === bounds.min || y === bounds.max || y % 10 === 0;
-          const isTraced = Boolean(tracedRec && tracedRec.yearSet.has(y));
+          const isTraced = false;
           let frCls = '';
           if (frRec) {
             const fs = frRec.seasonByYear.get(y);
@@ -13079,7 +13561,6 @@
           let card = document.getElementById(`as-season-${yr}`);
           if (!card) {
             state.asEra = 'all';
-            state.asOnlyTraced = false;
             renderAllStarsView();
             card = document.getElementById(`as-season-${yr}`);
           }
@@ -13306,10 +13787,13 @@
             </div>
 
             <footer class="home-colophon mono">
-              <span>SELECT A LAUNCHING POSCRUB ANY SEASON ABOVE ONCE INSIDE</span>
-              <button type="button" class="xj-door-btn" data-open-xj9000="true" title="XJ9000 (Shift + X)" aria-label="XJ9000 (Shift + X)">
-                ${buildXj9000SneakerSvg()}
-              </button>
+              <span>SELECT A SECTION · SCRUB ANY SEASON ONCE INSIDE</span>
+              <span style="display:inline-flex;align-items:center;gap:10px;">
+                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v52</button>
+                <button type="button" class="xj-door-btn" data-open-xj9000="true" title="XJ9000 (Shift + X)" aria-label="XJ9000 (Shift + X)">
+                  ${buildXj9000SneakerSvg()}
+                </button>
+              </span>
             </footer>
           </div>
         `;
@@ -13382,9 +13866,7 @@
 
         const rowsHtml = side.f.map((pl, idx) => {
           const barW = linearPct(ff5ValOf(pl), 0, mx);
-          const honorsHtml = (pl.h && pl.h.length)
-            ? `<span class="m-honors mono">${pl.h.map(([ht, badge, det]) => `<span class="mh-tag h-${ht}" data-tip="${escHtml(det)}">${escHtml(badge)}</span>`).join('')}</span>`
-            : '';
+          const honorsHtml = buildHonorTagsHtml(pl.h);
           const rowTip = `${pl.n} · ${fmtInt(pl.p)} pts · ${pl.w}w · ${pl.r.toFixed(1)} /W`;
 
           return `
@@ -13439,6 +13921,41 @@
           }
         }, { rootMargin: '-120px 0px -65% 0px', threshold: 0.01 });
         rows.forEach(r => ff5ScrollObserver.observe(r));
+      }
+
+      const HONOR_TAG_ORDER = { MT: 1, MVP: 2, AC: 3, NBA: 3, BB: 4, SSc: 5, SS: 6, DE: 7 };
+
+      function buildHonorTagsHtml(hList) {
+        if (!hList || !hList.length) return '';
+        const items = hList.map(([ht, badge, det]) => {
+          let cls = `h-${ht}`;
+          let lbl = badge;
+          if (ht === 'MT') {
+            lbl = 'MT';
+          } else if (ht === 'MVP') {
+            lbl = 'MVP';
+          } else if (ht === 'AC') {
+            cls = 'h-NBA';
+            lbl = 'NBA';
+          } else if (ht === 'BB') {
+            lbl = 'BB';
+          } else if (ht === 'SSc') {
+            lbl = 'SSc';
+          } else if (ht === 'SS') {
+            cls = badge === 'SS#1' ? 'h-SS1' : 'h-SS';
+            lbl = 'SS';
+          } else if (ht === 'DE') {
+            lbl = 'DE';
+          }
+          return {
+            ord: HONOR_TAG_ORDER[ht] || 99,
+            cls,
+            lbl,
+            det: String(det || '').replace(/^(Western|Eastern) Conf MVP/, 'Almanac MVP').replace(/^All-(West|East)/, 'All-NBA')
+          };
+        });
+        items.sort((a, b) => a.ord - b.ord);
+        return `<span class="m-honors mono">${items.map(it => `<span class="mh-tag ${it.cls}" data-tip="${escHtml(it.det)}">${escHtml(it.lbl)}</span>`).join('')}</span>`;
       }
 
       function renderFinalFivesView(preserveFocus) {
@@ -13643,9 +14160,7 @@
         const cdLbl = pl.tr ? pl.tr.join('→') : pl.cd;
         const barW = linearPct(rbValOf(pl), 0, meta.maxVal);
         const notchPct = linearPct(meta.barVal, 0, meta.maxVal);
-        const honorsHtml = (pl.h && pl.h.length)
-          ? `<span class="m-honors mono">${pl.h.map(([ht, badge, det]) => `<span class="mh-tag h-${ht}" data-tip="${escHtml(det)}">${escHtml(badge)}</span>`).join('')}</span>`
-          : '';
+        const honorsHtml = buildHonorTagsHtml(pl.h);
         const tip = `${pl.n} (${cdLbl}) · ${fmtInt(pl.p)} pts · ${pl.d}${meta.unit} · ${pl.r.toFixed(1)} ${meta.rateUnit} (#${pl.rk})`;
 
         return `
@@ -13866,10 +14381,7 @@
           if (state.asEra === '56-76' && y > 1976) continue;
           if (state.asEra === '77-83' && (y < 1977 || y > 1983)) continue;
           if (state.asEra === '84-26' && y < 1984) continue;
-          if (state.asTracedPlayer && state.asOnlyTraced) {
-            const rec = AS_PLAYER_INDEX.get(state.asTracedPlayer);
-            if (!rec || !rec.yearSet.has(y)) continue;
-          }
+
           const s = AS_SEASON_MAP.get(y);
           if (s) list.push(s);
         }
@@ -13881,7 +14393,6 @@
         const rec = AS_PLAYER_INDEX.get(row.name);
         const careerN = rec ? rec.as : 1;
         const col = getColors(row.code);
-        const isTraced = state.asTracedPlayer === row.name;
         const tKey = asTierKey(careerN);
         const isTierMatch = !state.asTierFilter || state.asTierFilter === tKey;
 
@@ -13900,12 +14411,11 @@
           'as-row',
           row.isStarter ? 'is-starter' : '',
           row.isChamp ? 'is-champ' : '',
-          isTraced ? 'is-traced' : '',
           isTierMatch ? 'is-tier-match' : ''
         ].filter(Boolean).join(' ');
 
         return `
-          <div class="${rowCls}" data-as-player="${escHtml(row.name)}" data-tip="${escHtml(tipParts.join(' · '))}">
+          <div class="${rowCls}" data-open-player="${escHtml(row.name)}" data-tip="${escHtml(tipParts.join(' · '))}">
             <span class="as-rank mono">${row.rank}</span>
             <span class="f-swatch" style="background:${col.light};border:1px solid ${col.dark};"></span>
             <span class="as-id">
@@ -13947,104 +14457,6 @@
         `;
       }
 
-      function buildAllStarTraceRibbonHtml() {
-        if (!state.asTracedPlayer) return '';
-        const rec = AS_PLAYER_INDEX.get(state.asTracedPlayer);
-        if (!rec) return '';
-
-        const primaryCode = rec.codes[0] || 'NBA';
-        const trAccent = pdTeamColor(primaryCode);
-        const spanStr = rec.firstY === rec.lastY
-          ? `'${String(rec.firstY).slice(-2)}`
-          : `'${String(rec.firstY).slice(-2)}–'${String(rec.lastY).slice(-2)}`;
-
-        const clubDots = rec.codes.map(cd =>
-          `<span class="as-trace-club-dot" style="background:${pdTeamColor(cd)};" title="${cd}"></span>`
-        ).join('');
-
-        const orderedApps = state.chronoDir === 'desc' ? [...rec.appearances].reverse() : rec.appearances;
-        const chips = orderedApps.map(a => {
-          const roleCls = a.isFull ? 'is-full' : (a.isCaptain ? 'is-captain' : (a.isStarter ? 'is-starter' : 'is-reserve'));
-          const roleTxt = a.isFull ? 'Full-Season' : (a.isCaptain ? 'Captain' : (a.isStarter ? 'Starter' : 'Reserve'));
-          const tmCol = pdTeamColor(a.code);
-          const tip = `'${String(a.y).slice(-2)} ${a.code} · ${roleTxt} · ${a.ppw} PTS/W${a.isChamp ? ' · ★ Champion' : ''}${a.isMT ? ' · Midas Touch' : ''}`;
-          return `
-            <button type="button" class="as-trace-yr-btn mono ${roleCls}${a.isChamp ? ' is-champ' : ''}" style="--pill-tm:${tmCol};" data-as-jump-year="${a.y}" title="${escHtml(tip)}">
-              <span>'${String(a.y).slice(-2)}</span>
-              <span style="opacity:0.72;">${a.code}</span>
-              ${a.isCaptain ? '<span class="as-pill-cap">C</span>' : ''}
-              ${a.isChamp ? '<span class="as-pill-star">★</span>' : ''}
-              ${a.isMT ? '<span class="as-pill-mt">MT</span>' : ''}
-            </button>
-          `;
-        }).join('');
-
-        const hasFull = rec.appearances.some(a => a.isFull);
-        const hasCap = rec.captains > 0;
-
-        return `
-          <div class="as-trace-ribbon" style="--tr-accent:${trAccent};">
-            <div class="as-trace-head">
-              <div class="as-trace-id">
-                <span class="as-trace-name">${escHtml(rec.name)}</span>
-                <span class="as-trace-span mono">${spanStr}</span>
-                <span class="as-trace-clubs">${clubDots}</span>
-              </div>
-              <div class="as-trace-actions mono">
-                <button type="button" class="btn-ghost" data-open-player="${escHtml(rec.name)}" style="height:26px;font-size:10px;">Dossier &#8599;</button>
-                <button type="button" class="btn-ghost${state.asOnlyTraced ? ' active' : ''}" id="btn-as-only-traced" style="height:26px;font-size:10px;">
-                  ${state.asOnlyTraced ? 'Showing ' + rec.as + ' Seasons' : 'Isolate ' + rec.as + ' Seasons'}
-                </button>
-                <button type="button" class="btn-ghost" id="btn-as-clear-trace" style="height:26px;font-size:10px;">&times;</button>
-              </div>
-            </div>
-
-            <div class="as-trace-metrics mono">
-              <div class="as-tr-kpi">
-                <span class="as-tr-kpi-l">All-Stars</span>
-                <span class="as-tr-kpi-v">${rec.as}</span>
-              </div>
-              <div class="as-tr-kpi">
-                <span class="as-tr-kpi-l">Captains</span>
-                <span class="as-tr-kpi-v${hasCap ? ' is-cap' : ''}">${rec.captains || '—'}</span>
-              </div>
-              <div class="as-tr-kpi">
-                <span class="as-tr-kpi-l">Starts</span>
-                <span class="as-tr-kpi-v">${rec.starts || '—'}</span>
-              </div>
-              <div class="as-tr-kpi">
-                <span class="as-tr-kpi-l">Average</span>
-                <span class="as-tr-kpi-v">${rec.ppwNum.toFixed(1)}<span class="as-tr-kpi-u">PTS/W</span></span>
-              </div>
-              ${rec.mt ? `
-                <div class="as-tr-kpi">
-                  <span class="as-tr-kpi-l">Midas</span>
-                  <span class="as-tr-kpi-v is-mt">${rec.mt}</span>
-                </div>
-              ` : ''}
-              ${rec.champs ? `
-                <div class="as-tr-kpi">
-                  <span class="as-tr-kpi-l">Titles</span>
-                  <span class="as-tr-kpi-v is-champ">${rec.champs}★</span>
-                </div>
-              ` : ''}
-            </div>
-
-            <div class="as-trace-years-wrap">
-              <div class="as-trace-years">${chips}</div>
-              <div class="as-trace-leg mono">
-                <span class="as-tr-lg-item"><span class="as-pill-cap">C</span> Captain</span>
-                <span class="as-tr-lg-item"><span class="as-tr-lg-sw" style="background:var(--bg-surface);border:1px solid var(--border-strong);"></span> Starter</span>
-                <span class="as-tr-lg-item"><span class="as-tr-lg-sw" style="background:var(--bg-elevated);border:1px solid var(--border-hairline);"></span> Reserve</span>
-                ${hasFull ? `<span class="as-tr-lg-item"><span class="as-tr-lg-sw" style="background:var(--full-as-bg);border:1px dashed var(--full-as);"></span> Full-Season</span>` : ''}
-                <span class="as-tr-lg-item"><span class="as-pill-star">★</span> Champ</span>
-                <span class="as-tr-lg-item"><span class="as-pill-mt">MT</span> Midas · Left bar = Club</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }
-
       function buildAllStarLeaderboardHtml() {
         const q = state.asLbSearch.trim().toLowerCase();
         let rows = AS_LEADERBOARD_5PLUS.filter(p => {
@@ -14074,7 +14486,6 @@
         }).join('');
 
         const tbodyHtml = rows.length ? rows.map(p => {
-          const isTraced = state.asTracedPlayer === p.name;
           const dots = p.codes.slice(0, 5).map(cd => {
             const col = getColors(cd);
             return `<span class="as-lb-dot" style="background:${col.light};border:1px solid ${col.dark};"></span>`;
@@ -14082,7 +14493,7 @@
           const spanStr = `'${String(p.firstY).slice(-2)}–'${String(p.lastY).slice(-2)}`;
           const tip = `${p.name} · ${p.as}× All-Star · ${p.starts} Starts · ${p.mt} Midas Touch · ${p.codes.join(' / ')}`;
           return `
-            <tr class="${isTraced ? 'is-traced' : ''}" data-as-player="${escHtml(p.name)}" data-tip="${escHtml(tip)}">
+            <tr data-open-player="${escHtml(p.name)}" data-tip="${escHtml(tip)}">
               <td>
                 <div class="as-lb-player">
                   <span class="as-lb-name">${escHtml(p.name)}</span>
@@ -14114,7 +14525,7 @@
               </table>
             </div>
             <div class="as-board-foot mono">
-              <span>Click player to trace '56–'26</span>
+              <span>Click any player for Dossier</span>
               <span>ST = Pre-Break Starts</span>
             </div>
           </aside>
@@ -14153,7 +14564,6 @@
         const rec = AS_PLAYER_INDEX.get(row.name);
         const careerN = rec ? rec.as : 1;
         const col = getColors(row.code);
-        const isTraced = state.asTracedPlayer === row.name;
         const badgeVal = state.asBadgeMode === 'running' ? String(row.runNum) : String(careerN);
         const badgeCls = asTierClass(state.asBadgeMode === 'running' ? row.runNum : careerN);
         const roleLbl = isFull
@@ -14171,8 +14581,7 @@
         const cls = [
           'as-cap-row',
           isFull ? 'is-full-season' : 'is-mid-season',
-          row.isChamp ? 'is-champ' : '',
-          isTraced ? 'is-traced' : ''
+          row.isChamp ? 'is-champ' : ''
         ].filter(Boolean).join(' ');
 
         return `
@@ -14180,7 +14589,7 @@
             <span class="as-cap-conf-tag mono">${confTag}</span>
             <span class="f-swatch" style="background:${col.light};border:1px solid ${col.dark};"></span>
             <span class="as-id">
-              <span class="as-pname" style="font-weight:600;color:var(--ink-primary);">${escHtml(row.name)}</span>
+              <button type="button" class="as-cap-name-btn" data-open-player="${escHtml(row.name)}">${escHtml(row.name)}</button>
               <span class="as-pcode mono">${row.code}</span>
               ${row.isChamp ? '<span class="champ-star" title="NBA Champion">★</span>' : ''}
               ${row.isMT ? '<span class="as-mt-badge mono" title="Midas Touch">MT</span>' : ''}
@@ -14197,8 +14606,7 @@
         const seasons = getVisibleAllStarSeasons();
         const streamCls = [
           'as-stream',
-          state.asTierFilter ? 'has-tier-hl' : '',
-          (state.asTracedPlayer && !state.asOnlyTraced) ? 'has-trace-hl' : ''
+          state.asTierFilter ? 'has-tier-hl' : ''
         ].filter(Boolean).join(' ');
 
         const cardsHtml = seasons.length ? seasons.map(s => {
@@ -14206,7 +14614,7 @@
           const westTitle = s.y <= 1970 ? 'Western Division' : 'Western Conference';
           const eastTitle = s.y <= 1970 ? 'Eastern Division' : 'Eastern Conference';
 
-          const isOpen = state.asOpenYear === s.y || Boolean(state.asTracedPlayer && state.asOnlyTraced) || Boolean(state.asTierFilter);
+          const isOpen = state.asOpenYear === s.y || Boolean(state.asTierFilter);
 
           const gaugeTip = isFull
             ? 'Full-Season Wins Tally (Full 100% Gauge · Archival Cobalt)'
@@ -14296,7 +14704,6 @@
           ${toolbarHtml}
           <div class="as-workspace${state.asBoardOpen ? '' : ' board-hidden'}">
             <div>
-              ${buildAllStarTraceRibbonHtml()}
               <div class="${streamCls}">${cardsHtml}</div>
             </div>
             ${buildAllStarLeaderboardHtml()}
@@ -15147,7 +15554,7 @@
                 <span class="env-spec-sep">·</span>
                 <span class="env-spec-item"><strong>${ledger.meta.champWins}W</strong> Title Path</span>
                 ${ledger.hasPlayIn ? '<span class="env-spec-pi">PLAY-IN</span>' : ''}
-                ${env3x3.ewLabel ? `<span class="env-spec-ew">${env3x3.ewLabel}</span>` : ''}
+                ${env3x3.ewMeta ? `<span class="env-spec-ew${env3x3.ewMeta.isPeakEast ? ' is-peak-east' : (env3x3.ewMeta.isPeakWest ? ' is-peak-west' : '')}" data-tip="${escHtml(env3x3.ewMeta.tip)}">${escHtml(env3x3.ewMeta.label)}${env3x3.ewMeta.isPeakEast ? '<span class="env-ew-peak-tag">EAST MAX</span>' : (env3x3.ewMeta.isPeakWest ? '<span class="env-ew-peak-tag">WEST MAX</span>' : '')}</span>` : ''}
               </div>
               <div class="env-studio-wrap">
                 <div class="env-dual-grid">
@@ -15471,7 +15878,7 @@
             ps.marks.push('MVP'); sh.tags.push('MVP');
           } else if (rec.ac) {
             p.AC++; totals.AC++; s.AC = true;
-            ps.marks.push('AC'); sh.tags.push('AC');
+            ps.marks.push('AC'); sh.tags.push('NBA');
           }
           if (rec.measures.has('CAP')) {
             p.CAP++; totals.CAP++; ps.cap = true; s.CAP = true;
@@ -15496,10 +15903,10 @@
           }
           if (rec.shRank === 1) {
             p.SS1++; totals.SS1++; p.SH++; totals.SH++; s.SS1 = true; s.SH = true;
-            ps.marks.push('SH#1'); sh.tags.push('SH#1');
+            ps.marks.push('SH#1'); sh.tags.push('SS#1');
           } else if (rec.shRank > 1) {
             p.SH++; totals.SH++; s.SH = true;
-            ps.marks.push(`SH#${rec.shRank}`); sh.tags.push(`SH#${rec.shRank}`);
+            ps.marks.push(`SH#${rec.shRank}`); sh.tags.push(`SS#${rec.shRank}`);
           }
           if (rec.measures.has('DE')) {
             p.DE++; totals.DE++; s.DE = true;
@@ -15521,7 +15928,7 @@
                 if (!ps.ch) { p.CH++; ps.ch = true; s.CH = true; }
               }
               ps.marks.push(`FF#${idx + 1}`);
-              sh.tags.push(`FF#${idx + 1}`);
+              sh.tags.push(`FF5#${idx + 1}`);
             });
           });
         });
@@ -15657,10 +16064,10 @@
                 <span class="c-mid">AS</span>
                 <span class="c-mid">MT</span>
                 <span class="c-mid">BB</span>
+                <span class="c-mid">SSc</span>
                 <span class="c-mid">SS</span>
-                <span class="c-mid">SH</span>
                 <span class="c-mid">DE</span>
-                <span class="c-mid">FF</span>
+                <span class="c-mid">FF5</span>
                 <span style="padding-left:8px;">SEASONS</span>
               </div>
               ${rows}
@@ -15714,10 +16121,10 @@
                 <span class="c-mid">AS</span>
                 <span class="c-mid">MT</span>
                 <span class="c-mid">BB</span>
+                <span class="c-mid">SSc</span>
                 <span class="c-mid">SS</span>
-                <span class="c-mid">SH</span>
                 <span class="c-mid">DE</span>
-                <span class="c-mid">FF</span>
+                <span class="c-mid">FF5</span>
                 <span style="padding-left:10px;">FRANCHISE HONOREES</span>
               </div>
               ${rows}
@@ -15758,10 +16165,10 @@
             <div class="fh-foot mono">
               <div class="fh-inspect" id="fh-inspect-line">${defaultInspect}</div>
               <div class="fh-leg-row">
-                <span class="pd-lg-item"><span class="pd-pip-mvp"></span> MVP <span class="pd-pip-ac" style="margin-left:3px;"></span> AC</span>
-                <span class="pd-lg-item"><span class="pd-pip-cap"></span> Cap <span class="pd-pip-as" style="margin-left:3px;"></span> AS</span>
-                <span class="pd-lg-item"><span class="pd-pip-ss1"></span> #1 <span class="pd-pip-sh" style="margin-left:3px;"></span> Sharp</span>
-                <span class="pd-lg-item"><span class="pd-pip-de"></span> DE · FF</span>
+                <span class="pd-lg-item"><span class="pd-pip-mvp"></span> MVP <span class="pd-pip-ac" style="margin-left:3px;"></span> NBA</span>
+                <span class="pd-lg-item"><span class="pd-pip-cap"></span> CAP <span class="pd-pip-as" style="margin-left:3px;"></span> AS</span>
+                <span class="pd-lg-item"><span class="pd-pip-ss1"></span> SS#1 <span class="pd-pip-sh" style="margin-left:3px;"></span> SS</span>
+                <span class="pd-lg-item"><span class="pd-pip-de"></span> DE · FF5</span>
               </div>
             </div>
           </div>
@@ -21467,8 +21874,8 @@
             ];
 
             const tiBadges = [
-              ['MT', 'Midas'], ['ALLNBA', 'All-NBA'], ['MVP', 'MVP'], ['AS', 'All-Star'], ['CAP', 'Cap'],
-              ['BB', 'Bronze'], ['SSc', 'SSc'], ['SH', 'Ssh'], ['FF', 'FF'], ['DE', 'Eye']
+              ['MT', 'MT'], ['MVP', 'MVP'], ['ALLNBA', 'NBA'], ['BB', 'BB'], ['SSc', 'SSc'],
+              ['SH', 'SS'], ['DE', 'DE'], ['AS', 'AS'], ['CAP', 'CAP'], ['FF', 'FF5']
             ].filter(([k]) => ti.counts[k]).map(([k, lbl]) => `<span class="fh-yr-chip" style="cursor:default;">${lbl} ${ti.counts[k]}</span>`).join('');
 
             const tiPpgStr = (ti.qualPts > 0 && ti.qualG > 0) ? ` · ${(ti.qualPts / ti.qualG).toFixed(1)} Pts /G` : '';
@@ -23630,6 +24037,401 @@
         return `<span class="pk-pip-meter" title="0 games played at Kentucky"><i class="pk-pip diamond"></i></span>`;
       }
 
+
+      /* =========================================================================
+         12B. SHIFT + G: ALMANAC GENESIS — COLLECTIVE EFFORT & BUILDS CHRONICLE
+         ========================================================================= */
+      const GENESIS_TRACKS = [
+        { id: 'direct', label: 'Direct Builds',       short: 'DIRECT', col: 'var(--champ)',    desc: 'Core Almanac modules, mirrors, dossiers, and Vault rooms compiled directly into the live instrument.' },
+        { id: 'audit',  label: 'Deep Audits',         short: 'AUDIT',  col: 'var(--full-as)',  desc: 'Historical box-score, draft-origin, trade-split, and crossover player forensics underpinning the data.' },
+        { id: 'lab',    label: 'Math & Sim Labs',     short: 'LAB',    col: 'var(--reg-comb)', desc: 'Visual prototypes, card mints, scheduling combinatorics, probability models, and live game engines.' },
+        { id: 'sister', label: 'Tangential & Sister', short: 'SISTER', col: 'var(--reg-eff)',  desc: 'Parallel bronzesilvergold.com exhibits, football/history ledgers, and shared Swiss-grid architecture.' }
+      ];
+
+      const GENESIS_EFFORTS = [
+        // DIRECT ALMANAC BUILDS (11)
+        { id: 'g-core', track: 'direct', span: 'v01–v51', q: 1, title: '71-Season Core Ledger (1956–2026)', artifact: 'Seasons · Env Arcs · Standings · Honors',
+          summary: 'Every NBA season from ’56 through ’26 hydrated into Shooting Arcs & Tempo Verniers, 71-year median calibration, Standings & All-Star matrices, and seven All-NBA / Efficiency award registers.',
+          footprint: 'Includes peak East/West disparity tags (’98 East +33, ’14 West +59) and dual-theme SVG calibration.', jump: { view: 'ledger' } },
+        { id: 'g-as', track: 'direct', span: 'v06–v51', q: 1, title: 'Almanac All-Stars Atlas', artifact: 'All-Stars · 5+ Leaderboard · Cobalt Register',
+          summary: 'Distinguishes Pre-Break wins tallies from Full-Season Cobalt campaigns (’56–’76, ’99, ’12) alongside a live 5+ All-Star Selections leaderboard.',
+          footprint: 'Streamlined in v51 to one-click Universal Player Dossiers directly from any row, captain teaser, or leaderboard entry.', jump: { view: 'all-stars' } },
+        { id: 'g-fr', track: 'direct', span: 'v10–v51', q: 2, title: 'Franchises Dossier & 9-Measure Plate', artifact: '30-Club Matrix · Lineage Trails · Honors Plate',
+          summary: 'Maps all 30 modern NBA franchises back through every historical relocation and abbreviation (PHW→SFW→GSW, SYR→PHI, MNL→LAL, SEA→OKC, etc.) with interactive Franchise Almanac Honors.',
+          footprint: 'Pairs a clickable 9-measure summary ribbon with player-level and season-by-season honors matrices.', jump: { view: 'franchises' } },
+        { id: 'g-ff5rb', track: 'direct', span: 'v15–v51', q: 2, title: 'Finals Fives & Russell Bars Mirrors', artifact: 'West/East Spine Mirror · ’49–’26',
+          summary: 'Centered-spine visual mirrors spanning 71 Finals Fives and 78 Russell Bar seasons from ’49–’51 George Mikan through ’26, anchored at ’62 Bill Russell (1,750c / 1,166w).',
+          footprint: 'Unified canonical pill grammar across both mirrors: MT · MVP · NBA · BB · SSc · SS · DE.', jump: { view: 'russell-bars' } },
+        { id: 'g-ff4', track: 'direct', span: 'v04–v33', q: 2, title: 'Final Fours 45° Compass Studio', artifact: 'nba-final-four-studio.html → Compass Matrix',
+          summary: 'Born as a standalone 70-season Cartesian quadrant & geometry studio, refactored into 45°-tilted three-arc compasses encoding RS wins (82), PO wins (16), and PO losses (12) clockwise.',
+          footprint: 'Powers the 4-column compass tile grid and full-screen interactive stage inspector.', jump: { view: 'final-four' } },
+        { id: 'g-poster', track: 'direct', span: 'v12–v33', q: 2, title: 'Playoffs Poster (30 × 71 Vector Matrix)', artifact: '30 Franchises × 71 Seasons SVG Print',
+          summary: 'Museum-scale vector championship wall showing every club’s playoff depth, title runs, and relocation hairlines across seven decades.',
+          footprint: 'Supports single-season column isolation, hover telemetry, and direct jumps to season or franchise dossiers.', jump: { view: 'poster' } },
+        { id: 'g-peaks', track: 'direct', span: 'v24–v32', q: 3, title: '4-Yr Peaks Matrix (Top-82 & Top-199)', artifact: '68 Rolling Windows · Points vs. Shares',
+          summary: 'Tracks every Top-82 four-year debut, breakout, and career scoring peak alongside every .800+ four-year point-share run and a mirrored Top-199 Points vs. Shares ledger.',
+          footprint: 'Includes franchise cross-filtering, ABA exclusion audits, and pinned 4-year slash-line readouts.', jump: { view: 'four-yr-peaks' } },
+        { id: 'g-dossier', track: 'direct', span: 'v19–v52', q: 3, title: 'Universal Player Dossier Plate', artifact: '590px Collector’s Slide-Over · 9 Measures',
+          summary: 'Single-click forensic plate accessible from every table, pill, and bracket in the app: 9-measure ribbon, Crown Cycle score, 4-Yr Peak badges, and season-by-season footprint matrix.',
+          footprint: 'Features 354 audited draft origins, Russell Bar threshold ticks, and tightened 7-symbol legend.', jump: { player: 'Michael Jordan' } },
+        { id: 'g-editions', track: 'direct', span: 'v27–v49', q: 3, title: 'The Vault: 71 Editions & Hindsight Diaries', artifact: 'Shift+X · Native Broadsheet · SS#1 Col',
+          summary: 'Chronicles all 71 hydrated seasons as expandable editorial digests pairing Finals Fives, League Environment snapshots, Midas Touch, Sharpshooter #1, and 5-register draft spotlights.',
+          footprint: 'Carries the curated season hindsight diaries and chaos-tag playoff annotations.', jump: { vault: 'cards' } },
+        { id: 'g-galleries', track: 'direct', span: 'v17–v50', q: 4, title: 'The Vault: 5 Curated Gallery Rooms', artifact: 'Pantheon · Icons · Matrix · Honorarium · Outliers',
+          summary: 'Five museum exhibition rooms with sticky room-to-room navigation, custom SVG glyphs, 12-point Franchise Peak rubrics, and archival paradox plates.',
+          footprint: 'Re-architected into a floorplan lobby with room plaques and unified badge taxonomy.', jump: { vault: 'xj9000' } },
+        { id: 'g-xmas', track: 'direct', span: 'v47–v52', q: 4, title: 'Countdown to Christmas 32-Present Curtain', artifact: 'Live Countdown · 30 NBA + SEA & LV Gifts',
+          summary: 'Minimalist Swiss opening curtain wrapping all 30 NBA franchises plus Seattle and Las Vegas expansion clubs as color-coded geometric presents.',
+          footprint: 'Dismisses smoothly on any keystroke or click directly into the Almanac.', jump: null },
+
+        // DEEP FORENSIC AUDITS (5)
+        { id: 'g-cats', track: 'audit', span: 'v24–v32', q: 3, title: 'Calipari’s Cats Secret Ledger (Shift + K)', artifact: '37 UK Draftees · 25 One-and-Dones',
+          summary: 'Forensic audit of every John Calipari Kentucky NBA draftee measured against the Top-82 debut (6,321) and career 4-year peak (7,809) scoring bars.',
+          footprint: 'Lives natively behind Shift + K and integrates direct links inside Player Dossiers.', jump: { uk: true } },
+        { id: 'g-drafts', track: 'audit', span: 'v27–v49', q: 3, title: '354 Draft Origins & 2TM Midseason Trades', artifact: 'DRAFT_CLASSES · TRADE_PAIR_MAP',
+          summary: 'Hand-audited draft years, overall picks, collegiate/international/high-school origins, and exact two-team (2TM) midseason trade splits from ’65 Wilt (SFW→PHI) to ’26 Harden (LAC→CLE).',
+          footprint: 'Drives split-color 2TM swatches site-wide and 5-register Draft Class Spotlights in Editions.', jump: { vault: 'cards' } },
+        { id: 'g-selvy', track: 'audit', span: 'Dec 2026', q: 4, title: 'Frank Selvy (’54–’64) & 1955–56 NIBL Audit', artifact: 'Box-Score & U.S. Army Service Forensics',
+          summary: 'Deep historical audit of Frank Selvy’s NBA timeline, 1955–1957 U.S. Army service gap, and crossover competition in the 1955–56 National Industrial Basketball League.',
+          footprint: 'Informed pre-merger ’56–’64 archival handling and missing-season gap treatment.', jump: null },
+        { id: 'g-ppp', track: 'audit', span: '2026', q: 1, title: 'Possible Point Percentage (PPP) & Salary Audits', artifact: 'Efficiency Metrics · Salary-to-Missed-Game',
+          summary: 'Quantitative scoring-efficiency modeling (PPP), Clippers organizational analysis, Knicks essays, and player salary-to-missed-game ratio audits.',
+          footprint: 'Shaped the Almanac’s points-in-wins philosophy, Sharpshooter +efficiency ratings, and Dead Eye crowns.', jump: null },
+        { id: 'g-terrains', track: 'audit', span: 'Dec 2026', q: 4, title: 'ABA/BAA/NBA Nomenclature & 16 American Terrains', artifact: 'Lower 48 West → East Landform Taxonomy',
+          summary: 'Audited pro basketball naming history to avoid NBA/BAA/ABA collisions, culminating in 16 American terrains ordered West → East across Western, Interior, Coastal, and Eastern bands.',
+          footprint: 'Directly powers Russell 16’s 16 color-coded terrain squads and Tournaments Hub strip.', jump: { vault: 'cosmic16', arena: 'russell16' } },
+
+        // MATH, COMBINATORICS & SIM LABS (4)
+        { id: 'g-wbr', track: 'lab', span: 'Nov 2026', q: 2, title: 'Where Buckets Reign · Scoreboard & Card Mint // 82', artifact: 'Mechanical Scoreboard · 4:5 & 16:9 PNG Mint',
+          summary: 'Built the Extra Period Pantheon Mechanical Arena Scoreboard (Absolute Alignment, stadium amber MVP tiles), likeness-free Card Mint // 82 PNG studio, and Alabaster/Obsidian design system.',
+          footprint: 'Forged the visual tokens, team palette, and mechanical scoreboard driving Best-of-7 and the entire Almanac.', jump: null },
+        { id: 'g-comb', track: 'lab', span: 'Jan–Apr 2026', q: 1, title: 'Combinatorics, Berger Tables & Schedule Design', artifact: '18-Game Tournament · Modular Spirals',
+          summary: 'Designed an 18-game NBA in-season tournament schedule alongside Circle-Rotation Berger tables, modular arithmetic proofs, and geometric spiral calculations.',
+          footprint: 'Established the mathematical backbone for fair bracket wiring and deterministic seeded draws.', jump: null },
+        { id: 'g-binom', track: 'lab', span: 'Mar–Nov 2026', q: 1, title: 'Binomial Playoff Series Simulators (’57–’26)', artifact: 'Series Probability & Upset Distributions',
+          summary: 'Calculated historical playoff series win probabilities since 1957 and simulated game-by-game scoring variance, overtime triggers, and Best-of-7 series trajectories.',
+          footprint: 'Calibrated possession pacing, 24.0s shot-clock tempo, and quarter scoring variance in the live simulators.', jump: null },
+        { id: 'g-arenas', track: 'lab', span: 'v37–v50', q: 4, title: '4-Arena Live Tournament Suite', artifact: 'Franchise 16 · Russell 16 · Random Final · SEA vs LV',
+          summary: 'Four interactive simulation engines inside The Vault: 30–31G Double-Elimination Franchise 16, 16-Terrain Russell 16 (Finals Five pool), Random Final (SAS vs. NYK default), and Seattle vs. Vegas MVP Draft.',
+          footprint: 'Combines deterministic Mulberry32 seeding with live 4×12:00 + 24.0s NBA play-by-play and Finals MVP awards.', jump: { vault: 'cosmic16', arena: 'hub' } },
+
+        // TANGENTIAL & SISTER EXHIBITS (6)
+        { id: 'g-bsg', track: 'sister', span: 'Nov–Dec 2026', q: 4, title: 'bronzesilvergold.com Unified Swiss Architecture', artifact: 'Shared tokens.css & nav.js Pattern Archive',
+          summary: 'Modular web archive uniting sports telemetry, historical ledgers, and demographic exhibits under one crisp zero-clutter Swiss-grid visual grammar.',
+          footprint: 'Home hub connecting the NBA Almanac with its football, American history, and cultural sister exhibits.', jump: null },
+        { id: 'g-ncaa', track: 'sister', span: 'Nov 2026', q: 3, title: 'NCAA Football +50 Net TD Differential (1980–2025)', artifact: '45 Historic Seasons · HTML5 Canvas PNG Studio',
+          summary: 'Audited and visualized every college football season with a +50 or higher net touchdown differential (including the 2025 Texas Tech audit) with live Canvas PNG export.',
+          footprint: 'Cross-pollinated the Almanac’s linear bar calibration and Swiss-grid poster export standards.', jump: null },
+        { id: 'g-nfl', track: 'sister', span: 'Nov–Dec 2026', q: 4, title: '2026 NFL // Net Touchdown Differential', artifact: 'Week 1–13 Division & Split Telemetry Studio',
+          summary: 'Interactive Swiss-grid dashboard tracking cumulative division standings, Pass/Rush/Return TD splits, equal-TD games, and TD upsets across the 2026 NFL season.',
+          footprint: 'Refined dense split-column table density and dual-theme semantic color contrast.', jump: null },
+        { id: 'g-250', track: 'sister', span: 'Dec 2026', q: 4, title: '250 // XIII — The American Ledger (1776–2026)', artifact: '250 Milestones · 13 Tiers · Solo Trivial Pursuit',
+          summary: 'Cataloged 250 American historical events across 13 architectural tiers and adapted Trivial Pursuit mechanics into a solo-player digital history game.',
+          footprint: 'Inspired the Almanac’s curated room plaques, tiered exhibition hierarchy, and interactive game cadence.', jump: null },
+        { id: 'g-macro', track: 'sister', span: 'Apr–Dec 2026', q: 2, title: '1933 EO 6102 Gold & Macro-Historical Studies', artifact: 'Gold Repatriation · 1800–2000 Life Expectancy',
+          summary: 'Archival research into Executive Order 6102 gold repatriation, U.S. historical gold extraction, real estate & wildfire insurance risk, and 1800/1900/2000 life-expectancy shifts.',
+          footprint: 'Reinforced the Almanac’s insistence on primary-source verification, era-adjusted context, and explicit calibration anchors.', jump: null },
+        { id: 'g-culinary', track: 'sister', span: 'Dec 2026', q: 4, title: 'Common Era Culinary Time-Travel Supper Club', artifact: 'Historical Figure × Regional Delicacy Generator',
+          summary: 'Interactive Common Era menu generator pairing historical figures with authentic regional and seasonal delicacies across historical windows.',
+          footprint: 'Shared the Almanac’s editorial curiosity for cross-era pairing and era-anchored storytelling.', jump: null }
+      ];
+
+      function openGenesisDrawer() {
+        if (state.pkVaultOpen) pkCloseVault();
+        if (state.playerDossier) closePlayerDossier();
+        state.genOpen = true;
+        els.genBackdrop.classList.add('open');
+        els.genBackdrop.setAttribute('aria-hidden', 'false');
+        els.genDrawer.classList.add('open');
+        els.genDrawer.setAttribute('aria-hidden', 'false');
+        renderGenesisDrawer();
+      }
+
+      function closeGenesisDrawer() {
+        if (!state.genOpen) return;
+        state.genOpen = false;
+        els.genBackdrop.classList.remove('open');
+        els.genBackdrop.setAttribute('aria-hidden', 'true');
+        els.genDrawer.classList.remove('open');
+        els.genDrawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function buildGenesisConstellationSvg(activeTrack) {
+        const W = 980, H = 224;
+        const xPadL = 148, xPadR = 888, apexX = 940, apexY = 112;
+        const qXs = { 1: 215, 2: 430, 3: 645, 4: 838 };
+        const qLabels = [
+          [215, 'PHASE 01 · Q1', 'Math, Core Ledger & Audits'],
+          [430, 'PHASE 02 · Q2', 'Studios, Mirrors & Posters'],
+          [645, 'PHASE 03 · Q3', 'Peaks, Drafts & Editions'],
+          [838, 'PHASE 04 · Q4', 'Vault, Arenas & Sister Hub']
+        ];
+        const yRows = { direct: 50, audit: 96, lab: 142, sister: 188 };
+
+        const gridLines = Object.values(qXs).map(x =>
+          `<line x1="${x}" y1="30" x2="${x}" y2="206" stroke="var(--border-hairline)" stroke-width="1" stroke-dasharray="2.5 3" />`
+        ).join('');
+
+        const phaseHeaders = qLabels.map(([x, top, sub]) => `
+          <text x="${x}" y="14" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="8.5" font-weight="700" letter-spacing="0.09em" fill="var(--ink-dim)">${top}</text>
+          <text x="${x}" y="24" text-anchor="middle" font-family="'Inter',sans-serif" font-size="8" fill="var(--ink-muted)">${sub}</text>
+        `).join('');
+
+        const trackSvg = GENESIS_TRACKS.map(tr => {
+          const y = yRows[tr.id];
+          const items = GENESIS_EFFORTS.filter(it => it.track === tr.id);
+          const dimmed = activeTrack !== 'all' && activeTrack !== tr.id;
+          const byQ = { 1: [], 2: [], 3: [], 4: [] };
+          items.forEach(it => byQ[it.q].push(it));
+
+          const nodes = [];
+          [1, 2, 3, 4].forEach(q => {
+            const grp = byQ[q];
+            grp.forEach((it, idx) => {
+              const spread = grp.length > 1 ? (idx - (grp.length - 1) / 2) * 34 : 0;
+              const nx = Math.max(xPadL + 18, Math.min(xPadR - 14, qXs[q] + spread));
+              const isOpen = state.genExpandedId === it.id;
+              nodes.push(`
+                <g class="gen-svg-node" data-gen-node="${it.id}" data-tip="${escHtml(`${it.title} (${it.span}) · ${it.artifact}`)}" style="cursor:pointer;">
+                  <circle cx="${nx.toFixed(1)}" cy="${y}" r="${isOpen ? 7.5 : 5.2}" fill="${isOpen ? tr.col : 'var(--bg-surface)'}" stroke="${tr.col}" stroke-width="${isOpen ? 2.4 : 2}" />
+                  ${it.jump ? `<circle cx="${nx.toFixed(1)}" cy="${y}" r="1.8" fill="${isOpen ? 'var(--bg-surface)' : tr.col}" />` : ''}
+                </g>
+              `);
+            });
+          });
+
+          return `
+            <g class="gen-svg-track" data-gen-track-pick="${tr.id}" style="opacity:${dimmed ? 0.24 : 1};">
+              <text x="14" y="${y + 3}" font-family="'IBM Plex Mono',monospace" font-size="9" font-weight="800" letter-spacing="0.09em" fill="${tr.col}">${tr.short}</text>
+              <text x="72" y="${y + 3}" font-family="'IBM Plex Mono',monospace" font-size="8.5" fill="var(--ink-dim)">${items.length}</text>
+              <line x1="${xPadL}" y1="${y}" x2="${xPadR}" y2="${y}" stroke="${tr.col}" stroke-width="${dimmed ? 1.2 : 2}" opacity="0.55" />
+              <path d="M ${xPadR} ${y} C ${xPadR + 28} ${y}, ${apexX - 30} ${apexY}, ${apexX - 18} ${apexY}" fill="none" stroke="${tr.col}" stroke-width="${dimmed ? 1 : 1.7}" opacity="0.6" />
+              ${nodes.join('')}
+            </g>
+          `;
+        }).join('');
+
+        return `
+          <svg class="gen-viz-svg" viewBox="0 0 ${W} ${H}" fill="none" aria-label="Collective Effort Convergence Diagram">
+            <rect x="0" y="0" width="${W}" height="${H}" fill="var(--bg-surface)" />
+            ${gridLines}
+            ${phaseHeaders}
+            ${trackSvg}
+            <g>
+              <circle cx="${apexX}" cy="${apexY}" r="20" fill="var(--champ-bg)" stroke="var(--champ)" stroke-width="2" />
+              <text x="${apexX}" y="${apexY - 2}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="800" fill="var(--champ)">v52</text>
+              <text x="${apexX}" y="${apexY + 9}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="7" font-weight="700" fill="var(--ink-muted)">ALMANAC</text>
+            </g>
+          </svg>
+        `;
+      }
+
+      function executeGenesisJump(jump) {
+        if (!jump) return;
+        closeGenesisDrawer();
+        if (jump.uk) {
+          pkOpenVault();
+          return;
+        }
+        if (jump.player) {
+          openPlayerDossier(jump.player);
+          return;
+        }
+        if (jump.vault) {
+          state.prevMainView = state.mainView;
+          state.storyTab = jump.vault;
+          if (jump.vault === 'cosmic16') {
+            state.ffPanelView = jump.arena || 'hub';
+          } else if (jump.vault === 'xj9000') {
+            state.xjBoard = 'lobby';
+          }
+          setMainView('storyteller');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (jump.view) {
+          setMainView(jump.view);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function renderGenesisDrawer() {
+        const xj = getXj9000Data();
+        const totalPlayers = xj.canonMap ? xj.canonMap.size : 0;
+        const totalDraftOrigins = Object.keys(DRAFT_CLASSES || {}).reduce((s, y) => s + ((DRAFT_CLASSES[y] && DRAFT_CLASSES[y].length) || 0), 0);
+        const totalRbSeasons = RUSSELL_BARS_DATA.length;
+        const totalRbQuals = RUSSELL_BARS_DATA.reduce((s, r) => s + r.c.w.length + r.c.e.length + r.c.x.length + r.w.w.length + r.w.e.length + r.w.x.length, 0);
+        const totalPeakPlayers = (PEAKS_PAYLOAD && PEAKS_PAYLOAD.players) ? PEAKS_PAYLOAD.players.length : 0;
+        const totalCats = (PEAKS_PAYLOAD && PEAKS_PAYLOAD.cats) ? PEAKS_PAYLOAD.cats.length : 0;
+
+        const countsByTrack = {};
+        GENESIS_TRACKS.forEach(t => { countsByTrack[t.id] = GENESIS_EFFORTS.filter(e => e.track === t.id).length; });
+        const filtered = state.genTrack === 'all'
+          ? GENESIS_EFFORTS
+          : GENESIS_EFFORTS.filter(e => e.track === state.genTrack);
+
+        const trackMap = new Map(GENESIS_TRACKS.map(t => [t.id, t]));
+
+        let mainContent = '';
+        if (state.genView === 'architecture') {
+          const cardsHtml = GENESIS_TRACKS.map(tr => {
+            const list = GENESIS_EFFORTS.filter(e => e.track === tr.id);
+            const pct = Math.round((list.length / GENESIS_EFFORTS.length) * 100);
+            return `
+              <article class="gen-track-card" style="--trk-col:${tr.col};">
+                <div class="gen-track-head">
+                  <div>
+                    <div class="mono" style="font-size:9px;font-weight:800;letter-spacing:0.12em;color:${tr.col};">${tr.short} TRACK · ${pct}% OF EFFORTS</div>
+                    <div style="font-size:15px;font-weight:800;color:var(--ink-primary);margin-top:2px;">${escHtml(tr.label)}</div>
+                  </div>
+                  <span class="mono" style="font-size:14px;font-weight:800;color:${tr.col};">${list.length}</span>
+                </div>
+                <div style="padding:8px 14px 4px;font-size:11.5px;color:var(--ink-muted);line-height:1.45;">${escHtml(tr.desc)}</div>
+                <div class="gen-track-list">
+                  ${list.map(it => `
+                    <div class="gen-track-row">
+                      <div style="min-width:0;">
+                        <div style="font-weight:700;color:var(--ink-primary);">${escHtml(it.title)}</div>
+                        <div class="mono" style="font-size:9.5px;color:var(--ink-muted);">${escHtml(it.artifact)}</div>
+                      </div>
+                      <div style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">
+                        <span class="mono" style="font-size:9.5px;color:var(--ink-dim);">${escHtml(it.span)}</span>
+                        ${it.jump ? `<button type="button" class="gen-jump-btn mono" data-gen-jump="${it.id}">Open &rarr;</button>` : ''}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          const invStrip = `
+            <div class="gen-inv-strip mono">
+              <div class="gen-inv-cell"><span class="gen-inv-v">71</span><span class="gen-inv-l">Full Seasons ('56–'26)</span></div>
+              <div class="gen-inv-cell"><span class="gen-inv-v">${fmtInt(totalPlayers)}</span><span class="gen-inv-l">Audited Players</span></div>
+              <div class="gen-inv-cell"><span class="gen-inv-v">${fmtInt(totalRbQuals)}</span><span class="gen-inv-l">Russell Bar Lines</span></div>
+              <div class="gen-inv-cell"><span class="gen-inv-v">${fmtInt(totalDraftOrigins)}</span><span class="gen-inv-l">Draft Origin Audits</span></div>
+              <div class="gen-inv-cell"><span class="gen-inv-v">${fmtInt(totalPeakPlayers)}</span><span class="gen-inv-l">4-Yr Peak Profiles</span></div>
+              <div class="gen-inv-cell"><span class="gen-inv-v">${totalCats}</span><span class="gen-inv-l">Calipari's Cats</span></div>
+            </div>
+          `;
+          mainContent = `${invStrip}<div class="gen-arch-grid">${cardsHtml}</div>`;
+        } else {
+          const rowsHtml = filtered.map((it, idx) => {
+            const tr = trackMap.get(it.track);
+            const isOpen = state.genExpandedId === it.id;
+            const detailRow = isOpen ? `
+              <tr class="gen-detail">
+                <td colspan="5">
+                  <div style="display:flex;flex-direction:column;gap:5px;">
+                    <div><strong style="color:var(--ink-primary);">Scope:</strong> ${escHtml(it.summary)}</div>
+                    <div><strong style="color:${tr.col};">Almanac Footprint:</strong> ${escHtml(it.footprint)}</div>
+                  </div>
+                </td>
+              </tr>
+            ` : '';
+            return `
+              <tr class="gen-row${isOpen ? ' is-open' : ''}" data-gen-row="${it.id}">
+                <td class="mono" style="font-size:10px;color:var(--ink-dim);width:32px;">${String(idx + 1).padStart(2, '0')}</td>
+                <td style="width:86px;"><span class="gen-badge mono t-${it.track}">${tr.short}</span></td>
+                <td>
+                  <div class="gen-item-name">${escHtml(it.title)}</div>
+                  <div class="gen-item-sub mono">${escHtml(it.artifact)}</div>
+                </td>
+                <td class="mono r" style="font-size:10px;color:var(--ink-muted);white-space:nowrap;">${escHtml(it.span)}</td>
+                <td class="r" style="width:86px;">
+                  ${it.jump
+                    ? `<button type="button" class="gen-jump-btn mono" data-gen-jump="${it.id}">Open &rarr;</button>`
+                    : `<span class="mono" style="font-size:9px;color:var(--ink-dim);">EXTERNAL</span>`}
+                </td>
+              </tr>
+              ${detailRow}
+            `;
+          }).join('');
+
+          mainContent = `
+            <div class="gen-table-card">
+              <table class="gen-table">
+                <thead>
+                  <tr class="mono">
+                    <th>#</th>
+                    <th>Track</th>
+                    <th>Investigation / Build &amp; Concrete Artifact</th>
+                    <th class="r">Era / Build</th>
+                    <th class="r">Link</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          `;
+        }
+
+        els.genDrawer.innerHTML = `
+          <header class="gen-head">
+            <div>
+              <div class="gen-eyebrow mono">SHIFT + G // COLLECTIVE CHRONICLE · 2026</div>
+              <div class="gen-title">Almanac Genesis · Direct &amp; Tangential Effort</div>
+              <p class="gen-sub">Every core ledger, forensic box-score audit, probability lab, and sister Swiss-grid exhibit forged across 52 versions into one self-contained instrument.</p>
+            </div>
+            <button type="button" class="pd-close" data-gen-close="true" aria-label="Close Genesis drawer">&times;</button>
+          </header>
+
+          <div class="gen-kpis mono">
+            <div class="gen-kpi">
+              <div class="gen-kl">Build Lineage</div>
+              <div class="gen-kv">v52</div>
+              <div class="gen-ks">Mar–Dec 2026 · Single-File HTML</div>
+            </div>
+            <div class="gen-kpi">
+              <div class="gen-kl">Collective Efforts</div>
+              <div class="gen-kv">${GENESIS_EFFORTS.length}</div>
+              <div class="gen-ks">${countsByTrack.direct} Direct · ${countsByTrack.audit} Audits · ${countsByTrack.lab} Labs · ${countsByTrack.sister} Sister</div>
+            </div>
+            <div class="gen-kpi">
+              <div class="gen-kl">Hydrated Archive</div>
+              <div class="gen-kv">${totalRbSeasons} YRS</div>
+              <div class="gen-ks">’49–’26 · ${fmtInt(totalPlayers)} Players · 30 Clubs</div>
+            </div>
+            <div class="gen-kpi">
+              <div class="gen-kl">Live Surface</div>
+              <div class="gen-kv">13 MODULES</div>
+              <div class="gen-ks">8 Views · 3 Slide-Outs · 4 Sim Arenas</div>
+            </div>
+          </div>
+
+          <div class="gen-controls mono">
+            <div class="segmented-sm" role="group" aria-label="Filter Effort Track">
+              <button type="button" class="seg-sm-btn${state.genTrack === 'all' ? ' active' : ''}" data-gen-track="all">All (${GENESIS_EFFORTS.length})</button>
+              ${GENESIS_TRACKS.map(tr => `
+                <button type="button" class="seg-sm-btn${state.genTrack === tr.id ? ' active' : ''}" data-gen-track="${tr.id}">${tr.label} (${countsByTrack[tr.id]})</button>
+              `).join('')}
+            </div>
+            <div class="segmented-sm" role="group" aria-label="Genesis Layout">
+              <button type="button" class="seg-sm-btn${state.genView === 'chronicle' ? ' active' : ''}" data-gen-view="chronicle">Chronicle Ledger</button>
+              <button type="button" class="seg-sm-btn${state.genView === 'architecture' ? ' active' : ''}" data-gen-view="architecture">Track Breakdown</button>
+            </div>
+          </div>
+
+          <div class="gen-body">
+            <div class="gen-viz-card">
+              <div class="gen-viz-head mono">
+                <span>FOUR-TRACK CONVERGENCE GRAPH · CLICK ANY NODE TO INSPECT OR TRACK TO FILTER</span>
+                <span>● = LIVE IN-APP JUMP · ○ = FEEDER / SISTER EXHIBIT</span>
+              </div>
+              ${buildGenesisConstellationSvg(state.genTrack)}
+            </div>
+            ${mainContent}
+          </div>
+
+          <footer class="gen-foot mono">
+            <span>SHIFT + G TO TOGGLE · ESC TO CLOSE · CLICK ANY ROW FOR FORENSIC FOOTPRINT</span>
+            <span>ALABASTER &amp; OBSIDIAN SWISS-GRID ARCHITECTURE · BRONZESILVERGOLD.COM</span>
+          </footer>
+        `;
+      }
+
+
       function pkOpenVault(expandCatName) {
         state.pkVaultOpen = true;
         if (expandCatName) state.pkExpandedCat = expandCatName;
@@ -23856,15 +24658,15 @@
       }
 
       const PD_M9_META = [
-        { k: 'CH',  lbl: 'CH',  col: 'var(--pd-gold)' },
-        { k: 'MVP', lbl: 'MVP', col: 'var(--pd-crimson)' },
-        { k: 'CAP', lbl: 'CAP', col: 'var(--pd-cobalt)' },
-        { k: 'AS',  lbl: 'AS',  col: 'var(--pd-cobalt)' },
-        { k: 'MT',  lbl: 'MT',  col: 'var(--pd-gold)' },
-        { k: 'BB',  lbl: 'BB',  col: 'var(--pd-bronze)' },
-        { k: 'SSc', lbl: 'SS',  col: 'var(--pd-silver)' },
-        { k: 'SS1', lbl: 'S1',  col: 'var(--pd-emerald)' },
-        { k: 'DE',  lbl: 'DE',  col: 'var(--pd-emerald)' }
+        { k: 'CH',  lbl: 'CH',   col: 'var(--pd-gold)' },
+        { k: 'MVP', lbl: 'MVP',  col: 'var(--pd-crimson)' },
+        { k: 'CAP', lbl: 'CAP',  col: 'var(--pd-cobalt)' },
+        { k: 'AS',  lbl: 'AS',   col: 'var(--pd-cobalt)' },
+        { k: 'MT',  lbl: 'MT',   col: 'var(--pd-gold)' },
+        { k: 'BB',  lbl: 'BB',   col: 'var(--pd-bronze)' },
+        { k: 'SSc', lbl: 'SSc',  col: 'var(--pd-silver)' },
+        { k: 'SS1', lbl: 'SS#1', col: 'var(--pd-emerald)' },
+        { k: 'DE',  lbl: 'DE',   col: 'var(--pd-emerald)' }
       ];
 
       function pdTeamColor(code) {
@@ -24234,18 +25036,27 @@
                   <span class="c-mid">AS</span>
                   <span class="c-mid">MT</span>
                   <span class="c-mid">BB</span>
+                  <span class="c-mid">SSc</span>
                   <span class="c-mid">SS</span>
-                  <span class="c-mid">SH</span>
                   <span class="c-mid">DE</span>
-                  <span class="c-mid">FF</span>
+                  <span class="c-mid">FF5</span>
                   <span class="c-bar">COMB PTS</span>
                 </div>
                 ${rowsHtml}
                 <div class="pd-mx-legend mono">
-                  <span class="pd-lg-item"><span class="pd-pip-mvp"></span> MVP <span class="pd-pip-ac" style="margin-left:4px;"></span> AC</span>
-                  <span class="pd-lg-item"><span class="pd-pip-cap"></span> Cap <span class="pd-pip-as" style="margin-left:4px;"></span> AS</span>
-                  <span class="pd-lg-item"><span class="pd-pip-ss1"></span> #1 <span class="pd-pip-sh" style="margin-left:4px;"></span> Sharp</span>
-                  <span class="pd-lg-item"><span class="pd-pip-de"></span> DE · FF 1–5</span>
+                  <span class="pd-lg-item"><span class="pd-pip-mvp"></span> MVP</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-ac"></span> All-NBA</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-as"></span> All-Star</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-cap"></span> Captain</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-sh"></span> Sharpshooter</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-ss1"></span> SS#1</span>
+                  <span class="pd-lg-sep">|</span>
+                  <span class="pd-lg-item"><span class="pd-pip-de"></span> Dead Eye</span>
                 </div>
               </div>
             </section>
@@ -24377,10 +25188,8 @@
       function openAllStarSeason(yr, playerName) {
         state.selectedYear = yr;
         state.asEra = 'all';
-        state.asOnlyTraced = false;
         state.asTierFilter = null;
         state.asOpenYear = yr;
-        state.asTracedPlayer = playerName || null;
         state.mainView = 'all-stars';
         state.focusedQuad = null;
         hideTooltip();
@@ -25055,26 +25864,7 @@
           renderAllStarsView();
           return;
         }
-        const jumpYr = e.target.closest('[data-as-jump-year]');
-        if (jumpYr) {
-          const yr = Number(jumpYr.dataset.asJumpYear);
-          state.asOpenYear = yr;
-          renderAllStarsView();
-          handleTimeCapsuleJump(yr);
-          return;
-        }
-        if (e.target.closest('#btn-as-clear-trace')) {
-          state.asTracedPlayer = null;
-          state.asOnlyTraced = false;
-          renderTimeCapsule();
-          renderAllStarsView();
-          return;
-        }
-        if (e.target.closest('#btn-as-only-traced')) {
-          state.asOnlyTraced = !state.asOnlyTraced;
-          renderAllStarsView();
-          return;
-        }
+        if (e.target.closest('[data-open-player]')) return;
         const lbSort = e.target.closest('[data-as-lb-sort]');
         if (lbSort) {
           const col = lbSort.dataset.asLbSort;
@@ -25084,19 +25874,6 @@
             state.asLbSortCol = col;
             state.asLbSortDir = col === 'name' ? 'asc' : 'desc';
           }
-          renderAllStarsView();
-          return;
-        }
-        const playerEl = e.target.closest('[data-as-player]');
-        if (playerEl) {
-          const nm = playerEl.dataset.asPlayer;
-          if (state.asTracedPlayer === nm) {
-            state.asTracedPlayer = null;
-            state.asOnlyTraced = false;
-          } else {
-            state.asTracedPlayer = nm;
-          }
-          renderTimeCapsule();
           renderAllStarsView();
           return;
         }
@@ -25261,6 +26038,7 @@
           return;
         }
         if (e.key === 'Escape') {
+          if (state.genOpen) { closeGenesisDrawer(); return; }
           if (state.pkVaultOpen) { pkCloseVault(); return; }
           if (state.playerDossier) { closePlayerDossier(); return; }
           if (state.pkPinnedPid) { pkCloseDossier(); return; }
@@ -25288,10 +26066,20 @@
             return;
           }
         }
+        if (e.shiftKey && (e.key === 'G' || e.key === 'g')) {
+          const t0 = document.activeElement ? document.activeElement.tagName : '';
+          if (t0 !== 'INPUT' && t0 !== 'TEXTAREA') {
+            e.preventDefault();
+            if (state.genOpen) closeGenesisDrawer();
+            else openGenesisDrawer();
+            return;
+          }
+        }
         if (e.shiftKey && (e.key === 'X' || e.key === 'x')) {
           const t0 = document.activeElement ? document.activeElement.tagName : '';
           if (t0 !== 'INPUT' && t0 !== 'TEXTAREA') {
             e.preventDefault();
+            if (state.genOpen) closeGenesisDrawer();
             if (state.pkVaultOpen) pkCloseVault();
             if (state.playerDossier) closePlayerDossier();
             if (state.mainView === 'storyteller') {
@@ -26199,6 +26987,70 @@
           }
         }
       });
+
+      // Shift + G Genesis Chronicle Drawer Interactions
+      document.addEventListener('click', e => {
+        if (e.target.closest('[data-open-genesis]')) {
+          openGenesisDrawer();
+        }
+      });
+      els.genBackdrop.addEventListener('click', closeGenesisDrawer);
+      els.genDrawer.addEventListener('click', e => {
+        if (e.target.closest('[data-gen-close]')) {
+          closeGenesisDrawer();
+          return;
+        }
+        const jumpBtn = e.target.closest('[data-gen-jump]');
+        if (jumpBtn) {
+          const item = GENESIS_EFFORTS.find(x => x.id === jumpBtn.dataset.genJump);
+          if (item && item.jump) executeGenesisJump(item.jump);
+          return;
+        }
+        const trkBtn = e.target.closest('[data-gen-track]');
+        if (trkBtn) {
+          state.genTrack = trkBtn.dataset.genTrack;
+          renderGenesisDrawer();
+          return;
+        }
+        const viewBtn = e.target.closest('[data-gen-view]');
+        if (viewBtn) {
+          state.genView = viewBtn.dataset.genView;
+          renderGenesisDrawer();
+          return;
+        }
+        const nodeEl = e.target.closest('[data-gen-node]');
+        if (nodeEl) {
+          const id = nodeEl.dataset.genNode;
+          state.genView = 'chronicle';
+          state.genTrack = 'all';
+          state.genExpandedId = state.genExpandedId === id ? null : id;
+          renderGenesisDrawer();
+          requestAnimationFrame(() => {
+            const tr = els.genDrawer.querySelector(`tr[data-gen-row="${id}"]`);
+            if (tr) tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+          return;
+        }
+        const trkSvg = e.target.closest('[data-gen-track-pick]');
+        if (trkSvg) {
+          const tk = trkSvg.dataset.genTrackPick;
+          state.genTrack = state.genTrack === tk ? 'all' : tk;
+          renderGenesisDrawer();
+          return;
+        }
+        const rowEl = e.target.closest('tr[data-gen-row]');
+        if (rowEl) {
+          const id = rowEl.dataset.genRow;
+          state.genExpandedId = state.genExpandedId === id ? null : id;
+          renderGenesisDrawer();
+        }
+      });
+      els.genDrawer.addEventListener('mousemove', e => {
+        const tipEl = e.target.closest('[data-tip]');
+        if (tipEl && tipEl.dataset.tip) showTooltipText(e, tipEl.dataset.tip);
+        else hideTooltip();
+      });
+      els.genDrawer.addEventListener('mouseleave', hideTooltip);
 
       // Calipari's Cats Secret Drawer Interactions
       els.pkUkBackdrop.addEventListener('click', pkCloseVault);
