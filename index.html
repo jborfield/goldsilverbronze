@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v47 · Sticky 1750/1166 Controls + Editions Multi-Tags (ABA '67, No CHAOS, Cup '24 Only), Column Spacing Audit & MVP/All-NBA/FF5 Draft Pills + Swiss Countdown-to-Christmas 32-Franchise Presents Curtain -->
+  <!-- NBA Almanac v48 · Christmas Curtain Boot Fix (Pre-Hash Capture) + Default '56 -> '26 Chronology + Editions Collapsed on Init -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10923,12 +10923,12 @@
             </div>
           </nav>
 
-          <button type="button" id="btn-dock-chrono" class="chrono-dock-btn mono" data-global-chrono="true" aria-label="Flip global chronological order" title="Flip global chronological order ('26 → '56)">
+          <button type="button" id="btn-dock-chrono" class="chrono-dock-btn mono is-asc" data-global-chrono="true" aria-label="Global chronology: '56 → '26 (click to flip)" title="Global chronology: '56 → '26 (click to flip)">
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2.5 3.5 H11.5 M2.5 7.5 H9 M2.5 11.5 H6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
               <path d="M12.5 5 V12.5 M10.3 10.3 L12.5 12.5 L14.7 10.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" />
             </svg>
-            <span id="dock-chrono-lbl">'26&rarr;'56</span>
+            <span id="dock-chrono-lbl">'56&rarr;'26</span>
           </button>
 
           <button type="button" id="btn-dock-theme" class="theme-icon-btn" data-theme-toggle="true" aria-label="Toggle theme" title="Switch theme">
@@ -11969,7 +11969,7 @@
         prevMainView: 'home',
         ledgerFocus: 'standings', // 'standings' (default) | 'honors' | 'env'
         asEra: 'all',             // 'all' | '56-76' | '77-83' | '84-26'
-        chronoDir: (function () { try { return localStorage.getItem('almanac_chrono_dir') === 'asc' ? 'asc' : 'desc'; } catch (e) { return 'desc'; } })(), // global 'desc' ('26 -> '56) | 'asc' ('56 -> '26)
+        chronoDir: (function () { try { return localStorage.getItem('almanac_chrono_dir_v2') === 'desc' ? 'desc' : 'asc'; } catch (e) { return 'asc'; } })(), // global 'asc' ('56 -> '26 default) | 'desc' ('26 -> '56)
         asBadgeMode: 'running',   // 'running' | 'career'
         asTierFilter: null,       // null | '1' | '2' | '3' | '4' | '5+'
         asTracedPlayer: null,     // null | canonical player name
@@ -12010,7 +12010,7 @@
         xj0RingSort: 'apps',      // 'apps' | 'ppw'
         xjPlugSort: 'clubs',      // 'clubs' | 'apps' | 'rings' | 'ppw'
         xjHallOpenFid: null,      // null | franchise id for peak-season drawer
-        edOpenYear: 2026,         // expanded inline Edition Digest year (null = all collapsed)
+        edOpenYear: null,         // expanded inline Edition Digest year (null = all collapsed)
         b7Open: false,            // concealed Best-of-7 NBA Rules 7v7 wing
         b7View: 'hub',            // 'hub' (24.0 Overview) | 'arena' (Active Best-of-7)
         b7Mode: 'exp-rb',         // 'exp-rb' (Seattle vs. Vegas) | 'rand-fr' (Random Final)
@@ -12136,7 +12136,7 @@
 
       function toggleGlobalChrono() {
         state.chronoDir = state.chronoDir === 'desc' ? 'asc' : 'desc';
-        try { localStorage.setItem('almanac_chrono_dir', state.chronoDir); } catch (e) {}
+        try { localStorage.setItem('almanac_chrono_dir_v2', state.chronoDir); } catch (e) {}
         syncGlobalChronoBtn();
         renderAll();
         if (state.playerDossier) renderPlayerDossierDrawer();
@@ -12942,8 +12942,8 @@
             num: '02',
             view: 'all-stars',
             title: 'All-Stars',
-            desc: 'West and East team captains in descending chronological flow, expandable one season at a time alongside the 5+ career board.',
-            meta: `${fivePlusCount} 5+ · '26 → '56`
+            desc: 'West and East team captains in chronological flow, expandable one season at a time alongside the 5+ career board.',
+            meta: `${fivePlusCount} 5+ · ${state.chronoDir === 'asc' ? "'56 → '26" : "'26 → '56"}`
           },
           {
             num: '03',
@@ -25865,11 +25865,11 @@
         }
       }
 
-      function mountXmasCurtain() {
+      function mountXmasCurtain(initialRawHash) {
         const el = document.getElementById('xmas-curtain');
         if (!el) return;
-        // Skip curtain if the user landed directly on a deep URL hash
-        if (window.location.hash && window.location.hash.length > 1) {
+        // Skip curtain only if the user landed directly on a deep non-home URL hash
+        if (initialRawHash && initialRawHash !== 'home') {
           el.style.display = 'none';
           return;
         }
@@ -25925,10 +25925,12 @@
         el.addEventListener('click', () => dismissXmasCurtain(), { once: true });
       }
 
-      // Initial Boot (Restore URL Hash if present)
+      // Initial Boot (Capture raw hash before renderAll writes #home)
+      const initialRawHash = (window.location.hash || '').replace(/^#/, '').trim();
+      syncGlobalChronoBtn();
       applyUrlHash();
       renderAll();
-      mountXmasCurtain();
+      mountXmasCurtain(initialRawHash);
     })();
   </script>
 </body>
