@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v48 · Christmas Curtain Boot Fix (Pre-Hash Capture) + Default '56 -> '26 Chronology + Editions Collapsed on Init -->
+  <!-- NBA Almanac v50 · Galleries Crash & Glitch Fix + Spurs vs. Knicks Default Random Final + Refined Tournaments Hub Copy & Russell 16 Finals Five Pool + West-to-East Color-Coded 16 American Terrains -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10883,6 +10883,282 @@
       50%      { opacity: 1; }
     }
 
+
+    /* =========================================================================
+       7S. V49: 2x2 TOURNAMENTS SUITE, EDITIONS SS#1 COLUMN & 5-REGISTER PILLS,
+           CURATED EXHIBITION GALLERY ROOM PLAQUES & REFINED ROOM LAYOUTS
+       ========================================================================= */
+    .ff-hub-grid.is-2x2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (max-width: 960px) {
+      .ff-hub-grid.is-2x2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Editions 9-Column Broadsheet Grid (Adds Sharpshooter #1 Between Midas Touch & Top Draft Pick) */
+    .ed-head-row,
+    .ed-row {
+      grid-template-columns: 56px 64px minmax(205px, 1.4fr) 50px 76px minmax(130px, 0.86fr) minmax(130px, 0.86fr) minmax(138px, 0.92fr) 20px;
+      gap: 8px 12px;
+    }
+
+    .ed-col-ss1 {
+      padding-left: 2px;
+    }
+
+    .ed-col-ss1 .ed-meta-val {
+      color: var(--reg-eff);
+      font-weight: 600;
+    }
+
+    @media (max-width: 1220px) {
+      .ed-head-row,
+      .ed-row {
+        grid-template-columns: 56px 64px minmax(190px, 1.35fr) 48px 72px minmax(126px, 0.9fr) minmax(126px, 0.9fr) 20px;
+      }
+      .ed-col-draft { display: none; }
+    }
+
+    @media (max-width: 1020px) {
+      .ed-head-row,
+      .ed-row {
+        grid-template-columns: 56px 64px minmax(180px, 1.35fr) 48px 72px minmax(126px, 1fr) 20px;
+      }
+      .ed-col-ss1 { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .ed-head-row,
+      .ed-row {
+        grid-template-columns: 54px 62px minmax(0, 1fr) 20px;
+      }
+      .ed-col-clubs, .ed-col-ppg, .ed-col-mt, .ed-col-ss1, .ed-col-draft { display: none; }
+    }
+
+    /* 5th Distinct Register for 4+ Sharpshooters in Draft Class Spotlight */
+    .ed-dr-badge.is-ss {
+      border-color: color-mix(in srgb, var(--cat-ft) 58%, transparent);
+      background: color-mix(in srgb, var(--cat-ft) 13%, transparent);
+      color: var(--cat-ft);
+      font-weight: 700;
+    }
+
+    /* Curated Gallery Exhibition Room Plaques & Wing Dividers */
+    .gal-room-plaque {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 4px solid var(--gal-accent, var(--champ));
+      border-radius: 5px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .gal-plaque-l {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 720px;
+    }
+
+    .gal-plaque-kicker {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gal-accent, var(--ink-dim));
+    }
+
+    .gal-plaque-thesis {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+    }
+
+    .gal-plaque-stats {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gal-stat-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 3.5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .gal-stat-pill strong {
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .gal-wing-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      padding: 4px 2px 6px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-top: 4px;
+    }
+
+    .gal-wing-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .gal-wing-sub {
+      font-size: 9.5px;
+      color: var(--ink-dim);
+      letter-spacing: 0.05em;
+    }
+
+    .gal-pan-leader {
+      background: color-mix(in srgb, var(--bg-elevated) 84%, var(--hon-accent, var(--champ)) 16%);
+      border-left: 3px solid var(--hon-accent, var(--champ));
+    }
+
+    .gal-pan-cnt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      padding: 1px 5px;
+      border-radius: 2.5px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .gal-pan-leader .gal-pan-cnt {
+      color: var(--hon-accent, var(--champ));
+      border-color: color-mix(in srgb, var(--hon-accent, var(--champ)) 55%, transparent);
+      background: var(--bg-surface);
+      font-weight: 800;
+    }
+
+    .gal-matrix-leg {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      padding: 8px 14px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+
+    .gal-leg-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .gal-lobby-glyph {
+      width: 34px;
+      height: 28px;
+      flex-shrink: 0;
+      opacity: 0.84;
+    }
+
+    .gal-hon-card .xj-card-scroll {
+      max-height: 336px;
+    }
+
+    .gal-out-card .xj-card-scroll {
+      max-height: 410px;
+    }
+
+
+    /* =========================================================================
+       7T. V50: ROCK-SOLID GALLERIES STICKY ROOM BAR & REGIONAL TERRAINS PALETTE
+       ========================================================================= */
+    .gal-room-bar {
+      position: sticky;
+      top: var(--dock-h, 96px);
+      z-index: 42;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="alabaster"] .gal-room-bar {
+      box-shadow: 0 3px 10px rgba(20, 20, 19, 0.06);
+    }
+
+    /* Prevent sticky-thead ghosting on non-scrolling horizontal table wrappers (Nine-Measure Matrix) */
+    .gal-matrix-scroll table.xj-mini thead th {
+      position: static;
+    }
+
+    /* Regional Color Coding for West -> East American Terrains */
+    :root,
+    [data-theme="alabaster"] {
+      --terr-w: #4338CA;
+      --terr-i: #B45309;
+      --terr-c: #0F766E;
+      --terr-e: #1D4ED8;
+    }
+
+    [data-theme="obsidian"] {
+      --terr-w: #9B97F5;
+      --terr-i: #F0935B;
+      --terr-c: #38D39F;
+      --terr-e: #66A8FF;
+    }
+
+    .ff-reg-leg {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+
+    .ff-reg-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      color: var(--reg-col, var(--ink-muted));
+    }
+
+    .ff-reg-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--reg-col, var(--ink-muted));
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .ff-terrain-chip.is-reg {
+      border-bottom: 2.5px solid var(--reg-col, var(--border-strong));
+      background: color-mix(in srgb, var(--bg-elevated) 92%, var(--reg-col, transparent) 8%);
+    }
+
   </style>
 </head>
 <body>
@@ -12011,32 +12287,26 @@
         xjPlugSort: 'clubs',      // 'clubs' | 'apps' | 'rings' | 'ppw'
         xjHallOpenFid: null,      // null | franchise id for peak-season drawer
         edOpenYear: null,         // expanded inline Edition Digest year (null = all collapsed)
-        b7Open: false,            // concealed Best-of-7 NBA Rules 7v7 wing
-        b7View: 'hub',            // 'hub' (24.0 Overview) | 'arena' (Active Best-of-7)
-        b7Mode: 'exp-rb',         // 'exp-rb' (Seattle vs. Vegas) | 'rand-fr' (Random Final)
+        b7Open: false,            // legacy alias kept for safe compatibility
+        b7View: 'arena',          // active Best-of-7 arena
+        b7Mode: 'rand-fr',        // 'rand-fr' (03 Random Final) | 'exp-rb' (04 Seattle vs. Vegas)
         b7Seeds: { 'exp-rb': 24071969, 'rand-fr': 24071984 },
         b7Speed: 4,               // 4 (default fast) | 1 (normal)
         b7InspectGame: null,      // null = active game, or 0..N completed game index
         b7SeriesByMode: { 'exp-rb': null, 'rand-fr': null },
         pdHoverYr: null,          // active hovered/selected row in Universal Player Dossier
-        cosmicSeedMode: 'recency', // 'recency' | 'titles'
+        cosmicSeedMode: 'random', // 'random' (default) | 'recency' | 'titles'
         cosmicRosterMode: 'combined', // 'combined' | 'inwins' | 'icons'
         tourneySeed: 19562026,     // deterministic run seed (rolled fresh on Reset)
         tourneyStage: 1,           // 1..9 active Left-column round
         tourneyPlayed: new Set(),  // Set of played game IDs (1..31); empty at tipoff
         tourneyOpenBoxes: new Set(), // Set of game IDs with expanded inline 5v5 box/lineup
         tourneyInspectFallen: null, // null | fid selected in Fallen Ledger
-        ffPanelView: 'hub',         // 'hub' | 'tournament' (Franchise 16) | 'rb1750' (Russell 1750) | 'rb1166' (Russell 1166)
+        ffPanelView: 'hub',         // 'hub' | 'tournament' (01 Franchise 16) | 'russell16' (02 Russell 16) | 'rand-fr' (03 Random Final) | 'exp-rb' (04 Seattle vs. Vegas)
         seState: {
-          rb1750: {
+          russell16: {
             poolFilter: 'all',      // 'all' | 'allnba' | 'champions'
-            seed: 17501962,
-            stage: 1,               // 1..4
-            played: new Set()       // game IDs 1..15
-          },
-          rb1166: {
-            poolFilter: 'all',      // 'all' | 'allnba' | 'champions'
-            seed: 11661962,
+            seed: 17501166,
             stage: 1,               // 1..4
             played: new Set()       // game IDs 1..15
           }
@@ -12162,7 +12432,6 @@
         if (v === 'storyteller') {
           if (state.storyTab === 'xj9000') return `#vault/galleries/${state.xjBoard}`;
           if (state.storyTab === 'cards') return state.edOpenYear ? `#vault/editions/${state.edOpenYear}` : '#vault/editions';
-          if (state.b7Open) return state.b7View === 'arena' ? `#vault/tournaments/24/${state.b7Mode}` : '#vault/tournaments/24';
           return `#vault/tournaments/${state.ffPanelView || 'hub'}`;
         }
         return '#home';
@@ -12202,19 +12471,17 @@
             } else if (sub === 'tournaments' || sub === 'cosmic16' || sub === 'tournament') {
               state.storyTab = 'cosmic16';
               const tv = parts[2];
-              if (tv === '24') {
-                state.b7Open = true;
-                if (parts[3] === 'exp-rb' || parts[3] === 'rand-fr') {
-                  state.b7Mode = parts[3];
-                  state.b7View = 'arena';
-                } else {
-                  state.b7View = 'hub';
-                }
-              } else if (['hub', 'tournament', 'rb1750', 'rb1166'].includes(tv)) {
-                state.b7Open = false;
+              if (tv === '24' && (parts[3] === 'exp-rb' || parts[3] === 'rand-fr')) {
+                state.b7Mode = parts[3];
+                state.ffPanelView = parts[3];
+              } else if (tv === 'rand-fr' || tv === 'exp-rb') {
+                state.b7Mode = tv;
+                state.ffPanelView = tv;
+              } else if (tv === 'russell16' || tv === 'rb1750' || tv === 'rb1166') {
+                state.ffPanelView = 'russell16';
+              } else if (tv === 'tournament' || tv === 'hub') {
                 state.ffPanelView = tv;
               } else {
-                state.b7Open = false;
                 state.ffPanelView = 'hub';
               }
             } else {
@@ -16748,6 +17015,7 @@
       const FRANCHISE_FIVES_INWINS = {"NYK":[["Patrick Ewing","NYK",1993,1445,59],["Jalen Brunson","NYK",2024,1411,49],["Carmelo Anthony","NYK",2013,1361,47],["Willis Reed","NYK",1970,1303,60],["Walt Frazier","NYK",1970,1228,59]],"OKC":[["Shai Gilgeous-Alexander","OKC",2025,2082,63],["Kevin Durant","OKC",2014,1878,58],["Russell Westbrook","OKC",2017,1478,46],["Dale Ellis","SEA",1989,1362,47],["Paul George","OKC",2019,1350,46]],"BOS":[["Larry Bird","BOS",1985,1852,63],["Jayson Tatum","BOS",2023,1665,52],["Sam Jones","BOS",1965,1584,62],["John Havlicek","BOS",1973,1584,67],["Isaiah Thomas","BOS",2017,1493,51]],"DEN":[["Alex English","DEN",1986,1523,47],["Nikola Jokić","DEN",2024,1456,55],["Allen Iverson","DEN",2008,1324,50],["David Thompson","DEN",1977,1285,50],["Jamal Murray","DEN",2026,1272,48]],"GSW":[["Wilt Chamberlain","PHW",1962,2570,49],["Stephen Curry","GSW",2016,2158,71],["Klay Thompson","GSW",2016,1612,71],["Rick Barry","SFW",1967,1587,41],["Chris Mullin","GSW",1992,1421,54]],"MIL":[["Kareem Abdul-Jabbar","MIL",1972,2151,62],["Giannis Antetokounmpo","MIL",2019,1536,56],["Terry Cummings","MIL",1985,1354,57],["Oscar Robertson","MIL",1971,1282,65],["Bob Dandridge","MIL",1971,1268,65]],"LAL":[["Shaquille O'Neal","LAL",2000,1960,66],["Gail Goodrich","LAL",1972,1822,69],["Elgin Baylor","LAL",1963,1804,53],["Jerry West","LAL",1972,1717,67],["Kobe Bryant","LAL",2009,1687,65]],"TOR":[["DeMar DeRozan","TOR",2018,1345,57],["Vince Carter","TOR",2001,1276,45],["Kyle Lowry","TOR",2016,1163,54],["Pascal Siakam","TOR",2020,1108,46],["Kawhi Leonard","TOR",2019,1082,41]],"CLE":[["LeBron James","CLE",2009,1905,66],["Donovan Mitchell","CLE",2025,1334,55],["Darius Garland","CLE",2025,1225,60],["Kyrie Irving","CLE",2017,1189,47],["Mo Williams","CLE",2009,1182,66]],"SAS":[["David Robinson","SAS",1995,1677,61],["George Gervin","SAS",1982,1541,45],["Tim Duncan","SAS",2002,1438,58],["Kawhi Leonard","SAS",2017,1409,54],["Terry Cummings","SAS",1990,1336,56]],"MIA":[["LeBron James","MIA",2013,1621,61],["Dwyane Wade","MIA",2011,1435,54],["Tim Hardaway","MIA",1997,1270,60],["Shaquille O'Neal","MIA",2005,1198,53],["Alonzo Mourning","MIA",2000,1119,50]],"DAL":[["Dirk Nowitzki","DAL",2006,1602,60],["Luka Dončić","DAL",2024,1579,46],["Mark Aguirre","DAL",1987,1426,54],["Jason Terry","DAL",2007,1165,67],["Josh Howard","DAL",2007,1145,57]],"DET":[["Richard Hamilton","DET",2006,1325,64],["Dave Bing","DET",1971,1229,45],["Chauncey Billups","DET",2006,1180,64],["Grant Hill","DET",1997,1172,52],["Bob Lanier","DET",1974,1164,51]],"CHI":[["Michael Jordan","CHI",1996,2186,72],["Derrick Rose","CHI",2011,1534,62],["Bob Love","CHI",1972,1502,55],["Scottie Pippen","CHI",1997,1415,69],["DeMar DeRozan","CHI",2022,1266,43]],"HOU":[["James Harden","HOU",2019,1888,51],["Hakeem Olajuwon","HOU",1994,1552,57],["Moses Malone","HOU",1982,1520,46],["Tracy McGrady","HOU",2005,1317,49],["Kevin Durant","HOU",2026,1239,48]],"PHI":[["Wilt Chamberlain","PHI",1966,1879,55],["Moses Malone","PHI",1983,1616,64],["Allen Iverson","PHI",2001,1584,50],["Hal Greer","PHI",1968,1556,62],["Julius Erving","PHI",1981,1523,62]]};
 
       const SEED_MODE_LABELS = {
+        random: 'Random',
         recency: "Recency ('26→'83)",
         titles: 'Titles'
       };
@@ -16824,9 +17092,9 @@
 
       // Build unified Franchise Fives data (5 players per team, 01-05, no captain, Era Spans x Era-Locked)
       function getCosmicData() {
-        const seedMode = state.cosmicSeedMode || 'recency';
+        const seedMode = state.cosmicSeedMode || 'random';
         const rosterMode = state.cosmicRosterMode || 'combined';
-        const cacheKey = `${seedMode}|${rosterMode}`;
+        const cacheKey = `${seedMode}|${rosterMode}|${seedMode === 'random' ? state.tourneySeed : 0}`;
         if (COSMIC_CACHE.key === cacheKey && COSMIC_CACHE.data) {
           return COSMIC_CACHE.data;
         }
@@ -16979,7 +17247,12 @@
         });
 
         // 4. Apply Seeding Mode
-        if (seedMode === 'titles') {
+        if (seedMode === 'random') {
+          const seedRng = createMulberry32(((state.tourneySeed || CANON_TOURNEY_SEED) ^ 0x5EED16) >>> 0);
+          const shuffled = shuffleWithRng(rawSquads, seedRng);
+          rawSquads.length = 0;
+          shuffled.forEach(sq => rawSquads.push(sq));
+        } else if (seedMode === 'titles') {
           rawSquads.sort((a, b) =>
             b.titlesCount - a.titlesCount ||
             b.maxChampFf - a.maxChampFf ||
@@ -17807,29 +18080,40 @@
          7E-B. RUSSELL 1750 & RUSSELL 1166 SINGLE-ELIMINATION TOURNAMENTS
                (16 AMERICAN TERRAINS · ALL / ALL-NBA / CHAMPIONS POOLS + HUB)
          ========================================================================= */
+      const TERRAIN_REGIONS = {
+        W: { label: 'WESTERN',  col: 'var(--terr-w)' },
+        I: { label: 'INTERIOR', col: 'var(--terr-i)' },
+        C: { label: 'COASTAL',  col: 'var(--terr-c)' },
+        E: { label: 'EASTERN',  col: 'var(--terr-e)' }
+      };
+
       const AMERICAN_TERRAINS = [
-        { id: 'HDL', short: 'Headlands', name: 'Headlands', colors: { light: '#95C4CE', dark: '#0E5A6D' } },
-        { id: 'PAL', short: 'Palisades', name: 'Palisades', colors: { light: '#A8B7CC', dark: '#334E68' } },
-        { id: 'HLW', short: 'Hollows',   name: 'Hollows',   colors: { light: '#9FC4A8', dark: '#1F5C3B' } },
-        { id: 'SHL', short: 'Shoals',    name: 'Shoals',    colors: { light: '#92C7E0', dark: '#125B88' } },
-        { id: 'GLD', short: 'Glades',    name: 'Glades',    colors: { light: '#96CEB4', dark: '#0F6B4A' } },
-        { id: 'BAY', short: 'Bayous',    name: 'Bayous',    colors: { light: '#B0BEA0', dark: '#3E5B2E' } },
-        { id: 'DLT', short: 'Deltas',    name: 'Deltas',    colors: { light: '#9AB8CF', dark: '#214A6B' } },
-        { id: 'ARR', short: 'Arroyos',   name: 'Arroyos',   colors: { light: '#E9AE8C', dark: '#AD481C' } },
-        { id: 'DUN', short: 'Dunes',     name: 'Dunes',     colors: { light: '#E6CD8A', dark: '#9A7014' } },
-        { id: 'BLF', short: 'Bluffs',    name: 'Bluffs',    colors: { light: '#D8B79A', dark: '#7C4D2B' } },
-        { id: 'BAD', short: 'Badlands',  name: 'Badlands',  colors: { light: '#E6A39B', dark: '#A33327' } },
-        { id: 'CLD', short: 'Calderas',  name: 'Calderas',  colors: { light: '#DF9EA8', dark: '#8C1D3A' } },
-        { id: 'MSA', short: 'Mesas',     name: 'Mesas',     colors: { light: '#E8B388', dark: '#B35318' } },
-        { id: 'CYN', short: 'Canyons',   name: 'Canyons',   colors: { light: '#E4A18F', dark: '#9C2D19' } },
-        { id: 'SRR', short: 'Sierras',   name: 'Sierras',   colors: { light: '#B6B4D8', dark: '#3E3A7A' } },
-        { id: 'CSC', short: 'Cascades',  name: 'Cascades',  colors: { light: '#98C7BE', dark: '#145C56' } }
+        // WESTERN (West -> East)
+        { id: 'CSC', short: 'Cascades',  name: 'Cascades',  reg: 'W', colors: { light: '#98C7BE', dark: '#145C56' } },
+        { id: 'SRR', short: 'Sierras',   name: 'Sierras',   reg: 'W', colors: { light: '#B6B4D8', dark: '#3E3A7A' } },
+        { id: 'CYN', short: 'Canyons',   name: 'Canyons',   reg: 'W', colors: { light: '#E4A18F', dark: '#9C2D19' } },
+        { id: 'MSA', short: 'Mesas',     name: 'Mesas',     reg: 'W', colors: { light: '#E8B388', dark: '#B35318' } },
+        // INTERIOR
+        { id: 'CLD', short: 'Calderas',  name: 'Calderas',  reg: 'I', colors: { light: '#DF9EA8', dark: '#8C1D3A' } },
+        { id: 'BAD', short: 'Badlands',  name: 'Badlands',  reg: 'I', colors: { light: '#E6A39B', dark: '#A33327' } },
+        { id: 'BLF', short: 'Bluffs',    name: 'Bluffs',    reg: 'I', colors: { light: '#D8B79A', dark: '#7C4D2B' } },
+        { id: 'DUN', short: 'Dunes',     name: 'Dunes',     reg: 'I', colors: { light: '#E6CD8A', dark: '#9A7014' } },
+        // COASTAL
+        { id: 'ARR', short: 'Arroyos',   name: 'Arroyos',   reg: 'C', colors: { light: '#E9AE8C', dark: '#AD481C' } },
+        { id: 'DLT', short: 'Deltas',    name: 'Deltas',    reg: 'C', colors: { light: '#9AB8CF', dark: '#214A6B' } },
+        { id: 'BAY', short: 'Bayous',    name: 'Bayous',    reg: 'C', colors: { light: '#B0BEA0', dark: '#3E5B2E' } },
+        { id: 'GLD', short: 'Glades',    name: 'Glades',    reg: 'C', colors: { light: '#96CEB4', dark: '#0F6B4A' } },
+        // EASTERN
+        { id: 'SHL', short: 'Shoals',    name: 'Shoals',    reg: 'E', colors: { light: '#92C7E0', dark: '#125B88' } },
+        { id: 'HLW', short: 'Hollows',   name: 'Hollows',   reg: 'E', colors: { light: '#9FC4A8', dark: '#1F5C3B' } },
+        { id: 'PAL', short: 'Palisades', name: 'Palisades', reg: 'E', colors: { light: '#A8B7CC', dark: '#334E68' } },
+        { id: 'HDL', short: 'Headlands', name: 'Headlands', reg: 'E', colors: { light: '#95C4CE', dark: '#0E5A6D' } }
       ];
 
       const RB_FILTER_LABELS = {
-        all: 'All',
+        all: '1750×1166',
         allnba: 'All-NBA',
-        champions: 'Champions'
+        champions: 'Finals Five'
       };
 
       const SE_STAGES = [
@@ -17874,17 +18158,24 @@
           });
         });
 
+        const ff5AllSet = new Set();
         const ff5ChampSet = new Set();
         FINALS_FIVES_DATA.forEach(row => {
           const yr = row.y;
           const ws = row.win === 'E' ? 'e' : 'w';
-          const tm = row[ws];
-          if (tm && tm.f) {
-            tm.f.forEach(pl => ff5ChampSet.add(`${yr}|${normAsKey(pl.n)}`));
-          }
+          ['w', 'e'].forEach(side => {
+            const tm = row[side];
+            if (tm && tm.f) {
+              tm.f.forEach(pl => {
+                const yk = `${yr}|${normAsKey(pl.n)}`;
+                ff5AllSet.add(yk);
+                if (side === ws) ff5ChampSet.add(yk);
+              });
+            }
+          });
         });
 
-        RB_FILTER_SETS = { allNbaSet, ff5ChampSet };
+        RB_FILTER_SETS = { allNbaSet, ff5AllSet, ff5ChampSet };
         return RB_FILTER_SETS;
       }
 
@@ -17893,9 +18184,7 @@
         const cacheKey = `${kind}|${filt}`;
         if (RB_POOL_CACHE[cacheKey]) return RB_POOL_CACHE[cacheKey];
 
-        const is1750 = kind === 'rb1750';
-        const rbBranch = is1750 ? 'c' : 'w';
-        const { allNbaSet, ff5ChampSet } = getRbFilterSets();
+        const { allNbaSet, ff5AllSet, ff5ChampSet } = getRbFilterSets();
 
         const xj = getXj9000Data();
         const spanByKey = new Map();
@@ -17907,27 +18196,38 @@
         });
 
         const rows = [];
+        // Russell 16 unified pool: strict 1750 x 1166 intersection (including Mikan '49, '50, '51)
         RUSSELL_BARS_DATA.forEach(seasonRow => {
           const yr = seasonRow.y;
-          const bucket = seasonRow[rbBranch] || {};
+          const cMap = new Map();
           ['w', 'e', 'x'].forEach(side => {
-            (bucket[side] || []).forEach(pl => {
-              const k = normAsKey(pl.n);
+            ((seasonRow.c && seasonRow.c[side]) || []).forEach(pl => {
+              cMap.set(normAsKey(pl.n), pl);
+            });
+          });
+          ['w', 'e', 'x'].forEach(side => {
+            ((seasonRow.w && seasonRow.w[side]) || []).forEach(wpl => {
+              const k = normAsKey(wpl.n);
+              const cpl = cMap.get(k);
+              if (!cpl) return;
               const yk = `${yr}|${k}`;
-              const hCodes = new Set((pl.h || []).map(h => h[0]));
+              const hCodes = new Set([...(cpl.h || []), ...(wpl.h || [])].map(h => h[0]));
               const isAllNba = allNbaSet.has(yk) || hCodes.has('MVP') || hCodes.has('AC');
-              const isChamp = ff5ChampSet.has(yk) || (k === 'george mikan' && MIKAN_PRE56_TITLE_YEARS.has(yr));
+              // Champions mode expanded to all 1750 x 1166 x FF5 (+ Mikan '49/'50 championships)
+              const isChampOrFf5 = ff5AllSet.has(yk) || ff5ChampSet.has(yk) || (k === 'george mikan' && MIKAN_PRE56_TITLE_YEARS.has(yr));
               if (filt === 'allnba' && !isAllNba) return;
-              if (filt === 'champions' && !isChamp) return;
+              if (filt === 'champions' && !isChampOrFf5) return;
 
-              const pts = pl.p;
-              const den = pl.d;
+              const pts = cpl.p;
+              const den = cpl.d;
               const rate = pts / Math.max(1, den);
+              const wPts = wpl.p;
+              const wDen = wpl.d;
               const sp = spanByKey.get(k);
               rows.push({
                 k,
-                name: pl.n,
-                cd: pl.cd,
+                name: cpl.n,
+                cd: cpl.cd,
                 yr,
                 peakYr: yr,
                 peakLabel: `'${String(yr).slice(-2)}`,
@@ -17936,11 +18236,11 @@
                 pts,
                 den,
                 rate,
+                wPts,
+                wDen,
                 metricVal: pts,
                 games: den,
-                metricText: is1750
-                  ? `${fmtInt(pts)} · ${den}G · ${rate.toFixed(1)}/g`
-                  : `${fmtInt(pts)} · ${den}W · ${rate.toFixed(1)}/w`,
+                metricText: `${fmtInt(pts)} · ${den}G · ${fmtInt(wPts)} W`,
                 shareWeight: Math.pow(Math.max(100, pts), 1.12)
               });
             });
@@ -17970,7 +18270,7 @@
           return SE_RUN_CACHE[kind].data;
         }
 
-        const is1750 = kind === 'rb1750';
+        const is1750 = true;
         const poolRows = getRussellBarPool(kind, filt);
         const rng = createMulberry32(st.seed);
 
@@ -18273,7 +18573,7 @@
       function buildSeSummitHtml(run, live, kind) {
         const st = state.seState[kind];
         const { squads } = run;
-        const barLbl = kind === 'rb1750' ? 'RUSSELL 1750' : 'RUSSELL 1166';
+        const barLbl = 'RUSSELL 16';
         const filtTag = st.poolFilter !== 'all' ? ` · ${RB_FILTER_LABELS[st.poolFilter].toUpperCase()}` : '';
 
         if (!live.isChampionCrowned) {
@@ -18473,7 +18773,6 @@
       }
 
       function buildFranchiseFivesHubHtml() {
-        // Compute live statuses & exact audited pool sizes for the 3-card launcher
         const f16Played = state.tourneyPlayed.size;
         const f16Run = f16Played ? getFullTournamentRun() : null;
         const f16Done = f16Run && (f16Run.needsReset ? state.tourneyPlayed.has(31) : state.tourneyPlayed.has(30));
@@ -18481,29 +18780,39 @@
           ? { cls: 'is-done', txt: `★ ${f16Run.cosmic.squads.get(f16Run.finalGame.winId).short.toUpperCase()} WON`, cta: 'View Franchise 16 →' }
           : (f16Played > 0
               ? { cls: 'is-live', txt: `IN PROGRESS · R${state.tourneyStage} (${f16Played}G)`, cta: 'Resume Franchise 16 →' }
-              : { cls: '', txt: 'READY · 16 CLUBS', cta: 'Play Franchise 16 →' });
+              : { cls: '', txt: 'READY · RANDOM DRAW', cta: 'Play Franchise 16 →' });
 
-        const statusForSe = (kind, label) => {
-          const st = state.seState[kind];
-          const n = st.played.size;
-          if (n === 0) return { cls: '', txt: 'READY · 80 SEASONS', cta: `Play ${label} →` };
-          const run = getSingleElimRun(kind);
-          if (st.played.has(15)) {
+        const stR16 = state.seState.russell16;
+        const r16N = stR16.played.size;
+        const r16Status = (() => {
+          if (r16N === 0) return { cls: '', txt: 'READY · 80 SEASONS', cta: 'Play Russell 16 →' };
+          const run = getSingleElimRun('russell16');
+          if (stR16.played.has(15)) {
             const ch = run.squads.get(run.G[15].winId);
-            return { cls: 'is-done', txt: `★ ${ch.short.toUpperCase()} WON`, cta: `View ${label} →` };
+            return { cls: 'is-done', txt: `★ ${ch.short.toUpperCase()} WON`, cta: 'View Russell 16 →' };
           }
-          return { cls: 'is-live', txt: `IN PROGRESS · ${SE_STAGES[st.stage - 1].short.toUpperCase()} (${n}/15)`, cta: `Resume ${label} →` };
+          return { cls: 'is-live', txt: `IN PROGRESS · ${SE_STAGES[stR16.stage - 1].short.toUpperCase()} (${r16N}/15)`, cta: 'Resume Russell 16 →' };
+        })();
+
+        const b7StatusFor = (mode, label) => {
+          const s = state.b7SeriesByMode[mode];
+          if (!s || !s.games.some(g => g.started || g.final)) {
+            return { cls: '', txt: mode === 'rand-fr' ? 'READY · SAS VS NYK' : 'READY · MVP DRAFT', cta: `Enter ${label} →` };
+          }
+          if (s.finished) {
+            const ch = s.winsA >= 4 ? s.sqA : s.sqB;
+            return { cls: 'is-done', txt: `★ ${ch.short.toUpperCase()} (${Math.max(s.winsA, s.winsB)}–${Math.min(s.winsA, s.winsB)})`, cta: `View ${label} →` };
+          }
+          return { cls: 'is-live', txt: `LIVE · ${s.sqA.id} ${s.winsA}–${s.winsB} ${s.sqB.id}`, cta: `Resume ${label} →` };
         };
 
-        const s1750 = statusForSe('rb1750', 'Russell 1750');
-        const s1166 = statusForSe('rb1166', 'Russell 1166');
+        const sRand = b7StatusFor('rand-fr', 'Random Final');
+        const sExp  = b7StatusFor('exp-rb',  'Seattle vs. Vegas');
 
-        const n1750All = getRussellBarPool('rb1750', 'all').length;
-        const n1750An  = getRussellBarPool('rb1750', 'allnba').length;
-        const n1750Ch  = getRussellBarPool('rb1750', 'champions').length;
-        const n1166All = getRussellBarPool('rb1166', 'all').length;
-        const n1166An  = getRussellBarPool('rb1166', 'allnba').length;
-        const n1166Ch  = getRussellBarPool('rb1166', 'champions').length;
+        const nR16All = getRussellBarPool('russell16', 'all').length;
+        const nR16An  = getRussellBarPool('russell16', 'allnba').length;
+        const nR16Ch  = getRussellBarPool('russell16', 'champions').length;
+        const nMvpPool = getB7PlayerPool().length;
 
         const svgDoubleElim = `
           <svg class="ff-hub-glyph" viewBox="0 0 46 36" fill="none" aria-hidden="true">
@@ -18520,25 +18829,42 @@
             <circle cx="42" cy="18" r="2.5" fill="${accent}"/>
           </svg>
         `;
+        const svgSeries7 = accent => `
+          <svg class="ff-hub-glyph" viewBox="0 0 46 36" fill="none" aria-hidden="true">
+            <rect x="4" y="6" width="38" height="24" rx="3" stroke="${accent}" stroke-width="1.5"/>
+            <line x1="23" y1="6" x2="23" y2="30" stroke="currentColor" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.55"/>
+            <circle cx="13" cy="18" r="3" fill="${accent}" opacity="0.9"/>
+            <circle cx="33" cy="18" r="3" fill="currentColor" opacity="0.5"/>
+            <rect x="17" y="2" width="12" height="5" rx="1.5" fill="${accent}"/>
+          </svg>
+        `;
 
-        const terrainsStrip = AMERICAN_TERRAINS.map(t => `
-          <span class="ff-terrain-chip">
-            <span class="ff-terrain-sw" style="background:${t.colors.light};border:1px solid ${t.colors.dark};"></span>
-            <span>${escHtml(t.name)}</span>
-          </span>
-        `).join('');
+        const terrainsStrip = AMERICAN_TERRAINS.map(t => {
+          const rm = TERRAIN_REGIONS[t.reg] || { label: '', col: 'var(--border-strong)' };
+          return `
+            <span class="ff-terrain-chip is-reg" style="--reg-col:${rm.col};" title="${escHtml(`${t.name} · ${rm.label}`)}">
+              <span class="ff-terrain-sw" style="background:${t.colors.light};border:1px solid ${t.colors.dark};"></span>
+              <span>${escHtml(t.name)}</span>
+            </span>
+          `;
+        }).join('');
+
+        const regLegendHtml = ['W', 'I', 'C', 'E'].map(rk => {
+          const rm = TERRAIN_REGIONS[rk];
+          return `<span class="ff-reg-lbl" style="--reg-col:${rm.col};"><span class="ff-reg-dot"></span>${rm.label}</span>`;
+        }).join('');
 
         return `
           <div class="ff-hub-wrap">
             <div class="ff-hub-lead">
               <div>
-                <div class="ff-hub-kicker mono">THE VAULT // FIVE-MAN TOURNAMENT SUITE</div>
+                <div class="ff-hub-kicker mono">THE VAULT // TOURNAMENT SUITE</div>
                 <div class="ff-hub-title">Tournaments</div>
               </div>
-              <p class="ff-hub-sub">Three 16-team, five-man basketball tournaments powered directly by the Almanac’s 1949–2026 scoring ledgers. Choose a franchise title bracket or deal 80 Russell Bar seasons onto 16 American terrain squads.</p>
+              <p class="ff-hub-sub">Four interactive basketball arenas powered directly by the Almanac’s 1949–2026 ledgers—two 16-team five-man brackets and two live Best-of-7 NBA series simulators.</p>
             </div>
 
-            <div class="ff-hub-grid">
+            <div class="ff-hub-grid is-2x2">
               <!-- 01. FRANCHISE 16 -->
               <article class="ff-hub-card">
                 <div class="ff-hub-accent" style="background:var(--champ);"></div>
@@ -18546,12 +18872,12 @@
                   <div>
                     <div class="ff-hub-num mono">01 // FRANCHISE BRACKET</div>
                     <div class="ff-hub-card-name">Franchise 16</div>
-                    <div class="ff-hub-card-format mono">Double Elimination · 30–31 Games</div>
+                    <div class="ff-hub-card-format mono">Double Elimination · 30–31 Games · 5v5</div>
                   </div>
                   ${svgDoubleElim}
                 </div>
                 <div class="ff-hub-card-body">
-                  <p class="ff-hub-desc">The 16 most recent NBA championship franchises field their all-time five-man cores across Winners and Losers brackets, complete with an if-necessary Game 31 reset, Win Paths, and Fallen Ledger.</p>
+                  <p class="ff-hub-desc">The 16 most recent NBA championship franchises field all-time five-man cores in a dreamy double-elimination tournament.</p>
                   <div class="ff-hub-specs mono">
                     <div class="ff-hub-spec">
                       <span class="ff-hub-spec-l">Teams</span>
@@ -18559,7 +18885,7 @@
                     </div>
                     <div class="ff-hub-spec">
                       <span class="ff-hub-spec-l">Seeding</span>
-                      <span class="ff-hub-spec-v">Recency or Titles</span>
+                      <span class="ff-hub-spec-v">Random · Recency · Titles</span>
                     </div>
                   </div>
                   <div class="ff-hub-modes mono">
@@ -18574,81 +18900,106 @@
                 </div>
               </article>
 
-              <!-- 02. RUSSELL 1750 -->
+              <!-- 02. RUSSELL 16 (MERGED 1750 x 1166) -->
               <article class="ff-hub-card">
                 <div class="ff-hub-accent" style="background:var(--reg-comb);"></div>
                 <div class="ff-hub-card-head">
                   <div>
-                    <div class="ff-hub-num mono">02 // COMBINED SCORING BAR</div>
-                    <div class="ff-hub-card-name">Russell 1750</div>
-                    <div class="ff-hub-card-format mono">Single Elimination · 15 Games</div>
+                    <div class="ff-hub-num mono">02 // RUSSELL BAR INTERSECTION</div>
+                    <div class="ff-hub-card-name">Russell 16</div>
+                    <div class="ff-hub-card-format mono">Single Elimination · 15 Games · 5v5</div>
                   </div>
                   ${svgSingleElim('var(--reg-comb)')}
                 </div>
                 <div class="ff-hub-card-body">
-                  <p class="ff-hub-desc">Randomly drafts 80 player-seasons clearing 1,750 combined RS + PO points onto 16 American terrain squads. Zero same-team duplicates, live cross-team mirrors, and always-open 5v5 cards from R16 to Final.</p>
+                  <p class="ff-hub-desc">Every player-season clearing both Russell Bars dealt onto 16 American terrains. Champions mode narrows the field to Finals Fives.</p>
                   <div class="ff-hub-specs mono">
                     <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Qualifying Deck</span>
-                      <span class="ff-hub-spec-v">${fmtInt(n1750All)} Seasons</span>
+                      <span class="ff-hub-spec-l">Pool</span>
+                      <span class="ff-hub-spec-v">1750 × 1166 (${fmtInt(nR16All)})</span>
                     </div>
                     <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Structure</span>
-                      <span class="ff-hub-spec-v">R16 → Quarter → Semi → Final</span>
+                      <span class="ff-hub-spec-l">Roster Filters</span>
+                      <span class="ff-hub-spec-v">1750×1166 · All-NBA · Finals Five</span>
                     </div>
                   </div>
                   <div class="ff-hub-modes mono">
-                    <span class="ff-hub-pill">All (${fmtInt(n1750All)})</span>
-                    <span class="ff-hub-pill">All-NBA (${n1750An})</span>
-                    <span class="ff-hub-pill">Champions (${n1750Ch})</span>
+                    <span class="ff-hub-pill">1750×1166 (${nR16All})</span>
+                    <span class="ff-hub-pill">All-NBA (${nR16An})</span>
+                    <span class="ff-hub-pill">Finals Five (${nR16Ch})</span>
                   </div>
                 </div>
                 <div class="ff-hub-card-foot mono">
-                  <span class="ff-hub-status ${s1750.cls}">${s1750.txt}</span>
-                  <button type="button" class="t-action-btn is-primary mono" data-ff-view="rb1750">${s1750.cta}</button>
+                  <span class="ff-hub-status ${r16Status.cls}">${r16Status.txt}</span>
+                  <button type="button" class="t-action-btn is-primary mono" data-ff-view="russell16">${r16Status.cta}</button>
                 </div>
               </article>
 
-              <!-- 03. RUSSELL 1166 -->
+              <!-- 03. RANDOM FINAL (BEST OF 7) -->
               <article class="ff-hub-card">
-                <div class="ff-hub-accent" style="background:var(--reg-win);"></div>
+                <div class="ff-hub-accent" style="background:var(--full-as);"></div>
                 <div class="ff-hub-card-head">
                   <div>
-                    <div class="ff-hub-num mono">03 // WINNING SCORING BAR</div>
-                    <div class="ff-hub-card-name">Russell 1166</div>
-                    <div class="ff-hub-card-format mono">Single Elimination · 15 Games</div>
+                    <div class="ff-hub-num mono">03 // NBA FINALS</div>
+                    <div class="ff-hub-card-name">Random Final</div>
+                    <div class="ff-hub-card-format mono">Best-of-7 · All-Time Core 7s</div>
                   </div>
-                  ${svgSingleElim('var(--reg-win)')}
+                  ${svgSeries7('var(--full-as)')}
                 </div>
                 <div class="ff-hub-card-body">
-                  <p class="ff-hub-desc">Randomly drafts 80 player-seasons clearing 1,166 regular-season points in team wins onto 16 American terrain squads. Filter down to All-NBA scorers or an 81-season Champions vault anchored back to ’49 Mikan.</p>
+                  <p class="ff-hub-desc">Two NBA franchises clash in a live Best-of-7 Finals with their all-time 7-man scoring rotations.</p>
                   <div class="ff-hub-specs mono">
                     <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Qualifying Deck</span>
-                      <span class="ff-hub-spec-v">${fmtInt(n1166All)} Seasons</span>
+                      <span class="ff-hub-spec-l">Matchup</span>
+                      <span class="ff-hub-spec-v">2 of 30 NBA Clubs</span>
                     </div>
                     <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Structure</span>
-                      <span class="ff-hub-spec-v">R16 → Quarter → Semi → Final</span>
+                      <span class="ff-hub-spec-l">Clock &amp; Rules</span>
+                      <span class="ff-hub-spec-v">NBA</span>
                     </div>
-                  </div>
-                  <div class="ff-hub-modes mono">
-                    <span class="ff-hub-pill">All (${n1166All})</span>
-                    <span class="ff-hub-pill">All-NBA (${n1166An})</span>
-                    <span class="ff-hub-pill">Champions (${n1166Ch})</span>
                   </div>
                 </div>
                 <div class="ff-hub-card-foot mono">
-                  <span class="ff-hub-status ${s1166.cls}">${s1166.txt}</span>
-                  <button type="button" class="t-action-btn is-primary mono" data-ff-view="rb1166">${s1166.cta}</button>
+                  <span class="ff-hub-status ${sRand.cls}">${sRand.txt}</span>
+                  <button type="button" class="t-action-btn is-primary mono" data-ff-view="rand-fr">${sRand.cta}</button>
+                </div>
+              </article>
+
+              <!-- 04. SEATTLE VS. VEGAS (BEST OF 7 · MVP SEASONS ONLY) -->
+              <article class="ff-hub-card">
+                <div class="ff-hub-accent" style="background:var(--reg-eff);"></div>
+                <div class="ff-hub-card-head">
+                  <div>
+                    <div class="ff-hub-num mono">04 // EXPANSION SHOWDOWN</div>
+                    <div class="ff-hub-card-name">Seattle vs. Vegas</div>
+                    <div class="ff-hub-card-format mono">Best-of-7 · 7v7 MVP Draft</div>
+                  </div>
+                  ${svgSeries7('var(--reg-eff)')}
+                </div>
+                <div class="ff-hub-card-body">
+                  <p class="ff-hub-desc">Seattle and Las Vegas expansion clubs draft 7-man rosters and face off in a live Best-of-7 Series.</p>
+                  <div class="ff-hub-specs mono">
+                    <div class="ff-hub-spec">
+                      <span class="ff-hub-spec-l">Draft Pool</span>
+                      <span class="ff-hub-spec-v">${nMvpPool} MVP Seasons Only</span>
+                    </div>
+                    <div class="ff-hub-spec">
+                      <span class="ff-hub-spec-l">Clubs</span>
+                      <span class="ff-hub-spec-v">Seattle and Las Vegas</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="ff-hub-card-foot mono">
+                  <span class="ff-hub-status ${sExp.cls}">${sExp.txt}</span>
+                  <button type="button" class="t-action-btn is-primary mono" data-ff-view="exp-rb">${sExp.cta}</button>
                 </div>
               </article>
             </div>
 
             <div class="ff-hub-terrains">
               <div class="ff-hub-terrains-head mono">
-                <span>16 AMERICAN TERRAINS · RUSSELL 1750 &amp; RUSSELL 1166 SQUADS</span>
-                <span>SHUFFLED FRESH ON EVERY DRAW</span>
+                <span>16 AMERICAN TERRAINS (RUSSELL 16 SQUADS · WEST → EAST)</span>
+                <span class="ff-reg-leg">${regLegendHtml}</span>
               </div>
               <div class="ff-hub-terrains-list">${terrainsStrip}</div>
             </div>
@@ -18657,15 +19008,16 @@
       }
 
       function buildFranchiseFivesPanelHtml() {
-        if (state.b7Open) return buildBestOf7ArenaHtml();
         const v = state.ffPanelView || 'hub';
         if (v === 'hub') return buildFranchiseFivesHubHtml();
+        if (v === 'rand-fr' || v === 'exp-rb') {
+          state.b7Mode = v;
+          return buildBestOf7ArenaHtml(v);
+        }
 
         const meta = v === 'tournament'
-          ? { title: 'FRANCHISE 16', sub: '16 LAST CHAMPIONS · 5-MAN DOUBLE ELIMINATION' }
-          : (v === 'rb1750'
-              ? { title: 'RUSSELL 1750', sub: 'RUSSELL BAR ≥ 1,750 COMBINED · 16 TERRAINS · SINGLE ELIMINATION' }
-              : { title: 'RUSSELL 1166', sub: 'RUSSELL BAR ≥ 1,166 RS WINS · 16 TERRAINS · SINGLE ELIMINATION' });
+          ? { title: '01 // FRANCHISE 16', sub: '16 LAST CHAMPIONS · 5-MAN DOUBLE ELIMINATION' }
+          : { title: '02 // RUSSELL 16', sub: '1750 × 1166 RUSSELL BARS · 16 TERRAINS · SINGLE ELIMINATION' };
 
         const returnBar = `
           <div class="ff5-mode-bar mono">
@@ -18677,8 +19029,7 @@
           </div>
         `;
 
-        if (v === 'rb1750') return returnBar + buildSingleElimTournamentHtml('rb1750');
-        if (v === 'rb1166') return returnBar + buildSingleElimTournamentHtml('rb1166');
+        if (v === 'russell16') return returnBar + buildSingleElimTournamentHtml('russell16');
         return returnBar + buildCosmic16TournamentHtml();
       }
 
@@ -18764,6 +19115,7 @@
         const allNbaCounts = new Map();
         const mvpKeys = new Set();
         const asCounts = new Map();
+        const ssCounts = new Map();
         Object.entries(HYDRATED_ALMANAC_PACKED).forEach(([yrStr, obj]) => {
           const yr = Number(yrStr);
           const lists = yr <= 1983 ? [obj.a[0]] : [obj.a[0], obj.a[1]];
@@ -18773,6 +19125,13 @@
               allNbaCounts.set(k, (allNbaCounts.get(k) || 0) + 1);
               if (idx === 0) mvpKeys.add(k);
             });
+          });
+          const ssList = yr <= 1983 ? obj.a[1] : obj.a[6];
+          (ssList || []).forEach(r => {
+            if (r && r[0]) {
+              const k = normAsKey(r[0]);
+              ssCounts.set(k, (ssCounts.get(k) || 0) + 1);
+            }
           });
           (obj.c || []).forEach(([, divs]) => {
             divs.forEach(([, tms]) => {
@@ -18795,7 +19154,7 @@
             });
           });
         });
-        ED_DRAFT_QUAL_CACHE = { allNbaCounts, mvpKeys, asCounts, ff5Counts };
+        ED_DRAFT_QUAL_CACHE = { allNbaCounts, mvpKeys, asCounts, ff5Counts, ssCounts };
         return ED_DRAFT_QUAL_CACHE;
       }
 
@@ -18929,7 +19288,7 @@
           }
         }
 
-        // Draft Class Spotlight: ALL and ONLY (#1 overall, Future All-NBA, 5+ Finals Fives, 5+ All-Star nods)
+        // Draft Class Spotlight: #1 overall, All-NBA (gold if MVP), 4+ Finals Fives, 4+ All-Star nods, 4+ Sharpshooters
         const qual = getEdDraftQualSets();
         const rawDraft = (DRAFT_CLASSES[String(yr)] && DRAFT_CLASSES[String(yr)].p) || (a.dr && a.dr.p) || [];
         const spotlightPicks = rawDraft.map(p => {
@@ -18940,8 +19299,9 @@
           const isMvp = qual.mvpKeys.has(k);
           const ff5N = qual.ff5Counts.get(k) || 0;
           const asN = qual.asCounts.get(k) || 0;
-          const qualifies = isFirst || allNbaN > 0 || ff5N >= 5 || asN >= 5;
-          return qualifies ? { rd, ov, tm, nm, orig, isFirst, allNbaN, isMvp, ff5N, asN } : null;
+          const ssN = qual.ssCounts.get(k) || 0;
+          const qualifies = isFirst || allNbaN > 0 || ff5N >= 4 || asN >= 4 || ssN >= 4;
+          return qualifies ? { rd, ov, tm, nm, orig, isFirst, allNbaN, isMvp, ff5N, asN, ssN } : null;
         }).filter(Boolean);
 
         const chaosPillsHtml = tagMeta.list.length > 0
@@ -19003,7 +19363,7 @@
                   <div class="ed-box">
                     <div class="ed-box-head mono">
                       <span>${yr} Draft Class Spotlight</span>
-                      <span>#1 · All-NBA · 5+ FF5 · 5+ AS</span>
+                      <span>#1 · All-NBA · 4+ FF5 · 4+ AS · 4+ SS</span>
                     </div>
                     <div class="ed-box-body" style="gap:5px;">
                       ${spotlightPicks.map(p => {
@@ -19017,8 +19377,9 @@
                             badges.push(`<span class="ed-dr-badge is-allnba mono">${allLbl}</span>`);
                           }
                         }
-                        if (p.ff5N >= 5) badges.push(`<span class="ed-dr-badge is-ff5 mono">${p.ff5N}× FF5</span>`);
-                        if (p.asN >= 5) badges.push(`<span class="ed-dr-badge is-as mono">${p.asN}× AS</span>`);
+                        if (p.ff5N >= 4) badges.push(`<span class="ed-dr-badge is-ff5 mono">${p.ff5N}× FF5</span>`);
+                        if (p.asN >= 4) badges.push(`<span class="ed-dr-badge is-as mono">${p.asN}× AS</span>`);
+                        if (p.ssN >= 4) badges.push(`<span class="ed-dr-badge is-ss mono" title="${p.ssN} Top-5 Sharpshooter Seasons">${p.ssN}× SS</span>`);
                         return `
                           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;padding:3.5px 0;border-bottom:1px solid var(--border-hairline);flex-wrap:wrap;">
                             <span style="display:inline-flex;align-items:center;gap:6px;min-width:0;">
@@ -19049,6 +19410,8 @@
           const clubsN = a.m && a.m[0] ? a.m[0] : '—';
           const avgPpg = a.e && a.e[0] ? a.e[0][0].toFixed(1) : '—';
           const mtName = a.mt ? a.mt[0] : '—';
+          const ssList = a.y <= 1983 ? (a.a && a.a[1]) : (a.a && a.a[6]);
+          const ss1Name = (ssList && ssList[0]) ? ssList[0][0] : '—';
           const rawPicks = (DRAFT_CLASSES[String(a.y)] && DRAFT_CLASSES[String(a.y)].p) || (a.dr && a.dr.p) || [];
           const pick1Rec = rawPicks.find(p => p[1] === 1 && p[0] !== 'DISP') || rawPicks[0];
           const pick1 = pick1Rec ? `#1 ${pick1Rec[3]}` : '—';
@@ -19082,6 +19445,9 @@
                 <div class="ed-meta-cell ed-col-mt">
                   <span class="ed-meta-val">${escHtml(mtName)}</span>
                 </div>
+                <div class="ed-meta-cell ed-col-ss1">
+                  <span class="ed-meta-val">${escHtml(ss1Name)}</span>
+                </div>
                 <div class="ed-meta-cell ed-col-draft">
                   <span class="ed-meta-val">${escHtml(pick1)}</span>
                 </div>
@@ -19100,6 +19466,7 @@
             <span class="is-r ed-col-clubs">Clubs</span>
             <span class="is-r ed-col-ppg">Avg PPG</span>
             <span class="ed-col-mt">Midas Touch</span>
+            <span class="ed-col-ss1">Sharpshooter #1</span>
             <span class="ed-col-draft">Top Draft Pick</span>
             <span></span>
           </div>
@@ -19235,17 +19602,30 @@
 
       function getB7PlayerPool() {
         if (B7_PLAYER_POOL_CACHE) return B7_PLAYER_POOL_CACHE;
-        const rows = getRussellBarPool('rb1750', 'all').map(r => ({
-          idKey: `${r.yr}|${r.k}`,
-          k: r.k,
-          name: r.name,
-          cd: r.cd,
-          yr: r.yr,
-          peakLabel: r.peakLabel,
-          pts: r.pts,
-          g: r.den,
-          ppgBase: r.rate
-        }));
+        const rows = [];
+        Object.entries(HYDRATED_ALMANAC_PACKED).forEach(([yrStr, obj]) => {
+          const yr = Number(yrStr);
+          const mvpEntries = yr <= 1983
+            ? [[obj.a[0][0], 'MVP']]
+            : [[obj.a[0][0], 'W-MVP'], [obj.a[1][0], 'E-MVP']];
+          mvpEntries.forEach(([rec, tag]) => {
+            if (!rec) return;
+            const [name, cd, pts, g] = rec;
+            const k = normAsKey(name);
+            rows.push({
+              idKey: `${yr}|${k}`,
+              k,
+              name,
+              cd,
+              yr,
+              mvpTag: tag,
+              peakLabel: `'${String(yr).slice(-2)}`,
+              pts,
+              g,
+              ppgBase: pts / Math.max(1, g)
+            });
+          });
+        });
         rows.sort((a, b) => b.pts - a.pts || a.g - b.g || a.yr - b.yr);
         B7_PLAYER_POOL_CACHE = rows;
         return rows;
@@ -19292,7 +19672,8 @@
 
         let sqA, sqB, seriesTitle;
         if (mode === 'rand-fr') {
-          const pickTwo = shuffleWithRng(FRANCHISE_ORDER, rng).slice(0, 2);
+          const isDefaultFinal = seed === 24071984;
+          const pickTwo = isDefaultFinal ? ['SAS', 'NYK'] : shuffleWithRng(FRANCHISE_ORDER, rng).slice(0, 2);
           let fA = FRANCHISE_INDEX.get(pickTwo[0]);
           let fB = FRANCHISE_INDEX.get(pickTwo[1]);
           const isWestA = fA.conf === 'Western Conference';
@@ -19310,23 +19691,21 @@
           sqA = buildB7Squad(fA.id, fA.short, fA.full, getColors(fA.id), fr7Map.get(fA.id), '', fA.conf);
           sqB = buildB7Squad(fB.id, fB.short, fB.full, getColors(fB.id), fr7Map.get(fB.id), '', fB.conf);
         } else {
-          seriesTitle = 'Seattle vs. Vegas · Expansion 7v7';
-          const deck = shuffleWithRng(pool.slice(0, 320), rng);
-          const pickNoDup = (usedIdx) => {
+          seriesTitle = 'Seattle vs. Vegas · MVP Expansion 7v7';
+          const deck = shuffleWithRng(pool, rng);
+          const usedPlayers = new Set();
+          const pickNoDup = () => {
             const outP = [];
-            const seen = new Set();
             for (let i = 0; i < deck.length && outP.length < 7; i++) {
-              if (!usedIdx.has(i) && !seen.has(deck[i].k)) {
-                usedIdx.add(i);
-                seen.add(deck[i].k);
+              if (!usedPlayers.has(deck[i].k)) {
+                usedPlayers.add(deck[i].k);
                 outP.push(deck[i]);
               }
             }
             return outP.sort((a, b) => b.pts - a.pts);
           };
-          const used = new Set();
-          sqA = buildB7Squad(sea.id, sea.short, sea.name, sea.colors, pickNoDup(used), sea.tagline, 'Western Conference');
-          sqB = buildB7Squad(lv.id,  lv.short,  lv.name,  lv.colors,  pickNoDup(used), lv.tagline, 'Western Conference');
+          sqA = buildB7Squad(sea.id, sea.short, sea.name, sea.colors, pickNoDup(), sea.tagline, 'Western Conference');
+          sqB = buildB7Squad(lv.id,  lv.short,  lv.name,  lv.colors,  pickNoDup(), lv.tagline, 'Western Conference');
         }
 
         const ser = {
@@ -19522,7 +19901,7 @@
         ser.running = true;
         const ms = state.b7Speed >= 4 ? 75 : 280;
         b7TimerId = setInterval(() => {
-          if (!state.b7Open || state.b7View !== 'arena' || state.mainView !== 'storyteller' || state.storyTab !== 'cosmic16') {
+          if ((state.ffPanelView !== 'rand-fr' && state.ffPanelView !== 'exp-rb') || state.mainView !== 'storyteller' || state.storyTab !== 'cosmic16') {
             ser.running = false;
             stopB7Timer();
             return;
@@ -19757,23 +20136,24 @@
         `;
       }
 
-      function buildBestOf7ArenaHtml() {
-        if (state.b7View !== 'arena') return buildB7OverviewHtml();
-        const ser = ensureB7Series();
+      function buildBestOf7ArenaHtml(modeOverride) {
+        const ser = ensureB7Series(modeOverride || state.b7Mode);
         const activeG = ser.games[ser.activeIdx];
         const dispIdx = state.b7InspectGame !== null && ser.games[state.b7InspectGame] ? state.b7InspectGame : ser.activeIdx;
         const g = ser.games[dispIdx];
         const canNextGame = activeG.final && !ser.finished;
         const accA = b7TeamAccent(ser.sqA);
         const accB = b7TeamAccent(ser.sqB);
+        const numPrefix = ser.mode === 'rand-fr' ? '03 // ' : '04 // ';
+        const subSpec = ser.mode === 'exp-rb' ? '4×12:00 + 24.0s · 7v7 MVP-ONLY DRAFT' : '4×12:00 + 24.0s · 7v7 ALL-TIME CORES';
 
         const topReturnBar = `
           <div class="ff5-mode-bar mono">
             <div class="t-ctrl-group">
-              <button type="button" class="t-action-btn mono" data-b7-hub="1">← 24.0 Overview</button>
-              <span style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;color:var(--ink-primary);margin-left:6px;">${escHtml(ser.seriesTitle.toUpperCase())}</span>
+              <button type="button" class="t-action-btn mono" data-ff-view="hub">← Tournaments Overview</button>
+              <span style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;color:var(--ink-primary);margin-left:6px;">${numPrefix}${escHtml(ser.seriesTitle.toUpperCase())}</span>
             </div>
-            <span style="font-size:10px;color:var(--ink-muted);">4×12:00 + 24s · 7v7</span>
+            <span style="font-size:10px;color:var(--ink-muted);">${subSpec}</span>
           </div>
         `;
 
@@ -20847,46 +21227,54 @@
           BB: 'Bronze Bucket', SSc: 'Silver Scorer', SS1: 'Sharpshooter #1', DE: 'Dead Eye'
         };
 
+        const GAL_GLYPHS = {
+          pantheon: `<svg class="gal-lobby-glyph" viewBox="0 0 34 28" fill="none" aria-hidden="true"><rect x="3" y="4" width="12" height="4" rx="1" fill="var(--reg-comb)"/><rect x="3" y="12" width="22" height="4" rx="1" fill="var(--reg-win)"/><rect x="3" y="20" width="16" height="4" rx="1" fill="var(--reg-eff)"/></svg>`,
+          hall: `<svg class="gal-lobby-glyph" viewBox="0 0 34 28" fill="none" aria-hidden="true"><rect x="3" y="4" width="12" height="9" rx="1.5" stroke="var(--champ)" stroke-width="1.4"/><rect x="19" y="4" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3" opacity="0.65"/><rect x="3" y="16" width="12" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3" opacity="0.65"/><rect x="19" y="16" width="12" height="9" rx="1.5" stroke="var(--champ)" stroke-width="1.4"/></svg>`,
+          matrix: `<svg class="gal-lobby-glyph" viewBox="0 0 34 28" fill="none" aria-hidden="true">${[0,1,2].map(r => [0,1,2].map(c => `<circle cx="${7 + c * 10}" cy="${6 + r * 8}" r="${(r + c) % 2 === 0 ? 2.8 : 1.7}" fill="${(r + c) % 2 === 0 ? 'var(--reg-eff)' : 'currentColor'}" opacity="${(r + c) % 2 === 0 ? 0.92 : 0.35}"/>`).join('')).join('')}</svg>`,
+          honorarium: `<svg class="gal-lobby-glyph" viewBox="0 0 34 28" fill="none" aria-hidden="true"><path d="M4 7 H30 M4 14 H24 M4 21 H28" stroke="var(--reg-win)" stroke-width="1.7" stroke-linecap="square"/><circle cx="30" cy="14" r="2" fill="var(--reg-win)"/></svg>`,
+          outliers: `<svg class="gal-lobby-glyph" viewBox="0 0 34 28" fill="none" aria-hidden="true"><line x1="4" y1="24" x2="30" y2="4" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2" opacity="0.45"/><circle cx="9" cy="9" r="3" fill="var(--reg-comb)"/><circle cx="25" cy="20" r="3" fill="var(--champ)"/></svg>`
+        };
+
         const GALLERY_ROOMS = [
           {
-            id: 'hall',
-            num: '01',
-            name: 'Franchise Icons',
-            tag: 'ALL 30 CLUBS BY DIVISION',
-            accent: 'var(--champ)',
-            desc: 'Every franchise’s peak single-season performance alongside its all-time career icon, organized cleanly by NBA conference and division.',
-            statL: '30 Franchises',
-            statR: `${data.hallOf30.filter(x => x.isDualIcon).length} Dual Icons`
-          },
-          {
             id: 'pantheon',
-            num: '02',
+            num: '01',
             name: 'The Pantheon',
             tag: '6 MULTI-SEASON AWARD LAUREATES',
             accent: 'var(--reg-comb)',
-            desc: 'Repeat winners across the six core Almanac honors—MVP, Midas Touch, Bronze Bucket, Silver Scorer, Sharpshooter #1, and Dead Eye—rendered as organic timeline ribbons.',
+            desc: 'Repeat winners across the six core Almanac honors—MVP, Midas Touch, Bronze Bucket, Silver Scorer, Sharpshooter #1, and Dead Eye—rendered as chronological timeline ribbons.',
             statL: '6 Award Rolls',
             statR: `${(data.specialists.MVP || []).length} Multi-MVPs`
           },
           {
-            id: 'honorarium',
-            num: '03',
-            name: 'The Honorarium',
-            tag: '9 CAREER ARCHETYPE LEDGERS',
-            accent: 'var(--reg-win)',
-            desc: 'Nine specialized career societies: Franchise Pillars, Suitcase All-Stars, Finals Fixtures, Zero Rings, Plug & Play, Clean Buckets, and the Volume/Efficiency divides.',
-            statL: '9 Archetypes',
-            statR: `${data.oneClubPillars.length} Pillars`
+            id: 'hall',
+            num: '02',
+            name: 'Franchise Icons',
+            tag: 'ALL 30 CLUBS BY DIVISION',
+            accent: 'var(--champ)',
+            desc: 'Every franchise’s peak single-season performance paired beside its all-time career icon, organized across Eastern and Western divisions with expandable 9-measure plaques.',
+            statL: '30 Franchises',
+            statR: `${data.hallOf30.filter(x => x.isDualIcon).length} Dual Icons`
           },
           {
             id: 'matrix',
-            num: '04',
+            num: '03',
             name: 'Nine-Measure Matrix',
             tag: 'CAREER COMPLETENESS (4+ MEASURES)',
             accent: 'var(--reg-eff)',
-            desc: 'Every legend who cleared at least four of the Almanac’s nine distinct career measures—from MVP and Dead Eye to All-Star Captain, Finals Five, and Championship.',
+            desc: 'Every legend who cleared at least four of the Almanac’s nine distinct career measures—from MVP, Midas Touch, and Dead Eye to All-Star Captain, Finals Five, and Championship.',
             statL: '9 Measures',
             statR: `${data.careerMatrix9.length} Inductees`
+          },
+          {
+            id: 'honorarium',
+            num: '04',
+            name: 'The Honorarium',
+            tag: '9 CAREER ARCHETYPE SOCIETIES',
+            accent: 'var(--reg-win)',
+            desc: 'Three curated wings of nine career societies: Longevity & Allegiance, The Finals Crucible, and Craft & Scoring Paradoxes across all 71 hydrated seasons.',
+            statL: '9 Societies · 3 Wings',
+            statR: `${data.oneClubPillars.length} One-Club Pillars`
           },
           {
             id: 'outliers',
@@ -20894,8 +21282,8 @@
             name: 'Outliers',
             tag: '4 ARCHIVAL PARADOX LEDGERS',
             accent: 'var(--reg-po)',
-            desc: 'History’s most striking statistical tensions: All-Stars without a Finals Five, Finals Fixtures without an All-Star nod, Tough Luck 1,750s, and Pure Winner 1,166s.',
-            statL: '4 Paradoxes',
+            desc: 'History’s sharpest statistical tensions: All-Stars without a Finals Five, Finals Fixtures without an All-Star nod, Tough Luck 1,750s, and Pure Winner 1,166s.',
+            statL: '4 Paradox Plates',
             statR: `${data.unfinishedSymphony.length} Unfinished`
           }
         ];
@@ -20908,7 +21296,7 @@
                   <div class="ff-hub-kicker mono">THE VAULT // CURATED EXHIBITION FLOORPLAN</div>
                   <div class="ff-hub-title">Galleries</div>
                 </div>
-                <p class="ff-hub-sub">Five archival rooms celebrating iconic NBA player-seasons, multi-season laureates, career societies, and statistical paradoxes from 1956 through 2026. Enter any room and walk room to room.</p>
+                <p class="ff-hub-sub">Five curated museum rooms chronicling multi-season laureates, all 30 franchise icons, nine-measure career completeness, career societies, and statistical paradoxes from 1956 through 2026.</p>
               </div>
               <div class="gal-lobby-grid">
                 ${GALLERY_ROOMS.map((rm, idx) => `
@@ -20919,6 +21307,7 @@
                         <div class="ff-hub-num mono">ROOM ${rm.num} // ${rm.tag}</div>
                         <div class="ff-hub-card-name">${escHtml(rm.name)}</div>
                       </div>
+                      ${GAL_GLYPHS[rm.id] || ''}
                     </div>
                     <div class="ff-hub-card-body">
                       <p class="ff-hub-desc">${escHtml(rm.desc)}</p>
@@ -20981,10 +21370,17 @@
           });
 
           const dualCount = data.hallOf30.filter(x => x.isDualIcon).length;
-          subBar = `
-            <div class="xj-sub-bar mono">
-              <span>ALL 30 FRANCHISES BY DIVISION · PEAK SINGLE SEASON &amp; FRANCHISE ICON</span>
-              <span>${dualCount} / 30 DUAL ICONS · CLICK ANY CLUB TO INSPECT</span>
+          const hallPlaque = `
+            <div class="gal-room-plaque" style="--gal-accent:var(--champ);">
+              <div class="gal-plaque-l">
+                <span class="gal-plaque-kicker mono">ROOM 02 // ALL 30 FRANCHISES BY DIVISION</span>
+                <p class="gal-plaque-thesis">Each club’s highest-scoring 12-point single season paired against its all-time career Franchise Icon. Gold left edge denotes a Dual Icon holding both plaques; click any club to open its forensic breakdown.</p>
+              </div>
+              <div class="gal-plaque-stats mono">
+                <span class="gal-stat-pill"><strong>30</strong> Clubs</span>
+                <span class="gal-stat-pill"><strong>${dualCount}</strong> Dual Icons</span>
+                <span class="gal-stat-pill"><strong>12-pt</strong> Peak Rubric</span>
+              </div>
             </div>
           `;
 
@@ -21141,7 +21537,7 @@
             `;
           }
 
-          contentHtml = `${divGridHtml}${drawerHtml}`;
+          contentHtml = `${hallPlaque}${divGridHtml}${drawerHtml}`;
 
         /* ===================================================================
            2. PANTHEON — ALL 6 CARDS SIMULTANEOUSLY (CLEAN TIERS & THRESHOLDS)
@@ -21151,18 +21547,35 @@
 
           const dir = state.chronoDir;
           const cardsMeta = [
-            ['MVP', 'MVP Laureates', 'var(--reg-comb)'],
-            ['MT', 'Midas Touch', 'var(--reg-win)'],
-            ['BB', 'Bronze Bucket', 'var(--reg-rs)'],
-            ['SSc', 'Silver Scorer', 'var(--reg-po)'],
-            ['SS1', 'Sharpshooter #1', 'var(--reg-eff)'],
-            ['DE', 'Dead Eye', 'var(--reg-eff)']
+            ['MVP', 'MVP Laureates', 'var(--reg-comb)', 'Combined RS+PO scoring champion'],
+            ['MT', 'Midas Touch', 'var(--reg-win)', 'Points in regular-season wins leader'],
+            ['BB', 'Bronze Bucket', 'var(--reg-rs)', 'Regular-season conference scoring crown'],
+            ['SSc', 'Silver Scorer', 'var(--reg-po)', 'Playoff conference scoring crown'],
+            ['SS1', 'Sharpshooter #1', 'var(--reg-eff)', 'Regular-season efficiency crown'],
+            ['DE', 'Dead Eye', 'var(--reg-eff)', 'Postseason efficiency crown']
           ];
+          const totalMulti = cardsMeta.reduce((acc, [aw]) => acc + (data.specialists[aw] || []).length, 0);
+
+          const plaqueHtml = `
+            <div class="gal-room-plaque" style="--gal-accent:var(--reg-comb);">
+              <div class="gal-plaque-l">
+                <span class="gal-plaque-kicker mono">ROOM 01 // MULTI-SEASON AWARD LAUREATES</span>
+                <p class="gal-plaque-thesis">Players who captured an Almanac crown two or more times. Highlighted top row marks the all-time leader(s) in each discipline; click any ’XX chip to open that season’s ledger.</p>
+              </div>
+              <div class="gal-plaque-stats mono">
+                <span class="gal-stat-pill"><strong>6</strong> Core Honors</span>
+                <span class="gal-stat-pill"><strong>${totalMulti}</strong> Laureate Entries</span>
+                <span class="gal-stat-pill">Flow <strong>${dir === 'asc' ? "'56→'26" : "'26→'56"}</strong></span>
+              </div>
+            </div>
+          `;
 
           contentHtml = `
+            ${plaqueHtml}
             <div class="xj-card-grid-3">
-              ${cardsMeta.map(([aw, lbl, col]) => {
+              ${cardsMeta.map(([aw, lbl, col, prem]) => {
                 const list = data.specialists[aw] || [];
+                const topCnt = list.length ? list[0].count : 0;
                 const isDe = aw === 'DE';
                 const expKey = `pan_${aw}`;
                 const isExp = state.xjExpandedCards.has(expKey);
@@ -21172,18 +21585,19 @@
                     <div class="xj-card-head">
                       <div class="xj-card-title-wrap">
                         <span class="xj-card-title mono" style="color:${col};">${lbl}</span>
-                        <span class="xj-card-premise">Multiple-season laureates · click any ’XX</span>
+                        <span class="xj-card-premise">${prem}</span>
                       </div>
                       <span class="mono" style="font-size:10.5px;font-weight:700;color:var(--ink-muted);">${list.length}</span>
                     </div>
                     <div>
                       ${visible.map(p => {
+                        const isLead = p.count === topCnt;
                         const orderedItems = [...p.items].sort((a, b) => dir === 'desc' ? b.yr - a.yr : a.yr - b.yr);
                         return `
-                          <div class="xj-hon-row" style="padding:8px 13px;gap:5px;">
+                          <div class="xj-hon-row${isLead ? ' gal-pan-leader' : ''}" style="--hon-accent:${col};padding:8px 13px;gap:5px;">
                             <div class="xj-hon-name" style="font-size:12.5px;">
                               <span>${playerBtnHtml(p.name)}</span>
-                              <span class="mono" style="font-size:10px;font-weight:700;color:var(--ink-muted);">${p.count}×</span>
+                              <span class="gal-pan-cnt mono">${p.count}×</span>
                             </div>
                             <div class="xj-hon-chips mono">
                               ${orderedItems.map(it => `<button type="button" class="xj-hon-chip" style="--hon-accent:${col};" data-jump-season="${it.yr}" title="${escHtml(`${it.yr - 1}–${String(it.yr).slice(-2)} ${it.code} · ${it.detail}`)}">'${String(it.yr).slice(-2)}</button>`).join('')}
@@ -21487,18 +21901,45 @@
             </article>
           `;
 
+          const honPlaque = `
+            <div class="gal-room-plaque" style="--gal-accent:var(--reg-win);">
+              <div class="gal-plaque-l">
+                <span class="gal-plaque-kicker mono">ROOM 04 // NINE CAREER ARCHETYPE SOCIETIES</span>
+                <p class="gal-plaque-thesis">Nine distinct brotherhoods across three curated wings—franchise fidelity and journeyman stardom, Finals durability and heartbreak, and the enduring divide between pure volume and surgical efficiency.</p>
+              </div>
+              <div class="gal-plaque-stats mono">
+                <span class="gal-stat-pill"><strong>3</strong> Curated Wings</span>
+                <span class="gal-stat-pill"><strong>9</strong> Societies</span>
+                <span class="gal-stat-pill"><strong>${data.oneClubPillars.length}</strong> One-Club Pillars</span>
+              </div>
+            </div>
+          `;
+
           contentHtml = `
-            <div class="xj-card-grid-3">
+            ${honPlaque}
+            <div class="gal-wing-head mono">
+              <span class="gal-wing-title">WING I // LONGEVITY &amp; ALLEGIANCE</span>
+              <span class="gal-wing-sub">ALL-CONF SANS MVP · ONE-CLUB PILLARS · SUITCASE ALL-STARS</span>
+            </div>
+            <div class="xj-card-grid-3 gal-hon-card">
               ${cardAllAc}
               ${cardPillars}
               ${cardSuitcase}
             </div>
-            <div class="xj-card-grid-3">
+            <div class="gal-wing-head mono">
+              <span class="gal-wing-title">WING II // THE FINALS CRUCIBLE</span>
+              <span class="gal-wing-sub">5+ FINALS FIVES · 0★0 SANS CHAMPIONSHIP · PLUG &amp; PLAY MERCENARIES</span>
+            </div>
+            <div class="xj-card-grid-3 gal-hon-card">
               ${buildFf5Card('Finals Fives', '5+ Finals Fives runs', ff5List, 'xj-ff5-sort', state.xjFf5Sort, true, false)}
               ${buildFf5Card('0★0', 'Multiple Finals Fives sans championship', zeroRingList, 'xj-zero-sort', state.xj0RingSort, false, false)}
               ${buildFf5Card('Plug & Play', 'Finals Fives with 2+ franchises', plugPlayList, 'xj-plug-sort', state.xjPlugSort, true, true)}
             </div>
-            <div class="xj-card-grid-3">
+            <div class="gal-wing-head mono">
+              <span class="gal-wing-title">WING III // CRAFT &amp; SCORING PARADOXES</span>
+              <span class="gal-wing-sub">CLEAN BUCKETS · VOLUME SANS EFFICIENCY · EFFICIENCY SANS VOLUME</span>
+            </div>
+            <div class="xj-card-grid-3 gal-hon-card">
               ${cardCleanBuckets}
               ${cardVolSansEff}
               ${cardEffSansVol}
@@ -21514,10 +21955,24 @@
           const MAT_9 = ['MVP', 'MT', 'BB', 'SSc', 'SS1', 'DE', 'CAP', 'F5', 'CH'];
           const MAT_HDR = { MVP: 'MVP', MT: 'MT', BB: 'BB', SSc: 'SSc', SS1: 'SS#1', DE: 'DE', CAP: 'CAP', F5: 'F5', CH: 'CH' };
           const rows = data.careerMatrix9;
-          subBar = `
-            <div class="xj-sub-bar mono">
-              <span>CAREER 9-MEASURE MATRIX · 4+ DISTINCT MEASURES (${rows.length} PLAYERS)</span>
-              <span>MVP · MT · BB · SSc · SS#1 · DE · CAP · F5 · ★ CH</span>
+          const nNine = rows.filter(r => r.n === 9).length;
+          const nEight = rows.filter(r => r.n === 8).length;
+          const matPlaque = `
+            <div class="gal-room-plaque" style="--gal-accent:var(--reg-eff);">
+              <div class="gal-plaque-l">
+                <span class="gal-plaque-kicker mono">ROOM 03 // CAREER COMPLETENESS MATRIX (4+ MEASURES)</span>
+                <p class="gal-plaque-thesis">Every player in Almanac history who cleared at least four of the nine distinct career measures. Each column displays career count beside its measure emblem.</p>
+              </div>
+              <div class="gal-plaque-stats mono">
+                <span class="gal-stat-pill"><strong>${rows.length}</strong> Inductees</span>
+                <span class="gal-stat-pill"><strong>${nNine}</strong> at 9/9</span>
+                <span class="gal-stat-pill"><strong>${nEight}</strong> at 8/9</span>
+              </div>
+            </div>
+          `;
+          const matLegHtml = `
+            <div class="gal-matrix-leg mono">
+              ${MAT_9.map(k => `<span class="gal-leg-chip"><span class="xj-dot d-${k}"></span><span>${MAT_HDR[k]} = ${AW_NAMES[k]}</span></span>`).join('')}
             </div>
           `;
 
@@ -21546,8 +22001,10 @@
           }).join('');
 
           contentHtml = `
-            <article class="xj-card is-gold-card">
-              <div style="overflow-x:auto;">
+            ${matPlaque}
+            <article class="xj-card" style="border-top:3px solid var(--reg-eff);">
+              ${matLegHtml}
+              <div class="gal-matrix-scroll" style="overflow-x:auto;">
                 <table class="xj-mini">
                   <thead>
                     <tr class="mono">
@@ -21706,12 +22163,29 @@
             </article>
           `;
 
+          const outPlaque = `
+            <div class="gal-room-plaque" style="--gal-accent:var(--reg-po);">
+              <div class="gal-plaque-l">
+                <span class="gal-plaque-kicker mono">ROOM 05 // FOUR ARCHIVAL PARADOX PLATES</span>
+                <p class="gal-plaque-thesis">Statistical outliers where conventional expectations split—prolific All-Stars who never reached a Finals Five, Finals regulars never named a club All-Star, heavy-volume losers, and pure-winning scorers.</p>
+              </div>
+              <div class="gal-plaque-stats mono">
+                <span class="gal-stat-pill"><strong>${data.unfinishedSymphony.length}</strong> Unfinished</span>
+                <span class="gal-stat-pill"><strong>${data.invisibleDynasty.length}</strong> Invisible</span>
+                <span class="gal-stat-pill"><strong>${data.toughLuck.length}</strong> Tough Luck</span>
+                <span class="gal-stat-pill"><strong>${data.pureWinners.length}</strong> Pure Winners</span>
+              </div>
+            </div>
+          `;
+          const accentCard = (cardStr, col) => cardStr.replace(/<article class="xj-card[^"]*">/, `<article class="xj-card" style="border-top:3px solid ${col};">`);
+
           contentHtml = `
-            <div class="xj-card-grid-2">
-              ${unfinishedCard}
-              ${invisibleCard}
-              ${toughCard}
-              ${pureCard}
+            ${outPlaque}
+            <div class="xj-card-grid-2 gal-out-card">
+              ${accentCard(unfinishedCard, 'var(--full-as)')}
+              ${accentCard(invisibleCard, 'var(--reg-eff)')}
+              ${accentCard(toughCard, 'var(--reg-comb)')}
+              ${accentCard(pureCard, 'var(--reg-win)')}
             </div>
           `;
         
@@ -21733,18 +22207,16 @@
           const b = state.xjBoard || 'lobby';
           rightControls = `<span class="panel-sub mono">${b === 'lobby' ? '5 CURATED GALLERIES · 1956–2026' : 'ROOM-TO-ROOM ARCHIVE · CLICK ANY PLAYER FOR DOSSIER'}</span>`;
         } else if (isCosmic) {
-          if (state.b7Open) {
-            rightControls = `<span class="panel-sub mono">${state.b7View === 'arena' ? '24.0 // BEST OF 7' : '24.0 // SECRET ARENA'}</span>`;
-          } else {
-            const fv = state.ffPanelView || 'hub';
-            rightControls = fv === 'hub'
-              ? `<span class="panel-sub mono">FRANCHISE 16 · RUSSELL 1750 · RUSSELL 1166</span>`
-              : (fv === 'tournament'
-                  ? `<span class="panel-sub mono">FRANCHISE 16 · DOUBLE ELIMINATION</span>`
-                  : (fv === 'rb1750'
-                      ? `<span class="panel-sub mono">RUSSELL 1750 · SINGLE ELIMINATION</span>`
-                      : `<span class="panel-sub mono">RUSSELL 1166 · SINGLE ELIMINATION</span>`));
-          }
+          const fv = state.ffPanelView || 'hub';
+          rightControls = fv === 'hub'
+            ? `<span class="panel-sub mono">01 FRANCHISE 16 · 02 RUSSELL 16 · 03 RANDOM FINAL · 04 SEATTLE VS. VEGAS</span>`
+            : (fv === 'tournament'
+                ? `<span class="panel-sub mono">01 // FRANCHISE 16 · DOUBLE ELIMINATION</span>`
+                : (fv === 'russell16'
+                    ? `<span class="panel-sub mono">02 // RUSSELL 16 · 1750×1166 SINGLE ELIMINATION</span>`
+                    : (fv === 'rand-fr'
+                        ? `<span class="panel-sub mono">03 // RANDOM FINAL · BEST OF 7</span>`
+                        : `<span class="panel-sub mono">04 // SEATTLE VS. VEGAS · BEST OF 7 MVP DRAFT</span>`)));
         }
 
         let bodyHtml = '';
@@ -21753,48 +22225,39 @@
         if (isXj) {
           bodyHtml = buildXj9000Html();
           footnoteHtml = buildScaleColophonHtml([
-            ['The Vault', 'Franchise Icons · The Pantheon · The Honorarium · Nine-Measure Matrix · Outliers', '1956–2026 Live Hydrated Audit']
+            ['Galleries', '01 The Pantheon · 02 Franchise Icons · 03 Nine-Measure Matrix · 04 The Honorarium · 05 Outliers', '1956–2026 Live Hydrated Audit']
           ], false);
         } else if (isCosmic) {
           bodyHtml = buildFranchiseFivesPanelHtml();
-          if (state.b7Open) {
+          const fv = state.ffPanelView || 'hub';
+          if (fv === 'hub') {
+            footnoteHtml = `
+              <div class="poster-footnote mono">
+                <span>Four-Arena Tournament Suite · 1949–2026 Hydrated Almanac Pools</span>
+                <span>01 Franchise 16 · 02 Russell 16 · 03 Random Final · 04 Seattle vs. Vegas</span>
+              </div>
+            `;
+          } else if (fv === 'russell16') {
+            footnoteHtml = `
+              <div class="poster-footnote mono">
+                <span>Russell 16 Random Draft (1750 × 1166 Intersection incl. Mikan ’49–’51 · Finals Five Mode = 1750 × 1166 × FF5 + ’49/’50 Mikan)</span>
+                <span>No Same-Team Duplicates · Reset ↻ Unlocks Pool Filter &amp; Deals Fresh Draw</span>
+              </div>
+            `;
+          } else if (fv === 'rand-fr' || fv === 'exp-rb') {
             footnoteHtml = `
               <div class="poster-footnote mono">
                 <span>Series MVP: Highest Series PPG Across Both Sides · 1st Tiebreaker: Champion · 2nd: Series Single-Game High</span>
-                <span>Shift + 7 Toggles 24.0 Secret Arena</span>
+                <span>${fv === 'exp-rb' ? 'Seattle vs. Vegas Pool: 114 Audited Almanac MVP Seasons (1956–2026)' : 'Random Final Pool: All 30 NBA Franchises · All-Time 7-Man Cores'}</span>
               </div>
             `;
           } else {
-            const fv = state.ffPanelView || 'hub';
-            if (fv === 'hub') {
-              footnoteHtml = `
-                <div class="poster-footnote mono">
-                  <span>Tournaments Overview · Sole Entry Point · Champions Pool Includes ’49/’50/’52 Mikan Titles</span>
-                  <button type="button" class="b7-door-btn mono" data-b7-open="1" title="NBA Rules · Best of 7 · Shift+7">24.0</button>
-                </div>
-              `;
-            } else if (fv === 'rb1750') {
-              footnoteHtml = `
-                <div class="poster-footnote mono">
-                  <span>Russell 1750 Random Draft (≥ 1,750 Combined RS+PO · All / All-NBA / Champions incl. ’49/’50/’52 Mikan) · No Same-Team Duplicates</span>
-                  <span>Opposing Terrains May Match Versions Against Each Other · Reset ↻ Unlocks Pool Filter &amp; Deals Fresh Draw</span>
-                </div>
-              `;
-            } else if (fv === 'rb1166') {
-              footnoteHtml = `
-                <div class="poster-footnote mono">
-                  <span>Russell 1166 Random Draft (≥ 1,166 RS Win Points · All / All-NBA / Champions incl. ’49/’50 Mikan) · No Same-Team Duplicates</span>
-                  <span>Opposing Terrains May Match Versions Against Each Other · Reset ↻ Unlocks Pool Filter &amp; Deals Fresh Draw</span>
-                </div>
-              `;
-            } else {
-              footnoteHtml = `
-                <div class="poster-footnote mono">
-                  <span>16 Last Champions (01v09…08v16) · Titles Tiebreaker: Max Combined Final Four Strength Score · Icon Tiebreakers: FF5★ · Franchise AS · SH+DE · Earliest Draft</span>
-                  <span>Sticky Bar Tracks Roster &amp; Round Controls · Click any Player or Club to open Dossier</span>
-                </div>
-              `;
-            }
+            footnoteHtml = `
+              <div class="poster-footnote mono">
+                <span>Franchise 16 · 16 Most Recent Champions ('26→'83) · 5-Man Double Elimination · Random / Recency / Titles</span>
+                <span>Seed &amp; Roster Lock at Tipoff · Click Reset ↻ to Unlock &amp; Deal Fresh Bracket</span>
+              </div>
+            `;
           }
         } else {
           bodyHtml = buildSeasonCardsHtml();
@@ -24056,6 +24519,9 @@
             state.b7Open = false;
             state.b7View = 'hub';
             state.ffPanelView = 'hub';
+          } else if (nextTab === 'xj9000') {
+            state.xjBoard = 'lobby';
+            state.xjHallOpenFid = null;
           }
           state.storyTab = nextTab;
           hideTooltip();
@@ -24191,9 +24657,13 @@
 
         const xjBoard = e.target.closest('[data-xj-board]');
         if (xjBoard) {
-          state.xjBoard = xjBoard.dataset.xjBoard;
+          const nextBoard = xjBoard.dataset.xjBoard;
+          if (nextBoard !== 'hall') state.xjHallOpenFid = null;
+          state.xjBoard = nextBoard;
+          hideTooltip();
           renderStorytellerView();
           syncUrlHash();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
         const xjFf5Sort = e.target.closest('[data-xj-ff5-sort]');
@@ -24241,13 +24711,23 @@
 
         const ffViewBtn = e.target.closest('[data-ff-view]');
         if (ffViewBtn) {
-          state.ffPanelView = ffViewBtn.dataset.ffView;
+          stopB7Timer();
+          Object.values(state.b7SeriesByMode).forEach(s => { if (s) s.running = false; });
+          const nextV = ffViewBtn.dataset.ffView;
+          state.ffPanelView = nextV;
+          if (nextV === 'rand-fr' || nextV === 'exp-rb') {
+            state.b7Mode = nextV;
+            state.b7InspectGame = null;
+            ensureB7Series(nextV);
+          }
           hideTooltip();
           renderStorytellerView();
+          syncUrlHash();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
           return;
         }
 
-        const activeSeKind = state.ffPanelView === 'rb1166' ? 'rb1166' : 'rb1750';
+        const activeSeKind = 'russell16';
 
         const seFiltBtn = e.target.closest('[data-se-filter]');
         if (seFiltBtn && state.seState[activeSeKind].played.size === 0) {
@@ -24326,7 +24806,11 @@
 
         const cSeed = e.target.closest('[data-cosmic-seed]');
         if (cSeed && state.tourneyPlayed.size === 0) {
-          state.cosmicSeedMode = cSeed.dataset.cosmicSeed;
+          const nextSeedMode = cSeed.dataset.cosmicSeed;
+          if (nextSeedMode === 'random' && state.cosmicSeedMode === 'random') {
+            state.tourneySeed = ((Math.floor(Math.random() * 89999999) + 10000000) >>> 0);
+          }
+          state.cosmicSeedMode = nextSeedMode;
           COSMIC_CACHE = { key: '', data: null };
           TOURNEY_CACHE = { key: '', data: null };
           renderStorytellerView();
@@ -24407,6 +24891,7 @@
           state.tourneyInspectFallen = null;
           state.tourneyStage = 1;
           state.tourneySeed = ((Math.floor(Math.random() * 89999999) + 10000000) >>> 0);
+          COSMIC_CACHE = { key: '', data: null };
           TOURNEY_CACHE = { key: '', data: null };
           renderStorytellerView();
           return;
@@ -24785,15 +25270,10 @@
           if (state.mainView === 'poster' && state.posterIsoYear) {
             state.posterIsoYear = null; state.hoveredPosterCell = null; renderPosterView(); return;
           }
-          if (state.mainView === 'storyteller' && state.storyTab === 'cosmic16' && state.b7Open) {
+          if (state.mainView === 'storyteller' && state.storyTab === 'cosmic16' && (state.ffPanelView === 'rand-fr' || state.ffPanelView === 'exp-rb')) {
             stopB7Timer();
             Object.values(state.b7SeriesByMode).forEach(s => { if (s) s.running = false; });
-            if (state.b7View === 'arena') {
-              state.b7View = 'hub';
-            } else {
-              state.b7Open = false;
-              state.ffPanelView = 'hub';
-            }
+            state.ffPanelView = 'hub';
             renderStorytellerView();
             syncUrlHash();
             return;
@@ -24805,30 +25285,6 @@
             e.preventDefault();
             if (state.pkVaultOpen) pkCloseVault();
             else pkOpenVault();
-            return;
-          }
-        }
-        if (e.shiftKey && (e.key === '&' || e.key === '7' || e.code === 'Digit7')) {
-          const t0 = document.activeElement ? document.activeElement.tagName : '';
-          if (t0 !== 'INPUT' && t0 !== 'TEXTAREA' && t0 !== 'SELECT') {
-            e.preventDefault();
-            if (state.mainView === 'storyteller' && state.storyTab === 'cosmic16' && state.b7Open) {
-              stopB7Timer();
-              Object.values(state.b7SeriesByMode).forEach(s => { if (s) s.running = false; });
-              state.b7Open = false;
-              state.b7View = 'hub';
-              state.ffPanelView = 'hub';
-              renderStorytellerView();
-              syncUrlHash();
-            } else {
-              state.prevMainView = state.mainView !== 'storyteller' ? state.mainView : state.prevMainView;
-              state.mainView = 'storyteller';
-              state.storyTab = 'cosmic16';
-              state.b7Open = true;
-              state.b7View = 'hub';
-              renderAll();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
             return;
           }
         }
