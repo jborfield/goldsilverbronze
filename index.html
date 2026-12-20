@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v55 · Vault Galleries Default + Complete 107-Laureate Pantheon (1-6 Category Filters & One-Click Isolate Plate) + Razor-Clean Nine-Measure Matrix + Tournaments Play CTAs & Random Expansion Matchup + Environments Inline HI/LO Badges + Sortable Franchise Honors with Hierarchical Season Tags + Finals Fives Pts /W Default + Walking Buckets Elite Scorers Divider -->
+  <!-- NBA Almanac v58 · Shadow CBA Uniform $5M Tier Ladder (T0 Up to $5M · T1 $5M–$10M · T2 $10M–$15M · … Dynamic Ceiling) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12415,6 +12415,591 @@
       line-height: 1;
     }
 
+
+    /* =========================================================================
+       7Z. V56: SHADOW CBA — 4TH VAULT WING & COLLAPSIBLE RIGHT-HAND LEVERS RAIL
+       ========================================================================= */
+    .cba-bar {
+      position: sticky;
+      top: var(--dock-h, 96px);
+      z-index: 42;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 9px 16px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-strong);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    [data-theme="alabaster"] .cba-bar {
+      box-shadow: 0 3px 10px rgba(20, 20, 19, 0.06);
+    }
+
+    .cba-bar-l,
+    .cba-bar-r {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+    }
+
+    .cba-game-chip {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 3px 8px;
+      border-radius: 3.5px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      white-space: nowrap;
+    }
+
+    .cba-game-chip strong { color: var(--ink-primary); }
+    .cba-game-chip .is-w { color: var(--pos); font-weight: 700; }
+    .cba-game-chip .is-l { color: var(--reg-comb); font-weight: 700; }
+
+    .cba-custom-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--champ);
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .cba-shell {
+      padding: 16px;
+      background: var(--bg-canvas);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .cba-shell.is-rail-closed {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @media (max-width: 1120px) {
+      .cba-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cba-rail {
+        order: -1;
+        position: static !important;
+        max-height: none !important;
+      }
+    }
+
+    .cba-main {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    /* Collapsible Right-Hand Economic Levers Rail */
+    .cba-rail {
+      position: sticky;
+      top: calc(var(--dock-h, 96px) + 52px);
+      max-height: calc(100vh - var(--dock-h, 96px) - 64px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-top: 3px solid var(--champ);
+      border-radius: 6px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cba-shell.is-rail-closed .cba-rail {
+      display: none;
+    }
+
+    .cba-rail-head {
+      padding: 10px 13px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cba-rail-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .cba-rail-body {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cba-rail-kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .cba-rkpi {
+      padding: 7px 9px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+    }
+
+    .cba-rkpi-l {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .cba-rkpi-v {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.15;
+    }
+
+    .cba-rkpi-v.is-pos { color: var(--pos); }
+    .cba-rkpi-v.is-po  { color: var(--reg-comb); }
+
+    .cba-lever {
+      padding: 9px 10px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cba-lever-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cba-lever-lbl {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .cba-lever-val {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-primary);
+    }
+
+    .cba-lever-sub {
+      font-size: 9px;
+      color: var(--ink-dim);
+      line-height: 1.3;
+    }
+
+    .cba-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--border-strong);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cba-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 0 0 1px var(--ink-primary);
+      cursor: grab;
+      transition: transform 0.1s ease;
+    }
+
+    .cba-slider::-webkit-slider-thumb:hover { transform: scale(1.18); }
+
+    .cba-slider::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--ink-primary);
+      border: 2px solid var(--bg-surface);
+      box-shadow: 0 0 0 1px var(--ink-primary);
+      cursor: grab;
+    }
+
+    .cba-curve-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .cba-curve-svg {
+      width: 78px;
+      height: 32px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 3px;
+      background: var(--bg-surface);
+      flex-shrink: 0;
+    }
+
+    .cba-ladder {
+      border: 1px solid var(--border-hairline);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .cba-ladder-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 9px;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 9.5px;
+    }
+
+    .cba-ladder-row:last-child { border-bottom: none; }
+    .cba-ladder-row.is-champ { background: var(--champ-bg); font-weight: 700; }
+
+    .cba-movers {
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg-surface);
+    }
+
+    .cba-movers-head {
+      padding: 6px 9px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .cba-mover-btn {
+      appearance: none;
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--border-hairline);
+      background: transparent;
+      padding: 5.5px 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: var(--ink-primary);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color 0.09s ease;
+    }
+
+    .cba-mover-btn:last-child { border-bottom: none; }
+    .cba-mover-btn:hover { background: var(--bg-hover); }
+
+    /* Compact KPI Summary Strip */
+    .cba-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .cba-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .cba-kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 5px;
+      padding: 10px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .cba-kpi-l {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .cba-kpi-v {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    .cba-kpi-s {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .cba-tbadge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      padding: 1.5px 5px;
+      border-radius: 2.5px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+    }
+
+    .cba-po-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 5px;
+      border-radius: 2.5px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-muted);
+      background: var(--bg-elevated);
+    }
+
+    .cba-po-pill.is-champ {
+      color: var(--champ);
+      border-color: var(--champ-border);
+      background: var(--champ-bg);
+    }
+
+    .cba-po-pill.is-fin {
+      color: var(--reg-comb);
+      border-color: color-mix(in srgb, var(--reg-comb) 45%, transparent);
+      background: color-mix(in srgb, var(--reg-comb) 10%, transparent);
+    }
+
+    /* Proportional RS/PO Inline Bars */
+    .cba-ibar {
+      width: 68px;
+      height: 5px;
+      border-radius: 1.5px;
+      background: var(--rail-bg);
+      overflow: hidden;
+      display: flex;
+      margin-left: auto;
+      margin-top: 2px;
+    }
+
+    .cba-ibar-rs { background: var(--pos); height: 100%; }
+    .cba-ibar-po { background: var(--reg-comb); height: 100%; }
+
+    /* Filter Toolbars & Expandable 30-Team Chip Strip */
+    .cba-fbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      padding: 9px 13px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cba-fgrp {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cba-tstrip {
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cba-tstrip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cba-tchip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 9.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .cba-tchip:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
+    .cba-tchip.active { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-canvas); }
+
+    /* Main Scrollable Tables & Inline Forensic Drawers */
+    .cba-tbl-scroll {
+      max-height: 64vh;
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+
+    table.cba-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+
+    table.cba-tbl thead th {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      background: var(--bg-elevated);
+      border-bottom: 1.5px solid var(--border-strong);
+      padding: 8px 9px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.cba-tbl thead th.c-num,
+    table.cba-tbl tbody td.c-num { text-align: right; }
+    table.cba-tbl thead th.c-mid,
+    table.cba-tbl tbody td.c-mid { text-align: center; }
+
+    table.cba-tbl tbody tr.cba-row {
+      border-bottom: 1px solid var(--border-hairline);
+      cursor: pointer;
+      transition: background-color 0.09s ease;
+    }
+
+    table.cba-tbl tbody tr.cba-row:hover { background: var(--bg-hover); }
+    table.cba-tbl tbody tr.cba-row.is-open {
+      background: var(--bg-elevated);
+      box-shadow: inset 3px 0 0 var(--champ);
+    }
+
+    table.cba-tbl tbody td {
+      padding: 7px 9px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    table.cba-tbl tbody tr.cba-drawer-tr td {
+      padding: 0;
+      white-space: normal;
+      background: var(--bg-canvas);
+      border-bottom: 1.5px solid var(--border-strong);
+    }
+
+    .cba-inline-drawer {
+      padding: 13px 16px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .cba-id-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .cba-id-formula {
+      padding: 9px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--champ);
+      background: var(--bg-surface);
+      font-size: 10.5px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .cba-id-formula strong { color: var(--ink-primary); }
+
+    .cba-id-split {
+      width: 100%;
+      height: 8px;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      background: var(--rail-bg);
+    }
+
+    .cba-tier-mix {
+      width: 108px;
+      height: 9px;
+      border-radius: 2px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid var(--border-hairline);
+      background: var(--rail-bg);
+    }
+
+    .cba-multi-tag {
+      font-size: 8px;
+      font-weight: 800;
+      padding: 0.5px 4px;
+      border-radius: 2px;
+      margin-left: 5px;
+      color: var(--full-as);
+      border: 1px solid color-mix(in srgb, var(--full-as) 48%, transparent);
+      background: var(--full-as-bg);
+    }
+
   </style>
 </head>
 <body>
@@ -13554,6 +14139,24 @@
         xjPanPin: null,           // null | canonical key (one-click isolate)
         xjPanIsolate: false,
         svPreviewPair: null,      // random Seattle vs Vegas hub preview nicknames
+        cba: {
+          season: '2025-26',       // '2025-26'..'2021-22'
+          view: 'teams',           // 'teams' | 'players'
+          leversOpen: true,        // collapsible right-hand rail beside table
+          rules: { winPct: 67, berthPct: 5, champPct: 25, linearity: 1.0 },
+          tmConf: 'ALL',
+          tmPo: 'ALL',
+          tmSearch: '',
+          tmSort: { key: 'totalEarn', dir: 'desc' },
+          openTeam: null,
+          plTier: 'ALL',
+          plScope: 'ALL',
+          plTeam: 'ALL',
+          plTeamOpen: false,
+          plSearch: '',
+          plSort: { key: 'meritTotal', dir: 'desc' },
+          openPlayer: null
+        },
         xjMatSort: null,          // null (default N/9) | measure key ('MT'|'MVP'|'BB'|'SS1'|'CAP'|'F5'|'DE'|'SSc'|'CH')
         xjHallOpenFid: null,      // null | franchise id for peak-season drawer
         edOpenYear: null,         // expanded inline Edition Digest year (null = all collapsed)
@@ -13705,6 +14308,7 @@
         if (v === 'storyteller') {
           if (state.storyTab === 'xj9000') return `#vault/galleries/${state.xjBoard}`;
           if (state.storyTab === 'cards') return state.edOpenYear ? `#vault/editions/${state.edOpenYear}` : '#vault/editions';
+          if (state.storyTab === 'shadow-cba') return `#vault/shadow-cba/${state.cba.view}`;
           return `#vault/tournaments/${state.ffPanelView || 'hub'}`;
         }
         return '#home';
@@ -13734,6 +14338,9 @@
               state.storyTab = 'xj9000';
               const r = sub === 'galleries' ? (parts[2] || 'lobby') : sub;
               state.xjBoard = r === 'anomalies' ? 'outliers' : r;
+            } else if (sub === 'shadow-cba' || sub === 'cba' || sub === 'merit') {
+              state.storyTab = 'shadow-cba';
+              if (['teams', 'players'].includes(parts[2])) state.cba.view = parts[2]; else state.cba.view = 'teams';
             } else if (sub === 'editions' || sub === 'cards' || sub === 'chronicle' || sub === 'dossiers') {
               state.storyTab = 'cards';
               const cy = Number(parts[2]);
@@ -14606,7 +15213,7 @@
             <footer class="home-colophon mono">
               <span>SELECT A SECTION · SCRUB ANY SEASON ONCE INSIDE</span>
               <span style="display:inline-flex;align-items:center;gap:10px;">
-                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v55</button>
+                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v58</button>
                 <button type="button" class="xj-door-btn" data-open-xj9000="true" title="XJ9000 (Shift + X)" aria-label="XJ9000 (Shift + X)">
                   ${buildXj9000SneakerSvg()}
                 </button>
@@ -23636,11 +24243,789 @@
         return `${roomBar}<div class="xj-body">${contentHtml}</div>`;
       }
 
+      /* =========================================================================
+         7Z. SHADOW CBA — 5-SEASON MERIT PAYROLL ENGINE & VAULT WING (2021–2026)
+         ========================================================================= */
+      const SHADOW_CBA_DATA = {"seasonOrder":["2025-26","2024-25","2023-24","2022-23","2021-22"],"seasons":{"2025-26":{"label":"2025–26","cap":154.647,"teams":{"ATL":["Atlanta Hawks","E",46,36,"R1L",2,4,"R1 2-4 NYK"],"BOS":["Boston Celtics","E",56,26,"R1L",3,4,"R1 3-4 PHI"],"BKN":["Brooklyn Nets","E",20,62,"NONE",0,0,"LOTTERY"],"CHI":["Chicago Bulls","E",31,51,"NONE",0,0,"LOTTERY"],"CHA":["Charlotte Hornets","E",44,38,"NONE",0,0,"LOTTERY"],"CLE":["Cleveland Cavaliers","E",52,30,"CFL",8,10,"R1 4-3 TOR · CSF 4-3 DET · CF 0-4 NYK"],"DAL":["Dallas Mavericks","W",26,56,"NONE",0,0,"LOTTERY"],"DEN":["Denver Nuggets","W",54,28,"R1L",2,4,"R1 2-4 MIN"],"DET":["Detroit Pistons","E",60,22,"CSFL",7,7,"R1 4-3 ORL · CSF 3-4 CLE"],"GSW":["Golden State Warriors","W",37,45,"NONE",0,0,"LOTTERY"],"HOU":["Houston Rockets","W",52,30,"R1L",2,4,"R1 2-4 LAL"],"IND":["Indiana Pacers","E",19,63,"NONE",0,0,"LOTTERY"],"LAC":["LA Clippers","W",42,40,"NONE",0,0,"LOTTERY"],"LAL":["Los Angeles Lakers","W",53,29,"CSFL",4,6,"R1 4-2 HOU · CSF 0-4 OKC"],"MEM":["Memphis Grizzlies","W",25,57,"NONE",0,0,"LOTTERY"],"MIA":["Miami Heat","E",43,39,"NONE",0,0,"LOTTERY"],"MIL":["Milwaukee Bucks","E",32,50,"NONE",0,0,"LOTTERY"],"MIN":["Minnesota Timberwolves","W",49,33,"CSFL",6,6,"R1 4-2 DEN · CSF 2-4 SAS"],"NOP":["New Orleans Pelicans","W",26,56,"NONE",0,0,"LOTTERY"],"NYK":["New York Knicks","E",53,29,"CHAMP",16,3,"R1 4-2 ATL · CSF 4-0 PHI · CF 4-0 CLE · FIN 4-1 SAS"],"OKC":["Oklahoma City Thunder","W",64,18,"CFL",11,4,"R1 4-0 PHX · CSF 4-0 LAL · CF 3-4 SAS"],"ORL":["Orlando Magic","E",45,37,"R1L",3,4,"R1 3-4 DET"],"PHI":["Philadelphia 76ers","E",45,37,"CSFL",4,7,"R1 4-3 BOS · CSF 0-4 NYK"],"PHX":["Phoenix Suns","W",45,37,"R1L",0,4,"R1 0-4 OKC"],"POR":["Portland Trail Blazers","W",42,40,"R1L",1,4,"R1 1-4 SAS"],"SAC":["Sacramento Kings","W",22,60,"NONE",0,0,"LOTTERY"],"SAS":["San Antonio Spurs","W",62,20,"FINL",13,10,"R1 4-1 POR · CSF 4-2 MIN · CF 4-3 OKC · FIN 1-4 NYK"],"TOR":["Toronto Raptors","E",46,36,"R1L",3,4,"R1 3-4 CLE"],"UTA":["Utah Jazz","W",22,60,"NONE",0,0,"LOTTERY"],"WAS":["Washington Wizards","E",17,65,"NONE",0,0,"LOTTERY"]},"rosters":{"ATL":[["Jalen Johnson",1621,117],["Nickeil Alexander-Walker",1624,82],["Onyeka Okongwu",1123,75],["Dyson Daniels",901,44],["CJ McCollum",766,115],["Zaccharie Risacher",641,11],["Vít Krejčí",414,0],["Corey Kispert",358,11],["Luke Kennard",364,0],["Mouhamed Gueye",342,10],["Kristaps Porziņģis",291,0],["Jonathan Kuminga",196,82],["Asa Newell",227,2],["Jock Landale",209,0],["Trae Young",193,0],["Keaton Wallace",186,6],["Gabe Vincent",93,26],["Buddy Hield",36,10],["Christian Koloko",44,0],["Caleb Houstan",42,0],["Tony Bradley",11,11],["Keshon Gilbert",11,0],["RayJ Dennis",10,0],["Jacob Toppin",8,0],["N'Faly Dante",3,0]],"BOS":[["Jaylen Brown",2038,180],["Payton Pritchard",1345,102],["Derrick White",1267,78],["Neemias Queta",776,65],["Sam Hauser",719,54],["Anfernee Simons",694,0],["Luka Garza",557,31],["Jayson Tatum",348,140],["Baylor Scheierman",427,30],["Jordan Walsh",364,12],["Hugo González",289,0],["Josh Minott",192,0],["Nikola Vučević",155,37],["Ron Harper Jr.",123,11],["Xavier Tillman Sr.",31,0],["Amari Williams",30,1],["Chris Boucher",21,0],["John Tonje",15,0],["Charles Bassey",14,0],["Max Shulga",7,3],["Dalano Banton",6,2]],"BKN":[["Michael Porter Jr.",1259,0],["Nic Claxton",810,0],["Noah Clowney",809,0],["Ziaire Williams",573,0],["Day'Ron Sharpe",540,0],["Egor Dëmin",536,0],["Danny Wolf",508,0],["Nolan Traoré",499,0],["Terance Mann",455,0],["Drake Powell",408,0],["Cam Thomas",375,0],["Jalen Wilson",343,0],["Ben Saraf",332,0],["Tyrese Martin",270,0],["Tyson Etienne",189,0],["Josh Minott",172,0],["E.J. Liddell",147,0],["Chaney Johnson",139,0],["Ochai Agbaji",133,0],["Malachi Smith",124,0],["Tre Scott",48,0],["Grant Nelson",17,0]],"CHI":[["Matas Buzelis",1252,0],["Josh Giddey",919,0],["Tre Jones",914,0],["Nikola Vučević",810,0],["Ayo Dosunmu",677,0],["Isaac Okoro",584,0],["Jalen Smith",541,0],["Coby White",540,0],["Patrick Williams",505,0],["Kevin Huerter",479,0],["Collin Sexton",454,0],["Leonard Miller",317,0],["Rob Dillingham",288,0],["Guerschon Yabusele",261,0],["Nick Richards",187,0],["Jevon Carter",124,0],["Dalen Terry",118,0],["Julian Phillips",99,0],["Zach Collins",97,0],["Anfernee Simons",91,0],["Lachlan Olbrich",89,0],["Yuki Kawamura",62,0],["Mac McClung",48,0],["Jaden Ivey",46,0],["Mouhamadou Gueye",16,0],["Emanuel Miller",15,0],["Trentyn Flowers",4,0]],"CHA":[["Kon Knueppel",1498,0],["LaMelo Ball",1445,0],["Miles Bridges",1314,0],["Brandon Miller",1311,0],["Collin Sexton",596,0],["Moussa Diabaté",575,0],["Ryan Kalkbrenner",521,0],["Sion James",441,0],["Coby White",328,0],["Tre Mann",291,0],["Grant Williams",252,0],["Josh Green",249,0],["Tidjane Salaün",222,0],["Liam McNeeley",132,0],["Pat Connaughton",110,0],["KJ Simpson",84,0],["PJ Hall",73,0],["Antonio Reeves",27,0],["Mason Plumlee",26,0],["Xavier Tillman Sr.",13,0],["Drew Peterson",5,0]],"CLE":[["Donovan Mitchell",1952,468],["Evan Mobley",1180,306],["Jarrett Allen",860,229],["Jaylon Tyson",872,69],["James Harden",534,345],["Sam Merrill",663,132],["De'Andre Hunter",600,0],["Darius Garland",467,0],["Dean Wade",342,79],["Thomas Bryant",370,17],["Nae'Qwan Tomlin",374,9],["Dennis Schröder",246,94],["Max Strus",134,172],["Craig Porter Jr.",289,2],["Tyrese Proctor",272,2],["Keon Ellis",241,19],["Lonzo Ball",160,0],["Larry Nance Jr.",131,0],["Tristan Enaruna",37,0],["Luke Travers",28,0],["Riley Minix",26,0],["Olivier Sarr",14,0],["Chris Livingston",9,0]],"DAL":[["Cooper Flagg",1473,0],["Naji Marshall",1128,0],["Max Christie",945,0],["Brandon Williams",859,0],["Klay Thompson",810,0],["P.J. Washington",793,0],["Daniel Gafford",524,0],["Anthony Davis",407,0],["Ryan Nembhard",397,0],["Khris Middleton",289,0],["D'Angelo Russell",264,0],["Marvin Bagley III",242,0],["Jaden Hardy",233,0],["Caleb Martin",227,0],["Dwight Powell",210,0],["Moussa Cissé",170,0],["John Poulakidas",115,0],["AJ Johnson",90,0],["Tyler Smith",56,0],["Miles Kelly",43,0],["Tyus Jones",31,0],["Dereck Lively II",30,0],["Jeremiah Robinson-Earl",22,0]],"DEN":[["Jamal Murray",1905,142],["Nikola Jokić",1799,155],["Tim Hardaway Jr.",1079,65],["Peyton Watson",789,0],["Cameron Johnson",660,85],["Bruce Brown",649,38],["Aaron Gordon",582,34],["Jonas Valančiūnas",567,11],["Christian Braun",526,50],["Julian Strawther",413,6],["Spencer Jones",352,39],["Jalen Pickett",260,1],["Zeke Nnaji",190,10],["DaRon Holmes",93,0],["Hunter Tyson",46,0],["David Roddy",40,0],["Tyus Jones",24,9],["Curtis Jones",29,0],["KJ Simpson",7,0]],"DET":[["Cade Cunningham",1531,394],["Jalen Duren",1365,143],["Duncan Robinson",939,154],["Tobias Harris",836,253],["Ausar Thompson",721,115],["Daniss Jenkins",671,128],["Ron Holland",640,13],["Isaiah Stewart",581,56],["Javonte Green",569,30],["Paul Reed",504,67],["Caris LeVert",443,77],["Jaden Ivey",270,0],["Marcus Sasser",197,27],["Kevin Huerter",214,6],["Chaz Lanier",80,2],["Tolu Smith",56,4],["Bobi Klintman",22,0],["Wendell Moore Jr.",10,0],["Isaac Jones",6,0],["Colby Jones",2,0]],"GSW":[["Stephen Curry",1142,0],["Brandin Podziemski",1133,0],["Jimmy Butler III",760,0],["Moses Moody",728,0],["Gui Santos",625,0],["De'Anthony Melton",602,0],["Draymond Green",570,0],["Gary Payton II",547,0],["Quinten Post",513,0],["Pat Spencer",476,0],["Will Richard",441,0],["Al Horford",372,0],["Buddy Hield",354,0],["Jonathan Kuminga",242,0],["Kristaps Porziņģis",242,0],["Trayce Jackson-Davis",150,0],["LJ Cryer",148,0],["Nate Williams",112,0],["Malevy Leons",83,0],["Seth Curry",71,0],["Charles Bassey",53,0],["Omer Yurtseven",34,0]],"HOU":[["Kevin Durant",2026,23],["Alperen Şengün",1466,122],["Amen Thompson",1443,115],["Jabari Smith Jr.",1215,105],["Reed Sheppard",1110,73],["Tari Eason",627,83],["Josh Okogie",353,29],["Aaron Holiday",312,16],["Clint Capela",282,6],["Steven Adams",187,0],["Jae'Sean Tate",129,10],["Dorian Finney-Smith",123,8],["JD Davison",69,2],["Jeff Green",67,0],["Isaiah Crawford",28,0],["Tristen Newton",12,0]],"IND":[["Pascal Siakam",1485,0],["Andrew Nembhard",966,0],["Jarace Walker",884,0],["Jay Huff",783,0],["Aaron Nesmith",621,0],["T.J. McConnell",525,0],["Bennedict Mathurin",497,0],["Ben Sheppard",459,0],["Micah Potter",458,0],["Quenton Jackson",448,0],["Obi Toppin",279,0],["Kobe Brown",253,0],["Isaiah Jackson",243,0],["Ethan Thompson",223,0],["Johnny Furphy",180,0],["Taelon Peter",171,0],["Kam Jones",162,0],["Tony Bradley",151,0],["Jalen Slawson",95,0],["Jeremiah Robinson-Earl",79,0],["Garrison Mathews",78,0],["RayJ Dennis",64,0],["Ivica Zubac",58,0],["Mac McClung",19,0],["Monte Morris",18,0],["James Wiseman",13,0],["Cody Martin",7,0]],"LAC":[["Kawhi Leonard",1813,0],["James Harden",1118,0],["John Collins",935,0],["Brook Lopez",634,0],["Ivica Zubac",619,0],["Jordan Miller",598,0],["Kris Dunn",596,0],["Derrick Jones Jr.",504,0],["Kobe Sanders",495,0],["Bennedict Mathurin",452,0],["Darius Garland",378,0],["Nicolas Batum",293,0],["Yanic Konan Niederhäuser",176,0],["Bogdan Bogdanović",171,0],["Cam Christie",156,0],["Isaiah Jackson",127,0],["Kobe Brown",100,0],["Bradley Beal",49,0],["Chris Paul",47,0],["TyTy Washington Jr.",21,0],["Norchad Omier",17,0],["Sean Pedulla",13,0],["Patrick Baldwin Jr.",10,0],["Dalano Banton",6,0],["Jahmyl Telfort",1,0]],"LAL":[["Luka Dončić",2143,0],["LeBron James",1256,232],["Austin Reaves",1187,120],["Deandre Ayton",897,100],["Rui Hachimura",780,175],["Marcus Smart",579,129],["Jake LaRavia",674,26],["Jaxson Hayes",497,57],["Luke Kennard",288,115],["Jarred Vanderbilt",288,20],["Dalton Knecht",228,10],["Nick Smith Jr.",185,16],["Gabe Vincent",138,0],["Bronny James",122,12],["Drew Timme",92,0],["Maxi Kleber",86,1],["Adou Thiero",47,9],["Kobe Bufkin",46,0],["Chris Mañon",7,0]],"MEM":[["Jaylen Wells",865,0],["Jaren Jackson Jr.",864,0],["Cedric Coward",843,0],["Cam Spencer",798,0],["GG Jackson II",686,0],["Santi Aldama",602,0],["Olivier-Maxence Prosper",530,0],["Jock Landale",509,0],["Kentavious Caldwell-Pope",428,0],["Javon Small",396,0],["Ja Morant",389,0],["Ty Jerome",295,0],["Taylor Hendricks",275,0],["Vince Williams Jr.",272,0],["Walter Clayton",232,0],["Rayan Rupert",195,0],["Jahmai Mashack",192,0],["Zach Edey",150,0],["Tyler Burton",129,0],["Scotty Pippen Jr.",114,0],["Dariq Whitehead",98,0],["John Konchar",95,0],["DeJon Jarreau",88,0],["Adama-Alpha Bal",83,0],["Lucas Williamson",73,0],["Toby Okani",60,0],["Kyle Anderson",37,0],["Taj Gibson",34,0],["Christian Koloko",29,0],["Lawson Lovering",14,0],["PJ Hall",13,0],["Brandon Clarke",8,0],["Charles Bassey",7,0]],"MIA":[["Bam Adebayo",1468,0],["Norman Powell",1261,0],["Jaime Jaquez Jr.",1152,0],["Andrew Wiggins",1045,0],["Kel'el Ware",851,0],["Pelle Larsson",800,0],["Tyler Herro",677,0],["Davion Mitchell",654,0],["Simone Fontecchio",597,0],["Dru Smith",395,0],["Nikola Jović",344,0],["Kasparas Jakučionis",328,0],["Myron Gardner",163,0],["Keshad Johnson",136,0],["Jahmir Young",25,0],["Trevor Keels",8,0],["Vladislav Goldin",7,0]],"MIL":[["Ryan Rollins",1281,0],["Giannis Antetokounmpo",993,0],["Bobby Portis Jr.",915,0],["Kyle Kuzma",896,0],["Myles Turner",846,0],["A.J. Green",809,0],["Kevin Porter Jr.",661,0],["Gary Trent Jr.",529,0],["Jericho Sims",334,0],["Ousmane Dieng",331,0],["Pete Nance",254,0],["Taurean Prince",239,0],["Cole Anthony",234,0],["Cam Thomas",192,0],["Cormac Ryan",157,0],["Gary Harris",128,0],["Andre Jackson Jr.",113,0],["Amir Coffey",72,0],["Thanasis Antetokounmpo",47,0],["Mark Sears",22,0],["Alex Antetokounmpo",19,0]],"MIN":[["Anthony Edwards",1757,216],["Julius Randle",1667,192],["Jaden McDaniels",1084,196],["Naz Reid",1046,151],["Donte DiVincenzo",1000,43],["Rudy Gobert",829,86],["Bones Hyland",604,46],["Ayo Dosunmu",345,156],["Terrence Shannon Jr.",241,106],["Mike Conley",245,53],["Jaylen Clark",275,10],["Joan Beringer",156,16],["Rob Dillingham",121,0],["Kyle Anderson",87,15],["Joe Ingles",41,7],["Julian Phillips",41,6],["Leonard Miller",44,0],["Johnny Juzang",43,0],["Zyon Pullin",23,0],["Rocco Zikarsky",14,0],["Enrique Freeman",13,0]],"NOP":[["Trey Murphy III",1420,0],["Zion Williamson",1302,0],["Saddiq Bey",1271,0],["Jeremiah Fears",1169,0],["Derik Queen",948,0],["Jordan Poole",524,0],["Herbert Jones",496,0],["Yves Missi",377,0],["Karlo Matković",352,0],["Bryce McGowens",340,0],["Jose Alvarado",324,0],["Micah Peavy",262,0],["Jordan Hawkins",258,0],["Dejounte Murray",234,0],["Kevon Looney",59,0],["DeAndre Jordan",53,0],["Trey Alexander",47,0],["Josh Oduro",25,0],["Hunter Dickinson",12,0]],"NYK":[["Jalen Brunson",1927,539],["Karl-Anthony Towns",1504,302],["OG Anunoby",1118,342],["Mikal Bridges",1181,256],["Josh Hart",792,198],["Jordan Clarkson",622,89],["Miles McBride",491,107],["Landry Shamet",475,114],["Mitchell Robinson",340,87],["Tyler Kolek",274,28],["Jose Alvarado",186,75],["Mohamed Diawara",246,7],["Ariel Hukporti",117,17],["Guerschon Yabusele",112,0],["Pacôme Dadiet",48,20],["Jeremy Sochan",44,20],["Kevin McCullar Jr.",50,0],["Trey Jemison",13,0],["Dillon Jones",9,0]],"OKC":[["Shai Gilgeous-Alexander",2117,414],["Chet Holmgren",1181,224],["Ajay Mitchell",774,166],["Isaiah Joe",785,63],["Cason Wallace",660,129],["Luguentz Dort",576,82],["Jalen Williams",563,72],["Aaron Wiggins",611,19],["Isaiah Hartenstein",432,137],["Jaylin Williams",469,74],["Alex Caruso",348,165],["Jared McCain",313,150],["Kenrich Williams",363,34],["Branden Carlson",242,0],["Ousmane Dieng",100,0],["Brooks Barnhizer",68,0],["Chris Youngblood",65,0],["Nikola Topić",52,4],["Payton Sandfort",35,0],["Buddy Boeheim",6,0]],"ORL":[["Paolo Banchero",1599,184],["Desmond Bane",1647,127],["Anthony Black",959,60],["Wendell Carter Jr.",922,77],["Jalen Suggs",786,78],["Tristan Da Silva",762,29],["Franz Wagner",699,67],["Goga Bitadze",375,17],["Jett Howard",301,0],["Moritz Wagner",247,5],["Jamal Cain",215,32],["Jase Richardson",239,6],["Noah Penda",227,0],["Jevon Carter",215,2],["Tyus Jones",144,0],["Jonathan Isaac",134,0],["Alex Morales",8,0],["Orlando Robinson",7,0],["Colin Castleton",5,0]],"PHI":[["Tyrese Maxey",1980,261],["VJ Edgecombe",1199,154],["Joel Embiid",1021,168],["Quentin Grimes",1006,74],["Kelly Oubre Jr.",705,128],["Paul George",641,180],["Dominick Barlow",545,26],["Andre Drummond",403,43],["Justin Edwards",386,30],["Adem Bona",344,26],["Trendon Watford",346,20],["Jabari Walker",276,4],["Jared McCain",245,0],["Cameron Payne",163,0],["MarJon Beauchamp",95,0],["Dalen Terry",58,13],["Eric Gordon",33,0],["Tyrese Martin",20,0],["Kyle Lowry",17,0],["Johni Broome",10,7],["Hunter Sallis",7,0],["Charles Bassey",2,0]],"PHX":[["Devin Booker",1668,85],["Dillon Brooks",1131,104],["Collin Gillespie",1012,42],["Grayson Allen",841,19],["Royce O'Neale",765,31],["Mark Williams",700,0],["Jalen Green",568,87],["Jordan Goodwin",609,2],["Oso Ighodaro",531,30],["Ryan Dunn",407,0],["Jamaree Bouyea",263,5],["Rasheer Fleming",238,9],["Khaman Maluach",139,8],["Nick Richards",89,0],["Amir Coffey",77,0],["Isaiah Livers",65,0],["Koby Brea",45,0],["Haywood Highsmith",38,0],["Nigel Hayes-Davis",34,0],["CJ Huntley",12,0]],"POR":[["Deni Avdija",1598,111],["Toumani Camara",1100,35],["Jerami Grant",1060,52],["Shaedon Sharpe",1042,36],["Donovan Clingan",934,35],["Jrue Holiday",865,82],["Caleb Love",509,0],["Scoot Henderson",427,75],["Robert Williams",397,48],["Sidy Cissoko",383,11],["Kris Murray",331,5],["Matisse Thybulle",174,7],["Blake Wesley",148,1],["Vít Krejčí",136,2],["Rayan Rupert",137,0],["Yang Hansen",95,0],["Duop Reath",94,0],["Javonte Cooke",23,0],["Jayson Kent",10,0],["Chris Youngblood",6,0]],"SAC":[["DeMar DeRozan",1419,0],["Russell Westbrook",971,0],["Maxime Raynaud",922,0],["Malik Monk",772,0],["Zach LaVine",748,0],["Precious Achiuwa",736,0],["Nique Clifford",645,0],["Dennis Schröder",510,0],["Daeqwon Plowden",344,0],["Devin Carter",339,0],["Keegan Murray",321,0],["Domantas Sabonis",301,0],["Keon Ellis",239,0],["Dylan Cardwell",238,0],["Drew Eubanks",219,0],["Doug McDermott",164,0],["Killian Hayes",127,0],["DaQuan Jeffries",31,0],["Patrick Baldwin Jr.",23,0],["De'Andre Hunter",15,0],["Isaiah Stevens",10,0],["Dario Šarić",5,0],["Isaac Jones",3,0]],"SAS":[["Victor Wembanyama",1600,524],["De'Aaron Fox",1336,327],["Stephon Castle",1133,418],["Keldon Johnson",1081,178],["Devin Vassell",932,298],["Julian Champagnie",911,258],["Dylan Harper",813,325],["Harrison Barnes",765,46],["Luke Kornet",444,84],["Carter Bryant",298,58],["Kelly Olynyk",133,25],["Jeremy Sochan",114,0],["Lindy Waters III",95,15],["Jordan McLaughlin",89,19],["David Jones García",32,0],["Bismack Biyombo",23,6],["Harrison Ingram",11,0],["Riley Minix",9,0],["Mason Plumlee",5,4],["Stanley Umude",2,0]],"TOR":[["Brandon Ingram",1655,60],["Scottie Barnes",1448,169],["RJ Barrett",1098,169],["Immanuel Quickley",1150,0],["Sandro Mamukelashvili",893,35],["Ja'Kobe Walter",541,78],["Jamal Shead",545,63],["Collin Murray-Boyles",484,101],["Jakob Poeltl",493,49],["Gradey Dick",455,0],["Jamison Battle",192,29],["Ochai Agbaji",181,0],["A.J. Lawson",101,12],["Jonathan Mogbo",61,4],["Alijah Martin",51,0],["Trayce Jackson-Davis",31,2],["Garrett Temple",17,0],["Markelle Fultz",4,0]],"UTA":[["Keyonte George",1275,0],["Lauri Markkanen",1123,0],["Brice Sensabaugh",1116,0],["Ace Bailey",993,0],["Kyle Filipowski",879,0],["Isaiah Collier",688,0],["Cody Williams",588,0],["Svi Mykhailiuk",469,0],["Jusuf Nurkić",447,0],["Walter Clayton",306,0],["Kevin Love",248,0],["Oscar Tshiebwe",211,0],["Elijah Harkless",178,0],["Blake Hinson",167,0],["Kennedy Chandler",165,0],["Taylor Hendricks",163,0],["John Konchar",153,0],["Kyle Anderson",142,0],["Bez Mbeng",122,0],["Walker Kessler",72,0],["Jaren Jackson Jr.",67,0],["Vince Williams Jr.",28,0],["Andersson Garcia",26,0],["Mo Bamba",10,0],["Hayden Gray",6,0]],"WAS":[["Bub Carrington",878,0],["Alex Sarr",783,0],["Will Riley",764,0],["Tre Johnson",733,0],["Kyshawn George",710,0],["CJ McCollum",658,0],["Bilal Coulibaly",657,0],["Justin Champagnie",597,0],["Tristan Vukcevic",441,0],["Marvin Bagley III",385,0],["Jamir Watkins",368,0],["Khris Middleton",351,0],["Sharife Cooper",333,0],["Anthony Gill",321,0],["Jaden Hardy",290,0],["Cam Whitmore",193,0],["Corey Kispert",174,0],["Julian Reese",154,0],["Malaki Branham",128,0],["Leaky Black",106,0],["Trae Young",76,0],["AJ Johnson",70,0],["Alondes Williams",44,0],["Kadary Richmond",25,0],["Skal Labissière",13,0],["Keshon Gilbert",6,0]]}},"2024-25":{"label":"2024–25","cap":140.588,"teams":{"ATL":["Atlanta Hawks","E",40,42,"NONE",0,0,"LOTTERY"],"BOS":["Boston Celtics","E",61,21,"CSFL",6,5,"R1 4-1 ORL · CSF 2-4 NYK"],"BKN":["Brooklyn Nets","E",26,56,"NONE",0,0,"LOTTERY"],"CHI":["Chicago Bulls","E",39,43,"NONE",0,0,"LOTTERY"],"CHA":["Charlotte Hornets","E",19,63,"NONE",0,0,"LOTTERY"],"CLE":["Cleveland Cavaliers","E",64,18,"CSFL",5,4,"R1 4-0 MIA · CSF 1-4 IND"],"DAL":["Dallas Mavericks","W",39,43,"NONE",0,0,"LOTTERY"],"DEN":["Denver Nuggets","W",50,32,"CSFL",7,7,"R1 4-3 LAC · CSF 3-4 OKC"],"DET":["Detroit Pistons","E",44,38,"R1L",2,4,"R1 2-4 NYK"],"GSW":["Golden State Warriors","W",48,34,"CSFL",5,7,"R1 4-3 HOU · CSF 1-4 MIN"],"HOU":["Houston Rockets","W",52,30,"R1L",3,4,"R1 3-4 GSW"],"IND":["Indiana Pacers","E",50,32,"FINL",15,8,"R1 4-1 MIL · CSF 4-1 CLE · CF 4-2 NYK · FIN 3-4 OKC"],"LAC":["LA Clippers","W",50,32,"R1L",3,4,"R1 3-4 DEN"],"LAL":["Los Angeles Lakers","W",50,32,"R1L",1,4,"R1 1-4 MIN"],"MEM":["Memphis Grizzlies","W",48,34,"R1L",0,4,"R1 0-4 OKC"],"MIA":["Miami Heat","E",37,45,"R1L",0,4,"R1 0-4 CLE"],"MIL":["Milwaukee Bucks","E",48,34,"R1L",1,4,"R1 1-4 IND"],"MIN":["Minnesota Timberwolves","W",49,33,"CFL",9,6,"R1 4-1 LAL · CSF 4-1 GSW · CF 1-4 OKC"],"NOP":["New Orleans Pelicans","W",21,61,"NONE",0,0,"LOTTERY"],"NYK":["New York Knicks","E",51,31,"CFL",10,8,"R1 4-2 DET · CSF 4-2 BOS · CF 2-4 IND"],"OKC":["Oklahoma City Thunder","W",68,14,"CHAMP",16,7,"R1 4-0 MEM · CSF 4-3 DEN · CF 4-1 MIN · FIN 4-3 IND"],"ORL":["Orlando Magic","E",41,41,"R1L",1,4,"R1 1-4 BOS"],"PHI":["Philadelphia 76ers","E",24,58,"NONE",0,0,"LOTTERY"],"PHX":["Phoenix Suns","W",36,46,"NONE",0,0,"LOTTERY"],"POR":["Portland Trail Blazers","W",36,46,"NONE",0,0,"LOTTERY"],"SAC":["Sacramento Kings","W",40,42,"NONE",0,0,"LOTTERY"],"SAS":["San Antonio Spurs","W",34,48,"NONE",0,0,"LOTTERY"],"TOR":["Toronto Raptors","E",30,52,"NONE",0,0,"LOTTERY"],"UTA":["Utah Jazz","W",17,65,"NONE",0,0,"LOTTERY"],"WAS":["Washington Wizards","E",18,64,"NONE",0,0,"LOTTERY"]},"rosters":{"ATL":[["Trae Young",1841,0],["Dyson Daniels",1073,0],["Onyeka Okongwu",988,0],["Zaccharie Risacher",942,0],["De'Andre Hunter",702,0],["Jalen Johnson",680,0],["Clint Capela",488,0],["Vít Krejčí",412,0],["Caris LeVert",388,0],["Garrison Mathews",353,0],["Georges Niang",339,0],["Terance Mann",294,0],["Bogdan Bogdanović",240,0],["Larry Nance Jr.",203,0],["Mouhamed Gueye",197,0],["Keaton Wallace",168,0],["Dominick Barlow",148,0],["David Roddy",122,0],["Kobe Bufkin",53,0],["Daeqwon Plowden",43,0],["Jacob Toppin",17,0]],"BOS":[["Jayson Tatum",1932,225],["Jaylen Brown",1398,243],["Derrick White",1248,207],["Payton Pritchard",1144,131],["Kristaps Porziņģis",818,85],["Jrue Holiday",686,76],["Sam Hauser",605,28],["Al Horford",538,88],["Luke Kornet",441,50],["Neemias Queta",310,10],["Baylor Scheierman",113,8],["Jordan Walsh",82,0],["Drew Peterson",54,0],["Torrey Craig",46,6],["Jaden Springer",45,0],["JD Davison",33,4],["Xavier Tillman Sr.",34,2],["Miles Norris",7,0]],"BKN":[["Cameron Johnson",1070,0],["Keon Johnson",839,0],["Jalen Wilson",749,0],["Nic Claxton",724,0],["Ziaire Williams",632,0],["Cam Thomas",599,0],["Tyrese Martin",523,0],["Trendon Watford",450,0],["Dennis Schröder",424,0],["Noah Clowney",420,0],["Day'Ron Sharpe",397,0],["D'Angelo Russell",373,0],["Tosan Evbuomwan",267,0],["Dorian Finney-Smith",208,0],["Ben Simmons",204,0],["Shake Milton",199,0],["Dariq Whitehead",114,0],["Maxwell Lewis",112,0],["Drew Timme",109,0],["Reece Beekman",91,0],["Tyson Etienne",55,0],["Killian Hayes",54,0],["Cui Yongxi",3,0],["Jaylen Martin",3,0]],"CHI":[["Coby White",1509,0],["Nikola Vučević",1349,0],["Josh Giddey",1022,0],["Zach LaVine",1007,0],["Matas Buzelis",688,0],["Patrick Williams",566,0],["Ayo Dosunmu",566,0],["Jalen Smith",524,0],["Talen Horton-Tucker",379,0],["Julian Phillips",366,0],["Kevin Huerter",343,0],["Dalen Terry",326,0],["Lonzo Ball",267,0],["Zach Collins",240,0],["Tre Jones",207,0],["Jevon Carter",153,0],["Torrey Craig",62,0],["Chris Duarte",36,0],["E.J. Liddell",21,0],["Jahmir Young",11,0],["Emanuel Miller",10,0],["Adama Sanogo",8,0]],"CHA":[["Miles Bridges",1300,0],["LaMelo Ball",1184,0],["Mark Williams",671,0],["Nick Smith Jr.",591,0],["Brandon Miller",568,0],["Josh Green",506,0],["Seth Curry",444,0],["Moussa Diabaté",403,0],["Tidjane Salaün",353,0],["DaQuan Jeffries",315,0],["Cody Martin",306,0],["KJ Simpson",282,0],["Vasilije Micić",269,0],["Jusuf Nurkić",238,0],["Nick Richards",187,0],["Tre Mann",183,0],["Grant Williams",166,0],["Josh Okogie",133,0],["Isaiah Wong",120,0],["Damion Baugh",109,0],["Taj Gibson",107,0],["Wendell Moore Jr.",87,0],["Jaylen Sims",42,0],["Marcus Garrett",28,0],["Malachi Flynn",16,0],["Elfrid Payton",6,0],["Jared Rhoden",4,0]],"CLE":[["Donovan Mitchell",1701,266],["Darius Garland",1544,90],["Evan Mobley",1316,137],["Jarrett Allen",1103,121],["Ty Jerome",878,105],["Max Strus",471,105],["Sam Merrill",509,46],["De'Andre Hunter",386,88],["Georges Niang",445,0],["Caris LeVert",388,0],["Isaac Okoro",337,41],["Dean Wade",320,15],["Craig Porter Jr.",188,12],["Jaylon Tyson",167,24],["Tristan Thompson",69,7],["Javonte Green",59,15],["Emoni Bates",37,0],["Nae'Qwan Tomlin",36,0],["JT Thor",28,0],["Luke Travers",12,0],["Chuma Okeke",5,3]],"DAL":[["Kyrie Irving",1234,0],["Klay Thompson",1005,0],["Naji Marshall",914,0],["Spencer Dinwiddie",872,0],["P.J. Washington",836,0],["Daniel Gafford",701,0],["Luka Dončić",619,0],["Jaden Hardy",496,0],["Quentin Grimes",480,0],["Max Christie",359,0],["Dereck Lively II",314,0],["Brandon Williams",275,0],["Olivier-Maxence Prosper",201,0],["Anthony Davis",180,0],["Danté Exum",174,0],["Kessler Edwards",168,0],["Kai Jones",137,0],["Dwight Powell",114,0],["Maxi Kleber",103,0],["Caleb Martin",75,0],["Moses Brown",47,0],["Kylor Kelley",24,0],["Jazian Gortman",24,0],["Markieff Morris",12,0]],"DEN":[["Nikola Jokić",2071,367],["Jamal Murray",1436,305],["Michael Porter Jr.",1398,128],["Christian Braun",1218,177],["Russell Westbrook",994,152],["Aaron Gordon",748,227],["Julian Strawther",588,38],["Peyton Watson",551,63],["DeAndre Jordan",209,6],["Jalen Pickett",200,13],["Zeke Nnaji",184,7],["Hunter Tyson",134,15],["Dario Šarić",56,0],["PJ Hall",33,0],["Trey Alexander",32,0],["Spencer Jones",26,0],["Vlatko Čančar",24,0]],"DET":[["Cade Cunningham",1830,150],["Malik Beasley",1336,84],["Tobias Harris",1002,94],["Jalen Duren",918,71],["Tim Hardaway Jr.",844,72],["Ausar Thompson",594,69],["Ron Holland",522,9],["Jaden Ivey",528,0],["Simone Fontecchio",446,0],["Isaiah Stewart",435,2],["Dennis Schröder",302,75],["Marcus Sasser",375,0],["Paul Reed",184,14],["Wendell Moore Jr.",63,0],["Lindy Waters III",47,0],["Bobi Klintman",15,0],["Tolu Smith",14,0],["Daniss Jenkins",7,0],["Alondes Williams",5,0],["Ron Harper Jr.",4,0]],"GSW":[["Stephen Curry",1718,181],["Buddy Hield",912,150],["Brandin Podziemski",747,135],["Jonathan Kuminga",719,122],["Moses Moody",724,85],["Andrew Wiggins",755,0],["Jimmy Butler III",538,211],["Draymond Green",613,109],["Gary Payton II",400,51],["Trayce Jackson-Davis",407,37],["Quinten Post",340,45],["Kevon Looney",344,26],["Dennis Schröder",254,0],["Gui Santos",227,26],["Lindy Waters III",209,0],["Kyle Anderson",189,0],["Pat Spencer",98,36],["Kevin Knox",46,21],["De'Anthony Melton",62,0],["Jackson Rowe",22,0],["Braxton Key",3,2],["Yuri Collins",2,0],["Reece Beekman",2,0]],"HOU":[["Jalen Green",1723,93],["Alperen Şengün",1451,146],["Dillon Brooks",1053,86],["Amen Thompson",970,110],["Fred VanVleet",844,131],["Jabari Smith Jr.",698,52],["Tari Eason",686,53],["Cam Whitmore",477,0],["Aaron Holiday",340,12],["Steven Adams",225,40],["Reed Sheppard",229,0],["Jock Landale",200,2],["Jae'Sean Tate",188,0],["Jeff Green",172,3],["Nate Williams",65,0],["N'Faly Dante",24,0],["Jack McVeigh",14,0],["David Roddy",13,0]],"IND":[["Pascal Siakam",1578,472],["Tyrese Haliburton",1359,399],["Myles Turner",1120,317],["Bennedict Mathurin",1156,243],["Obi Toppin",833,216],["Andrew Nembhard",653,287],["T.J. McConnell",720,218],["Aaron Nesmith",541,291],["Jarace Walker",461,36],["Thomas Bryant",388,52],["Ben Sheppard",332,67],["Quenton Jackson",162,0],["Johnny Furphy",103,2],["Tony Bradley",61,17],["Enrique Freeman",46,0],["Isaiah Jackson",35,0],["RayJ Dennis",30,0],["Moses Brown",29,0],["James Johnson",8,7],["James Wiseman",6,0],["Tristen Newton",3,0]],"LAC":[["James Harden",1802,131],["Ivica Zubac",1340,122],["Norman Powell",1306,112],["Kawhi Leonard",796,175],["Derrick Jones Jr.",781,51],["Amir Coffey",696,0],["Kris Dunn",474,44],["Kevin Porter Jr.",419,0],["Bogdan Bogdanović",343,45],["Nicolas Batum",313,39],["Terance Mann",223,0],["Jordan Miller",152,7],["Bones Hyland",144,0],["Mo Bamba",128,0],["Kobe Brown",77,16],["Drew Eubanks",65,4],["Kai Jones",61,0],["Ben Simmons",52,4],["Patty Mills",37,3],["Cam Christie",18,5],["MarJon Beauchamp",12,0],["Trentyn Flowers",11,0],["Patrick Baldwin Jr.",6,0]],"LAL":[["LeBron James",1710,127],["Austin Reaves",1475,81],["Anthony Davis",1081,0],["Luka Dončić",789,151],["Rui Hachimura",775,74],["Dalton Knecht",706,5],["Gabe Vincent",460,14],["Max Christie",390,0],["Jaxson Hayes",383,7],["Dorian Finney-Smith",341,31],["D'Angelo Russell",359,0],["Jordan Goodwin",161,3],["Jarred Vanderbilt",147,7],["Shake Milton",116,0],["Cam Reddish",105,0],["Christian Koloko",90,0],["Bronny James",62,0],["Trey Jemison",57,0],["Markieff Morris",44,0],["Alex Len",22,0],["Armel Traoré",14,0],["Maxwell Lewis",4,0],["Jalen Hood-Schifino",4,0],["Quincy Olivari",3,0],["Maxi Kleber",0,2]],"MEM":[["Jaren Jackson Jr.",1641,64],["Desmond Bane",1327,61],["Ja Morant",1159,55],["Santi Aldama",811,52],["Scotty Pippen Jr.",779,73],["Jaylen Wells",823,0],["Zach Edey",610,25],["Luke Kennard",576,18],["Brandon Clarke",534,0],["Jay Huff",439,8],["Jake LaRavia",343,0],["GG Jackson II",209,0],["Vince Williams Jr.",179,14],["Marcus Smart",165,0],["John Konchar",112,11],["Cam Spencer",106,0],["Lamar Stevens",74,4],["Marvin Bagley III",43,17],["Yuki Kawamura",36,0],["Colin Castleton",14,0]],"MIA":[["Tyler Herro",1840,71],["Bam Adebayo",1410,70],["Duncan Robinson",817,17],["Terry Rozier",679,0],["Kel'el Ware",595,19],["Jaime Jaquez Jr.",570,4],["Nikola Jović",494,38],["Haywood Highsmith",478,29],["Jimmy Butler III",426,0],["Andrew Wiggins",323,46],["Davion Mitchell",309,60],["Alec Burks",356,6],["Pelle Larsson",251,20],["Kyle Anderson",168,0],["Kevin Love",122,0],["Dru Smith",87,0],["Keshad Johnson",43,2],["Thomas Bryant",41,0],["Josh Richardson",32,0],["Josh Christopher",28,0]],"MIL":[["Giannis Antetokounmpo",2036,165],["Damian Lillard",1447,21],["Brook Lopez",1041,25],["Gary Trent Jr.",824,94],["Bobby Portis Jr.",680,70],["Taurean Prince",656,6],["A.J. Green",541,55],["Kyle Kuzma",478,29],["Kevin Porter Jr.",352,56],["Ryan Rollins",349,10],["Khris Middleton",290,0],["Andre Jackson Jr.",230,0],["Pat Connaughton",216,6],["Tyler Smith",67,0],["Delon Wright",65,0],["MarJon Beauchamp",52,0],["Jericho Sims",34,14],["Chris Livingston",30,0],["Pete Nance",23,0],["AJ Johnson",20,0],["Jamaree Bouyea",17,0],["Stanley Umude",15,0],["Liam Robbins",9,0]],"MIN":[["Anthony Edwards",2177,380],["Julius Randle",1288,326],["Naz Reid",1138,156],["Jaden McDaniels",1000,220],["Rudy Gobert",866,118],["Nickeil Alexander-Walker",773,125],["Donte DiVincenzo",723,130],["Mike Conley",582,90],["Rob Dillingham",219,8],["Terrence Shannon Jr.",138,41],["Jaylen Clark",163,11],["Luka Garza",138,13],["Josh Minott",119,5],["Leonard Miller",20,13],["Joe Ingles",15,0],["PJ Dozier",7,0],["Bones Hyland",5,0],["Daishen Nix",1,0]],"NOP":[["CJ McCollum",1183,0],["Trey Murphy III",1124,0],["Zion Williamson",737,0],["Yves Missi",665,0],["Jordan Hawkins",604,0],["Jose Alvarado",579,0],["Dejounte Murray",542,0],["Brandon Boston Jr.",448,0],["Jeremiah Robinson-Earl",418,0],["Brandon Ingram",400,0],["Karlo Matković",325,0],["Antonio Reeves",305,0],["Javonte Green",288,0],["Kelly Olynyk",213,0],["Herbert Jones",205,0],["Jamal Cain",196,0],["Bruce Brown",189,0],["Daniel Theis",162,0],["Keion Brooks Jr.",142,0],["Elfrid Payton",79,0],["Lester Quiñones",77,0],["Jaylen Nowell",67,0],["Trey Jemison",38,0],["Mo Bamba",10,0],["Kylor Kelley",10,0]],"NYK":[["Jalen Brunson",1690,530],["Karl-Anthony Towns",1759,386],["Mikal Bridges",1444,280],["OG Anunoby",1332,294],["Josh Hart",1051,208],["Miles McBride",611,104],["Cameron Payne",500,30],["Precious Achiuwa",379,14],["Landry Shamet",286,26],["Mitchell Robinson",87,84],["Tyler Kolek",81,3],["Delon Wright",60,7],["Jericho Sims",64,0],["Ariel Hukporti",48,4],["Pacôme Dadiet",30,2],["Matt Ryan",28,0],["MarJon Beauchamp",15,0],["P.J. Tucker",9,0],["Anton Watson",8,0],["Jacob Toppin",6,0],["Kevin McCullar Jr.",6,0]],"OKC":[["Shai Gilgeous-Alexander",2484,688],["Jalen Williams",1490,492],["Aaron Wiggins",914,132],["Luguentz Dort",719,182],["Isaiah Joe",756,107],["Chet Holmgren",479,349],["Isaiah Hartenstein",637,186],["Cason Wallace",568,128],["Alex Caruso",382,212],["Kenrich Williams",436,39],["Jaylin Williams",278,45],["Ajay Mitchell",234,41],["Dillon Jones",135,23],["Ousmane Dieng",142,14],["Branden Carlson",122,0],["Adam Flagler",65,0],["Alex Ducas",36,0],["Malevy Leons",2,0],["Alex Reese",2,0]],"ORL":[["Franz Wagner",1449,129],["Paolo Banchero",1191,147],["Anthony Black",736,41],["Kentavious Caldwell-Pope",673,25],["Wendell Carter Jr.",618,51],["Cole Anthony",630,11],["Jalen Suggs",567,0],["Tristan Da Silva",533,0],["Goga Bitadze",502,2],["Jonathan Isaac",380,18],["Moritz Wagner",386,0],["Jett Howard",267,6],["Caleb Houstan",239,6],["Cory Joseph",177,25],["Trevelin Queen",152,0],["Gary Harris",145,7]],"PHI":[["Tyrese Maxey",1369,0],["Kelly Oubre Jr.",906,0],["Guerschon Yabusele",768,0],["Paul George",665,0],["Quentin Grimes",612,0],["Ricky Council IV",532,0],["Joel Embiid",452,0],["Justin Edwards",445,0],["Jared McCain",352,0],["Adem Bona",337,0],["Jared Butler",321,0],["Andre Drummond",293,0],["Jeff Dowtin Jr.",285,0],["Caleb Martin",281,0],["Eric Gordon",266,0],["Lonnie Walker IV",247,0],["KJ Martin",154,0],["Kyle Lowry",138,0],["Reggie Jackson",136,0],["Jalen Hood-Schifino",102,0],["Alex Reese",74,0],["Marcus Bagley",67,0],["Oshae Brissett",52,0],["Chuma Okeke",48,0],["Colin Castleton",30,0],["David Roddy",18,0],["Pete Nance",15,0],["Lester Quiñones",9,0],["Phillip Wheeler",8,0],["Isaiah Mobley",6,0]],"PHX":[["Devin Booker",1923,0],["Kevin Durant",1647,0],["Bradley Beal",902,0],["Tyus Jones",829,0],["Royce O'Neale",680,0],["Grayson Allen",680,0],["Ryan Dunn",511,0],["Nick Richards",342,0],["Mason Plumlee",333,0],["Oso Ighodaro",255,0],["Bol Bol",244,0],["Monte Morris",233,0],["Jusuf Nurkić",215,0],["Collin Gillespie",194,0],["Josh Okogie",150,0],["Damion Lee",83,0],["Cody Martin",52,0],["TyTy Washington Jr.",35,0],["Jalen Bridges",9,0]],"POR":[["Anfernee Simons",1348,0],["Shaedon Sharpe",1335,0],["Deni Avdija",1219,0],["Toumani Camara",882,0],["Scoot Henderson",837,0],["Jerami Grant",677,0],["Deandre Ayton",576,0],["Dalano Banton",559,0],["Donovan Clingan",436,0],["Jabari Walker",313,0],["Kris Murray",287,0],["Duop Reath",194,0],["Rayan Rupert",155,0],["Robert Williams",116,0],["Matisse Thybulle",112,0],["Justin Minaya",18,0],["Bryce McGowens",13,0],["Sidy Cissoko",10,0],["Taze Moore",6,0]],"SAC":[["DeMar DeRozan",1710,0],["Domantas Sabonis",1337,0],["De'Aaron Fox",1124,0],["Malik Monk",1117,0],["Keegan Murray",942,0],["Zach LaVine",717,0],["Keon Ellis",666,0],["Trey Lyles",451,0],["Kevin Huerter",338,0],["Jonas Valančiūnas",279,0],["Doug McDermott",147,0],["Devin Carter",138,0],["Isaac Jones",134,0],["Jake LaRavia",115,0],["Markelle Fultz",61,0],["Jordan McLaughlin",53,0],["Alex Len",52,0],["Colby Jones",26,0],["Jae Crowder",23,0],["Mason Jones",23,0],["Orlando Robinson",19,0],["Isaiah Crawford",13,0],["Skal Labissière",5,0]],"SAS":[["Stephon Castle",1190,0],["Victor Wembanyama",1116,0],["Devin Vassell",1041,0],["Harrison Barnes",1011,0],["Keldon Johnson",979,0],["Julian Champagnie",815,0],["Chris Paul",723,0],["Jeremy Sochan",617,0],["Sandro Mamukelashvili",385,0],["De'Aaron Fox",335,0],["Malaki Branham",235,0],["Blake Wesley",217,0],["Zach Collins",167,0],["Charles Bassey",157,0],["Bismack Biyombo",144,0],["Tre Jones",123,0],["Jordan McLaughlin",45,0],["Sidy Cissoko",22,0],["David Duke Jr.",16,0],["Harrison Ingram",4,0]],"TOR":[["Scottie Barnes",1252,0],["RJ Barrett",1223,0],["Jakob Poeltl",824,0],["Gradey Dick",777,0],["Ochai Agbaji",667,0],["Immanuel Quickley",564,0],["Jamal Shead",533,0],["Chris Boucher",502,0],["Ja'Kobe Walter",449,0],["Jamison Battle",419,0],["Jonathan Mogbo",389,0],["Orlando Robinson",284,0],["Davion Mitchell",279,0],["A.J. Lawson",236,0],["Kelly Olynyk",171,0],["Bruce Brown",151,0],["Jared Rhoden",114,0],["Colin Castleton",79,0],["Cole Swider",59,0],["Bruno Fernando",58,0],["Garrett Temple",53,0],["Ulrich Chomche",5,0],["D.J. Carton",3,0]],"UTA":[["Collin Sexton",1159,0],["Keyonte George",1125,0],["Lauri Markkanen",892,0],["Brice Sensabaugh",772,0],["John Collins",758,0],["Kyle Filipowski",690,0],["Walker Kessler",641,0],["Isaiah Collier",615,0],["Jordan Clarkson",600,0],["Johnny Juzang",571,0],["Svi Mykhailiuk",334,0],["Cody Williams",230,0],["Drew Eubanks",215,0],["Micah Potter",162,0],["KJ Martin",120,0],["Oscar Tshiebwe",107,0],["Patty Mills",74,0],["Jaden Springer",64,0],["Elijah Harkless",32,0],["Taylor Hendricks",14,0]],"WAS":[["Jordan Poole",1391,0],["Alex Sarr",869,0],["Bub Carrington",807,0],["Bilal Coulibaly",727,0],["Corey Kispert",705,0],["Kyshawn George",590,0],["Jonas Valančiūnas",564,0],["Justin Champagnie",544,0],["Kyle Kuzma",486,0],["Tristan Vukcevic",330,0],["Malcolm Brogdon",305,0],["Richaun Holmes",230,0],["Jared Butler",220,0],["AJ Johnson",200,0],["Khris Middleton",150,0],["Marcus Smart",140,0],["Colby Jones",131,0],["Anthony Gill",129,0],["Marvin Bagley III",93,0],["Johnny Davis",80,0],["Jaylen Martin",75,0],["Patrick Baldwin Jr.",47,0],["JT Thor",43,0]]}},"2023-24":{"label":"2023–24","cap":136.021,"teams":{"ATL":["Atlanta Hawks","E",36,46,"NONE",0,0,"LOTTERY"],"BOS":["Boston Celtics","E",64,18,"CHAMP",16,3,"R1 4-1 MIA · CSF 4-1 CLE · CF 4-0 IND · FIN 4-1 DAL"],"BKN":["Brooklyn Nets","E",32,50,"NONE",0,0,"LOTTERY"],"CHI":["Chicago Bulls","E",39,43,"NONE",0,0,"LOTTERY"],"CHA":["Charlotte Hornets","E",21,61,"NONE",0,0,"LOTTERY"],"CLE":["Cleveland Cavaliers","E",48,34,"CSFL",5,7,"R1 4-3 ORL · CSF 1-4 BOS"],"DAL":["Dallas Mavericks","W",50,32,"FINL",13,9,"R1 4-2 LAC · CSF 4-2 OKC · CF 4-1 MIN · FIN 1-4 BOS"],"DEN":["Denver Nuggets","W",57,25,"CSFL",7,5,"R1 4-1 LAL · CSF 3-4 MIN"],"DET":["Detroit Pistons","E",14,68,"NONE",0,0,"LOTTERY"],"GSW":["Golden State Warriors","W",46,36,"NONE",0,0,"LOTTERY"],"HOU":["Houston Rockets","W",41,41,"NONE",0,0,"LOTTERY"],"IND":["Indiana Pacers","E",47,35,"CFL",8,9,"R1 4-2 MIL · CSF 4-3 NYK · CF 0-4 BOS"],"LAC":["LA Clippers","W",51,31,"R1L",2,4,"R1 2-4 DAL"],"LAL":["Los Angeles Lakers","W",47,35,"R1L",1,4,"R1 1-4 DEN"],"MEM":["Memphis Grizzlies","W",27,55,"NONE",0,0,"LOTTERY"],"MIA":["Miami Heat","E",46,36,"R1L",1,4,"R1 1-4 BOS"],"MIL":["Milwaukee Bucks","E",49,33,"R1L",2,4,"R1 2-4 IND"],"MIN":["Minnesota Timberwolves","W",56,26,"CFL",9,7,"R1 4-0 PHX · CSF 4-3 DEN · CF 1-4 DAL"],"NOP":["New Orleans Pelicans","W",49,33,"R1L",0,4,"R1 0-4 OKC"],"NYK":["New York Knicks","E",50,32,"CSFL",7,6,"R1 4-2 PHI · CSF 3-4 IND"],"OKC":["Oklahoma City Thunder","W",57,25,"CSFL",6,4,"R1 4-0 NOP · CSF 2-4 DAL"],"ORL":["Orlando Magic","E",47,35,"R1L",3,4,"R1 3-4 CLE"],"PHI":["Philadelphia 76ers","E",47,35,"R1L",2,4,"R1 2-4 NYK"],"PHX":["Phoenix Suns","W",49,33,"R1L",0,4,"R1 0-4 MIN"],"POR":["Portland Trail Blazers","W",21,61,"NONE",0,0,"LOTTERY"],"SAC":["Sacramento Kings","W",46,36,"NONE",0,0,"LOTTERY"],"SAS":["San Antonio Spurs","W",22,60,"NONE",0,0,"LOTTERY"],"TOR":["Toronto Raptors","E",25,57,"NONE",0,0,"LOTTERY"],"UTA":["Utah Jazz","W",31,51,"NONE",0,0,"LOTTERY"],"WAS":["Washington Wizards","E",15,67,"NONE",0,0,"LOTTERY"]},"rosters":{"ATL":[["Dejounte Murray",1753,0],["Trae Young",1389,0],["Bogdan Bogdanović",1333,0],["Jalen Johnson",896,0],["De'Andre Hunter",891,0],["Saddiq Bey",863,0],["Clint Capela",836,0],["Onyeka Okongwu",561,0],["Garrison Mathews",325,0],["Bruno Fernando",282,0],["Vít Krejčí",135,0],["Wesley Matthews",110,0],["Trent Forrest",83,0],["Kobe Bufkin",81,0],["Patty Mills",51,0],["AJ Griffin",48,0],["Dylan Windler",28,0],["Mouhamed Gueye",24,0],["Seth Lundy",14,0]],"BOS":[["Jayson Tatum",1987,475],["Jaylen Brown",1610,454],["Derrick White",1107,318],["Kristaps Porziņģis",1145,86],["Jrue Holiday",860,250],["Payton Pritchard",787,122],["Sam Hauser",712,103],["Al Horford",562,174],["Luke Kornet",334,39],["Oshae Brissett",201,16],["Svi Mykhailiuk",162,8],["Neemias Queta",154,4],["Xavier Tillman Sr.",80,12],["Dalano Banton",56,0],["Lamar Stevens",53,0],["Jaden Springer",35,4],["Jordan Walsh",15,2],["JD Davison",16,0],["Drew Peterson",11,0]],"BKN":[["Mikal Bridges",1606,0],["Cam Thomas",1482,0],["Nic Claxton",841,0],["Cameron Johnson",776,0],["Spencer Dinwiddie",604,0],["Dorian Finney-Smith",580,0],["Lonnie Walker IV",565,0],["Trendon Watford",432,0],["Dennis Schröder",424,0],["Day'Ron Sharpe",415,0],["Dennis Smith Jr.",369,0],["Royce O'Neale",364,0],["Jalen Wilson",214,0],["Noah Clowney",133,0],["Ben Simmons",92,0],["Harry Giles",54,0],["Armoni Brooks",42,0],["Keon Johnson",31,0],["Keita Bates-Diop",23,0],["Dariq Whitehead",3,0]],"CHI":[["DeMar DeRozan",1897,0],["Coby White",1509,0],["Nikola Vučević",1370,0],["Ayo Dosunmu",924,0],["Alex Caruso",715,0],["Andre Drummond",663,0],["Zach LaVine",487,0],["Patrick Williams",429,0],["Jevon Carter",357,0],["Torrey Craig",303,0],["Dalen Terry",180,0],["Javonte Green",110,0],["Julian Phillips",89,0],["Onuralp Bitim",80,0],["Terry Taylor",46,0],["Adama Sanogo",36,0],["Henri Drell",11,0]],"CHA":[["Miles Bridges",1449,0],["Brandon Miller",1279,0],["Terry Rozier",696,0],["Nick Richards",652,0],["P.J. Washington",600,0],["LaMelo Ball",526,0],["Grant Williams",402,0],["Gordon Hayward",362,0],["Tre Mann",333,0],["Vasilije Micić",323,0],["Bryce McGowens",302,0],["Nick Smith Jr.",302,0],["Dāvis Bertāns",246,0],["Mark Williams",242,0],["Cody Martin",211,0],["JT Thor",199,0],["Ish Smith",139,0],["Aleksej Pokusevski",134,0],["Seth Curry",72,0],["Leaky Black",69,0],["Théo Maledon",54,0],["James Bouknight",50,0],["Marques Bolden",37,0],["Nathan Mensah",33,0],["Amari Bailey",23,0],["Frank Ntilikina",5,0]],"CLE":[["Donovan Mitchell",1463,296],["Jarrett Allen",1271,68],["Darius Garland",1028,188],["Caris LeVert",952,111],["Evan Mobley",785,192],["Max Strus",853,114],["Georges Niang",768,28],["Isaac Okoro",647,66],["Sam Merrill",485,33],["Dean Wade",291,11],["Craig Porter Jr.",285,0],["Tristan Thompson",161,15],["Marcus Morris",69,55],["Damian Jones",107,0],["Emoni Bates",41,0],["Isaiah Mobley",23,0],["Ty Jerome",4,0],["Pete Nance",3,0]],"DAL":[["Luka Dončić",2370,635],["Kyrie Irving",1487,487],["Tim Hardaway Jr.",1139,61],["Derrick Jones Jr.",657,200],["Dereck Lively II",483,165],["P.J. Washington",339,286],["Jaden Hardy",530,80],["Josh Green",469,109],["Daniel Gafford",324,197],["Danté Exum",428,43],["Grant Williams",382,0],["Maxi Kleber",191,48],["Dwight Powell",208,6],["Seth Curry",154,0],["A.J. Lawson",136,11],["Olivier-Maxence Prosper",121,0],["Richaun Holmes",78,0],["Markieff Morris",66,3],["Brandon Williams",54,0],["Dexter Dennis",22,0],["Greg Brown III",15,0],["Alex Fudge",11,0]],"DEN":[["Nikola Jokić",2085,344],["Michael Porter Jr.",1356,189],["Jamal Murray",1250,247],["Aaron Gordon",1013,172],["Reggie Jackson",833,42],["Kentavious Caldwell-Pope",766,97],["Christian Braun",600,61],["Peyton Watson",532,18],["Justin Holiday",234,35],["Julian Strawther",227,7],["Zeke Nnaji",186,5],["DeAndre Jordan",142,4],["Collin Gillespie",87,0],["Jalen Pickett",42,4],["Jay Huff",23,0],["Braxton Key",22,0],["Hunter Tyson",20,1]],"DET":[["Cade Cunningham",1405,0],["Jaden Ivey",1185,0],["Jalen Duren",841,0],["Marcus Sasser",586,0],["Bojan Bogdanović",565,0],["Ausar Thompson",556,0],["Alec Burks",540,0],["Isaiah Stewart",503,0],["James Wiseman",446,0],["Killian Hayes",289,0],["Marvin Bagley III",265,0],["Simone Fontecchio",247,0],["Kevin Knox",223,0],["Evan Fournier",208,0],["Malachi Flynn",192,0],["Chimezie Metu",147,0],["Stanley Umude",127,0],["Isaiah Livers",114,0],["Troy Brown Jr.",93,0],["Tosan Evbuomwan",91,0],["Jared Rhoden",83,0],["Danilo Gallinari",52,0],["Mike Muscala",45,0],["Joe Harris",39,0],["Buddy Boeheim",34,0],["Quentin Grimes",32,0],["Jaylen Nowell",30,0],["Monte Morris",27,0],["Shake Milton",27,0],["Taj Gibson",18,0]],"GSW":[["Stephen Curry",1956,0],["Klay Thompson",1375,0],["Jonathan Kuminga",1188,0],["Andrew Wiggins",939,0],["Brandin Podziemski",682,0],["Trayce Jackson-Davis",540,0],["Chris Paul",533,0],["Moses Moody",533,0],["Dario Šarić",515,0],["Draymond Green",475,0],["Kevon Looney",334,0],["Gary Payton II",240,0],["Lester Quiñones",164,0],["Gui Santos",82,0],["Cory Joseph",63,0],["Jerome Robinson",31,0],["Pat Spencer",4,0],["Usman Garuba",3,0]],"HOU":[["Jalen Green",1610,0],["Alperen Şengün",1331,0],["Fred VanVleet",1270,0],["Jabari Smith Jr.",1044,0],["Dillon Brooks",915,0],["Amen Thompson",592,0],["Cam Whitmore",579,0],["Aaron Holiday",514,0],["Jeff Green",509,0],["Jock Landale",274,0],["Jae'Sean Tate",265,0],["Tari Eason",215,0],["Reggie Bullock",96,0],["Nate Williams",63,0],["Boban Marjanović",45,0],["Nate Hinton",33,0],["Jermaine Samuels",20,0]],"IND":[["Tyrese Haliburton",1389,280],["Myles Turner",1313,289],["Pascal Siakam",872,367],["Aaron Nesmith",877,178],["Obi Toppin",843,185],["T.J. McConnell",727,200],["Andrew Nembhard",626,253],["Bennedict Mathurin",856,0],["Buddy Hield",623,0],["Jalen Smith",601,13],["Isaiah Jackson",383,57],["Bruce Brown",398,0],["Ben Sheppard",252,88],["Jarace Walker",120,8],["Jordan Nwora",94,0],["Doug McDermott",75,13],["Oscar Tshiebwe",26,0],["Kendall Brown",21,4],["James Johnson",8,1],["Quenton Jackson",2,0],["Daniel Theis",2,0],["Isaiah Wong",2,0]],"LAC":[["Paul George",1671,117],["Kawhi Leonard",1613,24],["James Harden",1192,127],["Norman Powell",1056,77],["Ivica Zubac",794,97],["Russell Westbrook",754,38],["Terance Mann",658,56],["Amir Coffey",463,17],["Daniel Theis",374,3],["Bones Hyland",256,11],["Mason Plumlee",244,19],["Brandon Boston Jr.",167,5],["Kobe Brown",89,0],["P.J. Tucker",46,11],["Xavier Moon",33,0],["Moussa Diabaté",29,0],["Jordan Miller",13,0],["KJ Martin",10,0],["Robert Covington",9,0],["Nicolas Batum",8,0],["Joshua Primo",2,0]],"LAL":[["Anthony Davis",1876,139],["LeBron James",1822,139],["D'Angelo Russell",1369,71],["Austin Reaves",1300,84],["Rui Hachimura",923,39],["Taurean Prince",697,37],["Christian Wood",347,0],["Jaxson Hayes",303,1],["Max Christie",284,0],["Cam Reddish",260,0],["Spencer Dinwiddie",191,15],["Jarred Vanderbilt",150,0],["Gabe Vincent",34,7],["Jalen Hood-Schifino",34,0],["Colin Castleton",24,0],["Skylar Mays",22,0],["D'Moi Hodge",14,0],["Dylan Windler",12,0],["Maxwell Lewis",11,0],["Alex Fudge",4,0],["Harry Giles",2,0]],"MEM":[["Jaren Jackson Jr.",1486,0],["Desmond Bane",997,0],["GG Jackson II",699,0],["Santi Aldama",654,0],["Vince Williams Jr.",521,0],["Luke Kennard",429,0],["Ziaire Williams",420,0],["David Roddy",403,0],["Jake LaRavia",379,0],["Marcus Smart",289,0],["Scotty Pippen Jr.",271,0],["John Konchar",235,0],["Ja Morant",226,0],["Lamar Stevens",219,0],["Xavier Tillman Sr.",204,0],["Derrick Rose",191,0],["Jacob Gilyard",173,0],["Trey Jemison",171,0],["Jordan Goodwin",170,0],["Bismack Biyombo",156,0],["Brandon Clarke",68,0],["Jaylen Nowell",51,0],["Mãozinha Pereira",48,0],["DeJon Jarreau",43,0],["Zavier Simpson",42,0],["Kenneth Lofton Jr.",39,0],["Matthew Hurt",32,0],["Wenyen Gabriel",17,0],["Timmy Allen",13,0],["Yuta Watanabe",13,0],["Tosan Evbuomwan",10,0],["Jack White",6,0],["Shaquille Harrison",2,0]],"MIA":[["Bam Adebayo",1367,113],["Jimmy Butler III",1246,0],["Tyler Herro",875,84],["Jaime Jaquez Jr.",889,51],["Duncan Robinson",875,13],["Caleb Martin",640,58],["Terry Rozier",509,0],["Kevin Love",485,9],["Haywood Highsmith",405,24],["Josh Richardson",425,0],["Nikola Jović",352,47],["Kyle Lowry",303,0],["Thomas Bryant",217,12],["Delon Wright",76,32],["Orlando Robinson",99,0],["Jamal Cain",97,0],["Patty Mills",76,18],["Cole Swider",42,0],["Dru Smith",39,0],["R.J. Hampton",10,0],["Alondes Williams",5,0]],"MIL":[["Giannis Antetokounmpo",2222,0],["Damian Lillard",1775,125],["Bobby Portis Jr.",1130,99],["Brook Lopez",990,106],["Khris Middleton",828,148],["Malik Beasley",889,53],["Pat Connaughton",428,27],["Jae Crowder",312,9],["Cameron Payne",291,0],["A.J. Green",252,17],["MarJon Beauchamp",211,3],["Patrick Beverley",157,49],["Andre Jackson Jr.",125,12],["Danilo Gallinari",47,11],["Thanasis Antetokounmpo",32,0],["Chris Livingston",26,2],["Robin Lopez",18,0],["TyTy Washington Jr.",14,0],["Lindell Wigginton",6,0],["Ryan Rollins",3,0]],"MIN":[["Anthony Edwards",2049,441],["Karl-Anthony Towns",1349,305],["Naz Reid",1090,177],["Rudy Gobert",1061,181],["Mike Conley",869,174],["Jaden McDaniels",757,195],["Nickeil Alexander-Walker",655,116],["Kyle Anderson",506,64],["Jordan McLaughlin",195,4],["Shake Milton",178,0],["Monte Morris",137,21],["Troy Brown Jr.",154,0],["Luka Garza",99,29],["Josh Minott",50,6],["T.J. Warren",41,0],["Leonard Miller",29,0],["Daishen Nix",27,0],["Wendell Moore Jr.",18,7]],"NOP":[["Zion Williamson",1601,0],["CJ McCollum",1322,71],["Brandon Ingram",1332,57],["Jonas Valančiūnas",1002,58],["Herbert Jones",837,52],["Trey Murphy III",842,46],["Jordan Hawkins",524,0],["Naji Marshall",466,36],["Jose Alvarado",397,7],["Larry Nance Jr.",350,25],["Dyson Daniels",354,4],["Matt Ryan",152,0],["Jeremiah Robinson-Earl",115,2],["Cody Zeller",76,0],["Kira Lewis Jr.",44,0],["Dereon Seabron",14,0],["E.J. Liddell",4,0],["Izaiah Brockington",4,0]],"NYK":[["Jalen Brunson",2212,421],["Donte DiVincenzo",1259,231],["Julius Randle",1102,0],["Josh Hart",761,189],["Miles McBride",562,143],["Isaiah Hartenstein",582,110],["RJ Barrett",474,0],["OG Anunoby",325,136],["Immanuel Quickley",450,0],["Precious Achiuwa",372,47],["Quentin Grimes",327,0],["Bojan Bogdanović",303,24],["Alec Burks",149,89],["Mitchell Robinson",173,17],["Jericho Sims",92,7],["Malachi Flynn",31,0],["DaQuan Jeffries",14,8],["Taj Gibson",16,0],["Shake Milton",11,5],["Jacob Toppin",13,0],["Evan Fournier",12,0],["Charlie Brown Jr.",6,0],["Dylan Windler",3,0],["Mamadi Diakite",0,2]],"OKC":[["Shai Gilgeous-Alexander",2254,302],["Jalen Williams",1355,187],["Chet Holmgren",1357,156],["Josh Giddey",986,87],["Luguentz Dort",860,107],["Isaiah Joe",636,64],["Aaron Wiggins",542,62],["Cason Wallace",561,42],["Kenrich Williams",325,4],["Jaylin Williams",276,44],["Gordon Hayward",138,0],["Lindy Waters III",137,0],["Ousmane Dieng",133,2],["Vasilije Micić",99,0],["Tre Mann",49,0],["Dāvis Bertāns",44,0],["Olivier Sarr",34,0],["Bismack Biyombo",18,0],["Mike Muscala",17,0],["Aleksej Pokusevski",12,0],["Keyontae Johnson",11,0],["Adam Flagler",3,0]],"ORL":[["Paolo Banchero",1804,189],["Franz Wagner",1421,132],["Jalen Suggs",943,103],["Cole Anthony",937,36],["Moritz Wagner",868,44],["Wendell Carter Jr.",603,53],["Jonathan Isaac",393,44],["Gary Harris",372,25],["Markelle Fultz",335,45],["Anthony Black",316,6],["Goga Bitadze",311,0],["Joe Ingles",296,11],["Caleb Houstan",253,3],["Chuma Okeke",107,6],["Trevelin Queen",40,0],["Jett Howard",29,5],["Admiral Schofield",26,0],["Kevon Harris",4,0]],"PHI":[["Tyrese Maxey",1816,179],["Joel Embiid",1353,198],["Tobias Harris",1204,54],["Kelly Oubre Jr.",1049,79],["Paul Reed",600,9],["De'Anthony Melton",421,0],["Buddy Hield",390,22],["Nicolas Batum",312,38],["Cameron Payne",287,28],["Patrick Beverley",294,0],["Mo Bamba",253,0],["Marcus Morris",247,0],["Kyle Lowry",184,42],["KJ Martin",214,0],["Ricky Council IV",173,0],["Danuel House Jr.",144,0],["Jaden Springer",128,0],["Robert Covington",118,0],["Furkan Korkmaz",88,0],["Jeff Dowtin Jr.",52,0],["Terquavion Smith",52,0],["D.J. Wilson",10,0],["P.J. Tucker",6,0],["Kenneth Lofton Jr.",2,0]],"PHX":[["Kevin Durant",2032,107],["Devin Booker",1841,110],["Bradley Beal",964,66],["Grayson Allen",1014,7],["Jusuf Nurkić",829,31],["Eric Gordon",749,32],["Drew Eubanks",379,17],["Josh Okogie",277,14],["Royce O'Neale",244,20],["Bol Bol",223,2],["Jordan Goodwin",198,0],["Chimezie Metu",185,0],["Keita Bates-Diop",174,0],["Nassir Little",152,7],["Yuta Watanabe",104,0],["Saben Lee",71,0],["Udoka Azubuike",35,0],["Thaddeus Young",23,0],["David Roddy",22,0],["Isaiah Thomas",8,0],["Théo Maledon",5,0],["Ish Wainright",3,0]],"POR":[["Jerami Grant",1132,0],["Anfernee Simons",1039,0],["Deandre Ayton",920,0],["Scoot Henderson",868,0],["Jabari Walker",638,0],["Duop Reath",617,0],["Malcolm Brogdon",613,0],["Toumani Camara",527,0],["Shaedon Sharpe",510,0],["Dalano Banton",501,0],["Kris Murray",376,0],["Matisse Thybulle",354,0],["Rayan Rupert",155,0],["Skylar Mays",133,0],["Ashton Hagans",80,0],["Moses Brown",75,0],["Justin Minaya",61,0],["Robert Williams",41,0],["Ibou Badji",34,0],["Ish Wainright",20,0],["Taze Moore",18,0],["Jamaree Bouyea",10,0]],"SAC":[["De'Aaron Fox",1966,0],["Domantas Sabonis",1593,0],["Keegan Murray",1172,0],["Malik Monk",1110,0],["Harrison Barnes",1000,0],["Kevin Huerter",655,0],["Trey Lyles",419,0],["Davion Mitchell",379,0],["Keon Ellis",310,0],["Chris Duarte",230,0],["Sasha Vezenkov",225,0],["JaVale McGee",185,0],["Alex Len",120,0],["Kessler Edwards",93,0],["Colby Jones",64,0],["Jordan Ford",12,0],["Jalen Slawson",8,0],["Juan Toscano-Anderson",7,0],["Mason Jones",7,0],["Filip Petrušev",3,0]],"SAS":[["Victor Wembanyama",1522,0],["Devin Vassell",1323,0],["Keldon Johnson",1084,0],["Jeremy Sochan",861,0],["Zach Collins",776,0],["Tre Jones",771,0],["Malaki Branham",690,0],["Julian Champagnie",504,0],["Cedi Osman",489,0],["Doug McDermott",276,0],["Blake Wesley",268,0],["Sandro Mamukelashvili",190,0],["Dominick Barlow",144,0],["Devonte' Graham",114,0],["Charles Bassey",63,0],["Sidy Cissoko",45,0],["David Duke Jr.",26,0],["RaiQuan Gray",23,0],["Mamadi Diakite",12,0],["Jamaree Bouyea",11,0]],"TOR":[["Scottie Barnes",1191,0],["Gary Trent Jr.",974,0],["Pascal Siakam",865,0],["Immanuel Quickley",706,0],["Dennis Schröder",698,0],["RJ Barrett",696,0],["Jakob Poeltl",555,0],["Gradey Dick",510,0],["OG Anunoby",408,0],["Kelly Olynyk",356,0],["Bruce Brown",328,0],["Chris Boucher",322,0],["Jordan Nwora",270,0],["Precious Achiuwa",193,0],["Ochai Agbaji",181,0],["Jalen McDaniels",169,0],["Malachi Flynn",157,0],["Javon Freeman-Liberty",153,0],["Jontay Porter",115,0],["Thaddeus Young",114,0],["Garrett Temple",88,0],["Jahmi'us Ramsey",47,0],["Otto Porter Jr.",39,0],["Mouhamadou Gueye",26,0],["Kobi Simmons",20,0],["Malik Williams",19,0],["D.J. Carton",11,0],["Markquis Nowell",2,0]],"UTA":[["Collin Sexton",1458,0],["Lauri Markkanen",1278,0],["John Collins",1027,0],["Keyonte George",974,0],["Jordan Clarkson",942,0],["Walker Kessler",518,0],["Talen Horton-Tucker",516,0],["Simone Fontecchio",445,0],["Kelly Olynyk",406,0],["Kris Dunn",357,0],["Taylor Hendricks",292,0],["Ochai Agbaji",274,0],["Brice Sensabaugh",241,0],["Omer Yurtseven",222,0],["Luka Šamanić",177,0],["Johnny Juzang",144,0],["Kenneth Lofton Jr.",55,0],["Micah Potter",53,0],["Darius Bazley",48,0],["Kira Lewis Jr.",45,0],["Jason Preston",12,0]],"WAS":[["Kyle Kuzma",1553,0],["Jordan Poole",1356,0],["Deni Avdija",1102,0],["Corey Kispert",1070,0],["Tyus Jones",790,0],["Bilal Coulibaly",532,0],["Daniel Gafford",490,0],["Landry Shamet",327,0],["Marvin Bagley III",318,0],["Jared Butler",251,0],["Eugene Omoruyi",207,0],["Anthony Gill",189,0],["Danilo Gallinari",181,0],["Patrick Baldwin Jr.",168,0],["Johnny Davis",152,0],["Delon Wright",134,0],["Richaun Holmes",121,0],["Mike Muscala",95,0],["Justin Champagnie",89,0],["Tristan Vukcevic",85,0],["Jules Bernard",74,0],["Ryan Rollins",41,0],["Hamidou Diallo",2,0]]}},"2022-23":{"label":"2022–23","cap":123.655,"teams":{"ATL":["Atlanta Hawks","E",41,41,"R1L",2,4,"R1 2-4 BOS"],"BOS":["Boston Celtics","E",57,25,"CFL",11,9,"R1 4-2 ATL · CSF 4-3 PHI · CF 3-4 MIA"],"BKN":["Brooklyn Nets","E",45,37,"R1L",0,4,"R1 0-4 PHI"],"CHI":["Chicago Bulls","E",40,42,"NONE",0,0,"LOTTERY"],"CHA":["Charlotte Hornets","E",27,55,"NONE",0,0,"LOTTERY"],"CLE":["Cleveland Cavaliers","E",51,31,"R1L",1,4,"R1 1-4 NYK"],"DAL":["Dallas Mavericks","W",38,44,"NONE",0,0,"LOTTERY"],"DEN":["Denver Nuggets","W",53,29,"CHAMP",16,4,"R1 4-1 MIN · CSF 4-2 PHX · CF 4-0 LAL · FIN 4-1 MIA"],"DET":["Detroit Pistons","E",17,65,"NONE",0,0,"LOTTERY"],"GSW":["Golden State Warriors","W",44,38,"CSFL",6,7,"R1 4-3 SAC · CSF 2-4 LAL"],"HOU":["Houston Rockets","W",22,60,"NONE",0,0,"LOTTERY"],"IND":["Indiana Pacers","E",35,47,"NONE",0,0,"LOTTERY"],"LAC":["LA Clippers","W",44,38,"R1L",1,4,"R1 1-4 PHX"],"LAL":["Los Angeles Lakers","W",43,39,"CFL",8,8,"R1 4-2 MEM · CSF 4-2 GSW · CF 0-4 DEN"],"MEM":["Memphis Grizzlies","W",51,31,"R1L",2,4,"R1 2-4 LAL"],"MIA":["Miami Heat","E",44,38,"FINL",13,10,"R1 4-1 MIL · CSF 4-2 NYK · CF 4-3 BOS · FIN 1-4 DEN"],"MIL":["Milwaukee Bucks","E",58,24,"R1L",1,4,"R1 1-4 MIA"],"MIN":["Minnesota Timberwolves","W",42,40,"R1L",1,4,"R1 1-4 DEN"],"NOP":["New Orleans Pelicans","W",42,40,"NONE",0,0,"LOTTERY"],"NYK":["New York Knicks","E",47,35,"CSFL",6,5,"R1 4-1 CLE · CSF 2-4 MIA"],"OKC":["Oklahoma City Thunder","W",40,42,"NONE",0,0,"LOTTERY"],"ORL":["Orlando Magic","E",34,48,"NONE",0,0,"LOTTERY"],"PHI":["Philadelphia 76ers","E",54,28,"CSFL",7,4,"R1 4-0 BKN · CSF 3-4 BOS"],"PHX":["Phoenix Suns","W",45,37,"CSFL",6,5,"R1 4-1 LAC · CSF 2-4 DEN"],"POR":["Portland Trail Blazers","W",33,49,"NONE",0,0,"LOTTERY"],"SAC":["Sacramento Kings","W",48,34,"R1L",3,4,"R1 3-4 GSW"],"SAS":["San Antonio Spurs","W",22,60,"NONE",0,0,"LOTTERY"],"TOR":["Toronto Raptors","E",41,41,"NONE",0,0,"LOTTERY"],"UTA":["Utah Jazz","W",37,45,"NONE",0,0,"LOTTERY"],"WAS":["Washington Wizards","E",35,47,"NONE",0,0,"LOTTERY"]},"rosters":{"ATL":[["Trae Young",1914,175],["Dejounte Murray",1515,115],["De'Andre Hunter",1029,100],["John Collins",931,68],["Bogdan Bogdanović",756,80],["Clint Capela",779,50],["Onyeka Okongwu",791,36],["AJ Griffin",639,0],["Jalen Johnson",395,26],["Saddiq Bey",291,45],["Aaron Holiday",247,0],["Justin Holiday",126,0],["Frank Kaminsky",71,0],["Trent Forrest",52,0],["Jarrett Culver",44,0],["Garrison Mathews",43,0],["Vít Krejčí",36,0],["Bruno Fernando",27,0],["Tyrese Martin",21,0],["Donovan Williams",4,0]],"BOS":[["Jayson Tatum",2225,543],["Jaylen Brown",1784,453],["Derrick White",1017,267],["Malcolm Brogdon",1000,226],["Marcus Smart",703,298],["Al Horford",616,133],["Grant Williams",641,76],["Sam Hauser",512,30],["Robert Williams",279,153],["Payton Pritchard",270,32],["Luke Kornet",261,17],["Blake Griffin",170,0],["Mike Muscala",118,9],["Noah Vonleh",25,0],["Justin Jackson",20,0],["JD Davison",19,0],["Justin Champagnie",5,2],["Mfiondu Kabengele",6,0]],"BKN":[["Kevin Durant",1158,0],["Kyrie Irving",1084,0],["Nic Claxton",961,42],["Mikal Bridges",706,94],["Royce O'Neale",671,20],["Cam Thomas",604,6],["Seth Curry",561,25],["Joe Harris",562,7],["Spencer Dinwiddie",429,66],["Cameron Johnson",414,74],["Edmond Sumner",378,0],["Yuta Watanabe",322,3],["Ben Simmons",291,0],["T.J. Warren",247,0],["Patty Mills",246,0],["Day'Ron Sharpe",227,6],["Dorian Finney-Smith",186,25],["Markieff Morris",96,0],["David Duke Jr.",85,2],["Dru Smith",33,0],["RaiQuan Gray",16,0],["Kessler Edwards",15,0],["Nerlens Noel",3,0]],"CHI":[["Zach LaVine",1913,0],["DeMar DeRozan",1816,0],["Nikola Vučević",1447,0],["Patrick Williams",833,0],["Coby White",715,0],["Ayo Dosunmu",687,0],["Andre Drummond",399,0],["Alex Caruso",374,0],["Goran Dragić",326,0],["Derrick Jones Jr.",319,0],["Javonte Green",165,0],["Patrick Beverley",127,0],["Dalen Terry",85,0],["Carlik Jones",20,0],["Terry Taylor",20,0],["Tony Bradley",19,0],["Marko Simonovic",6,0],["Malcolm Hill",5,0]],"CHA":[["Terry Rozier",1329,0],["P.J. Washington",1144,0],["Kelly Oubre Jr.",972,0],["LaMelo Ball",838,0],["Gordon Hayward",733,0],["Mason Plumlee",685,0],["Jalen McDaniels",595,0],["Nick Richards",532,0],["Dennis Smith Jr.",474,0],["Mark Williams",387,0],["Théo Maledon",295,0],["JT Thor",262,0],["Bryce McGowens",246,0],["Svi Mykhailiuk",201,0],["James Bouknight",191,0],["Kai Jones",157,0],["Cody Martin",35,0],["Xavier Sneed",17,0],["Kobi Simmons",5,0]],"CLE":[["Donovan Mitchell",1922,116],["Darius Garland",1490,103],["Evan Mobley",1277,49],["Jarrett Allen",969,47],["Caris LeVert",897,75],["Cedi Osman",669,30],["Isaac Okoro",490,32],["Kevin Love",347,0],["Lamar Stevens",328,5],["Dean Wade",206,2],["Ricky Rubio",171,0],["Raul Neto",157,1],["Robin Lopez",112,8],["Mamadi Diakite",57,0],["Danny Green",52,3],["Isaiah Mobley",31,0],["Sam Merrill",25,0],["Dylan Windler",5,0]],"DAL":[["Luka Dončić",2138,0],["Christian Wood",1114,0],["Tim Hardaway Jr.",1019,0],["Spencer Dinwiddie",940,0],["Reggie Bullock",561,0],["Josh Green",546,0],["Kyrie Irving",539,0],["Dwight Powell",506,0],["Jaden Hardy",420,0],["Dorian Finney-Smith",365,0],["Maxi Kleber",220,0],["Dāvis Bertāns",206,0],["JaVale McGee",186,0],["Frank Ntilikina",135,0],["McKinley Wright IV",114,0],["Theo Pinson",95,0],["Justin Holiday",79,0],["Kemba Walker",72,0],["A.J. Lawson",54,0],["Markieff Morris",36,0],["Facundo Campazzo",10,0],["Tyler Dorsey",9,0],["Chris Silva",2,0]],"DEN":[["Nikola Jokić",1690,600],["Jamal Murray",1298,522],["Aaron Gordon",1109,265],["Michael Porter Jr.",1080,267],["Bruce Brown",923,240],["Kentavious Caldwell-Pope",822,212],["Jeff Green",437,82],["Bones Hyland",508,0],["Christian Braun",360,61],["Vlatko Čančar",297,0],["Zeke Nnaji",277,5],["DeAndre Jordan",199,5],["Reggie Jackson",127,3],["Ish Smith",108,2],["Thomas Bryant",83,0],["Davon Reed",81,0],["Peyton Watson",75,5],["Jack White",21,0]],"DET":[["Bojan Bogdanović",1273,0],["Jaden Ivey",1204,0],["Killian Hayes",786,0],["Saddiq Bey",771,0],["Alec Burks",652,0],["Jalen Duren",612,0],["Isaiah Stewart",567,0],["Hamidou Diallo",522,0],["Marvin Bagley III",504,0],["Cory Joseph",427,0],["Isaiah Livers",346,0],["James Wiseman",305,0],["Cade Cunningham",239,0],["Kevin Knox",237,0],["Rodney McGruder",183,0],["Eugene Omoruyi",165,0],["R.J. Hampton",153,0],["Jared Rhoden",45,0],["Nerlens Noel",32,0],["Buddy Boeheim",16,0],["Braxton Key",4,0],["Stanley Umude",2,0]],"GSW":[["Stephen Curry",1648,396],["Jordan Poole",1675,134],["Klay Thompson",1509,241],["Andrew Wiggins",633,217],["Donte DiVincenzo",678,71],["Draymond Green",617,113],["Jonathan Kuminga",666,34],["Kevon Looney",578,84],["Anthony Lamb",415,5],["JaMychal Green",366,23],["Moses Moody",302,70],["Ty Jerome",309,0],["James Wiseman",145,0],["Patrick Baldwin Jr.",122,0],["Gary Payton II",40,82],["Ryan Rollins",23,0],["Andre Iguodala",17,0],["Lester Quiñones",10,0]],"HOU":[["Jalen Green",1683,0],["Kevin Porter Jr.",1130,0],["Alperen Şengün",1109,0],["KJ Martin",1039,0],["Jabari Smith Jr.",1010,0],["Tari Eason",760,0],["Eric Gordon",615,0],["Josh Christopher",372,0],["Jae'Sean Tate",283,0],["Daishen Nix",226,0],["Usman Garuba",225,0],["Garrison Mathews",214,0],["TyTy Washington Jr.",145,0],["Bruno Fernando",126,0],["Boban Marjanović",102,0],["Frank Kaminsky",18,0],["Darius Days",15,0],["Trevor Hudgins",9,0]],"IND":[["Buddy Hield",1344,0],["Bennedict Mathurin",1302,0],["Tyrese Haliburton",1160,0],["Myles Turner",1113,0],["Aaron Nesmith",738,0],["Andrew Nembhard",709,0],["T.J. McConnell",650,0],["Jalen Smith",642,0],["Isaiah Jackson",455,0],["Oshae Brissett",398,0],["Chris Duarte",362,0],["Jordan Nwora",313,0],["Terry Taylor",69,0],["Goga Bitadze",69,0],["George Hill",57,0],["James Johnson",51,0],["Daniel Theis",49,0],["Gabe York",24,0],["Trevelin Queen",21,0],["Kendall Brown",9,0]],"LAC":[["Paul George",1332,0],["Kawhi Leonard",1239,69],["Norman Powell",1019,109],["Ivica Zubac",818,46],["Terance Mann",713,53],["Marcus Morris",728,26],["Reggie Jackson",566,0],["Nicolas Batum",478,22],["Russell Westbrook",332,118],["John Wall",386,0],["Eric Gordon",241,51],["Robert Covington",288,0],["Luke Kennard",274,0],["Mason Plumlee",172,41],["Bones Hyland",151,43],["Amir Coffey",172,0],["Moses Brown",155,0],["Brandon Boston Jr.",143,0],["Moussa Diabaté",59,0],["Jason Preston",41,0],["Xavier Moon",7,0]],"LAL":[["LeBron James",1590,392],["Anthony Davis",1451,361],["Austin Reaves",833,270],["Dennis Schröder",830,118],["Russell Westbrook",827,0],["Lonnie Walker IV",654,80],["Troy Brown Jr.",541,22],["Rui Hachimura",317,195],["D'Angelo Russell",296,213],["Thomas Bryant",496,0],["Wenyen Gabriel",372,10],["Malik Beasley",289,33],["Patrick Beverley",288,0],["Kendrick Nunn",262,0],["Jarred Vanderbilt",187,69],["Max Christie",128,13],["Juan Toscano-Anderson",81,0],["Damian Jones",55,0],["Matt Ryan",47,0],["Mo Bamba",33,0],["Scotty Pippen Jr.",14,0],["Tristan Thompson",0,11],["Shaquille Harrison",0,10],["Cole Swider",9,0],["Davon Reed",8,0]],"MEM":[["Ja Morant",1596,123],["Desmond Bane",1247,141],["Jaren Jackson Jr.",1173,108],["Dillon Brooks",1047,63],["Tyus Jones",823,27],["Santi Aldama",696,39],["Brandon Clarke",558,0],["David Roddy",466,23],["Xavier Tillman Sr.",429,52],["John Konchar",364,4],["Steven Adams",361,0],["Luke Kennard",272,36],["Ziaire Williams",210,5],["Kenneth Lofton Jr.",120,7],["Jake LaRavia",105,0],["Kennedy Chandler",78,0],["Vince Williams Jr.",30,0],["Danny Green",9,0],["Jacob Gilyard",3,0]],"MIA":[["Jimmy Butler III",1466,592],["Bam Adebayo",1529,412],["Tyler Herro",1347,12],["Max Strus",923,215],["Caleb Martin",683,291],["Gabe Vincent",641,279],["Kyle Lowry",615,212],["Duncan Robinson",268,207],["Victor Oladipo",449,23],["Kevin Love",162,137],["Haywood Highsmith",236,60],["Dewayne Dedmon",171,0],["Cody Zeller",98,46],["Orlando Robinson",116,0],["Jamal Cain",98,0],["Nikola Jović",82,2],["Omer Yurtseven",40,4],["Udonis Haslem",27,0],["Jamaree Bouyea",15,0],["Dru Smith",11,0]],"MIL":[["Giannis Antetokounmpo",1959,70],["Jrue Holiday",1290,89],["Brook Lopez",1239,95],["Bobby Portis Jr.",987,48],["Grayson Allen",750,58],["Jevon Carter",651,5],["Khris Middleton",497,119],["Pat Connaughton",466,48],["Joe Ingles",317,34],["MarJon Beauchamp",266,5],["Jordan Nwora",229,0],["Wesley Matthews",179,12],["George Hill",175,0],["A.J. Green",154,0],["Jae Crowder",124,7],["Serge Ibaka",66,0],["Sandro Mamukelashvili",57,0],["Thanasis Antetokounmpo",51,0],["Lindell Wigginton",50,0],["Meyers Leonard",43,0],["Goran Dragić",39,4]],"MIN":[["Anthony Edwards",1946,158],["Rudy Gobert",939,75],["D'Angelo Russell",967,0],["Jaden McDaniels",953,0],["Naz Reid",781,0],["Jaylen Nowell",704,16],["Karl-Anthony Towns",602,91],["Kyle Anderson",647,34],["Taurean Prince",493,39],["Mike Conley",337,60],["Austin Rivers",255,10],["Luka Garza",181,0],["Nickeil Alexander-Walker",135,42],["Jordan McLaughlin",161,0],["Nathan Knight",139,2],["Bryn Forbes",89,0],["Matt Ryan",75,0],["Josh Minott",46,0],["Wendell Moore Jr.",42,0],["A.J. Lawson",2,0]],"NOP":[["CJ McCollum",1568,0],["Trey Murphy III",1148,0],["Jonas Valančiūnas",1115,0],["Brandon Ingram",1112,0],["Zion Williamson",754,0],["Naji Marshall",698,0],["Herbert Jones",649,0],["Jose Alvarado",550,0],["Larry Nance Jr.",441,0],["Devonte' Graham",280,0],["Willy Hernangómez",262,0],["Jaxson Hayes",233,0],["Dyson Daniels",227,0],["Josh Richardson",173,0],["Kira Lewis Jr.",114,0],["Garrett Temple",50,0],["Dereon Seabron",4,0]],"NYK":[["Julius Randle",1936,166],["Jalen Brunson",1633,306],["RJ Barrett",1431,212],["Immanuel Quickley",1209,72],["Quentin Grimes",799,46],["Obi Toppin",497,77],["Mitchell Robinson",435,71],["Isaiah Hartenstein",406,34],["Josh Hart",256,114],["Miles McBride",222,3],["Jericho Sims",178,0],["Cam Reddish",168,0],["Evan Fournier",165,0],["Derrick Rose",152,0],["Svi Mykhailiuk",21,0],["Ryan Arcidiacono",3,0],["Trevor Keels",3,0]],"OKC":[["Shai Gilgeous-Alexander",2135,0],["Josh Giddey",1260,0],["Jalen Williams",1056,0],["Luguentz Dort",1013,0],["Isaiah Joe",691,0],["Tre Mann",517,0],["Aaron Wiggins",479,0],["Kenrich Williams",425,0],["Jeremiah Robinson-Earl",292,0],["Jaylin Williams",288,0],["Aleksej Pokusevski",276,0],["Mike Muscala",265,0],["Lindy Waters III",214,0],["Darius Bazley",196,0],["Ousmane Dieng",193,0],["Dario Šarić",147,0],["Eugene Omoruyi",113,0],["Jared Butler",37,0],["Olivier Sarr",36,0]],"ORL":[["Franz Wagner",1485,0],["Paolo Banchero",1437,0],["Wendell Carter Jr.",868,0],["Markelle Fultz",837,0],["Cole Anthony",781,0],["Bol Bol",634,0],["Moritz Wagner",600,0],["Jalen Suggs",524,0],["Gary Harris",397,0],["Terrence Ross",334,0],["Mo Bamba",290,0],["Caleb Houstan",193,0],["Admiral Schofield",155,0],["R.J. Hampton",149,0],["Kevon Harris",141,0],["Chuma Okeke",128,0],["Goga Bitadze",98,0],["Jonathan Isaac",55,0],["Michael Carter-Williams",17,0],["Jay Scrubb",13,0]],"PHI":[["Joel Embiid",2183,213],["Tyrese Maxey",1218,226],["James Harden",1216,223],["Tobias Harris",1085,168],["De'Anthony Melton",780,87],["Georges Niang",637,48],["Shake Milton",637,8],["Paul Reed",287,51],["Montrezl Harrell",320,0],["P.J. Tucker",266,54],["Danuel House Jr.",268,20],["Jalen McDaniels",160,19],["Furkan Korkmaz",140,2],["Matisse Thybulle",130,0],["Jaden Springer",42,9],["Dewayne Dedmon",28,0],["Mac McClung",25,0],["Louis King",20,0],["Saben Lee",6,0]],"PHX":[["Devin Booker",1471,371],["Deandre Ayton",1203,134],["Mikal Bridges",965,0],["Chris Paul",819,87],["Torrey Craig",588,71],["Damion Lee",604,17],["Josh Okogie",529,41],["Cameron Payne",493,57],["Kevin Durant",208,319],["Jock Landale",456,43],["Landry Shamet",346,48],["Bismack Biyombo",263,27],["Ish Wainright",251,3],["Duane Washington Jr.",244,0],["Cameron Johnson",236,0],["Dario Šarić",215,0],["Terrence Ross",188,22],["Saben Lee",145,0],["T.J. Warren",67,16],["Darius Bazley",28,0]],"POR":[["Damian Lillard",1866,0],["Anfernee Simons",1306,0],["Jerami Grant",1290,0],["Shaedon Sharpe",789,0],["Jusuf Nurkić",694,0],["Drew Eubanks",518,0],["Josh Hart",487,0],["Trendon Watford",459,0],["Nassir Little",359,0],["Cam Reddish",219,0],["Jabari Walker",216,0],["Justise Winslow",196,0],["Keon Johnson",189,0],["Kevin Knox",178,0],["Matisse Thybulle",163,0],["Skylar Mays",92,0],["Gary Payton II",61,0],["Nate Williams",53,0],["John Butler",45,0],["Shaquille Harrison",44,0],["Greg Brown III",28,0],["Ryan Arcidiacono",23,0],["Justin Minaya",17,0],["Chance Comanche",7,0]],"SAC":[["De'Aaron Fox",1826,192],["Domantas Sabonis",1510,115],["Harrison Barnes",1230,75],["Kevin Huerter",1140,64],["Malik Monk",1041,133],["Keegan Murray",976,68],["Trey Lyles",562,46],["Davion Mitchell",450,50],["Terence Davis",431,24],["Chimezie Metu",321,2],["Richaun Holmes",130,0],["Kessler Edwards",85,0],["Alex Len",43,19],["Matthew Dellavedova",47,0],["KZ Okpala",46,0],["PJ Dozier",22,8],["Keon Ellis",24,0],["Neemias Queta",12,0],["Chima Moneke",2,0]],"SAS":[["Keldon Johnson",1385,0],["Tre Jones",875,0],["Zach Collins",731,0],["Devin Vassell",703,0],["Malaki Branham",673,0],["Doug McDermott",654,0],["Keita Bates-Diop",647,0],["Jeremy Sochan",614,0],["Jakob Poeltl",556,0],["Josh Richardson",481,0],["Romeo Langford",297,0],["Devonte' Graham",259,0],["Sandro Mamukelashvili",206,0],["Charles Bassey",199,0],["Blake Wesley",184,0],["Stanley Johnson",174,0],["Isaiah Roby",172,0],["Julian Champagnie",165,0],["Gorgui Dieng",121,0],["Dominick Barlow",110,0],["Joshua Primo",28,0],["Jordan Hall",28,0],["Alize Johnson",7,0]],"TOR":[["Pascal Siakam",1720,0],["Fred VanVleet",1335,0],["Scottie Barnes",1179,0],["Gary Trent Jr.",1148,0],["OG Anunoby",1124,0],["Chris Boucher",712,0],["Precious Achiuwa",508,0],["Jakob Poeltl",341,0],["Malachi Flynn",246,0],["Thaddeus Young",240,0],["Christian Koloko",182,0],["Dalano Banton",142,0],["Juancho Hernangómez",122,0],["Will Barton",72,0],["Jeff Dowtin Jr.",61,0],["Otto Porter Jr.",44,0],["Khem Birch",43,0],["Ron Harper Jr.",20,0],["Joe Wieskamp",9,0],["Justin Champagnie",6,0]],"UTA":[["Lauri Markkanen",1691,0],["Jordan Clarkson",1271,0],["Kelly Olynyk",847,0],["Malik Beasley",736,0],["Talen Horton-Tucker",698,0],["Collin Sexton",685,0],["Walker Kessler",679,0],["Ochai Agbaji",467,0],["Mike Conley",461,0],["Jarred Vanderbilt",432,0],["Simone Fontecchio",328,0],["Rudy Gay",293,0],["Kris Dunn",290,0],["Nickeil Alexander-Walker",228,0],["Udoka Azubuike",125,0],["Damian Jones",87,0],["Johnny Juzang",87,0],["Juan Toscano-Anderson",74,0],["Luka Šamanić",69,0],["Micah Potter",24,0],["Jarrell Brantley",22,0],["Leandro Bolmaro",6,0]],"WAS":[["Kristaps Porziņģis",1505,0],["Kyle Kuzma",1357,0],["Bradley Beal",1160,0],["Corey Kispert",820,0],["Daniel Gafford",705,0],["Deni Avdija",697,0],["Monte Morris",636,0],["Jordan Goodwin",407,0],["Rui Hachimura",390,0],["Delon Wright",369,0],["Will Barton",307,0],["Kendrick Nunn",234,0],["Anthony Gill",195,0],["Taj Gibson",168,0],["Johnny Davis",163,0],["Quenton Jackson",56,0],["Jay Huff",51,0],["Xavier Cooks",38,0],["Isaiah Todd",9,0],["Vernon Carey Jr.",6,0],["Devon Dotson",3,0],["Jordan Schakel",3,0]]}},"2021-22":{"label":"2021–22","cap":112.414,"teams":{"ATL":["Atlanta Hawks","E",43,39,"R1L",1,4,"R1 1-4 MIA"],"BOS":["Boston Celtics","E",51,31,"FINL",14,10,"R1 4-0 BKN · CSF 4-3 MIL · CF 4-3 MIA · FIN 2-4 GSW"],"BKN":["Brooklyn Nets","E",44,38,"R1L",0,4,"R1 0-4 BOS"],"CHI":["Chicago Bulls","E",46,36,"R1L",1,4,"R1 1-4 MIL"],"CHA":["Charlotte Hornets","E",43,39,"NONE",0,0,"LOTTERY"],"CLE":["Cleveland Cavaliers","E",44,38,"NONE",0,0,"LOTTERY"],"DAL":["Dallas Mavericks","W",52,30,"CFL",9,9,"R1 4-2 UTA · CSF 4-3 PHX · CF 1-4 GSW"],"DEN":["Denver Nuggets","W",48,34,"R1L",1,4,"R1 1-4 GSW"],"DET":["Detroit Pistons","E",23,59,"NONE",0,0,"LOTTERY"],"GSW":["Golden State Warriors","W",53,29,"CHAMP",16,6,"R1 4-1 DEN · CSF 4-2 MEM · CF 4-1 DAL · FIN 4-2 BOS"],"HOU":["Houston Rockets","W",20,62,"NONE",0,0,"LOTTERY"],"IND":["Indiana Pacers","E",25,57,"NONE",0,0,"LOTTERY"],"LAC":["LA Clippers","W",42,40,"NONE",0,0,"LOTTERY"],"LAL":["Los Angeles Lakers","W",33,49,"NONE",0,0,"LOTTERY"],"MEM":["Memphis Grizzlies","W",56,26,"CSFL",6,6,"R1 4-2 MIN · CSF 2-4 GSW"],"MIA":["Miami Heat","E",53,29,"CFL",11,7,"R1 4-1 ATL · CSF 4-2 PHI · CF 3-4 BOS"],"MIL":["Milwaukee Bucks","E",51,31,"CSFL",7,5,"R1 4-1 CHI · CSF 3-4 BOS"],"MIN":["Minnesota Timberwolves","W",46,36,"R1L",2,4,"R1 2-4 MEM"],"NOP":["New Orleans Pelicans","W",36,46,"R1L",2,4,"R1 2-4 PHX"],"NYK":["New York Knicks","E",37,45,"NONE",0,0,"LOTTERY"],"OKC":["Oklahoma City Thunder","W",24,58,"NONE",0,0,"LOTTERY"],"ORL":["Orlando Magic","E",22,60,"NONE",0,0,"LOTTERY"],"PHI":["Philadelphia 76ers","E",51,31,"CSFL",6,6,"R1 4-2 TOR · CSF 2-4 MIA"],"PHX":["Phoenix Suns","W",64,18,"CSFL",7,6,"R1 4-2 NOP · CSF 3-4 DAL"],"POR":["Portland Trail Blazers","W",27,55,"NONE",0,0,"LOTTERY"],"SAC":["Sacramento Kings","W",30,52,"NONE",0,0,"LOTTERY"],"SAS":["San Antonio Spurs","W",34,48,"NONE",0,0,"LOTTERY"],"TOR":["Toronto Raptors","E",48,34,"R1L",2,4,"R1 2-4 PHI"],"UTA":["Utah Jazz","W",49,33,"R1L",2,4,"R1 2-4 DAL"],"WAS":["Washington Wizards","E",35,47,"NONE",0,0,"LOTTERY"]},"rosters":{"ATL":[["Trae Young",2155,77],["Bogdan Bogdanović",950,57],["Kevin Huerter",892,46],["John Collins",876,47],["Clint Capela",820,4],["Danilo Gallinari",771,51],["De'Andre Hunter",709,106],["Onyeka Okongwu",392,26],["Cam Reddish",406,0],["Delon Wright",342,41],["Lou Williams",354,0],["Timothé Luwawu-Cabarrot",227,5],["Gorgui Dieng",154,3],["Skylar Mays",80,2],["Kevin Knox",46,22],["Jalen Johnson",52,0],["Chaundee Brown Jr.",29,0],["Cameron Oliver",23,0],["Wes Iwundu",22,0],["Malcolm Hill",17,0],["Lance Stephenson",11,0],["Solomon Hill",8,0],["Sharife Cooper",7,0]],"BOS":[["Jayson Tatum",2046,615],["Jaylen Brown",1559,554],["Marcus Smart",861,324],["Al Horford",701,277],["Grant Williams",602,207],["Robert Williams",607,131],["Dennis Schröder",704,0],["Payton Pritchard",442,114],["Derrick White",286,196],["Josh Richardson",427,0],["Daniel Theis",166,69],["Aaron Nesmith",196,12],["Romeo Langford",207,0],["Enes Freedom",128,0],["Sam Hauser",65,5],["Jabari Parker",53,0],["Luke Kornet",26,7],["Malik Fitts",15,8],["Brodric Thomas",21,0],["Nik Stauskas",7,13],["Juancho Hernangómez",19,0],["Bruno Fernando",19,0],["Matt Ryan",3,0],["Justin Jackson",2,0],["Joe Johnson",2,0],["Juwan Morgan",0,1]],"BKN":[["Kevin Durant",1643,105],["James Harden",990,0],["Patty Mills",923,25],["Kyrie Irving",796,85],["Bruce Brown",647,56],["LaMarcus Aldridge",607,0],["Cam Thomas",570,0],["Nic Claxton",410,42],["Blake Griffin",359,8],["Seth Curry",284,58],["James Johnson",340,0],["Andre Drummond",282,15],["Kessler Edwards",284,0],["DeAndre' Bembry",278,0],["Day'Ron Sharpe",198,0],["Jevon Carter",165,0],["Goran Dragić",117,42],["Joe Harris",158,0],["David Duke Jr.",104,0],["Paul Millsap",82,0],["Langston Galloway",12,0],["James Ennis III",5,0],["Shaquille Harrison",4,0]],"CHI":[["DeMar DeRozan",2118,104],["Zach LaVine",1635,77],["Nikola Vučević",1288,97],["Coby White",772,42],["Ayo Dosunmu",679,20],["Javonte Green",468,7],["Lonzo Ball",455,0],["Alex Caruso",304,25],["Derrick Jones Jr.",286,19],["Troy Brown Jr.",283,12],["Patrick Williams",153,59],["Tony Bradley",163,10],["Matt Thomas",161,0],["Tristan Thompson",130,4],["Tyler Cook",67,0],["Alfonzo McKinnie",59,0],["Malcolm Hill",55,0],["Devon Dotson",29,0],["Alize Johnson",28,0],["Marko Simonovic",17,0],["Mac McClung",2,0]],"CHA":[["Miles Bridges",1613,0],["LaMelo Ball",1508,0],["Terry Rozier",1408,0],["Kelly Oubre Jr.",1137,0],["Gordon Hayward",778,0],["P.J. Washington",668,0],["Cody Martin",544,0],["Mason Plumlee",477,0],["Jalen McDaniels",340,0],["Montrezl Harrell",285,0],["Ish Smith",168,0],["Nick Richards",150,0],["James Bouknight",142,0],["Isaiah Thomas",141,0],["JT Thor",67,0],["Kai Jones",22,0],["Vernon Carey Jr.",8,0],["Scottie Lewis",1,0]],"CLE":[["Darius Garland",1473,0],["Evan Mobley",1034,0],["Kevin Love",1007,0],["Jarrett Allen",904,0],["Lauri Markkanen",900,0],["Cedi Osman",709,0],["Isaac Okoro",588,0],["Ricky Rubio",445,0],["Lamar Stevens",383,0],["Dean Wade",269,0],["Caris LeVert",258,0],["Collin Sexton",176,0],["Brandon Goodwin",171,0],["Rajon Rondo",131,0],["Dylan Windler",110,0],["Moses Brown",90,0],["Denzel Valentine",64,0],["Kevin Pangos",39,0],["Ed Davis",28,0],["RJ Nembhard Jr.",15,0],["Justin Anderson",13,0],["Tacko Fall",12,0],["Malik Newman",8,0],["Tre Scott",6,0],["Luke Kornet",4,0],["Tim Frazier",2,0]],"DAL":[["Luka Dončić",1847,475],["Jalen Brunson",1285,388],["Dorian Finney-Smith",880,211],["Dwight Powell",717,58],["Reggie Bullock",583,190],["Kristaps Porziņģis",654,0],["Spencer Dinwiddie",363,255],["Tim Hardaway Jr.",598,0],["Maxi Kleber",411,157],["Josh Green",319,23],["Frank Ntilikina",240,23],["Trey Burke",214,32],["Dāvis Bertāns",117,73],["Sterling Brown",160,11],["Marquese Chriss",154,14],["Boban Marjanović",98,4],["Moses Brown",81,0],["Theo Pinson",48,0],["Willie Cauley-Stein",34,0],["Brandon Knight",32,0],["Eugene Omoruyi",7,0],["Isaiah Thomas",6,0],["Moses Wright",5,0],["Carlik Jones",2,0],["Charlie Brown Jr.",2,0],["George King",1,0]],"DEN":[["Nikola Jokić",2004,155],["Aaron Gordon",1126,69],["Will Barton",1043,69],["Monte Morris",945,70],["Jeff Green",772,19],["Bones Hyland",698,46],["JaMychal Green",432,20],["Austin Rivers",403,21],["Facundo Campazzo",332,0],["DeMarcus Cousins",276,53],["Bryn Forbes",300,20],["Zeke Nnaji",270,3],["Davon Reed",209,0],["Markus Howard",126,0],["PJ Dozier",97,0],["Michael Porter Jr.",89,0],["Vlatko Čančar",62,5],["Bol Bol",33,0],["Petr Cornelie",14,0],["Rayjon Tucker",6,0],["James Ennis III",4,0],["Carlik Jones",2,0]],"DET":[["Saddiq Bey",1321,0],["Cade Cunningham",1114,0],["Jerami Grant",904,0],["Hamidou Diallo",636,0],["Isaiah Stewart",589,0],["Frank Jackson",560,0],["Trey Lyles",532,0],["Cory Joseph",521,0],["Killian Hayes",453,0],["Kelly Olynyk",365,0],["Josh Jackson",276,0],["Rodney McGruder",273,0],["Marvin Bagley III",262,0],["Saben Lee",208,0],["Luka Garza",186,0],["Isaiah Livers",121,0],["Braxton Key",77,0],["Cassius Stanley",52,0],["Jamorko Pickett",50,0],["Justin Robinson",28,0],["Carsen Edwards",23,0],["Derrick Walton",19,0],["Micah Potter",12,0],["Cheick Diallo",11,0],["Deividas Sirvydis",3,0]],"GSW":[["Stephen Curry",1630,602],["Jordan Poole",1405,373],["Andrew Wiggins",1256,363],["Klay Thompson",652,419],["Jonathan Kuminga",652,83],["Kevon Looney",491,127],["Otto Porter Jr.",515,102],["Gary Payton II",502,78],["Draymond Green",346,176],["Damion Lee",467,32],["Nemanja Bjelica",433,43],["Juan Toscano-Anderson",298,11],["Moses Moody",228,41],["Andre Iguodala",124,11],["Chris Chiozza",67,0],["Quinndary Weatherspoon",30,0],["Jeff Dowtin Jr.",6,0]],"HOU":[["Christian Wood",1218,0],["Jalen Green",1157,0],["Kevin Porter Jr.",949,0],["Jae'Sean Tate",919,0],["Eric Gordon",765,0],["KJ Martin",696,0],["Alperen Şengün",692,0],["Garrison Mathews",650,0],["Josh Christopher",587,0],["Armoni Brooks",254,0],["David Nwaba",233,0],["Daniel Theis",218,0],["D.J. Augustin",182,0],["Dennis Schröder",163,0],["Daishen Nix",77,0],["Danuel House Jr.",77,0],["Bruno Fernando",69,0],["Usman Garuba",48,0],["Trevelin Queen",43,0]],"IND":[["Domantas Sabonis",888,0],["Caris LeVert",728,0],["Chris Duarte",720,0],["Malcolm Brogdon",687,0],["Oshae Brissett",613,0],["Justin Holiday",541,0],["Myles Turner",540,0],["Duane Washington Jr.",473,0],["Buddy Hield",473,0],["Tyrese Haliburton",454,0],["Lance Stephenson",373,0],["Goga Bitadze",349,0],["Torrey Craig",329,0],["Terry Taylor",318,0],["Isaiah Jackson",297,0],["Jalen Smith",295,0],["Jeremy Lamb",276,0],["T.J. McConnell",229,0],["Keifer Sykes",180,0],["Kelan Martin",171,0],["Justin Anderson",89,0],["Brad Wanamaker",76,0],["Tristan Thompson",29,0],["Gabe York",8,0],["Reggie Perry",2,0],["Ahmad Caver",2,0]],"LAC":[["Reggie Jackson",1263,0],["Terance Mann",872,0],["Luke Kennard",833,0],["Marcus Morris",830,0],["Ivica Zubac",785,0],["Paul George",754,0],["Amir Coffey",619,0],["Isaiah Hartenstein",563,0],["Eric Bledsoe",534,0],["Nicolas Batum",491,0],["Brandon Boston Jr.",343,0],["Robert Covington",239,0],["Serge Ibaka",232,0],["Justise Winslow",156,0],["Norman Powell",107,0],["Xavier Moon",58,0],["Keon Johnson",53,0],["Jay Scrubb",49,0],["Semi Ojeleye",41,0],["Rodney Hood",34,0],["James Ennis III",20,0],["Wenyen Gabriel",14,0]],"LAL":[["LeBron James",1695,0],["Russell Westbrook",1441,0],["Malik Monk",1048,0],["Anthony Davis",927,0],["Carmelo Anthony",919,0],["Talen Horton-Tucker",597,0],["Austin Reaves",444,0],["Avery Bradley",394,0],["Dwight Howard",372,0],["Stanley Johnson",320,0],["Wayne Ellington",287,0],["Kent Bazemore",132,0],["DeAndre Jordan",132,0],["Wenyen Gabriel",127,0],["D.J. Augustin",112,0],["Trevor Ariza",96,0],["Rajon Rondo",55,0],["Isaiah Thomas",37,0],["Mason Jones",27,0],["Sekou Doumbouya",14,0],["Mac McClung",6,0],["Darren Collison",4,0],["Jemerrio Jones",4,0],["Chaundee Brown Jr.",2,0]],"MEM":[["Ja Morant",1564,244],["Desmond Bane",1384,225],["Jaren Jackson Jr.",1272,185],["De'Anthony Melton",791,56],["Brandon Clarke",666,148],["Dillon Brooks",590,161],["Tyus Jones",632,110],["Kyle Anderson",521,72],["Ziaire Williams",501,69],["Steven Adams",528,24],["John Konchar",349,9],["Xavier Tillman Sr.",252,40],["Jarrett Culver",130,7],["Santi Aldama",132,0],["Killian Tillie",118,0],["Sam Merrill",25,0],["Yves Pons",13,0],["Dakota Mathias",6,0],["Shaq Buchanan",2,0],["DaQuan Jeffries",2,0],["Tyrell Terry",2,0]],"MIA":[["Jimmy Butler III",1219,466],["Tyler Herro",1367,189],["Bam Adebayo",1068,266],["Duncan Robinson",863,73],["Kyle Lowry",844,78],["Max Strus",721,196],["Gabe Vincent",591,144],["P.J. Tucker",539,142],["Caleb Martin",551,76],["Dewayne Dedmon",422,53],["Omer Yurtseven",299,25],["Victor Oladipo",99,159],["Markieff Morris",129,0],["KZ Okpala",77,0],["Kyle Guy",74,0],["Haywood Highsmith",43,9],["Udonis Haslem",32,0],["Chris Silva",26,0],["Javonte Smart",20,0],["Mychal Mulder",14,0],["Marcus Garrett",13,0],["Nik Stauskas",11,0]],"MIL":[["Giannis Antetokounmpo",2002,380],["Jrue Holiday",1225,229],["Khris Middleton",1325,29],["Bobby Portis Jr.",1052,127],["Grayson Allen",733,100],["Pat Connaughton",645,114],["Jordan Nwora",487,4],["George Hill",334,5],["Wesley Matthews",249,74],["Brook Lopez",161,127],["Thanasis Antetokounmpo",171,5],["Sandro Mamukelashvili",154,0],["DeMarcus Cousins",154,0],["Serge Ibaka",133,9],["Jevon Carter",112,23],["Rodney Hood",129,0],["Donte DiVincenzo",122,0],["Lindell Wigginton",80,0],["Semi Ojeleye",57,0],["Justin Robinson",48,0],["Javonte Smart",31,0],["Greg Monroe",27,0],["Rayjon Tucker",15,2],["Georgios Kalaitzakis",16,0],["DeAndre' Bembry",6,0],["Luca Vildoza",0,5],["Langston Galloway",2,0]],"MIN":[["Karl-Anthony Towns",1818,131],["Anthony Edwards",1533,151],["D'Angelo Russell",1176,72],["Malik Beasley",953,51],["Jaden McDaniels",647,56],["Naz Reid",637,24],["Patrick Beverley",533,66],["Jarred Vanderbilt",512,33],["Jaylen Nowell",527,6],["Taurean Prince",502,30],["Jordan McLaughlin",233,31],["Nathan Knight",138,0],["Josh Okogie",133,0],["Jake Layman",81,0],["Leandro Bolmaro",50,0],["Greg Monroe",29,4],["McKinley Wright IV",5,0]],"NOP":[["Brandon Ingram",1246,162],["Jonas Valančiūnas",1314,87],["Devonte' Graham",902,24],["Herbert Jones",742,64],["CJ McCollum",631,133],["Jaxson Hayes",654,35],["Nickeil Alexander-Walker",639,0],["Josh Hart",548,0],["Willy Hernangómez",453,2],["Jose Alvarado",330,48],["Trey Murphy III",334,31],["Naji Marshall",313,18],["Garrett Temple",309,0],["Kira Lewis Jr.",141,0],["Larry Nance Jr.",66,55],["Gary Clark",101,0],["Tomáš Satoranský",88,0],["Tony Snell",88,0],["Jared Harper",37,0],["Tyrone Wallace",17,0],["Alize Johnson",9,0]],"NYK":[["Julius Randle",1447,0],["RJ Barrett",1402,0],["Evan Fournier",1125,0],["Alec Burks",944,0],["Immanuel Quickley",882,0],["Obi Toppin",648,0],["Mitchell Robinson",610,0],["Kemba Walker",431,0],["Derrick Rose",311,0],["Quentin Grimes",275,0],["Taj Gibson",229,0],["Cam Reddish",91,0],["Jericho Sims",90,0],["Miles McBride",89,0],["Nerlens Noel",85,0],["Kevin Knox",47,0],["Ryan Arcidiacono",16,0],["Wayne Selden",5,0],["Damyean Dotson",4,0]],"OKC":[["Shai Gilgeous-Alexander",1371,0],["Luguentz Dort",877,0],["Darius Bazley",745,0],["Josh Giddey",674,0],["Tre Mann",625,0],["Aleksej Pokusevski",464,0],["Isaiah Roby",454,0],["Aaron Wiggins",416,0],["Jeremiah Robinson-Earl",366,0],["Kenrich Williams",363,0],["Théo Maledon",361,0],["Mike Muscala",344,0],["Ty Jerome",340,0],["Derrick Favors",206,0],["Lindy Waters III",199,0],["Vít Krejčí",187,0],["Olivier Sarr",153,0],["Jaylen Hoard",103,0],["Georgios Kalaitzakis",70,0],["Mamadi Diakite",56,0],["Zavier Simpson",44,0],["Melvin Frazier",32,0],["Paul Watson",31,0],["Gabriel Deck",18,0],["Scotty Hopson",4,0],["Rob Edwards",3,0]],"ORL":[["Franz Wagner",1197,0],["Cole Anthony",1062,0],["Wendell Carter Jr.",931,0],["Mo Bamba",756,0],["Gary Harris",679,0],["Terrence Ross",629,0],["Chuma Okeke",605,0],["Jalen Suggs",564,0],["Moritz Wagner",564,0],["R.J. Hampton",489,0],["Robin Lopez",254,0],["Ignas Brazdeikis",210,0],["Markelle Fultz",195,0],["Admiral Schofield",146,0],["Mychal Mulder",55,0],["Hassani Gravett",50,0],["Devin Cannady",50,0],["Tim Frazier",37,0],["B.J. Johnson",26,0],["Freddie Gillespie",21,0],["Aleem Ford",14,0],["Jeff Dowtin Jr.",13,0]],"PHI":[["Joel Embiid",2079,236],["Tyrese Maxey",1311,249],["Tobias Harris",1257,203],["Georges Niang",700,58],["Seth Curry",676,0],["James Harden",442,223],["Furkan Korkmaz",509,28],["Shake Milton",450,60],["Danny Green",366,103],["Matisse Thybulle",379,27],["Andre Drummond",298,0],["Isaiah Joe",198,5],["Paul Reed",116,44],["DeAndre Jordan",74,10],["Charles Bassey",69,2],["Paul Millsap",33,0],["Charlie Brown Jr.",28,0],["Myles Powell",13,0],["Tyler Johnson",11,0],["Jaden Springer",2,6],["Aaron Henry",2,0],["Braxton Key",2,0]],"PHX":[["Devin Booker",1822,233],["Mikal Bridges",1162,173],["Deandre Ayton",997,233],["Chris Paul",958,228],["Cameron Johnson",822,140],["JaVale McGee",680,81],["Jae Crowder",632,122],["Cameron Payne",626,54],["Landry Shamet",573,52],["Bismack Biyombo",210,25],["Torrey Craig",187,20],["Jalen Smith",175,0],["Aaron Holiday",149,21],["Elfrid Payton",150,4],["Ish Wainright",108,13],["Frank Kaminsky",95,0],["Abdel Nader",34,0],["Gabriel Lundberg",13,0],["Justin Jackson",13,0],["Paris Bass",6,0],["Chandler Hutchison",4,0]],"POR":[["Anfernee Simons",988,0],["Jusuf Nurkić",842,0],["Norman Powell",746,0],["CJ McCollum",739,0],["Damian Lillard",695,0],["Ben McLemore",655,0],["Nassir Little",410,0],["Robert Covington",365,0],["Trendon Watford",364,0],["CJ Elleby",339,0],["Drew Eubanks",318,0],["Brandon Williams",309,0],["Josh Hart",259,0],["Larry Nance Jr.",255,0],["Greg Brown III",225,0],["Keon Johnson",214,0],["Dennis Smith Jr.",206,0],["Cody Zeller",140,0],["Justise Winslow",118,0],["Kris Dunn",106,0],["Tony Snell",99,0],["Keljin Blevins",95,0],["Reggie Perry",90,0],["Elijah Hughes",83,0],["Didi Louzada",35,0],["Cameron McGriff",14,0],["Jarron Cumberland",2,0]],"SAC":[["De'Aaron Fox",1367,0],["Harrison Barnes",1265,0],["Davion Mitchell",861,0],["Buddy Hield",792,0],["Tyrese Haliburton",727,0],["Chimezie Metu",534,0],["Richaun Holmes",468,0],["Damian Jones",454,0],["Terence Davis",311,0],["Domantas Sabonis",283,0],["Marvin Bagley III",278,0],["Donte DiVincenzo",258,0],["Trey Lyles",254,0],["Alex Len",235,0],["Maurice Harkless",217,0],["Justin Holiday",208,0],["Tristan Thompson",185,0],["Jeremy Lamb",134,0],["Jahmi'us Ramsey",60,0],["Josh Jackson",52,0],["Neemias Queta",45,0],["Louis King",45,0],["Robert Woodard II",7,0],["Emmanuel Mudiay",3,0],["Justin Robinson",2,0]],"SAS":[["Dejounte Murray",1438,0],["Keldon Johnson",1278,0],["Jakob Poeltl",915,0],["Devin Vassell",872,0],["Lonnie Walker IV",849,0],["Derrick White",706,0],["Doug McDermott",578,0],["Tre Jones",413,0],["Bryn Forbes",363,0],["Keita Bates-Diop",335,0],["Joshua Primo",288,0],["Jock Landale",265,0],["Josh Richardson",239,0],["Drew Eubanks",228,0],["Zach Collins",218,0],["Thaddeus Young",158,0],["Joe Wieskamp",61,0],["Devontae Cacok",46,0],["Romeo Langford",11,0],["Juancho Hernangómez",7,0],["Tyler Johnson",6,0],["Tomáš Satoranský",3,0],["Jaylen Morris",2,0]],"TOR":[["Pascal Siakam",1551,137],["Fred VanVleet",1320,55],["Gary Trent Jr.",1283,92],["Scottie Barnes",1134,51],["OG Anunoby",822,104],["Chris Boucher",754,67],["Precious Achiuwa",664,61],["Khem Birch",247,18],["Svi Mykhailiuk",255,1],["Dalano Banton",205,7],["Malachi Flynn",189,0],["Thaddeus Young",164,20],["Yuta Watanabe",163,4],["Justin Champagnie",81,0],["Goran Dragić",40,0],["Armoni Brooks",34,0],["D.J. Wilson",30,0],["Isaac Bonga",12,2],["Daniel Oturu",9,0],["Tremont Waters",8,0],["Juwan Morgan",5,0]],"UTA":[["Donovan Mitchell",1733,153],["Jordan Clarkson",1266,105],["Bojan Bogdanović",1248,108],["Rudy Gobert",1027,72],["Mike Conley",986,55],["Royce O'Neale",570,37],["Hassan Whiteside",534,11],["Rudy Gay",446,0],["Eric Paschall",334,8],["Joe Ingles",325,0],["Danuel House Jr.",171,26],["Trent Forrest",195,0],["Jared Butler",161,0],["Juancho Hernangómez",105,14],["Udoka Azubuike",80,0],["Nickeil Alexander-Walker",53,5],["Elijah Hughes",43,0],["Greg Monroe",12,0],["Malik Fitts",6,0],["Norvel Pelle",6,0],["Miye Oni",5,0],["Xavier Sneed",5,0],["Denzel Valentine",5,0]],"WAS":[["Kyle Kuzma",1130,0],["Kentavious Caldwell-Pope",1018,0],["Bradley Beal",928,0],["Deni Avdija",685,0],["Daniel Gafford",677,0],["Montrezl Harrell",647,0],["Corey Kispert",634,0],["Spencer Dinwiddie",556,0],["Raul Neto",526,0],["Rui Hachimura",475,0],["Kristaps Porziņģis",376,0],["Aaron Holiday",251,0],["Ish Smith",242,0],["Thomas Bryant",201,0],["Dāvis Bertāns",194,0],["Anthony Gill",180,0],["Tomáš Satoranský",107,0],["Isaiah Todd",20,0],["Cassius Winston",14,0],["Vernon Carey Jr.",12,0],["Greg Monroe",8,0],["Brad Wanamaker",7,0],["Craig Sword",6,0],["Jordan Schakel",5,0],["Alize Johnson",4,0],["Joel Ayayi",2,0],["Tremont Waters",2,0]]}}}};
+
+      const CBA_TIER_PALETTE = [
+        '#525866', // T0:  Up to $5M
+        '#647082', // T1:  $5M–$10M
+        '#3D7A80', // T2:  $10M–$15M
+        '#1E8268', // T3:  $15M–$20M
+        '#2B6CB0', // T4:  $20M–$25M
+        '#4C51BF', // T5:  $25M–$30M
+        '#7B46A8', // T6:  $30M–$35M
+        '#B85D19', // T7:  $35M–$40M
+        '#C83E2B', // T8:  $40M–$45M
+        '#A61E3A', // T9:  $45M–$50M
+        '#B88214', // T10: $50M–$55M
+        '#966408'  // T11+: $55M+
+      ];
+
+      function cbaTierMeta(idx) {
+        const n = Math.max(0, Math.floor(idx));
+        const lo = n * 5;
+        const hi = (n + 1) * 5;
+        return {
+          idx: n,
+          id: `T${n}`,
+          band: n === 0 ? 'Up to $5M' : `$${lo}M–$${hi}M`,
+          min: lo,
+          max: hi,
+          col: CBA_TIER_PALETTE[Math.min(n, CBA_TIER_PALETTE.length - 1)]
+        };
+      }
+
+      const CBA_DEFAULT_RULES = { winPct: 67, berthPct: 5, champPct: 25, linearity: 1.0 };
+      const CBA_PO_SCORE = { NONE: 0, R1L: 1, CSFL: 2, CFL: 3, FINL: 4, CHAMP: 5 };
+      const CBA_PO_SHORT = { NONE: 'LOTTERY', R1L: '1ST RD', CSFL: '2ND RD', CFL: 'CONF FIN', FINL: 'FINALS L', CHAMP: 'CHAMP ★' };
+
+      let _cbaBaseCache = null;
+      let _cbaLiveCacheKey = null;
+      let _cbaLiveCache = null;
+
+      function cbaFmtCash(vM) {
+        if (!vM || vM <= 0) return '—';
+        if (vM >= 100) return '$' + vM.toFixed(0) + 'M';
+        if (vM >= 10)  return '$' + vM.toFixed(1) + 'M';
+        if (vM >= 0.9995) return '$' + vM.toFixed(2) + 'M';
+        return '$' + Math.round(vM * 1000).toLocaleString('en-US') + 'K';
+      }
+      function cbaFmtGame(vM) { return '$' + vM.toFixed(2) + 'M'; }
+      function cbaFmtB(vM) { return vM >= 1000 ? '$' + (vM / 1000).toFixed(2) + 'B' : cbaFmtCash(vM); }
+      function cbaFmtX(v) { return (v || 0).toFixed(1) + '×'; }
+      function cbaFmtSwing(diffM) {
+        const sign = diffM >= 0 ? '+' : '−';
+        const abs = Math.abs(diffM);
+        if (abs >= 10) return `${sign}$${abs.toFixed(1)}M`;
+        if (abs >= 1) return `${sign}$${abs.toFixed(2)}M`;
+        return `${sign}$${Math.round(abs * 1000).toLocaleString('en-US')}K`;
+      }
+
+      function cbaTierOf(valM) {
+        const n = (!valM || valM <= 5) ? 0 : (Math.ceil(valM / 5) - 1);
+        return cbaTierMeta(n);
+      }
+
+      function isCbaCustomRules() {
+        const r = state.cba.rules;
+        return r.winPct !== CBA_DEFAULT_RULES.winPct ||
+          r.berthPct !== CBA_DEFAULT_RULES.berthPct ||
+          r.champPct !== CBA_DEFAULT_RULES.champPct ||
+          Math.abs(r.linearity - CBA_DEFAULT_RULES.linearity) > 0.01;
+      }
+
+      function cbaBonusSchedule(rules) {
+        const b = rules.berthPct, c = rules.champPct, p = rules.linearity;
+        return {
+          NONE: 0,
+          R1L: b,
+          CSFL: b + (c - b) * Math.pow(0.25, p),
+          CFL: b + (c - b) * Math.pow(0.50, p),
+          FINL: b + (c - b) * Math.pow(0.75, p),
+          CHAMP: c
+        };
+      }
+
+      function buildShadowCbaSeasonModel(seasonKey, rules) {
+        const sObj = SHADOW_CBA_DATA.seasons[seasonKey];
+        const leaguePool = sObj.cap * 30;
+        const wShare = rules.winPct / 100;
+        const lShare = 1 - wShare;
+        const bonusSched = cbaBonusSchedule(rules);
+
+        let poUnits = 0;
+        Object.keys(sObj.teams).forEach(code => {
+          const [, , w, , poTier] = sObj.teams[code];
+          const bPct = bonusSched[poTier] || 0;
+          if (bPct > 0) poUnits += w * wShare * (bPct / 100);
+        });
+
+        const gameVal = leaguePool / (1230 + poUnits);
+        const winVal = gameVal * wShare;
+        const lossVal = gameVal * lShare;
+        const rsPool = 1230 * gameVal;
+        const poPool = poUnits * gameVal;
+        const teamAvg = leaguePool / 30;
+
+        const teamMap = {};
+        const payrolls = [];
+        const playerStints = {};
+
+        Object.keys(sObj.teams).forEach(code => {
+          const [name, conf, w, l, poTier, poW, poL, poPath] = sObj.teams[code];
+          const rawRoster = (sObj.rosters[code] || []).filter(r => r[1] > 0 || r[2] > 0);
+          const teamRSPts = rawRoster.reduce((acc, r) => acc + r[1], 0);
+          const teamPOPts = rawRoster.reduce((acc, r) => acc + r[2], 0);
+          const rsScorerCount = rawRoster.filter(r => r[1] > 0).length;
+          const poScorerCount = rawRoster.filter(r => r[2] > 0).length;
+
+          const rsWinEarn = w * winVal;
+          const rsLossEarn = l * lossVal;
+          const rsEarn = rsWinEarn + rsLossEarn;
+          const poBonusPct = bonusSched[poTier] || 0;
+          const poEarn = rsWinEarn * (poBonusPct / 100);
+          const totalEarn = rsEarn + poEarn;
+
+          const roster = rawRoster.map(([pName, rsPts, poPts]) => {
+            const rsShare = (rsPts > 0 && teamRSPts > 0) ? rsPts / teamRSPts : 0;
+            const poShare = (poPts > 0 && teamPOPts > 0) ? poPts / teamPOPts : 0;
+            const pRSEarn = rsEarn * rsShare;
+            const pPOEarn = (poEarn > 0 && teamPOPts > 0) ? poEarn * poShare : 0;
+            const meritTotal = pRSEarn + pPOEarn;
+            const totPts = rsPts + poPts;
+            const tier = cbaTierOf(meritTotal);
+            const entry = {
+              id: `${pName}|${code}`,
+              name: pName, team: code, teamName: name, conf,
+              rsW: w, rsL: l, poTier, poScore: CBA_PO_SCORE[poTier] || 0,
+              poBonusPct, poW, poL, poPath,
+              rsPts, poPts, totPts,
+              rsSharePct: rsShare * 100, poSharePct: poShare * 100,
+              rsEarn: pRSEarn, poEarn: pPOEarn, meritTotal,
+              dollarsPerPt: totPts > 0 ? (meritTotal * 1e6) / totPts : 0,
+              tierId: tier.id, tierIdx: tier.idx, tierCol: tier.col, tierBand: tier.band
+            };
+            if (!playerStints[pName]) playerStints[pName] = [];
+            playerStints[pName].push(entry);
+            payrolls.push(entry);
+            return entry;
+          }).sort((a, b) => b.meritTotal - a.meritTotal);
+
+          const tierCounts = {};
+          roster.forEach(r => { tierCounts[r.tierIdx] = (tierCounts[r.tierIdx] || 0) + 1; });
+
+          teamMap[code] = {
+            code, name, conf, w, l, poTier, poScore: CBA_PO_SCORE[poTier] || 0,
+            poBonusPct, poW, poL, poPath,
+            teamRSPts, teamPOPts, scorerCount: roster.length, rsScorerCount, poScorerCount,
+            rsWinEarn, rsLossEarn, rsEarn, poEarn, totalEarn,
+            vsTeamAvg: teamAvg > 0 ? totalEarn / teamAvg : 0,
+            roster, tierCounts, topEarner: roster[0] || null
+          };
+        });
+
+        const playerAvg = payrolls.length ? leaguePool / payrolls.length : 0;
+        const payrollMap = {};
+        payrolls.forEach(r => {
+          const stints = playerStints[r.name] || [r];
+          r.stintCount = stints.length;
+          r.combinedTotal = stints.reduce((s, x) => s + x.meritTotal, 0);
+          r.vsPlayerAvg = playerAvg > 0 ? r.meritTotal / playerAvg : 0;
+          payrollMap[r.id] = r;
+        });
+
+        return {
+          seasonKey, label: sObj.label,
+          pools: { leaguePool, rsPool, poPool, gameVal, winVal, lossVal, wShare, lShare, teamAvg, playerAvg, bonusSched },
+          teams: Object.values(teamMap), teamMap,
+          payrolls, payrollMap,
+          uniquePlayers: Object.keys(playerStints).length
+        };
+      }
+
+      function getShadowCbaBundle() {
+        if (!_cbaBaseCache) {
+          _cbaBaseCache = {};
+          SHADOW_CBA_DATA.seasonOrder.forEach(sk => {
+            _cbaBaseCache[sk] = buildShadowCbaSeasonModel(sk, CBA_DEFAULT_RULES);
+          });
+        }
+        const r = state.cba.rules;
+        const key = `${r.winPct}|${r.berthPct}|${r.champPct}|${r.linearity.toFixed(1)}`;
+        if (_cbaLiveCacheKey !== key) {
+          _cbaLiveCache = {};
+          SHADOW_CBA_DATA.seasonOrder.forEach(sk => {
+            _cbaLiveCache[sk] = isCbaCustomRules() ? buildShadowCbaSeasonModel(sk, r) : _cbaBaseCache[sk];
+          });
+          _cbaLiveCacheKey = key;
+        }
+        return { base: _cbaBaseCache, live: _cbaLiveCache };
+      }
+
+      function cbaHasAlmanacDossier(playerName) {
+        const xj = getXj9000Data();
+        return xj.canonMap.has(normAsKey(playerName));
+      }
+
+      function cbaCurveSvgHtml(rules) {
+        const pts = [0, 0.25, 0.5, 0.75, 1].map(t => `${(6 + t * 66).toFixed(1)},${(26 - Math.pow(t, rules.linearity) * 20).toFixed(1)}`);
+        const dots = [0, 0.25, 0.5, 0.75, 1].map(t => `<circle cx="${(6 + t * 66).toFixed(1)}" cy="${(26 - Math.pow(t, rules.linearity) * 20).toFixed(1)}" r="2.2" fill="var(--reg-comb)" />`).join('');
+        return `
+          <svg class="cba-curve-svg" viewBox="0 0 78 32" aria-hidden="true">
+            <line x1="6" y1="26" x2="72" y2="6" stroke="var(--border-strong)" stroke-dasharray="2,2" stroke-width="1" />
+            <polyline points="${pts.join(' ')}" fill="none" stroke="var(--ink-primary)" stroke-width="1.6" />
+            ${dots}
+          </svg>
+        `;
+      }
+
+      function cbaTeamChipHtml(code, showName = false) {
+        const col = getColors(code);
+        const meta = FRANCHISE_META.get(code);
+        return `<span style="display:inline-flex;align-items:center;gap:5px;"><span class="f-swatch" style="background:${col.light};border:1px solid ${col.dark};"></span><strong class="mono" style="font-size:10.5px;color:var(--ink-primary);">${code}</strong>${showName && meta ? `<span>${escHtml(meta.full)}</span>` : ''}</span>`;
+      }
+
+      function cbaBuildTeamStripHtml(activeTeam, attrName) {
+        const east = FRANCHISE_ORDER.filter(c => FRANCHISE_META.get(c).conf === 'Eastern Conference').sort();
+        const west = FRANCHISE_ORDER.filter(c => FRANCHISE_META.get(c).conf === 'Western Conference').sort();
+        const mk = arr => arr.map(c => {
+          const col = getColors(c);
+          return `<button type="button" class="cba-tchip mono${activeTeam === c ? ' active' : ''}" ${attrName}="${c}"><span class="f-swatch" style="width:7px;height:7px;background:${col.light};border:1px solid ${col.dark};"></span>${c}</button>`;
+        }).join('');
+        return `
+          <div class="cba-tstrip">
+            <div class="cba-tstrip-row" style="justify-content:space-between;">
+              <span class="mono" style="font-size:8.5px;font-weight:700;letter-spacing:0.1em;color:var(--ink-dim);">FILTER BY FRANCHISE</span>
+              <button type="button" class="cba-tchip mono${activeTeam === 'ALL' ? ' active' : ''}" ${attrName}="ALL">All 30</button>
+            </div>
+            <div class="cba-tstrip-row"><span class="mono" style="font-size:8.5px;font-weight:700;color:var(--ink-dim);width:34px;">EAST</span>${mk(east)}</div>
+            <div class="cba-tstrip-row"><span class="mono" style="font-size:8.5px;font-weight:700;color:var(--ink-dim);width:34px;">WEST</span>${mk(west)}</div>
+          </div>
+        `;
+      }
+
+      function cbaBuildPlayerInlineDrawerHtml(playerName, curSeasonKey, bundle) {
+        const history = [];
+        const ord = state.chronoDir === 'asc' ? [...SHADOW_CBA_DATA.seasonOrder].reverse() : [...SHADOW_CBA_DATA.seasonOrder];
+        ord.forEach(sk => {
+          const sm = bundle.live[sk];
+          sm.payrolls.filter(x => x.name === playerName).sort((a, b) => b.meritTotal - a.meritTotal).forEach(st => {
+            history.push({ sKey: sk, label: sm.label, ...st });
+          });
+        });
+        if (!history.length) return '';
+        const totRs = history.reduce((a, h) => a + h.rsEarn, 0);
+        const totPo = history.reduce((a, h) => a + h.poEarn, 0);
+        const totAll = totRs + totPo;
+        const rsPct = totAll > 0 ? (totRs / totAll) * 100 : 100;
+        const curRec = curSeasonKey ? (history.find(h => h.sKey === curSeasonKey) || history[0]) : history[0];
+        const curTm = curRec ? bundle.live[curRec.sKey].teamMap[curRec.team] : null;
+        const hasDossier = cbaHasAlmanacDossier(playerName);
+
+        return `
+          <div class="cba-inline-drawer">
+            <div class="cba-id-head">
+              <div style="display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;">
+                <strong style="font-size:14px;color:var(--ink-primary);">${escHtml(playerName)}</strong>
+                <span class="mono" style="font-size:10px;color:var(--ink-muted);">${history.length} ${history.length === 1 ? 'Payroll Slot' : 'Payroll Slots'} · 2021–26 Total <strong style="color:var(--champ);">${cbaFmtCash(totAll)}</strong></span>
+              </div>
+              <div class="cba-fgrp mono">
+                ${hasDossier ? `<button type="button" class="t-action-btn" data-open-player="${escHtml(playerName)}" style="height:24px;font-size:9.5px;padding:0 8px;">Almanac Dossier ↗</button>` : ''}
+                ${curRec ? `<button type="button" class="t-action-btn" data-open-franchise="${curRec.team}" style="height:24px;font-size:9.5px;padding:0 8px;">${curRec.team} Franchise ↗</button>` : ''}
+              </div>
+            </div>
+            <div>
+              <div class="cba-id-split">
+                <div class="cba-ibar-rs" style="width:${rsPct.toFixed(1)}%;"></div>
+                <div class="cba-ibar-po" style="width:${(100 - rsPct).toFixed(1)}%;"></div>
+              </div>
+              <div class="mono" style="display:flex;justify-content:space-between;font-size:9px;color:var(--ink-muted);margin-top:3px;">
+                <span>RS Base ${cbaFmtCash(totRs)} (${rsPct.toFixed(0)}%)</span>
+                <span>PO Bonus ${totPo > 0 ? cbaFmtCash(totPo) : '$0'} (${(100 - rsPct).toFixed(0)}%)</span>
+              </div>
+            </div>
+            ${curRec && curTm ? `
+              <div class="cba-id-formula mono">
+                <strong>${curRec.label} ${curRec.team} Formula:</strong> RS Base ${cbaFmtCash(curTm.rsEarn)} (${curRec.rsW}W × ${cbaFmtGame(bundle.live[curRec.sKey].pools.winVal)} + ${curRec.rsL}L × ${cbaFmtGame(bundle.live[curRec.sKey].pools.lossVal)}) × ${curRec.rsSharePct.toFixed(1)}% pts share = <strong style="color:var(--pos);">${cbaFmtCash(curRec.rsEarn)}</strong>
+                ${curTm.poEarn > 0 ? `<br><strong>PO Bonus:</strong> ${cbaFmtCash(curTm.poEarn)} (+${curRec.poBonusPct.toFixed(1)}% of RS Win $) × ${curRec.poSharePct.toFixed(1)}% PO pts share = <strong style="color:var(--reg-comb);">${cbaFmtCash(curRec.poEarn)}</strong> · ${curRec.poPath}` : '<br><strong>PO Bonus:</strong> $0 (Lottery)'}
+              </div>
+            ` : ''}
+            <div style="overflow-x:auto;">
+              <table class="xj-mini">
+                <thead>
+                  <tr class="mono">
+                    <th>Season</th><th>Club</th><th>PO Round</th>
+                    <th class="c-num">RS Pts</th><th class="c-num">PO Pts</th>
+                    <th class="c-num">RS Base</th><th class="c-num">PO Bonus</th>
+                    <th class="c-num">Total $</th><th class="c-num">× Avg</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${history.map(h => {
+                    const isCur = curSeasonKey && h.sKey === curSeasonKey;
+                    const poCls = h.poTier === 'CHAMP' ? 'is-champ' : (h.poTier === 'FINL' ? 'is-fin' : '');
+                    return `
+                      <tr class="${isCur ? 'is-septet' : ''}">
+                        <td class="mono" style="font-weight:${isCur ? '800' : '600'};color:var(--ink-primary);">${h.label}</td>
+                        <td>${cbaTeamChipHtml(h.team)}</td>
+                        <td>${h.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);">—</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[h.poTier]}</span>`}</td>
+                        <td class="c-num mono">${h.rsPts ? fmtInt(h.rsPts) : '—'}</td>
+                        <td class="c-num mono">${h.poPts ? fmtInt(h.poPts) : '—'}</td>
+                        <td class="c-num mono">${h.rsEarn ? cbaFmtCash(h.rsEarn) : '—'}</td>
+                        <td class="c-num mono">${h.poEarn ? cbaFmtCash(h.poEarn) : '—'}</td>
+                        <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtCash(h.meritTotal)}</td>
+                        <td class="c-num mono">${cbaFmtX(h.vsPlayerAvg)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function cbaBuildMainPaneHtml(bundle) {
+        const cba = state.cba;
+        const seasonKey = SHADOW_CBA_DATA.seasons[cba.season] ? cba.season : '2025-26';
+        const view = cba.view === 'players' ? 'players' : 'teams';
+        const sm = bundle.live[seasonKey];
+        const p = sm.pools;
+        const poSharePct = (p.poPool / p.leaguePool) * 100;
+        const topSlot = [...sm.payrolls].sort((a, b) => b.meritTotal - a.meritTotal)[0];
+        const topTm = [...sm.teams].sort((a, b) => b.totalEarn - a.totalEarn)[0];
+        const botTm = [...sm.teams].sort((a, b) => a.totalEarn - b.totalEarn)[0];
+
+        const kpiHtml = `
+          <div class="cba-kpi-strip">
+            <div class="cba-kpi-card">
+              <span class="cba-kpi-l mono">${sm.label} League Pool</span>
+              <span class="cba-kpi-v mono">${cbaFmtB(p.leaguePool)}</span>
+              <span class="cba-kpi-s mono">RS ${cbaFmtB(p.rsPool)} · PO ${cbaFmtCash(p.poPool)} (${poSharePct.toFixed(1)}%)</span>
+            </div>
+            <div class="cba-kpi-card">
+              <span class="cba-kpi-l mono">Benchmarks</span>
+              <span class="cba-kpi-v mono">${cbaFmtCash(p.playerAvg)} <span style="font-size:10px;color:var(--ink-muted);font-weight:600;">/ slot</span></span>
+              <span class="cba-kpi-s mono">Team Avg ${cbaFmtCash(p.teamAvg)} · ${sm.payrolls.length} slots</span>
+            </div>
+            <div class="cba-kpi-card">
+              <span class="cba-kpi-l mono">#1 Single-Payroll Earner</span>
+              <span class="cba-kpi-v mono" style="color:var(--champ);">${topSlot ? cbaFmtCash(topSlot.meritTotal) : '—'}</span>
+              <span class="cba-kpi-s mono">${topSlot ? `${escHtml(topSlot.name)} (${topSlot.team}) · ${cbaFmtX(topSlot.vsPlayerAvg)} avg` : '—'}</span>
+            </div>
+            <div class="cba-kpi-card">
+              <span class="cba-kpi-l mono">Franchise Spread</span>
+              <span class="cba-kpi-v mono">${topTm.code} ${cbaFmtCash(topTm.totalEarn)}</span>
+              <span class="cba-kpi-s mono">Low: ${botTm.code} ${cbaFmtCash(botTm.totalEarn)} (${(topTm.totalEarn / Math.max(0.01, botTm.totalEarn)).toFixed(1)}× spread)</span>
+            </div>
+          </div>
+        `;
+
+        if (view === 'teams') {
+          const q = (cba.tmSearch || '').trim().toLowerCase();
+          let list = sm.teams.filter(t => {
+            if (cba.tmConf !== 'ALL' && t.conf !== cba.tmConf) return false;
+            if (cba.tmPo === 'PO' && t.poTier === 'NONE') return false;
+            if (cba.tmPo === 'LOT' && t.poTier !== 'NONE') return false;
+            if (q && !t.name.toLowerCase().includes(q) && !t.code.toLowerCase().includes(q)) return false;
+            return true;
+          });
+          const sk = cba.tmSort.key, sd = cba.tmSort.dir;
+          list.sort((a, b) => {
+            const av = a[sk], bv = b[sk];
+            if (typeof av === 'string') return sd === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+            return sd === 'asc' ? (av - bv) : (bv - av);
+          });
+          const maxT = Math.max(...sm.teams.map(t => t.totalEarn), 1);
+          const thS = (k, lbl, cls = 'c-num') => `<th class="${cls} xj-sort-th${sk === k ? ' is-sorted' : ''}" data-cba-tm-sort="${k}">${lbl}${sk === k ? (sd === 'asc' ? '▴' : '▾') : ''}</th>`;
+
+          return `
+            ${kpiHtml}
+            <article class="xj-card">
+              <div class="cba-fbar">
+                <div class="cba-fgrp">
+                  <div class="segmented-sm mono">
+                    <button type="button" class="seg-sm-btn${cba.tmConf === 'ALL' ? ' active' : ''}" data-cba-tm-conf="ALL">All 30</button>
+                    <button type="button" class="seg-sm-btn${cba.tmConf === 'E' ? ' active' : ''}" data-cba-tm-conf="E">East</button>
+                    <button type="button" class="seg-sm-btn${cba.tmConf === 'W' ? ' active' : ''}" data-cba-tm-conf="W">West</button>
+                  </div>
+                  <div class="segmented-sm mono">
+                    <button type="button" class="seg-sm-btn${cba.tmPo === 'ALL' ? ' active' : ''}" data-cba-tm-po="ALL">All</button>
+                    <button type="button" class="seg-sm-btn${cba.tmPo === 'PO' ? ' active' : ''}" data-cba-tm-po="PO">Playoffs</button>
+                    <button type="button" class="seg-sm-btn${cba.tmPo === 'LOT' ? ' active' : ''}" data-cba-tm-po="LOT">Lottery</button>
+                  </div>
+                </div>
+                <div class="cba-fgrp">
+                  <input type="search" id="cba-tm-search" class="pan-search" value="${escHtml(cba.tmSearch)}" placeholder="Filter club…" />
+                  <span class="mono" style="font-size:9.5px;color:var(--ink-dim);">${list.length} clubs · click row to inspect roster</span>
+                </div>
+              </div>
+              <div class="cba-tbl-scroll">
+                <table class="cba-tbl">
+                  <thead>
+                    <tr class="mono">
+                      <th style="width:32px;">Rk</th>
+                      ${thS('name', 'Franchise', '')}
+                      ${thS('w', 'RS W–L')}
+                      ${thS('poScore', 'PO Rd', '')}
+                      ${thS('poBonusPct', 'Bonus %')}
+                      <th>Tier Mix</th>
+                      <th>Top Earner</th>
+                      ${thS('rsEarn', 'RS Base')}
+                      ${thS('poEarn', 'PO Bonus')}
+                      ${thS('totalEarn', 'Total $')}
+                      ${thS('vsTeamAvg', '× Avg')}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${list.map((t, idx) => {
+                      const isOpen = cba.openTeam === t.code;
+                      const poCls = t.poTier === 'CHAMP' ? 'is-champ' : (t.poTier === 'FINL' ? 'is-fin' : '');
+                      const mixKeys = Object.keys(t.tierCounts).map(Number).sort((a, b) => b - a);
+                      const mixHtml = mixKeys.map(ti => {
+                        const tr = cbaTierMeta(ti);
+                        const c = t.tierCounts[ti] || 0;
+                        return c ? `<div style="width:${((c / Math.max(1, t.scorerCount)) * 100).toFixed(1)}%;background:${tr.col};" title="${tr.id} (${tr.band}): ${c}"></div>` : '';
+                      }).join('');
+                      const drawerRow = isOpen ? `
+                        <tr class="cba-drawer-tr"><td colspan="11">
+                          <div class="cba-inline-drawer">
+                            <div class="cba-id-head">
+                              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                                ${cbaTeamChipHtml(t.code, true)}
+                                <span class="mono" style="font-size:10px;color:var(--ink-muted);">${t.w}–${t.l} RS · ${t.poPath} · ${t.scorerCount} Scorers</span>
+                              </div>
+                              <button type="button" class="t-action-btn mono" data-open-franchise="${t.code}" style="height:24px;font-size:9.5px;padding:0 8px;">Franchise Page ↗</button>
+                            </div>
+                            <div style="overflow-x:auto;">
+                              <table class="xj-mini">
+                                <thead>
+                                  <tr class="mono">
+                                    <th>Rk</th><th>Tier</th><th>Player</th>
+                                    <th class="c-num">RS Pts</th><th class="c-num">PO Pts</th>
+                                    <th class="c-num">RS Base</th><th class="c-num">PO Bonus</th>
+                                    <th class="c-num">Total $</th><th class="c-num">× Avg</th>
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                  ${t.roster.map((r, ri) => `
+                                    <tr data-cba-jump-player="${escHtml(r.id)}" style="cursor:pointer;">
+                                      <td class="mono" style="color:var(--ink-dim);">${String(ri + 1).padStart(2, '0')}</td>
+                                      <td><span class="cba-tbadge mono" style="background:${r.tierCol};" title="${r.tierId} · ${r.tierBand}">${r.tierId}</span></td>
+                                      <td style="font-weight:600;color:var(--ink-primary);">${escHtml(r.name)}${r.stintCount > 1 ? `<span class="cba-multi-tag mono">${r.stintCount}TM</span>` : ''}</td>
+                                      <td class="c-num mono">${r.rsPts ? fmtInt(r.rsPts) : '—'}</td>
+                                      <td class="c-num mono">${r.poPts ? fmtInt(r.poPts) : '—'}</td>
+                                      <td class="c-num mono">${r.rsEarn ? cbaFmtCash(r.rsEarn) : '—'}</td>
+                                      <td class="c-num mono">${r.poEarn ? cbaFmtCash(r.poEarn) : '—'}</td>
+                                      <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtCash(r.meritTotal)}</td>
+                                      <td class="c-num mono">${cbaFmtX(r.vsPlayerAvg)}</td>
+                                    </tr>
+                                  `).join('')}
+                                </tbody>
+                              </table>
+                            </div>
+                          </div>
+                        </td></tr>
+                      ` : '';
+                      return `
+                        <tr class="cba-row${isOpen ? ' is-open' : ''}" data-cba-open-team="${t.code}">
+                          <td class="mono" style="color:var(--ink-dim);">${String(idx + 1).padStart(2, '0')}</td>
+                          <td>${cbaTeamChipHtml(t.code, true)}</td>
+                          <td class="c-num mono">${t.w}–${t.l}</td>
+                          <td>${t.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);font-size:9.5px;">LOTTERY</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[t.poTier]}</span>`}</td>
+                          <td class="c-num mono">${t.poBonusPct > 0 ? `+${t.poBonusPct.toFixed(1)}%` : '—'}</td>
+                          <td><div class="cba-tier-mix">${mixHtml}</div></td>
+                          <td style="font-size:11px;color:var(--ink-secondary);">${t.topEarner ? `${escHtml(t.topEarner.name)} <span class="mono" style="color:var(--ink-muted);">(${cbaFmtCash(t.topEarner.meritTotal)})</span>` : '—'}</td>
+                          <td class="c-num mono">${cbaFmtCash(t.rsEarn)}</td>
+                          <td class="c-num mono">${t.poEarn > 0 ? cbaFmtCash(t.poEarn) : '—'}</td>
+                          <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">
+                            ${cbaFmtCash(t.totalEarn)}
+                            <div class="cba-ibar"><div class="cba-ibar-rs" style="width:${((t.rsEarn / maxT) * 100).toFixed(1)}%;"></div><div class="cba-ibar-po" style="width:${((t.poEarn / maxT) * 100).toFixed(1)}%;"></div></div>
+                          </td>
+                          <td class="c-num mono" style="font-weight:700;color:${t.vsTeamAvg >= 1 ? 'var(--pos)' : 'var(--neg)'};">${cbaFmtX(t.vsTeamAvg)}</td>
+                        </tr>
+                        ${drawerRow}
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          `;
+        }
+
+        // Players Ledger (Single Season)
+        const q = (cba.plSearch || '').trim().toLowerCase();
+        let list = sm.payrolls.filter(r => {
+          if (cba.plTier !== 'ALL' && r.tierId !== cba.plTier) return false;
+          if (cba.plTeam !== 'ALL' && r.team !== cba.plTeam) return false;
+          if (cba.plScope === 'PO' && r.poPts <= 0) return false;
+          if (cba.plScope === 'MULTI' && r.stintCount < 2) return false;
+          if (cba.plScope === 'RSONLY' && r.poPts > 0) return false;
+          if (q && !r.name.toLowerCase().includes(q)) return false;
+          return true;
+        });
+        const sk = cba.plSort.key, sd = cba.plSort.dir;
+        list.sort((a, b) => {
+          if (sk === 'tierIdx') {
+            return sd === 'asc'
+              ? (a.tierIdx - b.tierIdx || a.meritTotal - b.meritTotal)
+              : (b.tierIdx - a.tierIdx || b.meritTotal - a.meritTotal);
+          }
+          const av = a[sk], bv = b[sk];
+          if (typeof av === 'string') return sd === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+          return sd === 'asc' ? (av - bv) : (bv - av);
+        });
+        const maxM = Math.max(...sm.payrolls.map(r => r.meritTotal), 1);
+        const thP = (k, lbl, cls = 'c-num') => `<th class="${cls} xj-sort-th${sk === k ? ' is-sorted' : ''}" data-cba-pl-sort="${k}">${lbl}${sk === k ? (sd === 'asc' ? '▴' : '▾') : ''}</th>`;
+
+        return `
+          ${kpiHtml}
+          <article class="xj-card">
+            <div class="cba-fbar">
+              <div class="cba-fgrp">
+                <div class="segmented-sm mono">
+                  <button type="button" class="seg-sm-btn${cba.plTier === 'ALL' ? ' active' : ''}" data-cba-pl-tier="ALL">All</button>
+                  ${(() => {
+                    const present = new Set(sm.payrolls.map(r => r.tierIdx));
+                    if (cba.plTier !== 'ALL') {
+                      const actN = parseInt(cba.plTier.slice(1), 10);
+                      if (!isNaN(actN)) present.add(actN);
+                    }
+                    return [...present].sort((a, b) => a - b).map(ti => {
+                      const t = cbaTierMeta(ti);
+                      return `<button type="button" class="seg-sm-btn${cba.plTier === t.id ? ' active' : ''}" data-cba-pl-tier="${t.id}" title="${t.id} · ${t.band}">${t.id}</button>`;
+                    }).join('');
+                  })()}
+                </div>
+                <div class="segmented-sm mono">
+                  <button type="button" class="seg-sm-btn${cba.plScope === 'ALL' ? ' active' : ''}" data-cba-pl-scope="ALL">All</button>
+                  <button type="button" class="seg-sm-btn${cba.plScope === 'PO' ? ' active' : ''}" data-cba-pl-scope="PO">PO</button>
+                  <button type="button" class="seg-sm-btn${cba.plScope === 'MULTI' ? ' active' : ''}" data-cba-pl-scope="MULTI">Multi-Tm</button>
+                  <button type="button" class="seg-sm-btn${cba.plScope === 'RSONLY' ? ' active' : ''}" data-cba-pl-scope="RSONLY">RS Only</button>
+                </div>
+                <button type="button" class="step-btn mono" data-cba-pl-team-toggle="true">Club: ${cba.plTeam === 'ALL' ? 'All 30' : cba.plTeam} ${cba.plTeamOpen ? '▴' : '▾'}</button>
+              </div>
+              <div class="cba-fgrp">
+                <input type="search" id="cba-pl-search" class="pan-search" value="${escHtml(cba.plSearch)}" placeholder="Filter player…" />
+                <span class="mono" style="font-size:9.5px;color:var(--ink-dim);">${list.length} / ${sm.payrolls.length}</span>
+              </div>
+            </div>
+            ${cba.plTeamOpen ? cbaBuildTeamStripHtml(cba.plTeam, 'data-cba-pl-team') : ''}
+            <div class="cba-tbl-scroll">
+              <table class="cba-tbl">
+                <thead>
+                  <tr class="mono">
+                    <th style="width:34px;">Rk</th>
+                    ${thP('tierIdx', 'Tier', '')}
+                    ${thP('name', 'Player', '')}
+                    ${thP('team', 'Club', '')}
+                    ${thP('rsW', 'W–L')}
+                    ${thP('poScore', 'PO', '')}
+                    ${thP('rsPts', 'RS Pts')}
+                    ${thP('poPts', 'PO Pts')}
+                    ${thP('rsEarn', 'RS Base')}
+                    ${thP('poEarn', 'PO Bonus')}
+                    ${thP('meritTotal', 'Total $')}
+                    ${thP('vsPlayerAvg', '× Avg')}
+                    ${thP('dollarsPerPt', '$/Pt')}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${list.map((r, idx) => {
+                    const isOpen = cba.openPlayer === r.id;
+                    const poCls = r.poTier === 'CHAMP' ? 'is-champ' : (r.poTier === 'FINL' ? 'is-fin' : '');
+                    return `
+                      <tr class="cba-row${isOpen ? ' is-open' : ''}" data-cba-open-player="${escHtml(r.id)}">
+                        <td class="mono" style="color:var(--ink-dim);">${String(idx + 1).padStart(3, '0')}</td>
+                        <td><span class="cba-tbadge mono" style="background:${r.tierCol};" title="${r.tierId} · ${r.tierBand}">${r.tierId}</span></td>
+                        <td style="font-weight:600;color:var(--ink-primary);">${escHtml(r.name)}${r.stintCount > 1 ? `<span class="cba-multi-tag mono">${r.stintCount}TM</span>` : ''}</td>
+                        <td>${cbaTeamChipHtml(r.team)}</td>
+                        <td class="c-num mono">${r.rsW}–${r.rsL}</td>
+                        <td>${r.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);">—</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[r.poTier]}</span>`}</td>
+                        <td class="c-num mono">${r.rsPts ? fmtInt(r.rsPts) : '—'}</td>
+                        <td class="c-num mono">${r.poPts ? fmtInt(r.poPts) : '—'}</td>
+                        <td class="c-num mono">${r.rsEarn ? cbaFmtCash(r.rsEarn) : '—'}</td>
+                        <td class="c-num mono">${r.poEarn ? cbaFmtCash(r.poEarn) : '—'}</td>
+                        <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">
+                          ${cbaFmtCash(r.meritTotal)}
+                          <div class="cba-ibar"><div class="cba-ibar-rs" style="width:${((r.rsEarn / maxM) * 100).toFixed(1)}%;"></div><div class="cba-ibar-po" style="width:${((r.poEarn / maxM) * 100).toFixed(1)}%;"></div></div>
+                        </td>
+                        <td class="c-num mono">${cbaFmtX(r.vsPlayerAvg)}</td>
+                        <td class="c-num mono" style="color:var(--ink-muted);">$${Math.round(r.dollarsPerPt).toLocaleString('en-US')}</td>
+                      </tr>
+                      ${isOpen ? `<tr class="cba-drawer-tr"><td colspan="13">${cbaBuildPlayerInlineDrawerHtml(r.name, seasonKey, bundle)}</td></tr>` : ''}
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </article>
+        `;
+      }
+
+      function cbaBuildRailDynamicHtml(bundle) {
+        const cba = state.cba;
+        const r = cba.rules;
+        const refKey = SHADOW_CBA_DATA.seasons[cba.season] ? cba.season : '2025-26';
+        const sm = bundle.live[refKey];
+        const bsm = bundle.base[refKey];
+        const p = sm.pools;
+        const poSharePct = (p.poPool / p.leaguePool) * 100;
+        const custom = isCbaCustomRules();
+
+        const ladderRows = [
+          ['R1L', '1st Rd Exit (8)'], ['CSFL', '2nd Rd Exit (4)'], ['CFL', 'Conf Finals (2)'],
+          ['FINL', 'Finals Loss (1)'], ['CHAMP', 'NBA Champ (1)']
+        ].map(([k, lbl]) => `
+          <div class="cba-ladder-row mono${k === 'CHAMP' ? ' is-champ' : ''}">
+            <span style="color:var(--ink-muted);">${lbl}</span>
+            <strong style="color:${k === 'CHAMP' ? 'var(--champ)' : 'var(--ink-primary)'};">+${p.bonusSched[k].toFixed(1)}%</strong>
+          </div>
+        `).join('');
+
+        let moversHtml = '';
+        if (custom) {
+          const items = cba.view === 'teams'
+            ? sm.teams.map(t => ({
+                lbl: t.code, sub: `${t.w}–${t.l}`,
+                diff: t.totalEarn - (bsm.teamMap[t.code]?.totalEarn || t.totalEarn),
+                attr: `data-cba-open-team="${t.code}"`
+              }))
+            : sm.payrolls.map(pl => ({
+                lbl: pl.name, sub: pl.team,
+                diff: pl.meritTotal - (bsm.payrollMap[pl.id]?.meritTotal || pl.meritTotal),
+                attr: `data-cba-jump-player="${escHtml(pl.id)}"`
+              }));
+          const gainers = [...items].sort((a, b) => b.diff - a.diff).slice(0, 3);
+          const losers = [...items].sort((a, b) => a.diff - b.diff).slice(0, 3);
+          moversHtml = `
+            <div class="cba-movers">
+              <div class="cba-movers-head mono"><span>Biggest Swings vs Default</span><span>${sm.label}</span></div>
+              ${gainers.map(m => `<button type="button" class="cba-mover-btn" ${m.attr}><span><strong>${escHtml(m.lbl)}</strong> <span class="mono" style="font-size:9px;color:var(--ink-dim);">${m.sub}</span></span><span class="mono" style="color:var(--pos);font-weight:700;">${cbaFmtSwing(m.diff)}</span></button>`).join('')}
+              ${losers.map(m => `<button type="button" class="cba-mover-btn" ${m.attr}><span><strong>${escHtml(m.lbl)}</strong> <span class="mono" style="font-size:9px;color:var(--ink-dim);">${m.sub}</span></span><span class="mono" style="color:var(--neg);font-weight:700;">${cbaFmtSwing(m.diff)}</span></button>`).join('')}
+            </div>
+          `;
+        }
+
+        return {
+          kpis: `
+            <div class="cba-rkpi"><span class="cba-rkpi-l mono">RS Win (${r.winPct}%)</span><span class="cba-rkpi-v is-pos mono">${cbaFmtGame(p.winVal)}</span></div>
+            <div class="cba-rkpi"><span class="cba-rkpi-l mono">RS Loss (${100 - r.winPct}%)</span><span class="cba-rkpi-v is-po mono">${cbaFmtGame(p.lossVal)}</span></div>
+            <div class="cba-rkpi"><span class="cba-rkpi-l mono">1 RS Game</span><span class="cba-rkpi-v mono">${cbaFmtGame(p.gameVal)}</span></div>
+            <div class="cba-rkpi"><span class="cba-rkpi-l mono">PO Bonus Pool</span><span class="cba-rkpi-v mono">${cbaFmtCash(p.poPool)} <span style="font-size:9px;color:var(--ink-muted);">(${poSharePct.toFixed(1)}%)</span></span></div>
+          `,
+          barChip: `<strong>${sm.label}</strong> · <span class="is-w">W ${cbaFmtGame(p.winVal)}</span> · <span class="is-l">L ${cbaFmtGame(p.lossVal)}</span>`,
+          winVal: `${r.winPct}% / ${100 - r.winPct}%`,
+          winSub: `Win pays ${(r.winPct / (100 - r.winPct)).toFixed(2)}× loss`,
+          berthVal: `+${r.berthPct}% RS Win $`,
+          champVal: `+${r.champPct}% RS Win $`,
+          linVal: `${r.linearity.toFixed(1)} ${r.linearity < 0.9 ? 'Front' : (r.linearity > 1.1 ? 'Spike' : 'Linear')}`,
+          curve: cbaCurveSvgHtml(r),
+          ladder: ladderRows,
+          movers: moversHtml
+        };
+      }
+
+      function updateShadowCbaLive() {
+        const bundle = getShadowCbaBundle();
+        const dyn = cbaBuildRailDynamicHtml(bundle);
+        const mainEl = document.getElementById('cba-main-pane');
+        if (mainEl) mainEl.innerHTML = cbaBuildMainPaneHtml(bundle);
+        const setH = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+        const setT = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+        setH('cba-bar-chip', dyn.barChip);
+        setH('cba-rail-kpis', dyn.kpis);
+        setT('cba-lv-win-val', dyn.winVal);
+        setT('cba-lv-win-sub', dyn.winSub);
+        setT('cba-lv-berth-val', dyn.berthVal);
+        setT('cba-lv-champ-val', dyn.champVal);
+        setT('cba-lv-lin-val', dyn.linVal);
+        setH('cba-curve-slot', dyn.curve);
+        setH('cba-ladder-slot', dyn.ladder);
+        setH('cba-movers-slot', dyn.movers);
+        const custom = isCbaCustomRules();
+        const rstBtn = document.getElementById('cba-btn-reset');
+        if (rstBtn) rstBtn.style.display = custom ? '' : 'none';
+        const lBtn = document.getElementById('cba-btn-levers');
+        if (lBtn) lBtn.innerHTML = `${custom ? '<span class="cba-custom-dot"></span>' : ''}${state.cba.leversOpen ? 'Hide Levers ›' : '‹ Tune Levers'}`;
+      }
+
+      function buildShadowCbaHtml() {
+        const bundle = getShadowCbaBundle();
+        const cba = state.cba;
+        const r = cba.rules;
+        const custom = isCbaCustomRules();
+        const dyn = cbaBuildRailDynamicHtml(bundle);
+        const seasonsList = state.chronoDir === 'asc'
+          ? [...SHADOW_CBA_DATA.seasonOrder].reverse()
+          : [...SHADOW_CBA_DATA.seasonOrder];
+
+        return `
+          <div class="cba-bar mono">
+            <div class="cba-bar-l">
+              <div class="segmented-sm" role="group" aria-label="Shadow CBA Season">
+                ${seasonsList.map(sk => `<button type="button" class="seg-sm-btn${cba.season === sk ? ' active' : ''}" data-cba-season="${sk}">'${sk.slice(-2)}</button>`).join('')}
+              </div>
+              <div class="segmented-sm" role="group" aria-label="Shadow CBA View">
+                <button type="button" class="seg-sm-btn${cba.view === 'teams' ? ' active' : ''}" data-cba-view="teams">Teams</button>
+                <button type="button" class="seg-sm-btn${cba.view === 'players' ? ' active' : ''}" data-cba-view="players">Players</button>
+              </div>
+            </div>
+            <div class="cba-bar-r">
+              <span class="cba-game-chip" id="cba-bar-chip">${dyn.barChip}</span>
+              <button type="button" class="t-action-btn${cba.leversOpen ? '' : ' is-primary'}" id="cba-btn-levers" data-cba-toggle-rail="true" style="height:26px;font-size:9.5px;padding:0 9px;">${custom ? '<span class="cba-custom-dot"></span>' : ''}${cba.leversOpen ? 'Hide Levers ›' : '‹ Tune Levers'}</button>
+            </div>
+          </div>
+
+          <div class="cba-shell${cba.leversOpen ? '' : ' is-rail-closed'}">
+            <div class="cba-main" id="cba-main-pane">
+              ${cbaBuildMainPaneHtml(bundle)}
+            </div>
+
+            <aside class="cba-rail" aria-label="Shadow CBA Economic Levers">
+              <div class="cba-rail-head mono">
+                <span class="cba-rail-title">4 Economic Levers</span>
+                <button type="button" class="step-btn" id="cba-btn-reset" data-cba-reset="true" style="height:21px;font-size:9px;padding:0 6px;${custom ? '' : 'display:none;'}">Reset ↻</button>
+              </div>
+              <div class="cba-rail-body">
+                <div class="cba-rail-kpis" id="cba-rail-kpis">${dyn.kpis}</div>
+
+                <div class="cba-lever">
+                  <div class="cba-lever-top mono">
+                    <span class="cba-lever-lbl">01 // RS Win Split</span>
+                    <span class="cba-lever-val" id="cba-lv-win-val">${dyn.winVal}</span>
+                  </div>
+                  <input type="range" class="cba-slider" id="cba-lv-win" min="51" max="67" step="1" value="${r.winPct}" aria-label="Regular Season Win Split" />
+                  <span class="cba-lever-sub mono" id="cba-lv-win-sub">${dyn.winSub}</span>
+                </div>
+
+                <div class="cba-lever">
+                  <div class="cba-lever-top mono">
+                    <span class="cba-lever-lbl">02 // PO Berth</span>
+                    <span class="cba-lever-val" id="cba-lv-berth-val">${dyn.berthVal}</span>
+                  </div>
+                  <input type="range" class="cba-slider" id="cba-lv-berth" min="1" max="5" step="1" value="${r.berthPct}" aria-label="Playoff Berth Bonus" />
+                  <span class="cba-lever-sub mono">Non-cumulative R1 exit floor tied to RS wins</span>
+                </div>
+
+                <div class="cba-lever">
+                  <div class="cba-lever-top mono">
+                    <span class="cba-lever-lbl">03 // Finals Champ</span>
+                    <span class="cba-lever-val" id="cba-lv-champ-val">${dyn.champVal}</span>
+                  </div>
+                  <input type="range" class="cba-slider" id="cba-lv-champ" min="16" max="33" step="1" value="${r.champPct}" aria-label="Finals Champion Bonus" />
+                  <span class="cba-lever-sub mono">Non-cumulative title ceiling off RS win $</span>
+                </div>
+
+                <div class="cba-lever">
+                  <div class="cba-lever-top mono">
+                    <span class="cba-lever-lbl">04 // Linearity</span>
+                    <span class="cba-lever-val" id="cba-lv-lin-val">${dyn.linVal}</span>
+                  </div>
+                  <div class="cba-curve-row">
+                    <input type="range" class="cba-slider" id="cba-lv-lin" min="0.5" max="2.5" step="0.1" value="${r.linearity}" aria-label="Bonus Curve Linearity" />
+                    <span id="cba-curve-slot">${dyn.curve}</span>
+                  </div>
+                  <span class="cba-lever-sub mono">0.5 Front-Loaded · 1.0 Linear · 2.5 Title Spike</span>
+                </div>
+
+                <div class="cba-ladder" id="cba-ladder-slot">${dyn.ladder}</div>
+                <div id="cba-movers-slot">${dyn.movers}</div>
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
       function renderStorytellerView() {
         const tab = state.storyTab === 'tournament' ? 'cosmic16' : state.storyTab;
         const isXj = tab === 'xj9000';
         const isCosmic = tab === 'cosmic16';
         const isCards = tab === 'cards';
+        const isCba = tab === 'shadow-cba';
 
         let rightControls = '';
         if (isCards) {
@@ -23648,6 +25033,8 @@
         } else if (isXj) {
           const b = state.xjBoard || 'lobby';
           rightControls = `<span class="panel-sub mono">${b === 'lobby' ? '5 CURATED GALLERIES · 1956–2026' : 'ROOM-TO-ROOM ARCHIVE · CLICK ANY PLAYER FOR DOSSIER'}</span>`;
+        } else if (isCba) {
+          rightControls = `<span class="panel-sub mono">2021–26 MERIT PAYROLL LEDGER · 100% CAP POOL CLOSURE</span>`;
         } else if (isCosmic) {
           const fv = state.ffPanelView || 'hub';
           rightControls = fv === 'hub'
@@ -23701,6 +25088,12 @@
               </div>
             `;
           }
+        } else if (isCba) {
+          bodyHtml = buildShadowCbaHtml();
+          footnoteHtml = buildScaleColophonHtml([
+            ['Shadow CBA', '5-Season Audited Scoring Rosters (2021–22 thru 2025–26)', 'Reverse-Engineered 100% Cap Pool Closure'],
+            ['Playoff Bonus', 'Non-Cumulative · Tied Strictly to RS Win Earnings', 'Default Rules: 67/33 Split · +5% Berth · +25% Champ · 1.0 Linear']
+          ], false);
         } else {
           bodyHtml = buildSeasonCardsHtml();
           footnoteHtml = `
@@ -23724,6 +25117,7 @@
                     <button type="button" class="nav-tab is-primary${isXj ? ' active' : ''}" data-story-tab="xj9000">Galleries</button>
                     <button type="button" class="nav-tab is-primary${isCards ? ' active' : ''}" data-story-tab="cards">Editions</button>
                     <button type="button" class="nav-tab is-primary${isCosmic ? ' active' : ''}" data-story-tab="cosmic16">Tournaments</button>
+                    <button type="button" class="nav-tab is-primary${isCba ? ' active' : ''}" data-story-tab="shadow-cba">Shadow CBA</button>
                   </div>
                 </nav>
               </div>
@@ -25254,7 +26648,7 @@
             ${trackSvg}
             <g>
               <circle cx="${apexX}" cy="${apexY}" r="20" fill="var(--champ-bg)" stroke="var(--champ)" stroke-width="2" />
-              <text x="${apexX}" y="${apexY - 2}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="800" fill="var(--champ)">v55</text>
+              <text x="${apexX}" y="${apexY - 2}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="10.5" font-weight="800" fill="var(--champ)">v58</text>
               <text x="${apexX}" y="${apexY + 9}" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="7" font-weight="700" fill="var(--ink-muted)">ALMANAC</text>
             </g>
           </svg>
@@ -25407,7 +26801,7 @@
             <div>
               <div class="gen-eyebrow mono">SHIFT + G // COLLECTIVE CHRONICLE · 2026</div>
               <div class="gen-title">Almanac Genesis · Direct &amp; Tangential Effort</div>
-              <p class="gen-sub">Every core ledger, forensic box-score audit, probability lab, and sister Swiss-grid exhibit forged across 55 versions into one self-contained instrument.</p>
+              <p class="gen-sub">Every core ledger, forensic box-score audit, probability lab, and sister Swiss-grid exhibit forged across 58 versions into one self-contained instrument.</p>
             </div>
             <button type="button" class="pd-close" data-gen-close="true" aria-label="Close Genesis drawer">&times;</button>
           </header>
@@ -25415,7 +26809,7 @@
           <div class="gen-kpis mono">
             <div class="gen-kpi">
               <div class="gen-kl">Build Lineage</div>
-              <div class="gen-kv">v55</div>
+              <div class="gen-kv">v58</div>
               <div class="gen-ks">Mar–Dec 2026 · Single-File HTML</div>
             </div>
             <div class="gen-kpi">
@@ -26378,6 +27772,93 @@
           return;
         }
 
+        // Shadow CBA Wing Interactions
+        const cbaSeasonBtn = e.target.closest('[data-cba-season]');
+        if (cbaSeasonBtn) {
+          state.cba.season = cbaSeasonBtn.dataset.cbaSeason;
+          state.cba.openTeam = null;
+          state.cba.openPlayer = null;
+          renderStorytellerView();
+          syncUrlHash();
+          return;
+        }
+        const cbaViewBtn = e.target.closest('[data-cba-view]');
+        if (cbaViewBtn) {
+          state.cba.view = cbaViewBtn.dataset.cbaView;
+          renderStorytellerView();
+          syncUrlHash();
+          return;
+        }
+        if (e.target.closest('[data-cba-toggle-rail]')) {
+          state.cba.leversOpen = !state.cba.leversOpen;
+          renderStorytellerView();
+          return;
+        }
+        if (e.target.closest('[data-cba-reset]')) {
+          state.cba.rules = { ...CBA_DEFAULT_RULES };
+          renderStorytellerView();
+          return;
+        }
+        const cbaJumpPl = e.target.closest('[data-cba-jump-player]');
+        if (cbaJumpPl) {
+          const pid = cbaJumpPl.dataset.cbaJumpPlayer;
+          state.cba.view = 'players';
+          state.cba.plTier = 'ALL';
+          state.cba.plScope = 'ALL';
+          state.cba.plTeam = 'ALL';
+          state.cba.plSearch = '';
+          state.cba.openPlayer = pid;
+          renderStorytellerView();
+          syncUrlHash();
+          return;
+        }
+        const cbaOpenTm = e.target.closest('[data-cba-open-team]');
+        if (cbaOpenTm && !e.target.closest('[data-open-franchise]')) {
+          const cd = cbaOpenTm.dataset.cbaOpenTeam;
+          if (state.cba.view !== 'teams') {
+            state.cba.view = 'teams';
+            state.cba.openTeam = cd;
+          } else {
+            state.cba.openTeam = (state.cba.openTeam === cd) ? null : cd;
+          }
+          updateShadowCbaLive();
+          return;
+        }
+        const cbaOpenPl = e.target.closest('[data-cba-open-player]');
+        if (cbaOpenPl && !e.target.closest('[data-open-player]') && !e.target.closest('[data-open-franchise]')) {
+          const pid = cbaOpenPl.dataset.cbaOpenPlayer;
+          state.cba.openPlayer = (state.cba.openPlayer === pid) ? null : pid;
+          updateShadowCbaLive();
+          return;
+        }
+        const cbaTmConf = e.target.closest('[data-cba-tm-conf]');
+        if (cbaTmConf) { state.cba.tmConf = cbaTmConf.dataset.cbaTmConf; updateShadowCbaLive(); return; }
+        const cbaTmPo = e.target.closest('[data-cba-tm-po]');
+        if (cbaTmPo) { state.cba.tmPo = cbaTmPo.dataset.cbaTmPo; updateShadowCbaLive(); return; }
+        const cbaTmSort = e.target.closest('[data-cba-tm-sort]');
+        if (cbaTmSort) {
+          const k = cbaTmSort.dataset.cbaTmSort;
+          state.cba.tmSort.dir = (state.cba.tmSort.key === k && state.cba.tmSort.dir === 'desc') ? 'asc' : 'desc';
+          state.cba.tmSort.key = k;
+          updateShadowCbaLive();
+          return;
+        }
+        const cbaPlTier = e.target.closest('[data-cba-pl-tier]');
+        if (cbaPlTier) { state.cba.plTier = cbaPlTier.dataset.cbaPlTier; updateShadowCbaLive(); return; }
+        const cbaPlScope = e.target.closest('[data-cba-pl-scope]');
+        if (cbaPlScope) { state.cba.plScope = cbaPlScope.dataset.cbaPlScope; updateShadowCbaLive(); return; }
+        if (e.target.closest('[data-cba-pl-team-toggle]')) { state.cba.plTeamOpen = !state.cba.plTeamOpen; updateShadowCbaLive(); return; }
+        const cbaPlTeam = e.target.closest('[data-cba-pl-team]');
+        if (cbaPlTeam) { state.cba.plTeam = cbaPlTeam.dataset.cbaPlTeam; state.cba.plTeamOpen = false; updateShadowCbaLive(); return; }
+        const cbaPlSort = e.target.closest('[data-cba-pl-sort]');
+        if (cbaPlSort) {
+          const k = cbaPlSort.dataset.cbaPlSort;
+          state.cba.plSort.dir = (state.cba.plSort.key === k && state.cba.plSort.dir === 'desc') ? 'asc' : 'desc';
+          state.cba.plSort.key = k;
+          updateShadowCbaLive();
+          return;
+        }
+
         const galExp = e.target.closest('[data-gal-expand]');
         if (galExp) {
           const k = galExp.dataset.galExpand;
@@ -26899,13 +28380,45 @@
       }
 
             els.viewStoryteller.addEventListener('input', e => {
-        if (e.target && e.target.id === 'pan-search-input') {
+        if (!e.target) return;
+        const tid = e.target.id;
+        if (tid === 'pan-search-input') {
           const pos = e.target.selectionStart;
           state.xjPanSearch = e.target.value;
           state.xjPanPin = null;
           _panHoverKey = null;
           renderStorytellerView();
           const el = document.getElementById('pan-search-input');
+          if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
+          return;
+        }
+        // Shadow CBA 60fps in-place slider scrubbing (keeps range inputs mounted)
+        if (tid === 'cba-lv-win') {
+          state.cba.rules.winPct = parseInt(e.target.value, 10);
+          updateShadowCbaLive();
+          return;
+        }
+        if (tid === 'cba-lv-berth') {
+          state.cba.rules.berthPct = parseInt(e.target.value, 10);
+          updateShadowCbaLive();
+          return;
+        }
+        if (tid === 'cba-lv-champ') {
+          state.cba.rules.champPct = parseInt(e.target.value, 10);
+          updateShadowCbaLive();
+          return;
+        }
+        if (tid === 'cba-lv-lin') {
+          state.cba.rules.linearity = parseFloat(e.target.value);
+          updateShadowCbaLive();
+          return;
+        }
+        if (tid === 'cba-tm-search' || tid === 'cba-pl-search') {
+          const pos = e.target.selectionStart;
+          if (tid === 'cba-tm-search') state.cba.tmSearch = e.target.value;
+          else state.cba.plSearch = e.target.value;
+          updateShadowCbaLive();
+          const el = document.getElementById(tid);
           if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (_) {} }
         }
       });
@@ -27234,6 +28747,11 @@
           }
           if (state.mainView === 'storyteller' && state.storyTab === 'xj9000' && state.xjBoard === 'pantheon' && state.xjPanPin) {
             state.xjPanPin = null; state.xjPanIsolate = false; renderStorytellerView(); return;
+          }
+          if (state.mainView === 'storyteller' && state.storyTab === 'shadow-cba' && (state.cba.openTeam || state.cba.openPlayer)) {
+            state.cba.openTeam = null; state.cba.openPlayer = null;
+            updateShadowCbaLive();
+            return;
           }
           if (state.mainView === 'storyteller' && state.storyTab === 'cosmic16' && (state.ffPanelView === 'rand-fr' || state.ffPanelView === 'exp-rb')) {
             stopB7Timer();
