@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v60 · Razor-Clean Audit Pass (Wired Dossier 4-Yr Peak Jumps · Live 811 Draft Origins Colophon · 11 Dead JS Functions & Unused CSS Pruned · Duplicate Franchise Listeners Removed) -->
+  <!-- NBA Almanac v65 · Shift+G 1976–2026 Convergence Circuit Master Edition (Straddling NBA 3PT Arc Bands · Commissioner Edict Seals · Exit/Return Grouping · Priority/Demotion Hierarchy · Nike & Air Jordan I · Bill Walton 58G MVP · White Bronco Split · Gator Arc + 2014 Final Four · 32-Club Asymmetry Gate) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -9231,11 +9231,11 @@
       user-select: none;
     }
 
-    /* SHIFT + G Genesis Colophon Folio (Non-Interactive · At-a-Glance Swiss Monograph) */
+    /* SHIFT + G Genesis Vertical Swiss Logic Circuit (1976–2026 · Master Monograph Plate) */
     .gen-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 10, 14, 0.56);
+      background: rgba(8, 10, 14, 0.66);
       backdrop-filter: blur(3px);
       z-index: 124;
       opacity: 0;
@@ -9250,7 +9250,7 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: min(500px, 94vw);
+      width: min(890px, 96vw);
       background: var(--bg-surface);
       border-left: 3px solid var(--champ);
       z-index: 128;
@@ -9258,34 +9258,25 @@
       flex-direction: column;
       transform: translateX(104%);
       transition: transform 0.24s cubic-bezier(0.22, 0.85, 0.32, 1);
-      box-shadow: -18px 0 54px rgba(0, 0, 0, 0.44);
+      box-shadow: -20px 0 60px rgba(0, 0, 0, 0.48);
       user-select: none;
     }
 
     [data-theme="alabaster"] .gen-drawer {
-      box-shadow: -14px 0 42px rgba(20, 20, 19, 0.16);
+      box-shadow: -16px 0 46px rgba(20, 20, 19, 0.16);
     }
 
     .gen-drawer.open { transform: translateX(0); }
 
-    .gen-folio {
-      flex: 1;
-      overflow-y: auto;
-      padding: 26px 28px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      scrollbar-width: thin;
-    }
-
-    .gen-top {
+    .gen-head {
+      padding: 16px 22px 13px;
+      background: var(--bg-elevated);
+      border-bottom: 1.5px solid var(--ink-primary);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1.5px solid var(--ink-primary);
+      gap: 16px;
+      flex-shrink: 0;
     }
 
     .gen-kicker {
@@ -9300,11 +9291,11 @@
       display: flex;
       align-items: baseline;
       gap: 10px;
-      margin-top: 4px;
+      margin-top: 3px;
     }
 
     .gen-title {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.04em;
       line-height: 1;
@@ -9312,63 +9303,30 @@
     }
 
     .gen-ver {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--ink-dim);
       letter-spacing: 0.06em;
     }
 
-    .gen-manifesto {
-      margin-top: 8px;
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-size: 14.5px;
-      line-height: 1.45;
+    .gen-thesis {
+      margin-top: 5px;
+      font-size: 11.5px;
+      line-height: 1.44;
       color: var(--ink-secondary);
+      max-width: 730px;
     }
 
-    .gen-sec {
+    /* Compact Category Legend */
+    .gen-cat-leg {
       display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .gen-sec-lbl {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-
-    .gen-strata-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .gen-spec-list {
-      border-top: 1px solid var(--border-strong);
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .gen-spec-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 7.5px 0;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 13px;
+      padding: 6px 22px;
+      background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-hairline);
-      font-size: 11px;
-    }
-
-    .gen-spec-row:last-child { border-bottom: none; }
-
-    .gen-spec-k {
-      font-size: 9.5px;
+      font-size: 7.8px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -9376,72 +9334,744 @@
       flex-shrink: 0;
     }
 
-    .gen-spec-v {
-      color: var(--ink-primary);
-      font-weight: 700;
-      text-align: right;
+    .gen-cl-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5px;
+      white-space: nowrap;
     }
 
-    .gen-spec-sub {
-      color: var(--ink-dim);
-      font-weight: 500;
-      font-size: 10px;
-      margin-left: 6px;
+    .gen-cl-sw {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .gen-dna-list {
+    .gen-cl-sw.is-sq { border-radius: 1px; }
+
+    /* Sticky 3-Bus Column Header */
+    .gen-bus-head {
+      display: grid;
+      grid-template-columns: 50px repeat(3, minmax(0, 1fr));
+      gap: 0 14px;
+      padding: 7px 22px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .gen-bh-cell {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .gen-dna-item {
-      padding-left: 11px;
-      border-left: 2.5px solid var(--dna-col, var(--champ));
-      display: flex;
-      flex-direction: column;
-      gap: 1.5px;
-    }
-
-    .gen-dna-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 9.5px;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: var(--dna-col, var(--ink-primary));
-    }
-
-    .gen-dna-span {
-      font-size: 9px;
-      font-weight: 600;
       color: var(--ink-dim);
-      letter-spacing: 0.04em;
     }
 
-    .gen-dna-line {
-      font-size: 11.5px;
-      line-height: 1.42;
+    .gen-bh-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .gen-bh-cell.b-cap { color: var(--champ); }
+    .gen-bh-cell.b-tal { color: var(--reg-comb); }
+    .gen-bh-cell.b-fed { color: var(--full-as); }
+
+    .gen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 22px 24px;
+      scrollbar-width: thin;
+      background: var(--bg-surface);
+    }
+
+    .gen-circuit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gen-phase-band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 13px 0 6px;
+      margin-top: 4px;
+      border-bottom: 1px solid var(--border-strong);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      background: var(--bg-surface);
+      position: relative;
+      z-index: 2;
+    }
+
+    .gen-phase-band strong { color: var(--ink-primary); font-weight: 800; }
+
+    /* Multi-Year Overlay Bands ('79–'81 CBS Tape-Delay & '06–'08 Columbia Business School) */
+    .gen-span-band {
+      margin: 4px -10px;
+      padding: 0 10px;
+      border-top: 1px solid color-mix(in srgb, var(--span-col) 48%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--span-col) 48%, transparent);
+      border-left: 3px solid var(--span-col);
+      border-right: 1px dashed color-mix(in srgb, var(--span-col) 35%, transparent);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, var(--span-col) 7%);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .gen-span-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0 4px;
+      border-bottom: 1px dashed color-mix(in srgb, var(--span-col) 36%, transparent);
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--span-col);
+    }
+
+    .gen-span-sub {
+      font-size: 8px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .gen-row {
+      display: grid;
+      grid-template-columns: 50px repeat(3, minmax(0, 1fr));
+      gap: 0 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      position: relative;
+    }
+
+    .gen-row:last-child { border-bottom: none; }
+
+    .gen-row.is-inflect {
+      background: color-mix(in srgb, var(--bg-elevated) 78%, var(--champ) 4%);
+    }
+
+    .gen-row.is-apex {
+      background: var(--champ-bg);
+      border-bottom: 1.5px solid var(--champ-border);
+    }
+
+    /* Straddling NBA 3-Point Arc Geometry Row (Sits on the Seam Between Season Years in Bus 02) */
+    .gen-arc-row {
+      display: grid;
+      grid-template-columns: 50px repeat(3, minmax(0, 1fr));
+      gap: 0 14px;
+      position: relative;
+      border-bottom: 1px solid var(--border-hairline);
+      background: linear-gradient(90deg, transparent 0%, transparent 33%, color-mix(in srgb, var(--cat-p3) 9%, transparent) 38%, color-mix(in srgb, var(--cat-p3) 9%, transparent) 66%, transparent 72%);
+    }
+
+    .gen-arc-seam {
+      display: flex;
+      align-items: center;
+      padding: 4px 4px 4px 0;
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--cat-p3);
+    }
+
+    .gen-arc-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4.5px 8px;
+      margin: 3px 0;
+      border-radius: 3px;
+      border: 1px solid color-mix(in srgb, var(--cat-p3) 48%, transparent);
+      border-left: 2.5px solid var(--cat-p3);
+      background: color-mix(in srgb, var(--bg-surface) 88%, var(--cat-p3) 12%);
+    }
+
+    .gen-arc-card::before {
+      content: '';
+      position: absolute;
+      left: -14.5px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--cat-p3);
+      border: 1.5px solid var(--bg-surface);
+      box-shadow: 0 0 0 1px var(--cat-p3);
+      z-index: 2;
+    }
+
+    .gen-arc-svg {
+      width: 18px;
+      height: 13px;
+      flex-shrink: 0;
+      color: var(--cat-p3);
+    }
+
+    .gen-arc-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5px;
+      min-width: 0;
+    }
+
+    .gen-arc-title {
+      font-size: 9.2px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cat-p3);
+      line-height: 1.2;
+    }
+
+    .gen-arc-spec {
+      font-size: 9px;
+      color: var(--ink-secondary);
+      line-height: 1.25;
+    }
+
+    .gen-yr {
+      padding: 8px 4px 8px 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gen-row.is-inflect .gen-yr,
+    .gen-row.is-apex .gen-yr {
+      color: var(--ink-primary);
+      font-weight: 800;
+    }
+
+    .gen-yr-cnt {
+      font-size: 7.8px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--champ);
+    }
+
+    .gen-lane {
+      position: relative;
+      padding: 7px 0 7px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 6px;
+      min-height: 28px;
+    }
+
+    .gen-arc-row .gen-lane {
+      padding-top: 2px;
+      padding-bottom: 2px;
+      min-height: 0;
+    }
+
+    /* Continuous Vertical Bus Trace */
+    .gen-lane::before {
+      content: '';
+      position: absolute;
+      left: 3.5px;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--lane-col, var(--border-strong));
+      opacity: 0.22;
+    }
+
+    .gen-lane.has-node::before { opacity: 0.48; }
+
+    .gen-lane.is-bypass::before {
+      background: repeating-linear-gradient(to bottom, var(--lane-col) 0, var(--lane-col) 3px, transparent 3px, transparent 6px);
+      opacity: 0.28;
+    }
+
+    /* Atomic Node */
+    .gen-node {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .gen-node::before {
+      content: '';
+      position: absolute;
+      left: -13.5px;
+      top: 4.5px;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--node-col, var(--lane-col));
+      border: 1.5px solid var(--node-col, var(--lane-col));
+      z-index: 2;
+    }
+
+    .gen-node.cat-rule::before { border-radius: 1px; }
+    .gen-node.cat-move::before { background: var(--bg-surface); border-width: 1.8px; }
+    .gen-node.cat-tv::before { width: 5px; height: 5px; top: 5.5px; left: -12.8px; background: var(--bg-surface); border: 1.5px solid var(--full-as); }
+    .gen-node.cat-uf::before { background: #FA4616; border-color: #0021A5; border-width: 1.8px; }
+    .gen-node.cat-ret::before { width: 5.5px; height: 5.5px; top: 5px; left: -13px; background: var(--bg-surface); border: 1.5px solid var(--ink-muted); }
+    .gen-node.cat-biz::before { border-radius: 1px; background: var(--cat-ft); border-color: var(--cat-ft); }
+    .gen-node.cat-anom::before { border-radius: 0; width: 6px; height: 6px; transform: rotate(45deg); background: var(--cat-pf); border-width: 0; }
+
+    /* Demoted Secondary Register (Quiet Priority Billing) */
+    .gen-node.is-demoted {
+      opacity: 0.78;
+    }
+
+    .gen-node.is-demoted::before {
+      width: 5px;
+      height: 5px;
+      top: 5.5px;
+      left: -12.8px;
+      background: var(--bg-surface);
+      border-width: 1.4px;
+    }
+
+    .gen-node.is-demoted .gen-node-line {
+      font-size: 9.4px;
+      color: var(--ink-muted);
+    }
+
+    .gen-node.is-demoted .gen-body-main,
+    .gen-node.is-demoted .gen-body-story {
+      font-weight: 500;
       color: var(--ink-secondary);
     }
 
-    .gen-foot {
-      padding: 11px 28px;
+    /* Commissioner Punitive Measure / Edict Visual Distinction */
+    .gen-node.is-edict {
+      padding: 5px 7px 6px 8px;
+      border-left: 2.5px double var(--reg-comb);
+      border-top: 1px solid color-mix(in srgb, var(--reg-comb) 26%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--reg-comb) 26%, transparent);
+      background: color-mix(in srgb, var(--bg-elevated) 82%, var(--reg-comb) 8%);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .gen-node.is-edict::before {
+      left: -23.5px;
+      top: 8px;
+      border-radius: 1px;
+      transform: rotate(45deg);
+      width: 6px;
+      height: 6px;
+      background: var(--reg-comb);
+      border-color: var(--reg-comb);
+    }
+
+    .gen-node.is-edict.is-demoted {
+      padding: 3.5px 7px 4px 8px;
+      background: color-mix(in srgb, var(--bg-surface) 92%, var(--reg-comb) 5%);
+    }
+
+    .gen-node.is-edict.is-demoted::before {
+      top: 7.5px;
+      width: 5px;
+      height: 5px;
+      left: -23px;
+      background: var(--bg-surface);
+    }
+
+    .gen-edict-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      padding: 0.5px 4px;
+      border-radius: 2px;
+      border: 1px solid color-mix(in srgb, var(--reg-comb) 55%, transparent);
+      background: color-mix(in srgb, var(--reg-comb) 14%, transparent);
+      color: var(--reg-comb);
+      margin-right: 5px;
+      vertical-align: 0.5px;
+    }
+
+    /* Retirements & Unretirements Unified Quiet Grouping */
+    .gen-ret-tag {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.4px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      padding: 0.5px 4.5px;
+      border-radius: 2px;
+      margin-right: 5px;
+      vertical-align: 0.5px;
+    }
+
+    .gen-ret-tag.is-out {
+      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
       background: var(--bg-elevated);
-      border-top: 1px solid var(--border-hairline);
+    }
+
+    .gen-ret-tag.is-in {
+      color: var(--pos);
+      border: 1px solid color-mix(in srgb, var(--pos) 48%, transparent);
+      background: color-mix(in srgb, var(--pos) 10%, transparent);
+    }
+
+    /* Commercial / Sneaker Culture Accent (Nike & Air Jordan I) */
+    .gen-biz-card {
+      padding: 4px 7px;
+      border-left: 2px solid var(--cat-ft);
+      background: color-mix(in srgb, var(--cat-ft) 7%, transparent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    /* Walton 58G MVP Colorful Anomaly Accent */
+    .gen-anom-card {
+      padding: 4px 7px;
+      border-left: 2px solid var(--cat-pf);
+      background: color-mix(in srgb, var(--cat-pf) 8%, transparent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .gen-node-line {
+      font-size: 10.1px;
+      line-height: 1.38;
+      color: var(--ink-primary);
+    }
+
+    .gen-body-main { font-weight: 600; color: var(--ink-primary); }
+    .gen-body-story { font-weight: 400; color: var(--ink-secondary); }
+
+    /* Expansion Franchise + Mark */
+    .gen-exp-plus {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 2px;
+      background: var(--champ-bg);
+      border: 1px solid var(--champ-border);
+      color: var(--champ);
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      margin-right: 5px;
+      vertical-align: -1px;
+    }
+
+    /* Quiet Broadcast Telemetry (TV Ratings & Deals — Non-Headline Register) */
+    .gen-tv-row {
+      padding: 3px 7px;
+      border-left: 2px solid color-mix(in srgb, var(--full-as) 62%, transparent);
+      background: color-mix(in srgb, var(--full-as) 6%, transparent);
+      border-radius: 0 2.5px 2.5px 0;
+      font-size: 9.3px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+    }
+
+    .gen-tv-lbl { color: var(--ink-muted); font-weight: 500; }
+    .gen-tv-val { font-family: 'IBM Plex Mono', ui-monospace, monospace; color: var(--full-as); font-weight: 700; }
+
+    /* Causal Linked Pair Connector (1977 Kareem -> Kermit · 1994–95 Maxwell -> Drexler) */
+    .gen-link-pair {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      padding: 5px 7px 6px 9px;
+      margin: 1px 0;
+      border-left: 2px solid color-mix(in srgb, var(--reg-comb) 68%, transparent);
+      background: color-mix(in srgb, var(--bg-elevated) 72%, var(--reg-comb) 5%);
+      border-radius: 0 3.5px 3.5px 0;
+    }
+
+    .gen-link-pair.is-demoted-pair {
+      opacity: 0.84;
+      border-left-style: dashed;
+      background: color-mix(in srgb, var(--bg-surface) 90%, var(--reg-comb) 4%);
+    }
+
+    .gen-link-pair .gen-node::before {
+      left: -24.5px;
+    }
+
+    .gen-link-bridge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin: 4px 0 3px 2px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.8px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--reg-comb);
+      opacity: 0.88;
+    }
+
+    .gen-thread-stub {
+      margin-top: 3px;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 7.6px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--reg-comb);
+      opacity: 0.78;
+    }
+
+    /* USA Basketball Medal Tag */
+    .gen-medal {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.5px 4.5px;
+      border-radius: 2px;
+      margin: 0 4px;
+      vertical-align: 0.5px;
+    }
+
+    .gen-medal.is-gold {
+      color: var(--champ);
+      background: var(--champ-bg);
+      border: 1px solid var(--champ-border);
+    }
+
+    .gen-medal.is-bronze {
+      color: var(--reg-rs);
+      background: color-mix(in srgb, var(--reg-rs) 13%, transparent);
+      border: 1px solid color-mix(in srgb, var(--reg-rs) 48%, transparent);
+    }
+
+    /* Sub-Bullets for CBA Hallmarks & Commissioner Discipline */
+    .gen-sublist {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 2px;
+      padding-left: 9px;
+      border-left: 1px solid color-mix(in srgb, var(--node-col, var(--border-strong)) 38%, transparent);
+    }
+
+    .gen-subitem {
+      font-size: 9.1px;
+      line-height: 1.34;
+      color: var(--ink-muted);
+    }
+
+    /* Relocations & Rebrands: dim old name -> bright new name */
+    .gen-move-old { color: var(--ink-dim); font-weight: 400; }
+    .gen-move-arr { color: var(--node-col, var(--ink-muted)); margin: 0 4px; font-weight: 700; }
+    .gen-move-new { color: var(--ink-primary); font-weight: 700; }
+
+    /* Price Pill */
+    .gen-val-pill {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', ui-monospace, monospace;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 0 4.5px;
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--node-col, var(--champ)) 15%, transparent);
+      border: 1px solid color-mix(in srgb, var(--node-col, var(--champ)) 44%, transparent);
+      color: var(--node-col, var(--champ));
+      margin-left: 4px;
+      vertical-align: baseline;
+      white-space: nowrap;
+    }
+
+    /* Minimalist Swiss Gator Icon */
+    .gen-gator-ico {
+      display: inline-block;
+      width: 16px;
+      height: 11px;
+      vertical-align: -1.5px;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .gen-node-sub {
+      font-size: 9.1px;
+      line-height: 1.32;
+      color: var(--ink-muted);
+    }
+
+    /* Dedicated Full-Width Catalyst Row inside 2026 */
+    .gen-callout-row {
+      display: grid;
+      grid-template-columns: 50px minmax(0, 1fr);
+      gap: 0 14px;
+      margin: 5px -10px;
+      padding: 10px 10px;
+      border-top: 1px solid color-mix(in srgb, var(--reg-comb) 52%, transparent);
+      border-bottom: 1px solid color-mix(in srgb, var(--reg-comb) 52%, transparent);
+      border-left: 3px solid var(--reg-comb);
+      background: color-mix(in srgb, var(--bg-elevated) 84%, var(--reg-comb) 14%);
+      align-items: center;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .gen-callout-box {
+      padding: 2px 6px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .gen-callout-k {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--reg-comb);
+    }
+
+    .gen-callout-text {
+      font-size: 11.2px;
+      font-weight: 500;
+      line-height: 1.46;
+      color: var(--ink-primary);
+    }
+
+    .gen-bridge-svg {
+      width: 100%;
+      height: 46px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* Reimagined Convergence Gate // 32-Club Asymmetry Plate */
+    .gen-terminal {
+      border: 1.5px solid var(--champ);
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .gen-term-head {
+      padding: 9px 15px;
+      background: var(--champ-bg);
+      border-bottom: 1px solid var(--champ-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--champ);
+    }
+
+    .gen-term-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .gen-term-cell {
+      padding: 12px 14px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .gen-term-cell:last-child { border-right: none; }
+
+    .gen-term-k {
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--tc-col, var(--ink-dim));
+    }
+
+    .gen-term-v {
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .gen-term-s {
+      font-size: 10.1px;
+      line-height: 1.44;
+      color: var(--ink-secondary);
+    }
+
+    .gen-term-premise {
+      padding: 13px 16px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 14.5px;
+      font-style: italic;
+      line-height: 1.48;
+      color: var(--ink-primary);
+      letter-spacing: 0.005em;
+    }
+
+    .gen-term-out {
+      padding: 9px 15px;
+      background: var(--bg-elevated);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px 14px;
+      font-size: 9.5px;
+      color: var(--ink-muted);
+    }
+
+    .gen-term-out strong { color: var(--ink-primary); font-weight: 800; }
+
+    .gen-foot {
+      padding: 10px 22px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-strong);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 9px;
-      font-weight: 600;
+      font-size: 8.5px;
+      font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-dim);
       flex-shrink: 0;
+    }
+
+    @media (max-width: 700px) {
+      .gen-head, .gen-cat-leg, .gen-bus-head, .gen-scroll, .gen-foot { padding-left: 14px; padding-right: 14px; }
+      .gen-bus-head, .gen-row, .gen-arc-row { grid-template-columns: 42px repeat(3, minmax(0, 1fr)); gap: 0 8px; }
+      .gen-callout-row { grid-template-columns: 42px minmax(0, 1fr); }
+      .gen-term-grid { grid-template-columns: minmax(0, 1fr); }
+      .gen-term-cell { border-right: none; border-bottom: 1px solid var(--border-hairline); }
+      .gen-term-cell:last-child { border-bottom: none; }
     }
 
     /* =========================================================================
@@ -10185,7 +10815,7 @@
     }
 
     .cba-shell {
-      padding: 16px;
+      padding: 16px 16px 140px;
       background: var(--bg-canvas);
       display: grid;
       grid-template-columns: minmax(0, 1fr) 316px;
@@ -10502,14 +11132,16 @@
     .cba-po-pill {
       display: inline-flex;
       align-items: center;
-      padding: 1px 5px;
+      gap: 4px;
+      padding: 1.5px 6px;
       border-radius: 2.5px;
       font-size: 8.5px;
       font-weight: 700;
       letter-spacing: 0.05em;
-      border: 1px solid var(--border-hairline);
-      color: var(--ink-muted);
+      border: 1px solid var(--border-strong);
+      color: var(--ink-secondary);
       background: var(--bg-elevated);
+      white-space: nowrap;
     }
 
     .cba-po-pill.is-champ {
@@ -10520,8 +11152,54 @@
 
     .cba-po-pill.is-fin {
       color: var(--reg-comb);
-      border-color: color-mix(in srgb, var(--reg-comb) 45%, transparent);
+      border-color: color-mix(in srgb, var(--reg-comb) 48%, transparent);
       background: color-mix(in srgb, var(--reg-comb) 10%, transparent);
+    }
+
+    .cba-po-pill.is-cf {
+      color: var(--full-as);
+      border-color: color-mix(in srgb, var(--full-as) 46%, transparent);
+      background: var(--full-as-bg);
+    }
+
+    .cba-po-pill.is-r2 {
+      color: var(--pos);
+      border-color: color-mix(in srgb, var(--pos) 44%, transparent);
+      background: color-mix(in srgb, var(--pos) 9%, transparent);
+    }
+
+    .cba-po-pill.is-r1 {
+      color: var(--ink-muted);
+      border-color: var(--border-hairline);
+      background: var(--bg-elevated);
+    }
+
+    .cba-po-pct {
+      opacity: 0.82;
+      font-weight: 600;
+    }
+
+    table.cba-tbl tbody tr.cba-conf-tr td {
+      padding: 7px 12px;
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    table.cba-tbl tbody tr.cba-div-tr td {
+      padding: 4px 12px;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
     }
 
     /* Proportional RS/PO Inline Bars */
@@ -10593,10 +11271,9 @@
     .cba-tchip:hover { border-color: var(--ink-primary); color: var(--ink-primary); }
     .cba-tchip.active { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-canvas); }
 
-    /* Main Scrollable Tables & Inline Forensic Drawers */
+    /* Main Full-Flow Tables & Inline Forensic Drawers (Zero Nested Scroll Trap) */
     .cba-tbl-scroll {
-      max-height: 64vh;
-      overflow: auto;
+      overflow-x: auto;
       scrollbar-width: thin;
     }
 
@@ -10607,9 +11284,7 @@
     }
 
     table.cba-tbl thead th {
-      position: sticky;
-      top: 0;
-      z-index: 4;
+      position: static;
       background: var(--bg-elevated);
       border-bottom: 1.5px solid var(--border-strong);
       padding: 8px 9px;
@@ -10640,10 +11315,26 @@
     }
 
     table.cba-tbl tbody td {
-      padding: 7px 9px;
+      padding: 7px 10px;
       color: var(--ink-secondary);
       white-space: nowrap;
       vertical-align: middle;
+    }
+
+    table.cba-tbl.is-players thead th,
+    table.cba-tbl.is-players tbody td {
+      padding-left: 11px;
+      padding-right: 11px;
+    }
+
+    table.cba-tbl.is-players thead th:first-child,
+    table.cba-tbl.is-players tbody td:first-child {
+      padding-left: 14px;
+    }
+
+    table.cba-tbl.is-players thead th:last-child,
+    table.cba-tbl.is-players tbody td:last-child {
+      padding-right: 14px;
     }
 
     table.cba-tbl tbody tr.cba-drawer-tr td {
@@ -11792,7 +12483,7 @@ function trunc1(num, den) {
           tmConf: 'ALL',
           tmPo: 'ALL',
           tmSearch: '',
-          tmSort: { key: 'totalEarn', dir: 'desc' },
+          tmSort: { key: 'division', dir: 'desc' },
           openTeam: null,
           plTier: 'ALL',
           plScope: 'ALL',
@@ -12858,7 +13549,7 @@ function trunc1(num, den) {
             <footer class="home-colophon mono">
               <span>SELECT A SECTION · SCRUB ANY SEASON ONCE INSIDE</span>
               <span style="display:inline-flex;align-items:center;gap:10px;">
-                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v60</button>
+                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v65</button>
                 <button type="button" class="xj-door-btn" data-open-xj9000="true" title="XJ9000 (Shift + X)" aria-label="XJ9000 (Shift + X)">
                   ${buildXj9000SneakerSvg()}
                 </button>
@@ -21689,7 +22380,22 @@ function buildB7FinaleHtml(ser) {
 
       const CBA_DEFAULT_RULES = { winPct: 67, berthPct: 5, champPct: 25, linearity: 1.0 };
       const CBA_PO_SCORE = { NONE: 0, R1L: 1, CSFL: 2, CFL: 3, FINL: 4, CHAMP: 5 };
-      const CBA_PO_SHORT = { NONE: 'LOTTERY', R1L: '1ST RD', CSFL: '2ND RD', CFL: 'CONF FIN', FINL: 'FINALS L', CHAMP: 'CHAMP ★' };
+      const CBA_PO_SHORT = { NONE: 'LOTTERY', R1L: '1ST RD', CSFL: '2ND RD', CFL: 'CONF FIN', FINL: 'FINALS', CHAMP: 'CHAMP ★' };
+      const CBA_PO_CLS = { NONE: '', R1L: 'is-r1', CSFL: 'is-r2', CFL: 'is-cf', FINL: 'is-fin', CHAMP: 'is-champ' };
+
+      function cbaFmtM(vM) {
+        if (!vM || vM <= 0) return '—';
+        return '$' + vM.toFixed(1) + 'M';
+      }
+
+      function cbaPoTagHtml(poTier, bonusPct, showPct) {
+        if (!poTier || poTier === 'NONE') {
+          return '<span class="mono" style="color:var(--ink-dim);font-size:9px;">LOTTERY</span>';
+        }
+        const cls = CBA_PO_CLS[poTier] || '';
+        const pctPart = (showPct && bonusPct > 0) ? `<span class="cba-po-pct">+${Math.round(bonusPct)}%</span>` : '';
+        return `<span class="cba-po-pill ${cls} mono">${CBA_PO_SHORT[poTier]}${pctPart}</span>`;
+      }
 
       let _cbaBaseCache = null;
       let _cbaLiveCacheKey = null;
@@ -21806,13 +22512,17 @@ function buildB7FinaleHtml(ser) {
           const tierCounts = {};
           roster.forEach(r => { tierCounts[r.tierIdx] = (tierCounts[r.tierIdx] || 0) + 1; });
 
+          const fMeta = FRANCHISE_META.get(code);
           teamMap[code] = {
-            code, name, conf, w, l, poTier, poScore: CBA_PO_SCORE[poTier] || 0,
+            code, name, conf, div: fMeta ? fMeta.div : '',
+            w, l, poTier, poScore: CBA_PO_SCORE[poTier] || 0,
             poBonusPct, poW, poL, poPath,
             teamRSPts, teamPOPts, scorerCount: roster.length, rsScorerCount, poScorerCount,
             rsWinEarn, rsLossEarn, rsEarn, poEarn, totalEarn,
             vsTeamAvg: teamAvg > 0 ? totalEarn / teamAvg : 0,
-            roster, tierCounts, topEarner: roster[0] || null
+            roster, tierCounts,
+            topEarner: roster[0] || null,
+            topEarnerVal: roster[0] ? roster[0].meritTotal : 0
           };
         });
 
@@ -21939,7 +22649,7 @@ function buildB7FinaleHtml(ser) {
             ${curRec && curTm ? `
               <div class="cba-id-formula mono">
                 <strong>${curRec.label} ${curRec.team} Formula:</strong> RS Base ${cbaFmtCash(curTm.rsEarn)} (${curRec.rsW}W × ${cbaFmtGame(bundle.live[curRec.sKey].pools.winVal)} + ${curRec.rsL}L × ${cbaFmtGame(bundle.live[curRec.sKey].pools.lossVal)}) × ${curRec.rsSharePct.toFixed(1)}% pts share = <strong style="color:var(--pos);">${cbaFmtCash(curRec.rsEarn)}</strong>
-                ${curTm.poEarn > 0 ? `<br><strong>PO Bonus:</strong> ${cbaFmtCash(curTm.poEarn)} (+${curRec.poBonusPct.toFixed(1)}% of RS Win $) × ${curRec.poSharePct.toFixed(1)}% PO pts share = <strong style="color:var(--reg-comb);">${cbaFmtCash(curRec.poEarn)}</strong> · ${curRec.poPath}` : '<br><strong>PO Bonus:</strong> $0 (Lottery)'}
+                ${curTm.poEarn > 0 ? `<br><strong>PO Bonus:</strong> ${cbaFmtCash(curTm.poEarn)} (+${Math.round(curRec.poBonusPct)}% of RS Win $) × ${curRec.poSharePct.toFixed(1)}% PO pts share = <strong style="color:var(--reg-comb);">${cbaFmtCash(curRec.poEarn)}</strong> · ${curRec.poPath}` : '<br><strong>PO Bonus:</strong> $0 (Lottery)'}
               </div>
             ` : ''}
             <div style="overflow-x:auto;">
@@ -21960,12 +22670,12 @@ function buildB7FinaleHtml(ser) {
                       <tr class="${isCur ? 'is-septet' : ''}">
                         <td class="mono" style="font-weight:${isCur ? '800' : '600'};color:var(--ink-primary);">${h.label}</td>
                         <td>${cbaTeamChipHtml(h.team)}</td>
-                        <td>${h.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);">—</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[h.poTier]}</span>`}</td>
+                        <td>${h.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);">—</span>' : cbaPoTagHtml(h.poTier, h.poBonusPct, true)}</td>
                         <td class="c-num mono">${h.rsPts ? fmtInt(h.rsPts) : '—'}</td>
                         <td class="c-num mono">${h.poPts ? fmtInt(h.poPts) : '—'}</td>
-                        <td class="c-num mono">${h.rsEarn ? cbaFmtCash(h.rsEarn) : '—'}</td>
-                        <td class="c-num mono">${h.poEarn ? cbaFmtCash(h.poEarn) : '—'}</td>
-                        <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtCash(h.meritTotal)}</td>
+                        <td class="c-num mono">${cbaFmtM(h.rsEarn)}</td>
+                        <td class="c-num mono">${cbaFmtM(h.poEarn)}</td>
+                        <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtM(h.meritTotal)}</td>
                         <td class="c-num mono">${cbaFmtX(h.vsPlayerAvg)}</td>
                       </tr>
                     `;
@@ -22015,6 +22725,8 @@ function buildB7FinaleHtml(ser) {
 
         if (view === 'teams') {
           const q = (cba.tmSearch || '').trim().toLowerCase();
+          const sk = cba.tmSort.key, sd = cba.tmSort.dir;
+          const isDivMode = sk === 'division';
           let list = sm.teams.filter(t => {
             if (cba.tmConf !== 'ALL' && t.conf !== cba.tmConf) return false;
             if (cba.tmPo === 'PO' && t.poTier === 'NONE') return false;
@@ -22022,14 +22734,108 @@ function buildB7FinaleHtml(ser) {
             if (q && !t.name.toLowerCase().includes(q) && !t.code.toLowerCase().includes(q)) return false;
             return true;
           });
-          const sk = cba.tmSort.key, sd = cba.tmSort.dir;
-          list.sort((a, b) => {
-            const av = a[sk], bv = b[sk];
-            if (typeof av === 'string') return sd === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
-            return sd === 'asc' ? (av - bv) : (bv - av);
-          });
+          if (!isDivMode) {
+            list.sort((a, b) => {
+              const av = a[sk], bv = b[sk];
+              if (typeof av === 'string') return sd === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
+              const d = sd === 'asc' ? (av - bv) : (bv - av);
+              return d !== 0 ? d : (b.totalEarn - a.totalEarn);
+            });
+          }
           const maxT = Math.max(...sm.teams.map(t => t.totalEarn), 1);
           const thS = (k, lbl, cls = 'c-num') => `<th class="${cls} xj-sort-th${sk === k ? ' is-sorted' : ''}" data-cba-tm-sort="${k}">${lbl}${sk === k ? (sd === 'asc' ? '▴' : '▾') : ''}</th>`;
+
+          const renderTeamRow = (t, rkLabel) => {
+            const isOpen = cba.openTeam === t.code;
+            const mixKeys = Object.keys(t.tierCounts).map(Number).sort((a, b) => b - a);
+            const mixHtml = mixKeys.map(ti => {
+              const tr = cbaTierMeta(ti);
+              const c = t.tierCounts[ti] || 0;
+              return c ? `<div style="width:${((c / Math.max(1, t.scorerCount)) * 100).toFixed(1)}%;background:${tr.col};" title="${tr.id} · ${tr.band}: ${c}"></div>` : '';
+            }).join('');
+            const drawerRow = isOpen ? `
+              <tr class="cba-drawer-tr"><td colspan="10">
+                <div class="cba-inline-drawer">
+                  <div class="cba-id-head">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                      ${cbaTeamChipHtml(t.code, true)}
+                      <span class="mono" style="font-size:10px;color:var(--ink-muted);">${t.w}–${t.l} RS · ${t.poPath} · ${t.scorerCount} Scorers</span>
+                    </div>
+                    <button type="button" class="t-action-btn mono" data-open-franchise="${t.code}" style="height:24px;font-size:9.5px;padding:0 8px;">Franchise Page ↗</button>
+                  </div>
+                  <div style="overflow-x:auto;">
+                    <table class="xj-mini">
+                      <thead>
+                        <tr class="mono">
+                          <th>Rk</th><th>Tier</th><th>Player</th>
+                          <th class="c-num">RS Pts</th><th class="c-num">PO Pts</th>
+                          <th class="c-num">RS Base</th><th class="c-num">PO Bonus</th>
+                          <th class="c-num">Total $</th><th class="c-num">× Avg</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${t.roster.map((r, ri) => `
+                          <tr data-cba-jump-player="${escHtml(r.id)}" style="cursor:pointer;">
+                            <td class="mono" style="color:var(--ink-dim);">${String(ri + 1).padStart(2, '0')}</td>
+                            <td><span class="cba-tbadge mono" style="background:${r.tierCol};" title="${r.tierId} · ${r.tierBand}">${r.tierId}</span></td>
+                            <td style="font-weight:600;color:var(--ink-primary);">${escHtml(r.name)}${r.stintCount > 1 ? `<span class="cba-multi-tag mono">${r.stintCount}TM</span>` : ''}</td>
+                            <td class="c-num mono">${r.rsPts ? fmtInt(r.rsPts) : '—'}</td>
+                            <td class="c-num mono">${r.poPts ? fmtInt(r.poPts) : '—'}</td>
+                            <td class="c-num mono">${cbaFmtM(r.rsEarn)}</td>
+                            <td class="c-num mono">${cbaFmtM(r.poEarn)}</td>
+                            <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtM(r.meritTotal)}</td>
+                            <td class="c-num mono">${cbaFmtX(r.vsPlayerAvg)}</td>
+                          </tr>
+                        `).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </td></tr>
+            ` : '';
+            return `
+              <tr class="cba-row${isOpen ? ' is-open' : ''}" data-cba-open-team="${t.code}">
+                <td class="mono" style="color:var(--ink-dim);">${rkLabel}</td>
+                <td>${cbaTeamChipHtml(t.code, true)}</td>
+                <td class="c-num mono">${t.w}–${t.l}</td>
+                <td>${cbaPoTagHtml(t.poTier, t.poBonusPct, true)}</td>
+                <td><div class="cba-tier-mix">${mixHtml}</div></td>
+                <td style="font-size:11px;color:var(--ink-secondary);">${t.topEarner ? `${escHtml(t.topEarner.name)} <span class="mono" style="color:var(--ink-muted);">${cbaFmtM(t.topEarner.meritTotal)}</span>` : '—'}</td>
+                <td class="c-num mono">${cbaFmtM(t.rsEarn)}</td>
+                <td class="c-num mono">${cbaFmtM(t.poEarn)}</td>
+                <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">
+                  ${cbaFmtM(t.totalEarn)}
+                  <div class="cba-ibar"><div class="cba-ibar-rs" style="width:${((t.rsEarn / maxT) * 100).toFixed(1)}%;"></div><div class="cba-ibar-po" style="width:${((t.poEarn / maxT) * 100).toFixed(1)}%;"></div></div>
+                </td>
+                <td class="c-num mono" style="font-weight:700;color:${t.vsTeamAvg >= 1 ? 'var(--pos)' : 'var(--neg)'};">${cbaFmtX(t.vsTeamAvg)}</td>
+              </tr>
+              ${drawerRow}
+            `;
+          };
+
+          let tbodyHtml = '';
+          if (isDivMode) {
+            const byCode = new Map(list.map(t => [t.code, t]));
+            FRANCHISE_DIRECTORY.forEach(cBlock => {
+              const confCode = cBlock.conf.startsWith('East') ? 'E' : 'W';
+              if (cba.tmConf !== 'ALL' && cba.tmConf !== confCode) return;
+              const divParts = [];
+              cBlock.divisions.forEach(dBlock => {
+                const members = dBlock.teams.map(tm => byCode.get(tm.id)).filter(Boolean);
+                if (!members.length) return;
+                members.sort((a, b) => b.w - a.w || b.totalEarn - a.totalEarn);
+                divParts.push(`
+                  <tr class="cba-div-tr mono"><td colspan="10">${escHtml(dBlock.name)} Division</td></tr>
+                  ${members.map((t, di) => renderTeamRow(t, String(di + 1))).join('')}
+                `);
+              });
+              if (divParts.length) {
+                tbodyHtml += `<tr class="cba-conf-tr mono"><td colspan="10">${escHtml(cBlock.conf)}</td></tr>${divParts.join('')}`;
+              }
+            });
+          } else {
+            tbodyHtml = list.map((t, idx) => renderTeamRow(t, String(idx + 1).padStart(2, '0'))).join('');
+          }
 
           return `
             ${kpiHtml}
@@ -22046,107 +22852,40 @@ function buildB7FinaleHtml(ser) {
                     <button type="button" class="seg-sm-btn${cba.tmPo === 'PO' ? ' active' : ''}" data-cba-tm-po="PO">Playoffs</button>
                     <button type="button" class="seg-sm-btn${cba.tmPo === 'LOT' ? ' active' : ''}" data-cba-tm-po="LOT">Lottery</button>
                   </div>
+                  <div class="segmented-sm mono">
+                    <button type="button" class="seg-sm-btn${isDivMode ? ' active' : ''}" data-cba-tm-sort="division">Divisions</button>
+                    <button type="button" class="seg-sm-btn${!isDivMode ? ' active' : ''}" data-cba-tm-sort="totalEarn">Ranked</button>
+                  </div>
                 </div>
                 <div class="cba-fgrp">
                   <input type="search" id="cba-tm-search" class="pan-search" value="${escHtml(cba.tmSearch)}" placeholder="Filter club…" />
-                  <span class="mono" style="font-size:9.5px;color:var(--ink-dim);">${list.length} clubs · click row to inspect roster</span>
+                  <span class="mono" style="font-size:9.5px;color:var(--ink-dim);">${list.length} clubs · click row to inspect</span>
                 </div>
               </div>
               <div class="cba-tbl-scroll">
                 <table class="cba-tbl">
                   <thead>
                     <tr class="mono">
-                      <th style="width:32px;">Rk</th>
+                      <th style="width:32px;">${isDivMode ? 'Pos' : 'Rk'}</th>
                       ${thS('name', 'Franchise', '')}
                       ${thS('w', 'RS W–L')}
-                      ${thS('poScore', 'PO Rd', '')}
-                      ${thS('poBonusPct', 'Bonus %')}
+                      ${thS('poScore', 'PO · Bonus', '')}
                       <th>Tier Mix</th>
-                      <th>Top Earner</th>
+                      ${thS('topEarnerVal', 'Top Earner', '')}
                       ${thS('rsEarn', 'RS Base')}
                       ${thS('poEarn', 'PO Bonus')}
                       ${thS('totalEarn', 'Total $')}
                       ${thS('vsTeamAvg', '× Avg')}
                     </tr>
                   </thead>
-                  <tbody>
-                    ${list.map((t, idx) => {
-                      const isOpen = cba.openTeam === t.code;
-                      const poCls = t.poTier === 'CHAMP' ? 'is-champ' : (t.poTier === 'FINL' ? 'is-fin' : '');
-                      const mixKeys = Object.keys(t.tierCounts).map(Number).sort((a, b) => b - a);
-                      const mixHtml = mixKeys.map(ti => {
-                        const tr = cbaTierMeta(ti);
-                        const c = t.tierCounts[ti] || 0;
-                        return c ? `<div style="width:${((c / Math.max(1, t.scorerCount)) * 100).toFixed(1)}%;background:${tr.col};" title="${tr.id} (${tr.band}): ${c}"></div>` : '';
-                      }).join('');
-                      const drawerRow = isOpen ? `
-                        <tr class="cba-drawer-tr"><td colspan="11">
-                          <div class="cba-inline-drawer">
-                            <div class="cba-id-head">
-                              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-                                ${cbaTeamChipHtml(t.code, true)}
-                                <span class="mono" style="font-size:10px;color:var(--ink-muted);">${t.w}–${t.l} RS · ${t.poPath} · ${t.scorerCount} Scorers</span>
-                              </div>
-                              <button type="button" class="t-action-btn mono" data-open-franchise="${t.code}" style="height:24px;font-size:9.5px;padding:0 8px;">Franchise Page ↗</button>
-                            </div>
-                            <div style="overflow-x:auto;">
-                              <table class="xj-mini">
-                                <thead>
-                                  <tr class="mono">
-                                    <th>Rk</th><th>Tier</th><th>Player</th>
-                                    <th class="c-num">RS Pts</th><th class="c-num">PO Pts</th>
-                                    <th class="c-num">RS Base</th><th class="c-num">PO Bonus</th>
-                                    <th class="c-num">Total $</th><th class="c-num">× Avg</th>
-                                  </tr>
-                                </thead>
-                                <tbody>
-                                  ${t.roster.map((r, ri) => `
-                                    <tr data-cba-jump-player="${escHtml(r.id)}" style="cursor:pointer;">
-                                      <td class="mono" style="color:var(--ink-dim);">${String(ri + 1).padStart(2, '0')}</td>
-                                      <td><span class="cba-tbadge mono" style="background:${r.tierCol};" title="${r.tierId} · ${r.tierBand}">${r.tierId}</span></td>
-                                      <td style="font-weight:600;color:var(--ink-primary);">${escHtml(r.name)}${r.stintCount > 1 ? `<span class="cba-multi-tag mono">${r.stintCount}TM</span>` : ''}</td>
-                                      <td class="c-num mono">${r.rsPts ? fmtInt(r.rsPts) : '—'}</td>
-                                      <td class="c-num mono">${r.poPts ? fmtInt(r.poPts) : '—'}</td>
-                                      <td class="c-num mono">${r.rsEarn ? cbaFmtCash(r.rsEarn) : '—'}</td>
-                                      <td class="c-num mono">${r.poEarn ? cbaFmtCash(r.poEarn) : '—'}</td>
-                                      <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">${cbaFmtCash(r.meritTotal)}</td>
-                                      <td class="c-num mono">${cbaFmtX(r.vsPlayerAvg)}</td>
-                                    </tr>
-                                  `).join('')}
-                                </tbody>
-                              </table>
-                            </div>
-                          </div>
-                        </td></tr>
-                      ` : '';
-                      return `
-                        <tr class="cba-row${isOpen ? ' is-open' : ''}" data-cba-open-team="${t.code}">
-                          <td class="mono" style="color:var(--ink-dim);">${String(idx + 1).padStart(2, '0')}</td>
-                          <td>${cbaTeamChipHtml(t.code, true)}</td>
-                          <td class="c-num mono">${t.w}–${t.l}</td>
-                          <td>${t.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);font-size:9.5px;">LOTTERY</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[t.poTier]}</span>`}</td>
-                          <td class="c-num mono">${t.poBonusPct > 0 ? `+${t.poBonusPct.toFixed(1)}%` : '—'}</td>
-                          <td><div class="cba-tier-mix">${mixHtml}</div></td>
-                          <td style="font-size:11px;color:var(--ink-secondary);">${t.topEarner ? `${escHtml(t.topEarner.name)} <span class="mono" style="color:var(--ink-muted);">(${cbaFmtCash(t.topEarner.meritTotal)})</span>` : '—'}</td>
-                          <td class="c-num mono">${cbaFmtCash(t.rsEarn)}</td>
-                          <td class="c-num mono">${t.poEarn > 0 ? cbaFmtCash(t.poEarn) : '—'}</td>
-                          <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">
-                            ${cbaFmtCash(t.totalEarn)}
-                            <div class="cba-ibar"><div class="cba-ibar-rs" style="width:${((t.rsEarn / maxT) * 100).toFixed(1)}%;"></div><div class="cba-ibar-po" style="width:${((t.poEarn / maxT) * 100).toFixed(1)}%;"></div></div>
-                          </td>
-                          <td class="c-num mono" style="font-weight:700;color:${t.vsTeamAvg >= 1 ? 'var(--pos)' : 'var(--neg)'};">${cbaFmtX(t.vsTeamAvg)}</td>
-                        </tr>
-                        ${drawerRow}
-                      `;
-                    }).join('')}
-                  </tbody>
+                  <tbody>${tbodyHtml || `<tr><td colspan="10" class="empty-state mono">No franchises match filter.</td></tr>`}</tbody>
                 </table>
               </div>
             </article>
           `;
         }
 
-        // Players Ledger (Single Season)
+        // Players Ledger (Single Season · Uniform $X.XXM Format)
         const q = (cba.plSearch || '').trim().toLowerCase();
         let list = sm.payrolls.filter(r => {
           if (cba.plTier !== 'ALL' && r.tierId !== cba.plTier) return false;
@@ -22166,7 +22905,8 @@ function buildB7FinaleHtml(ser) {
           }
           const av = a[sk], bv = b[sk];
           if (typeof av === 'string') return sd === 'asc' ? av.localeCompare(bv) : bv.localeCompare(av);
-          return sd === 'asc' ? (av - bv) : (bv - av);
+          const d = sd === 'asc' ? (av - bv) : (bv - av);
+          return d !== 0 ? d : (b.meritTotal - a.meritTotal);
         });
         const maxM = Math.max(...sm.payrolls.map(r => r.meritTotal), 1);
         const thP = (k, lbl, cls = 'c-num') => `<th class="${cls} xj-sort-th${sk === k ? ' is-sorted' : ''}" data-cba-pl-sort="${k}">${lbl}${sk === k ? (sd === 'asc' ? '▴' : '▾') : ''}</th>`;
@@ -22205,15 +22945,14 @@ function buildB7FinaleHtml(ser) {
             </div>
             ${cba.plTeamOpen ? cbaBuildTeamStripHtml(cba.plTeam, 'data-cba-pl-team') : ''}
             <div class="cba-tbl-scroll">
-              <table class="cba-tbl">
+              <table class="cba-tbl is-players">
                 <thead>
                   <tr class="mono">
-                    <th style="width:34px;">Rk</th>
-                    ${thP('tierIdx', 'Tier', '')}
+                    <th style="width:42px;">Rk</th>
+                    <th style="width:52px;" class="xj-sort-th${sk === 'tierIdx' ? ' is-sorted' : ''}" data-cba-pl-sort="tierIdx">Tier${sk === 'tierIdx' ? (sd === 'asc' ? '▴' : '▾') : ''}</th>
                     ${thP('name', 'Player', '')}
                     ${thP('team', 'Club', '')}
                     ${thP('rsW', 'W–L')}
-                    ${thP('poScore', 'PO', '')}
                     ${thP('rsPts', 'RS Pts')}
                     ${thP('poPts', 'PO Pts')}
                     ${thP('rsEarn', 'RS Base')}
@@ -22226,7 +22965,6 @@ function buildB7FinaleHtml(ser) {
                 <tbody>
                   ${list.map((r, idx) => {
                     const isOpen = cba.openPlayer === r.id;
-                    const poCls = r.poTier === 'CHAMP' ? 'is-champ' : (r.poTier === 'FINL' ? 'is-fin' : '');
                     return `
                       <tr class="cba-row${isOpen ? ' is-open' : ''}" data-cba-open-player="${escHtml(r.id)}">
                         <td class="mono" style="color:var(--ink-dim);">${String(idx + 1).padStart(3, '0')}</td>
@@ -22234,19 +22972,18 @@ function buildB7FinaleHtml(ser) {
                         <td style="font-weight:600;color:var(--ink-primary);">${escHtml(r.name)}${r.stintCount > 1 ? `<span class="cba-multi-tag mono">${r.stintCount}TM</span>` : ''}</td>
                         <td>${cbaTeamChipHtml(r.team)}</td>
                         <td class="c-num mono">${r.rsW}–${r.rsL}</td>
-                        <td>${r.poTier === 'NONE' ? '<span class="mono" style="color:var(--ink-dim);">—</span>' : `<span class="cba-po-pill ${poCls} mono">${CBA_PO_SHORT[r.poTier]}</span>`}</td>
                         <td class="c-num mono">${r.rsPts ? fmtInt(r.rsPts) : '—'}</td>
                         <td class="c-num mono">${r.poPts ? fmtInt(r.poPts) : '—'}</td>
-                        <td class="c-num mono">${r.rsEarn ? cbaFmtCash(r.rsEarn) : '—'}</td>
-                        <td class="c-num mono">${r.poEarn ? cbaFmtCash(r.poEarn) : '—'}</td>
+                        <td class="c-num mono">${cbaFmtM(r.rsEarn)}</td>
+                        <td class="c-num mono">${cbaFmtM(r.poEarn)}</td>
                         <td class="c-num mono" style="font-weight:700;color:var(--ink-primary);">
-                          ${cbaFmtCash(r.meritTotal)}
+                          ${cbaFmtM(r.meritTotal)}
                           <div class="cba-ibar"><div class="cba-ibar-rs" style="width:${((r.rsEarn / maxM) * 100).toFixed(1)}%;"></div><div class="cba-ibar-po" style="width:${((r.poEarn / maxM) * 100).toFixed(1)}%;"></div></div>
                         </td>
                         <td class="c-num mono">${cbaFmtX(r.vsPlayerAvg)}</td>
                         <td class="c-num mono" style="color:var(--ink-muted);">$${Math.round(r.dollarsPerPt).toLocaleString('en-US')}</td>
                       </tr>
-                      ${isOpen ? `<tr class="cba-drawer-tr"><td colspan="13">${cbaBuildPlayerInlineDrawerHtml(r.name, seasonKey, bundle)}</td></tr>` : ''}
+                      ${isOpen ? `<tr class="cba-drawer-tr"><td colspan="12">${cbaBuildPlayerInlineDrawerHtml(r.name, seasonKey, bundle)}</td></tr>` : ''}
                     `;
                   }).join('')}
                 </tbody>
@@ -22272,7 +23009,7 @@ function buildB7FinaleHtml(ser) {
         ].map(([k, lbl]) => `
           <div class="cba-ladder-row mono${k === 'CHAMP' ? ' is-champ' : ''}">
             <span style="color:var(--ink-muted);">${lbl}</span>
-            <strong style="color:${k === 'CHAMP' ? 'var(--champ)' : 'var(--ink-primary)'};">+${p.bonusSched[k].toFixed(1)}%</strong>
+            <strong style="color:${k === 'CHAMP' ? 'var(--champ)' : 'var(--ink-primary)'};">+${Math.round(p.bonusSched[k])}%</strong>
           </div>
         `).join('');
 
@@ -23851,7 +24588,7 @@ function pkPlayerMatchesFranchise(teams, fid) {
 
 
       /* =========================================================================
-         12B. SHIFT + G: ALMANAC COLOPHON FOLIO (NON-INTERACTIVE · AT A GLANCE)
+         12B. SHIFT + G: VERTICAL SWISS LOGIC CIRCUIT (1976–2026 · MASTER EDITION)
          ========================================================================= */
       function openGenesisDrawer() {
         if (state.pkVaultOpen) pkCloseVault();
@@ -23873,42 +24610,438 @@ function pkPlayerMatchesFranchise(teams, fid) {
         els.genDrawer.setAttribute('aria-hidden', 'true');
       }
 
-      function buildGenesisStrataSvg() {
-        const W = 444, H = 64, totalV = 60;
-        const acts = [
-          { from: 1,  to: 16, lbl: 'LEDGERS',    col: 'var(--full-as)' },
-          { from: 17, to: 36, lbl: 'GEOMETRY',   col: 'var(--reg-eff)' },
-          { from: 37, to: 50, lbl: 'THE VAULT',  col: 'var(--reg-comb)' },
-          { from: 51, to: 60, lbl: 'REFINEMENT', col: 'var(--champ)' }
-        ];
-        const actOf = v => acts.find(a => v >= a.from && v <= a.to) || acts[3];
-        const padX = 2, spanW = W - padX * 2, step = spanW / totalV;
+      const GEN_GATOR_SVG = `<svg class="gen-gator-ico" viewBox="0 0 22 14" fill="none" aria-label="Florida Gators"><path d="M1 10.5 H19.5 L21 8 L18 7.5 L15.5 5.2 L12 5.2 L9.5 3 L5.2 3.2 L2.5 6.2 L1 8.4 Z" fill="#0021A5" stroke="#FA4616" stroke-width="1.35" stroke-linejoin="round"/><circle cx="7.4" cy="5.6" r="1.05" fill="#FA4616"/><path d="M13 8.2 H19" stroke="#FA4616" stroke-width="1.1"/></svg>`;
 
-        const ticks = [];
-        for (let v = 1; v <= totalV; v++) {
-          const a = actOf(v);
-          const x = padX + (v - 1) * step;
-          const isMajor = (v === 1 || v === 17 || v === 37 || v === 51 || v === totalV);
-          const h = v === totalV ? 26 : (isMajor ? 22 : (v % 5 === 0 ? 17 : 12));
-          const y = 30 - h;
-          ticks.push(`<rect x="${x.toFixed(1)}" y="${y}" width="${Math.max(2.4, step - 2.3).toFixed(1)}" height="${h}" rx="0.9" fill="${a.col}" opacity="${isMajor ? '1' : '0.74'}" />`);
+      const GEN_ARC_SVG = `<svg class="gen-arc-svg" viewBox="0 0 20 14" fill="none" aria-hidden="true"><line x1="1" y1="13" x2="19" y2="13" stroke="currentColor" stroke-width="1.2" opacity="0.45"/><path d="M2.5 13 V9.5 A7.5 7.5 0 0 1 17.5 9.5 V13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="10.2" r="1.5" fill="currentColor"/></svg>`;
+
+      const GEN_CAT_COL = {
+        acq: 'var(--champ)',
+        move: 'var(--reg-po)',
+        rule: 'var(--reg-eff)',
+        canon: 'var(--reg-comb)',
+        tv: 'var(--full-as)',
+        uf: '#FA4616',
+        ret: 'var(--ink-muted)',
+        biz: 'var(--cat-ft)',
+        anom: 'var(--cat-pf)'
+      };
+
+      const GENESIS_CIRCUIT = [
+        { phase: 'ACT I · 1976–1985', note: '18 → 23 CLUBS · MERGER, ARC & SALARY CAP' },
+        { yr: '1976', cnt: '18→22', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'ABA–NBA Merger' },
+            { cat: 'acq', exp: true, t: 'Denver Nuggets' },
+            { cat: 'acq', exp: true, t: 'Indiana Pacers' },
+            { cat: 'acq', exp: true, t: 'New York Nets' },
+            { cat: 'acq', exp: true, t: 'San Antonio Spurs' }
+          ],
+          tal: null,
+          fed: null },
+        { yr: '1977', cnt: '22',
+          cap: [{ cat: 'move', old: 'New York Nets', nw: 'New Jersey Nets' }],
+          tal: [{
+            link: 'DAYS AFTER KAREEM RETURNS',
+            a: { cat: 'canon', story: true, t: 'Two minutes into the opener in Milwaukee, five-time MVP Kareem Abdul-Jabbar breaks his hand punching rookie #1 overall pick Kent Benson' },
+            b: { cat: 'canon', story: true, t: 'Teammate Kermit Washington punches Rudy Tomjanovich · Washington draws a 60-day suspension and a trade to Boston while Tomjanovich misses the season' }
+          }],
+          fed: [{ cat: 'uf', gator: true, t: 'Jay Baker Orfield' }] },
+        { yr: '1978', cnt: '22',
+          cap: [{ cat: 'move', old: 'Buffalo Braves', nw: 'San Diego Clippers' }],
+          tal: null,
+          fed: [{ cat: 'anom', t: 'Bill Walton wins NBA MVP in 58 games', sub: 'Portland goes 50–8 on the floor, 8–16 off · the 82-game era’s lone sub-65-game MVP' }] },
+        { spanOpen: true, col: 'var(--full-as)', title: '1979–1981 // CBS TAPE-DELAY FINALS ERA', sub: 'SIGNALS & NOISE' },
+        { yr: '1979', cnt: '22', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Los Angeles Lakers sale', pill: '$67.5M', sub: 'Package with Kings & Forum' },
+            { cat: 'move', old: 'New Orleans Jazz', nw: 'Utah Jazz' }
+          ],
+          tal: null,
+          fed: null },
+        { arc: true, seam: '79–80', title: 'NBA 3-Point Arc Introduced', spec: '23′9″ top · 22′0″ corners' },
+        { yr: '1980', cnt: '22→23',
+          cap: [{ cat: 'acq', exp: true, t: 'Dallas Mavericks' }],
+          tal: null,
+          fed: null },
+        { yr: '1981', cnt: '23',
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'tv', lbl: 'CBS postseason tape delay:', val: '4 of 6 Finals games · 17 of 20 broadcasts' }] },
+        { spanClose: true },
+        { yr: '1983', cnt: '23', inflect: true,
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'rule', t: 'CBA ratified', subs: ['First salary cap in major US pro sports · $3.6M'] }] },
+        { yr: '1984', cnt: '23', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'David Stern succeeds Larry O’Brien' },
+            { cat: 'move', old: 'San Diego Clippers', nw: 'Los Angeles Clippers' }
+          ],
+          tal: [
+            { cat: 'canon', usa: 'GOLD', city: 'Los Angeles', sub: 'Collegiate roster · Jordan · Ewing · Mullin' }
+          ],
+          fed: [
+            { cat: 'rule', t: 'NBA Playoffs expand to 16 teams' },
+            { cat: 'biz', t: 'Nike signs rookie Michael Jordan', pill: '$2.5M / 5 yr', sub: 'Five times prior sneaker deals · unprecedented royalty model' }
+          ] },
+        { yr: '1985', cnt: '23',
+          cap: [{ cat: 'move', old: 'Kansas City Kings', nw: 'Sacramento Kings' }],
+          tal: null,
+          fed: [
+            { cat: 'rule', t: 'NCAA Tournament expands to 64 teams' },
+            { cat: 'biz', t: 'Air Jordan I launches', pill: '$126M Yr 1', sub: 'Built on a $3M three-year forecast · uniform-ban lore turns footwear into an asset class' },
+            { cat: 'rule', t: 'Inaugural NBA Draft Lottery' }
+          ] },
+
+        { phase: 'ACT II · 1987–1995', note: '23 → 29 CLUBS · EXPANSION WAVE & THE JORDAN PEAK' },
+        { yr: '1987', cnt: '23',
+          cap: null,
+          tal: null,
+          fed: [
+            { cat: 'rule', t: 'March Madness · 3-point arc · 19′9″' },
+            { cat: 'uf', gator: true, t: 'Sweet Sixteen' }
+          ] },
+        { yr: '1988', cnt: '23→25', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Portland Trail Blazers sale', pill: '$70M' },
+            { cat: 'acq', exp: true, t: 'Charlotte Hornets' },
+            { cat: 'acq', exp: true, t: 'Miami Heat' }
+          ],
+          tal: [
+            { cat: 'canon', usa: 'BRONZE', city: 'Seoul', sub: 'Final amateur Olympic roster' }
+          ],
+          fed: [{ cat: 'uf', gator: true, draftMove: { name: 'Vernon Maxwell drafted #47', from: 'DEN', to: 'SAS' } }] },
+        { yr: '1989', cnt: '25→27',
+          cap: [
+            { cat: 'acq', exp: true, t: 'Minnesota Timberwolves' },
+            { cat: 'acq', exp: true, t: 'Orlando Magic' }
+          ],
+          tal: null,
+          fed: null },
+        { yr: '1991', cnt: '27',
+          cap: [{ cat: 'acq', t: 'Orlando Magic sale', pill: '$85M' }],
+          tal: [{ cat: 'ret', ret: 'OUT', t: 'Magic Johnson retires' }],
+          fed: null },
+        { yr: '1992', cnt: '27',
+          cap: null,
+          tal: [
+            { cat: 'canon', usa: 'GOLD', city: 'Barcelona', sub: 'The Dream Team' },
+            { cat: 'ret', ret: 'OUT', t: 'Larry Bird retires ten days after Barcelona' }
+          ],
+          fed: null },
+        { yr: '1993', cnt: '27', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'San Antonio Spurs sale', pill: '$75M' },
+            { cat: 'acq', t: 'Houston Rockets sale', pill: '$85M' }
+          ],
+          tal: [{ cat: 'ret', ret: 'OUT', t: 'Michael Jordan retires' }],
+          fed: [{ cat: 'tv', lbl: 'Record NBA All-Star Game rating:', val: '22.9M viewers' }] },
+        { yr: '1994', cnt: '27',
+          cap: null,
+          tal: [{ cat: 'canon', demoted: true, threadDown: '8 MONTHS LATER', t: 'Vernon Maxwell scores 21 in Game 7 Finals win · HOU 90–84 NYK' }],
+          fed: [
+            { cat: 'uf', gator: true, t: 'Final Four' },
+            { cat: 'tv', lbl: 'NBC splits NBA Finals Game 5:', val: 'White Bronco · 95M viewers' }
+          ] },
+        { arc: true, seam: '94–95', title: 'NBA 3-Point Arc Shortened', spec: '22′0″ uniform arc' },
+        { yr: '1995', cnt: '27→29', inflect: true,
+          cap: [
+            { cat: 'acq', exp: true, t: 'Toronto Raptors' },
+            { cat: 'acq', exp: true, t: 'Vancouver Grizzlies' }
+          ],
+          tal: [
+            {
+              link: '8 DAYS LATER',
+              demotedPair: true,
+              a: { cat: 'canon', demoted: true, story: true, t: 'Vernon Maxwell suspended 10 games and fined $20K for entering the stands in Portland' },
+              b: { cat: 'canon', demoted: true, t: 'Houston acquires Clyde Drexler' }
+            },
+            { cat: 'ret', ret: 'IN', t: 'Michael Jordan unretires wearing #45, scoring 19 in an overtime loss at Indiana' }
+          ],
+          fed: [
+            { cat: 'tv', lbl: 'NBC broadcast of Jordan’s return:', val: '35M viewers' },
+            { cat: 'rule', t: 'Prep-to-Pro era opens · Kevin Garnett drafted #5' }
+          ] },
+
+        { phase: 'ACT III · 1997–2008', note: '29 → 30 CLUBS · MOVES, MAX SCALE & ONE-AND-DONE' },
+        { yr: '1997', cnt: '29',
+          cap: [{ cat: 'move', old: 'Washington Bullets', nw: 'Washington Wizards' }],
+          tal: null,
+          fed: null },
+        { arc: true, seam: '97–98', title: 'NBA 3-Point Arc Restored', spec: '23′9″ top · 22′0″ corners' },
+        { yr: '1998', cnt: '29',
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'tv', lbl: 'Record NBA Finals rating:', val: '29.0M avg · 35.9M Game 6' }] },
+        { yr: '1999', cnt: '29', inflect: true,
+          cap: null,
+          tal: [{ cat: 'ret', ret: 'OUT', t: 'Michael Jordan retires' }],
+          fed: [{ cat: 'rule', t: 'CBA ratified · 50-game lockout season', subs: ['Maximum player salaries introduced', 'Rookie wage scale tightened'] }] },
+        { yr: '2000', cnt: '29',
+          cap: [{ cat: 'acq', t: 'Dallas Mavericks sale', pill: '$285M' }],
+          tal: [
+            { cat: 'canon', edict: true, t: 'David Stern penalizes Timberwolves cap circumvention', subs: ['Revokes five Minnesota first-round draft picks', 'Voids Joe Smith’s ’99 and ’00 contracts and Bird rights', 'Fines Timberwolves $3.5M'] }
+          ],
+          fed: [{ cat: 'uf', gator: true, t: 'National Title Game' }] },
+        { yr: '2001', cnt: '29',
+          cap: [{ cat: 'move', old: 'Vancouver Grizzlies', nw: 'Memphis Grizzlies' }],
+          tal: [{ cat: 'ret', ret: 'IN', t: 'Michael Jordan unretires in a #23 Wizards jersey to earn his forfeited minority ownership stake' }],
+          fed: [{ cat: 'rule', t: 'NBA legalizes zone defense' }] },
+        { yr: '2002', cnt: '29',
+          cap: [
+            { cat: 'move', old: 'Charlotte Hornets', nw: 'New Orleans Hornets' },
+            { cat: 'acq', t: 'Boston Celtics sale', pill: '$360M' }
+          ],
+          tal: null,
+          fed: null },
+        { yr: '2004', cnt: '29→30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Phoenix Suns sale', pill: '$401M' },
+            { cat: 'acq', exp: true, t: 'Charlotte Bobcats' }
+          ],
+          tal: [
+            { cat: 'canon', usa: 'BRONZE', city: 'Athens', sub: 'Three losses force national program overhaul' },
+            { cat: 'canon', t: 'Malice at the Palace' }
+          ],
+          fed: [{ cat: 'rule', t: 'NBA eliminates hand-checking' }] },
+        { yr: '2005', cnt: '30',
+          cap: [{ cat: 'acq', t: 'Cleveland Cavaliers sale', pill: '$375M' }],
+          tal: null,
+          fed: [{ cat: 'rule', t: 'CBA ratified', subs: ['One-and-Done age-19 draft rule'] }] },
+        { spanOpen: true, col: 'var(--full-as)', title: '2006–2008 // COLUMBIA BUSINESS SCHOOL', sub: 'NEW YORK CITY' },
+        { yr: '2006', cnt: '30', inflect: true,
+          cap: [{ cat: 'acq', t: 'Seattle SuperSonics sale', pill: '$350M' }],
+          tal: null,
+          fed: [
+            { cat: 'uf', gator: true, t: 'National Champions' },
+            { cat: 'rule', t: 'One-and-Done rule takes effect' }
+          ] },
+        { yr: '2007', cnt: '30',
+          cap: null,
+          tal: [{ cat: 'canon', t: 'Referee Tim Donaghy betting scandal' }],
+          fed: [
+            { cat: 'rule', t: 'Inaugural MIT Sloan Sports Analytics Conference' },
+            { cat: 'uf', gator: true, t: 'National Champions' }
+          ] },
+        { yr: '2008', cnt: '30', inflect: true,
+          cap: [{ cat: 'move', old: 'Seattle SuperSonics', nw: 'Oklahoma City Thunder' }],
+          tal: [{ cat: 'canon', usa: 'GOLD', city: 'Beijing', sub: 'The Redeem Team' }],
+          fed: [{ cat: 'rule', t: 'NCAA extends 3-point arc to 20′9″' }] },
+        { spanClose: true },
+
+        { phase: 'ACT IV · 2009–2024', note: 'CANON, $2B REPRICING, BUBBLE & PAY-FOR-PLAY' },
+        { yr: '2009', cnt: '30',
+          cap: null,
+          tal: [{ cat: 'canon', demoted: true, story: true, t: 'The Book of Basketball debuts at #1 on the NYT Nonfiction bestseller list' }],
+          fed: null },
+        { yr: '2010', cnt: '30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Washington Wizards sale', pill: '$551M' },
+            { cat: 'acq', t: 'Golden State Warriors sale', pill: '$450M' }
+          ],
+          tal: [{ cat: 'canon', demoted: true, t: 'LeBron James takes his talents to South Beach' }],
+          fed: null },
+        { yr: '2011', cnt: '30', inflect: true,
+          cap: null,
+          tal: [{ cat: 'canon', edict: true, t: 'David Stern vetoes Chris Paul trade to Los Angeles Lakers' }],
+          fed: [{ cat: 'rule', t: 'CBA ratified · 66-game lockout season', subs: ['Players’ BRI share cut from 57% to 49%–51% band'] }] },
+        { yr: '2012', cnt: '30',
+          cap: [
+            { cat: 'move', old: 'New Jersey Nets', nw: 'Brooklyn Nets' },
+            { cat: 'acq', t: 'Memphis Grizzlies sale', pill: '$377M' }
+          ],
+          tal: null,
+          fed: null },
+        { yr: '2013', cnt: '30',
+          cap: [
+            { cat: 'move', old: 'New Orleans Hornets', nw: 'New Orleans Pelicans' },
+            { cat: 'acq', t: 'Sacramento Kings sale', pill: '$534M' }
+          ],
+          tal: null,
+          fed: null },
+        { yr: '2014', cnt: '30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Adam Silver succeeds David Stern' },
+            { cat: 'move', old: 'Charlotte Bobcats', nw: 'Charlotte Hornets' },
+            { cat: 'acq', t: 'Los Angeles Clippers sale', pill: '$2.0B' }
+          ],
+          tal: [{ cat: 'canon', edict: true, t: 'Adam Silver bans Clippers owner for life' }],
+          fed: [{ cat: 'uf', gator: true, t: 'Final Four' }] },
+        { yr: '2016', cnt: '30',
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'rule', t: 'Salary cap spikes from $70M to $94.1M' }] },
+        { yr: '2017', cnt: '30',
+          cap: [{ cat: 'acq', t: 'Houston Rockets sale', pill: '$2.2B' }],
+          tal: null,
+          fed: null },
+        { yr: '2018', cnt: '30',
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'rule', t: 'NCAA Transfer Portal launches' }] },
+        { yr: '2019', cnt: '30',
+          cap: [{ cat: 'acq', t: 'Brooklyn Nets sale', pill: '$3.3B' }],
+          tal: null,
+          fed: [
+            { cat: 'rule', t: 'Draft lottery odds flattened to 14% for bottom three' },
+            { cat: 'rule', t: 'NCAA adopts 22′1¾″ FIBA 3-point arc' }
+          ] },
+        { yr: '2020', cnt: '30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'David Stern dies' },
+            { cat: 'acq', t: 'Utah Jazz sale', pill: '$1.66B' }
+          ],
+          tal: [
+            { cat: 'canon', demoted: true, t: 'Kobe Bryant dies' },
+            { cat: 'canon', demoted: true, t: 'NBA suspends season on 11 March' },
+            { cat: 'canon', demoted: true, t: 'Disney “Bubble” Playoffs' }
+          ],
+          fed: [
+            { cat: 'rule', t: 'NBA Play-In Tournament introduced' },
+            { cat: 'tv', lbl: 'Record-low NBA Finals rating:', val: '7.5M viewers' }
+          ] },
+        { yr: '2021', cnt: '30',
+          cap: null,
+          tal: null,
+          fed: [{ cat: 'rule', t: 'NCAA NIL era begins' }] },
+        { yr: '2023', cnt: '30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Phoenix Suns sale', pill: '$4.0B' },
+            { cat: 'acq', t: 'Charlotte Hornets sale', pill: '$3.0B' },
+            { cat: 'acq', t: 'Dallas Mavericks sale', pill: '$3.5B' }
+          ],
+          tal: null,
+          fed: [
+            { cat: 'tv', lbl: 'Record-low NBA All-Star Game rating:', val: '4.6M viewers' },
+            { cat: 'rule', t: 'CBA ratified', subs: ['Second Apron punitive tax tier', '65-game threshold for major awards'] },
+            { cat: 'rule', t: 'NBA Cup introduced' }
+          ] },
+        { yr: '2024', cnt: '30',
+          cap: null,
+          tal: [
+            { cat: 'canon', edict: true, demoted: true, t: 'Adam Silver bans Jontay Porter for life' },
+            { cat: 'canon', usa: 'GOLD', city: 'Paris' }
+          ],
+          fed: [{ cat: 'tv', lbl: '11-year national media deal · Disney · NBC · Amazon:', val: '$76B' }] },
+
+        { phase: 'ACT V · 2025–2026', note: '$12.5B CEILING · FEDERAL RESET · 32-CLUB INEVITABILITY' },
+        { yr: '2025', cnt: '30', inflect: true,
+          cap: [
+            { cat: 'acq', t: 'Minnesota Timberwolves sale', pill: '$1.5B' },
+            { cat: 'acq', t: 'Boston Celtics sale', pill: '$6.1B' },
+            { cat: 'acq', t: 'Los Angeles Lakers sale', pill: '$10.0B' }
+          ],
+          tal: [
+            { cat: 'canon', t: 'Federal gambling indictments', sub: 'Chauncey Billups, Terry Rozier, Damon Jones' },
+            { cat: 'canon', demoted: true, t: 'Malik Beasley disappears from free agency under federal gambling probe' }
+          ],
+          fed: [
+            { cat: 'uf', gator: true, t: 'National Champions' },
+            { cat: 'rule', t: 'House v. NCAA settlement', pill: '$2.8B', subs: ['Direct school revenue sharing ~$20.5M'] }
+          ] },
+        { callout: true, yr: '2026',
+          kicker: 'COURT & CANON // CATALYST',
+          text: 'Tied at 126 with eight seconds to play in Denver, three-time NBA MVP Nikola Jokić sits on the bench and watches SGA bury the game-winning 3' },
+        { yr: '2026', cnt: '30→32', apex: true,
+          cap: [
+            { cat: 'acq', t: 'Portland Trail Blazers sale', pill: '$4.25B' },
+            { cat: 'acq', t: 'Los Angeles Lakers resale agreement', pill: '$12.5B' },
+            { cat: 'acq', exp: true, t: 'Las Vegas expansion agreement', pill: '$10.5B' },
+            { cat: 'acq', exp: true, t: 'Seattle expansion agreement', pill: '$8.0B' }
+          ],
+          tal: [
+            { cat: 'canon', edict: true, t: 'Adam Silver penalizes Clippers cap circumvention', subs: ['Revokes five Los Angeles first-round draft picks', 'Suspends Clippers owner and executive for one year', 'Fines Clippers $30M and Kawhi Leonard $700K'] }
+          ],
+          fed: [
+            { cat: 'tv', lbl: 'NBA Finals rebound · highest since ’98:', val: '20.6M avg · 24.5M Game 5' },
+            { cat: 'rule', t: 'Protect College Sports Act clears Congress', subs: ['Federal NIL caps & one-transfer limit', 'Five-year eligibility clock · 20% international cap'] }
+          ] }
+      ];
+
+      function buildGenesisNodeHtml(it) {
+        if (it.link && it.a && it.b) {
+          return `
+            <div class="gen-link-pair${it.demotedPair ? ' is-demoted-pair' : ''}">
+              ${buildGenesisNodeHtml(it.a)}
+              <div class="gen-link-bridge">&crarr; ${escHtml(it.link)}</div>
+              ${buildGenesisNodeHtml(it.b)}
+            </div>
+          `;
+        }
+        const col = GEN_CAT_COL[it.cat] || 'var(--ink-primary)';
+        if (it.cat === 'tv') {
+          return `
+            <div class="gen-node cat-tv" style="--node-col:${col};">
+              <div class="gen-tv-row"><span class="gen-tv-lbl">${escHtml(it.lbl)} </span><span class="gen-tv-val">${escHtml(it.val)}</span></div>
+            </div>
+          `;
         }
 
-        const actLabels = acts.map(a => {
-          const x1 = padX + (a.from - 1) * step;
-          const x2 = padX + a.to * step - 2;
-          const mid = (x1 + x2) / 2;
-          return `
-            <line x1="${x1.toFixed(1)}" y1="36" x2="${x2.toFixed(1)}" y2="36" stroke="${a.col}" stroke-width="1.6" />
-            <text x="${mid.toFixed(1)}" y="48" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="7.5" font-weight="800" letter-spacing="0.09em" fill="${a.col}">${a.lbl}</text>
-            <text x="${mid.toFixed(1)}" y="59" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="7.2" fill="var(--ink-dim)">v${String(a.from).padStart(2, '0')}–v${String(a.to).padStart(2, '0')}</text>
-          `;
-        }).join('');
+        const gatorHtml = it.gator ? GEN_GATOR_SVG : '';
+        const expHtml = it.exp ? `<span class="gen-exp-plus">+</span>` : '';
+        const edictHtml = it.edict ? `<span class="gen-edict-tag">EDICT</span>` : '';
+        const retHtml = it.ret ? `<span class="gen-ret-tag ${it.ret === 'IN' ? 'is-in' : 'is-out'}">${it.ret === 'IN' ? 'RETURN' : 'EXIT'}</span>` : '';
+        const pillHtml = it.pill ? `<span class="gen-val-pill">${escHtml(it.pill)}</span>` : '';
 
+        let bodyHtml = '';
+        if (it.cat === 'move' && it.old && it.nw) {
+          bodyHtml = `<span class="gen-move-old">${escHtml(it.old)}</span><span class="gen-move-arr">&rarr;</span><span class="gen-move-new">${escHtml(it.nw)}</span>`;
+        } else if (it.draftMove) {
+          bodyHtml = `<span class="gen-body-main">${escHtml(it.draftMove.name)}</span> · <span class="gen-move-old mono" style="font-size:9.2px;">${escHtml(it.draftMove.from)}</span><span class="gen-move-arr">&rarr;</span><span class="gen-move-new mono" style="font-size:9.2px;">${escHtml(it.draftMove.to)}</span>`;
+        } else if (it.usa) {
+          const mCls = it.usa === 'GOLD' ? 'is-gold' : 'is-bronze';
+          bodyHtml = `<span class="gen-body-main">USA Basketball</span><span class="gen-medal ${mCls}">${escHtml(it.usa)}</span><span class="gen-body-story">${escHtml(it.city || '')}</span>`;
+        } else {
+          const bCls = (it.story || it.ret) ? 'gen-body-story' : 'gen-body-main';
+          bodyHtml = `<span class="${bCls}">${escHtml(it.t || '')}</span>`;
+        }
+
+        const subsHtml = (it.subs && it.subs.length)
+          ? `<div class="gen-sublist">${it.subs.map(s => `<div class="gen-subitem">&mdash; ${escHtml(s)}</div>`).join('')}</div>`
+          : '';
+        const threadHtml = it.threadDown
+          ? `<div class="gen-thread-stub">&darr; ${escHtml(it.threadDown)}</div>`
+          : '';
+
+        const inner = `
+          <div class="gen-node-line">${expHtml}${edictHtml}${retHtml}${gatorHtml}${bodyHtml}${pillHtml}</div>
+          ${it.sub ? `<div class="gen-node-sub">${escHtml(it.sub)}</div>` : ''}
+          ${subsHtml}
+          ${threadHtml}
+        `;
+
+        const clsList = [`cat-${it.cat || 'acq'}`];
+        if (it.edict) clsList.push('is-edict');
+        if (it.demoted || it.cat === 'ret') clsList.push('is-demoted');
+
+        if (it.cat === 'biz') {
+          return `<div class="gen-node ${clsList.join(' ')}" style="--node-col:${col};"><div class="gen-biz-card">${inner}</div></div>`;
+        }
+        if (it.cat === 'anom') {
+          return `<div class="gen-node ${clsList.join(' ')}" style="--node-col:${col};"><div class="gen-anom-card">${inner}</div></div>`;
+        }
+        return `<div class="gen-node ${clsList.join(' ')}" style="--node-col:${col};">${inner}</div>`;
+      }
+
+      function buildGenesisLaneHtml(items, colVar, hasBypass) {
+        if (!items || !items.length) {
+          return `<div class="gen-lane${hasBypass ? ' is-bypass' : ''}" style="--lane-col:${colVar};"></div>`;
+        }
         return `
-          <svg class="gen-strata-svg" viewBox="0 0 ${W} ${H}" fill="none" aria-label="v01 to v60 Build Strata">
-            ${ticks.join('')}
-            ${actLabels}
+          <div class="gen-lane has-node" style="--lane-col:${colVar};">
+            ${items.map(buildGenesisNodeHtml).join('')}
+          </div>
+        `;
+      }
+
+      function buildGenesisBridgeSvg() {
+        return `
+          <svg class="gen-bridge-svg" viewBox="0 0 842 46" fill="none" aria-hidden="true">
+            <path d="M 70 0 V 18 H 421 V 44" stroke="var(--champ)" stroke-width="1.8" />
+            <path d="M 338 0 V 26 H 421" stroke="var(--reg-comb)" stroke-width="1.8" />
+            <path d="M 606 0 V 18 H 421" stroke="var(--full-as)" stroke-width="1.8" />
+            <circle cx="421" cy="22" r="4.5" fill="var(--bg-surface)" stroke="var(--champ)" stroke-width="2" />
+            <polygon points="421,45 416.5,37 425.5,37" fill="var(--champ)" />
           </svg>
         `;
       }
@@ -23920,87 +25053,142 @@ function pkPlayerMatchesFranchise(teams, fid) {
         const totalRbQuals = RUSSELL_BARS_DATA.reduce((s, r) => s + r.c.w.length + r.c.e.length + r.c.x.length + r.w.w.length + r.w.e.length + r.w.x.length, 0);
         const totalCbaSlots = SHADOW_CBA_DATA.seasonOrder.reduce((s, sk) => s + Object.values(SHADOW_CBA_DATA.seasons[sk].rosters).reduce((a, ros) => a + ros.length, 0), 0);
 
-        els.genDrawer.innerHTML = `
-          <div class="gen-folio">
-            <div style="display:flex;flex-direction:column;gap:20px;">
-              <header class="gen-top">
-                <div>
-                  <div class="gen-kicker mono">COLOPHON // SHIFT + G</div>
-                  <div class="gen-title-row">
-                    <span class="gen-title">NBA ALMANAC</span>
-                    <span class="gen-ver mono">v60</span>
-                  </div>
-                  <p class="gen-manifesto">Seventy-one seasons of points, wins, and memory — audited by hand and forged into one self-contained file.</p>
-                </div>
-                <button type="button" class="pd-close" data-gen-close="true" aria-label="Close colophon">&times;</button>
-              </header>
-
-              <section class="gen-sec">
-                <div class="gen-sec-lbl mono">
-                  <span>60-VERSION STRATA</span>
-                  <span>MAR – DEC 2026</span>
-                </div>
-                ${buildGenesisStrataSvg()}
-              </section>
-
-              <section class="gen-sec">
-                <div class="gen-sec-lbl mono">
-                  <span>HYDRATED ANATOMY</span>
-                  <span>100% LOCAL · ZERO DEPENDENCIES</span>
-                </div>
-                <div class="gen-spec-list mono">
-                  <div class="gen-spec-row">
-                    <span class="gen-spec-k">Archive Span</span>
-                    <span class="gen-spec-v">1949–2026<span class="gen-spec-sub">71 Full · 78 Russell</span></span>
-                  </div>
-                  <div class="gen-spec-row">
-                    <span class="gen-spec-k">Franchises</span>
-                    <span class="gen-spec-v">30 Clubs<span class="gen-spec-sub">+2 Expansion (SEA · LV)</span></span>
-                  </div>
-                  <div class="gen-spec-row">
-                    <span class="gen-spec-k">Audited Index</span>
-                    <span class="gen-spec-v">${fmtInt(totalPlayers)} Players<span class="gen-spec-sub">${fmtInt(totalDraftOrigins)} Draft Origins</span></span>
-                  </div>
-                  <div class="gen-spec-row">
-                    <span class="gen-spec-k">Vault &amp; Mirrors</span>
-                    <span class="gen-spec-v">${fmtInt(totalRbQuals)} Bar Lines<span class="gen-spec-sub">${fmtInt(totalCbaSlots)} Shadow CBA Slots</span></span>
-                  </div>
-                  <div class="gen-spec-row">
-                    <span class="gen-spec-k">Surface</span>
-                    <span class="gen-spec-v">8 Views · 4 Wings<span class="gen-spec-sub">5 Galleries · 4 Arenas</span></span>
+        const parts = [];
+        GENESIS_CIRCUIT.forEach(row => {
+          if (row.spanOpen) {
+            parts.push(`<div class="gen-span-band" style="--span-col:${row.col};"><div class="gen-span-hdr mono"><span>${escHtml(row.title)}</span>${row.sub ? `<span class="gen-span-sub">${escHtml(row.sub)}</span>` : ''}</div>`);
+            return;
+          }
+          if (row.spanClose) {
+            parts.push(`</div>`);
+            return;
+          }
+          if (row.phase) {
+            parts.push(`
+              <div class="gen-phase-band mono">
+                <strong>${escHtml(row.phase)}</strong>
+                <span>${escHtml(row.note)}</span>
+              </div>
+            `);
+            return;
+          }
+          if (row.arc) {
+            parts.push(`
+              <div class="gen-arc-row">
+                <div class="gen-arc-seam mono">${escHtml(row.seam)}</div>
+                <div class="gen-lane" style="--lane-col:var(--champ);"></div>
+                <div class="gen-lane has-node" style="--lane-col:var(--reg-comb);">
+                  <div class="gen-arc-card">
+                    ${GEN_ARC_SVG}
+                    <div class="gen-arc-body">
+                      <div class="gen-arc-title mono">${escHtml(row.title)}</div>
+                      <div class="gen-arc-spec mono">${escHtml(row.spec)}</div>
+                    </div>
                   </div>
                 </div>
-              </section>
-
-              <section class="gen-sec">
-                <div class="gen-sec-lbl mono">
-                  <span>LINEAGE</span>
-                  <span>FOUR CONVERGING TRACKS</span>
+                <div class="gen-lane is-bypass" style="--lane-col:var(--full-as);"></div>
+              </div>
+            `);
+            return;
+          }
+          if (row.callout) {
+            parts.push(`
+              <div class="gen-callout-row">
+                <div class="gen-yr mono"><span>${escHtml(row.yr)}</span></div>
+                <div class="gen-callout-box">
+                  <div class="gen-callout-k mono">${escHtml(row.kicker)}</div>
+                  <div class="gen-callout-text">${escHtml(row.text)}</div>
                 </div>
-                <div class="gen-dna-list">
-                  <div class="gen-dna-item" style="--dna-col:var(--champ);">
-                    <div class="gen-dna-head mono"><span>Core Instrument</span><span class="gen-dna-span">Seasons · Mirrors · Peaks</span></div>
-                    <div class="gen-dna-line">71-season Shooting Arcs &amp; Tempo Verniers, All-Stars Atlas, 30-club Lineage Plates, Finals Fives, 45° Final Fours Compasses, 30×71 Playoffs Poster, Russell Bars, and 4-Yr Peaks.</div>
-                  </div>
-                  <div class="gen-dna-item" style="--dna-col:var(--full-as);">
-                    <div class="gen-dna-head mono"><span>Forensic Audits</span><span class="gen-dna-span">Box-Score Ground Truth</span></div>
-                    <div class="gen-dna-line">107-laureate Pantheon, ${fmtInt(totalDraftOrigins)} Draft Origins, exact 2TM trade splits, 16 Lower-48 American Terrains, and Calipari’s Cats (<span class="mono" style="font-size:10px;">Shift+K</span>).</div>
-                  </div>
-                  <div class="gen-dna-item" style="--dna-col:var(--reg-comb);">
-                    <div class="gen-dna-head mono"><span>Live Engines</span><span class="gen-dna-span">Probabilistic &amp; Economic</span></div>
-                    <div class="gen-dna-line">Double-Elimination Franchise 16, Russell 16, live 24.0s Best-of-7 NBA series simulators, and the 4-lever 100% cap-closure Shadow CBA.</div>
-                  </div>
-                  <div class="gen-dna-item" style="--dna-col:var(--reg-eff);">
-                    <div class="gen-dna-head mono"><span>Shared Orbit</span><span class="gen-dna-span">bronzesilvergold.com</span></div>
-                    <div class="gen-dna-line">Alabaster &amp; Obsidian Swiss-grid DNA shared with Where Buckets Reign, 250 // XIII, and the NFL &amp; NCAA Touchdown Ledgers.</div>
-                  </div>
-                </div>
-              </section>
+              </div>
+            `);
+            return;
+          }
+          const cls = row.apex ? ' is-apex' : (row.inflect ? ' is-inflect' : '');
+          parts.push(`
+            <div class="gen-row${cls}">
+              <div class="gen-yr mono">
+                <span>${escHtml(row.yr)}</span>
+                ${row.cnt ? `<span class="gen-yr-cnt">${escHtml(row.cnt)}</span>` : ''}
+              </div>
+              ${buildGenesisLaneHtml(row.cap, 'var(--champ)', false)}
+              ${buildGenesisLaneHtml(row.tal, 'var(--reg-comb)', false)}
+              ${buildGenesisLaneHtml(row.fed, 'var(--full-as)', true)}
             </div>
+          `);
+        });
+
+        els.genDrawer.innerHTML = `
+          <header class="gen-head">
+            <div>
+              <div class="gen-kicker mono">WHY THIS · WHY NOW // SHIFT + G · 1976–2026</div>
+              <div class="gen-title-row">
+                <span class="gen-title">CONVERGENCE CIRCUIT</span>
+                <span class="gen-ver mono">v65</span>
+              </div>
+              <p class="gen-thesis">Fifty years from the ABA–NBA merger to the 32-club threshold — franchise capital, on-court canon, and the rules &amp; signals reshaping the game.</p>
+            </div>
+            <button type="button" class="pd-close" data-gen-close="true" aria-label="Close circuit">&times;</button>
+          </header>
+
+          <div class="gen-cat-leg mono">
+            <span class="gen-cl-item"><span class="gen-cl-sw" style="background:var(--champ);"></span>Sales &amp; +Expansion</span>
+            <span class="gen-cl-item"><span class="gen-cl-sw" style="background:transparent;border:1.6px solid var(--reg-po);"></span>Moves &amp; Rebrands</span>
+            <span class="gen-cl-item"><span class="gen-cl-sw" style="background:var(--cat-p3);"></span>NBA 3PT Arc</span>
+            <span class="gen-cl-item"><span class="gen-edict-tag" style="margin:0;">EDICT</span>Punitive</span>
+            <span class="gen-cl-item"><span class="gen-ret-tag is-out" style="margin:0;">EXIT</span><span class="gen-ret-tag is-in" style="margin:0;">RETURN</span></span>
+            <span class="gen-cl-item"><span class="gen-cl-sw is-sq" style="background:var(--reg-eff);"></span>Rules &amp; CBA</span>
+            <span class="gen-cl-item"><span class="gen-cl-sw" style="background:var(--full-as);"></span>Broadcast</span>
+            <span class="gen-cl-item">${GEN_GATOR_SVG}UF</span>
+          </div>
+
+          <div class="gen-bus-head mono">
+            <div class="gen-bh-cell">YEAR</div>
+            <div class="gen-bh-cell b-cap"><span class="gen-bh-dot" style="background:var(--champ);"></span>ASSOCIATION &amp; CAPITAL</div>
+            <div class="gen-bh-cell b-tal"><span class="gen-bh-dot" style="background:var(--reg-comb);"></span>COURT &amp; CANON</div>
+            <div class="gen-bh-cell b-fed"><span class="gen-bh-dot" style="background:var(--full-as);"></span>SIGNALS &amp; NOISE</div>
+          </div>
+
+          <div class="gen-scroll">
+            <div class="gen-circuit">
+              ${parts.join('')}
+            </div>
+
+            ${buildGenesisBridgeSvg()}
+
+            <section class="gen-terminal">
+              <div class="gen-term-head mono">
+                <span>CONVERGENCE GATE // THE 32-CLUB ASYMMETRY</span>
+                <span>1976 &rarr; 2026</span>
+              </div>
+              <div class="gen-term-grid">
+                <div class="gen-term-cell">
+                  <div class="gen-term-k mono" style="--tc-col:var(--champ);">01 · CLEAN SHEET</div>
+                  <div class="gen-term-v mono">NO LEGACY CAP DEBT</div>
+                  <div class="gen-term-s">Incumbent clubs are boxed in by guaranteed max contracts and Second Apron rigidity. An expansion balance sheet enters completely unencumbered.</div>
+                </div>
+                <div class="gen-term-cell">
+                  <div class="gen-term-k mono" style="--tc-col:var(--reg-comb);">02 · OVERLOOKED BUCKETS</div>
+                  <div class="gen-term-v mono">UNCONTESTED SUPPLY</div>
+                  <div class="gen-term-s">Thirty front offices chase consensus pedigree and narrative stars while leaving proven, portable scoring mispriced on the margins.</div>
+                </div>
+                <div class="gen-term-cell">
+                  <div class="gen-term-k mono" style="--tc-col:var(--full-as);">03 · STRUCTURAL WINDOW</div>
+                  <div class="gen-term-v mono">32-CLUB INFLECTION</div>
+                  <div class="gen-term-s">Peak franchise multiples collide with acute top-tier scarcity just as federal reform resets the amateur feeder system.</div>
+                </div>
+              </div>
+              <div class="gen-term-premise">
+                An association at peak valuation and peak vulnerability rarely opens its doors. The advantage belongs to the expansion club that plays by its own rules.
+              </div>
+              <div class="gen-term-out mono">
+                <span><strong>NBA ALMANAC v65</strong> · 71 Full Seasons · 78 Russell Bars · ${fmtInt(totalPlayers)} Players · ${fmtInt(totalDraftOrigins)} Draft Origins · ${fmtInt(totalRbQuals)} Bar Lines · ${fmtInt(totalCbaSlots)} Shadow CBA Slots</span>
+                <span style="color:var(--champ);font-weight:800;">INDEPENDENT · ZERO DEPENDENCIES</span>
+              </div>
+            </section>
           </div>
 
           <footer class="gen-foot mono">
-            <span>BRONZESILVERGOLD.COM · SINGLE-FILE EDITION</span>
+            <span>BRONZESILVERGOLD.COM // SINGLE-FILE AUDIT INSTRUMENT</span>
             <span>SHIFT + G · ESC</span>
           </footer>
         `;
@@ -24941,18 +26129,49 @@ function pkPlayerMatchesFranchise(teams, fid) {
           state.cba.openPlayer = pid;
           renderStorytellerView();
           syncUrlHash();
+          requestAnimationFrame(() => {
+            const nextEl = Array.from(els.viewStoryteller.querySelectorAll('tr[data-cba-open-player]')).find(r => r.dataset.cbaOpenPlayer === pid);
+            if (nextEl) {
+              const dockH = els.stickyDock ? els.stickyDock.getBoundingClientRect().height : 96;
+              const barEl = els.viewStoryteller.querySelector('.cba-bar');
+              const barH = barEl ? barEl.getBoundingClientRect().height : 46;
+              const targetY = Math.max(0, window.scrollY + nextEl.getBoundingClientRect().top - (dockH + barH + 10));
+              window.scrollTo({ top: targetY, behavior: 'smooth' });
+            }
+          });
           return;
         }
+        const cbaFrameExpandedRow = (rowEl) => {
+          if (!rowEl) return;
+          const dockH = els.stickyDock ? els.stickyDock.getBoundingClientRect().height : 96;
+          const barEl = els.viewStoryteller.querySelector('.cba-bar');
+          const barH = barEl ? barEl.getBoundingClientRect().height : 46;
+          const safeTop = dockH + barH + 10;
+          const rRect = rowEl.getBoundingClientRect();
+          const drEl = rowEl.nextElementSibling;
+          const drRect = (drEl && drEl.classList.contains('cba-drawer-tr')) ? drEl.getBoundingClientRect() : rRect;
+          if (rRect.top < safeTop || drRect.bottom > window.innerHeight - 16) {
+            const targetY = Math.max(0, window.scrollY + rRect.top - safeTop);
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          }
+        };
         const cbaOpenTm = e.target.closest('[data-cba-open-team]');
         if (cbaOpenTm && !e.target.closest('[data-open-franchise]')) {
           const cd = cbaOpenTm.dataset.cbaOpenTeam;
-          if (state.cba.view !== 'teams') {
+          const switched = state.cba.view !== 'teams';
+          if (switched) {
             state.cba.view = 'teams';
             state.cba.openTeam = cd;
           } else {
             state.cba.openTeam = (state.cba.openTeam === cd) ? null : cd;
           }
           updateShadowCbaLive();
+          if (state.cba.openTeam) {
+            requestAnimationFrame(() => {
+              const nextEl = els.viewStoryteller.querySelector(`tr[data-cba-open-team="${cd}"]`);
+              cbaFrameExpandedRow(nextEl);
+            });
+          }
           return;
         }
         const cbaOpenPl = e.target.closest('[data-cba-open-player]');
@@ -24960,6 +26179,12 @@ function pkPlayerMatchesFranchise(teams, fid) {
           const pid = cbaOpenPl.dataset.cbaOpenPlayer;
           state.cba.openPlayer = (state.cba.openPlayer === pid) ? null : pid;
           updateShadowCbaLive();
+          if (state.cba.openPlayer) {
+            requestAnimationFrame(() => {
+              const nextEl = Array.from(els.viewStoryteller.querySelectorAll('tr[data-cba-open-player]')).find(r => r.dataset.cbaOpenPlayer === pid);
+              cbaFrameExpandedRow(nextEl);
+            });
+          }
           return;
         }
         const cbaTmConf = e.target.closest('[data-cba-tm-conf]');
@@ -24969,8 +26194,12 @@ function pkPlayerMatchesFranchise(teams, fid) {
         const cbaTmSort = e.target.closest('[data-cba-tm-sort]');
         if (cbaTmSort) {
           const k = cbaTmSort.dataset.cbaTmSort;
-          state.cba.tmSort.dir = (state.cba.tmSort.key === k && state.cba.tmSort.dir === 'desc') ? 'asc' : 'desc';
-          state.cba.tmSort.key = k;
+          if (k === 'division') {
+            state.cba.tmSort = { key: 'division', dir: 'desc' };
+          } else {
+            state.cba.tmSort.dir = (state.cba.tmSort.key === k && state.cba.tmSort.dir === 'desc') ? 'asc' : 'desc';
+            state.cba.tmSort.key = k;
+          }
           updateShadowCbaLive();
           return;
         }
@@ -24980,7 +26209,7 @@ function pkPlayerMatchesFranchise(teams, fid) {
         if (cbaPlScope) { state.cba.plScope = cbaPlScope.dataset.cbaPlScope; updateShadowCbaLive(); return; }
         if (e.target.closest('[data-cba-pl-team-toggle]')) { state.cba.plTeamOpen = !state.cba.plTeamOpen; updateShadowCbaLive(); return; }
         const cbaPlTeam = e.target.closest('[data-cba-pl-team]');
-        if (cbaPlTeam) { state.cba.plTeam = cbaPlTeam.dataset.cbaPlTeam; state.cba.plTeamOpen = false; updateShadowCbaLive(); return; }
+        if (cbaPlTeam) { state.cba.plTeam = cbaPlTeam.dataset.cbaPlTeam; updateShadowCbaLive(); return; }
         const cbaPlSort = e.target.closest('[data-cba-pl-sort]');
         if (cbaPlSort) {
           const k = cbaPlSort.dataset.cbaPlSort;
