@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v59 · Global Franchise Jump Fix (Shadow CBA & Vault) + Alphabetical Vault Tabs (Editions · Galleries [Default] · Shadow CBA · Tournaments) + Minimalist Non-Interactive Shift+G Colophon Drawer -->
+  <!-- NBA Almanac v60 · Razor-Clean Audit Pass (Wired Dossier 4-Yr Peak Jumps · Live 811 Draft Origins Colophon · 11 Dead JS Functions & Unused CSS Pruned · Duplicate Franchise Listeners Removed) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -506,33 +506,6 @@
         top: 12px;
         right: 12px;
       }
-    }
-
-    
-
-    
-
-    
-    
-
-    .btn-ghost {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      height: 30px;
-      padding: 0 10px;
-      font-size: 10.5px;
-      font-weight: 600;
-      letter-spacing: 0.05em;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-hover);
-      border-color: var(--ink-primary);
     }
 
     .segmented-sm {
@@ -1432,13 +1405,6 @@
     .sw-pw { background: #C8102E; }
     .sw-pl { background: transparent; border: 1.5px dashed var(--ink-primary); }
 
-    .canvas-tools {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
     .toggle-pill {
       appearance: none;
       border: 1px solid var(--border-hairline);
@@ -1688,63 +1654,10 @@
       gap: 4px;
     }
 
-    
-
-    
-
-    
-
-    .bars-list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .bar-row {
-      display: grid;
-      grid-template-columns: 56px 52px minmax(160px, 1fr) auto;
-      gap: 14px;
-      align-items: center;
-      padding: 9px 16px;
-      border-bottom: 1px solid var(--border-hairline);
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
-
-    .bar-row:last-child {
-      border-bottom: none;
-    }
-
-    .bar-row:hover {
-      background: var(--bg-hover);
-    }
-
-    .bar-row.is-selected {
-      background: var(--bg-active);
-      box-shadow: inset 3px 0 0 var(--ink-primary);
-    }
-
-    @media (max-width: 780px) {
-      .bar-row {
-        grid-template-columns: 50px 44px minmax(0, 1fr);
-        gap: 10px;
-        padding: 10px 12px;
-      }
-      .bar-pills {
-        grid-column: 1 / -1;
-      }
-    }
-
     .bar-year {
       font-size: 13.5px;
       font-weight: 700;
       color: var(--ink-primary);
-    }
-
-    .bar-total {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink-secondary);
-      text-align: right;
     }
 
     .bar-track {
@@ -1761,123 +1674,6 @@
       height: 100%;
       display: flex;
       gap: 1px;
-    }
-
-    .bar-seg {
-      height: 100%;
-    }
-
-    .bar-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-      justify-content: flex-end;
-    }
-
-    
-
-    
-
-    
-
-    .audit-scroll {
-      width: 100%;
-      overflow-x: auto;
-    }
-
-    table.audit-table {
-      width: 100%;
-      border-collapse: collapse;
-      table-layout: fixed;
-      font-size: 12px;
-      min-width: 920px;
-    }
-
-    table.audit-table thead th {
-      text-align: left;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.085em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      padding: 10px 14px;
-      border-bottom: 1.5px solid var(--border-strong);
-      background: var(--bg-elevated);
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-    }
-
-    table.audit-table thead th.is-sorted {
-      color: var(--ink-primary);
-      box-shadow: inset 0 -2px 0 var(--ink-primary);
-    }
-
-    table.audit-table thead th:first-child,
-    table.audit-table tbody td:first-child {
-      padding-left: 16px;
-    }
-
-    table.audit-table thead th:last-child,
-    table.audit-table tbody td:last-child {
-      padding-right: 16px;
-    }
-
-    table.audit-table tbody td {
-      padding: 9.5px 14px;
-    }
-
-    table.audit-table thead th.ff-sep,
-    table.audit-table tbody td.ff-sep {
-      border-left: 1px solid var(--border-hairline);
-    }
-
-    table.audit-table thead th:hover {
-      color: var(--ink-primary);
-    }
-
-    table.audit-table thead th.num-col,
-    table.audit-table tbody td.num-col {
-      text-align: right;
-    }
-
-    table.audit-table tbody tr {
-      border-bottom: 1px solid var(--border-hairline);
-      cursor: pointer;
-      transition: background 0.12s ease;
-    }
-
-    table.audit-table tbody tr:last-child {
-      border-bottom: none;
-    }
-
-    table.audit-table tbody tr:hover {
-      background: var(--bg-hover);
-    }
-
-    table.audit-table tbody tr.is-selected {
-      background: var(--bg-active);
-      box-shadow: inset 3px 0 0 var(--ink-primary);
-    }
-
-    table.audit-table tbody td {
-      padding: 9px 12px;
-      white-space: nowrap;
-      color: var(--ink-secondary);
-    }
-
-    
-
-    
-
-    .audit-code {
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .audit-rec {
-      color: var(--ink-muted);
-      font-size: 11px;
     }
 
     .empty-state {
@@ -2276,59 +2072,6 @@
     .fh-m9-val { font-size: 14px; font-weight: 800; line-height: 1; color: var(--ink-primary); }
     .fh-m9-btn.is-miss .fh-m9-val { color: var(--ink-dim); font-weight: 500; }
 
-    .fh-comp-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-    }
-
-    .fh-filter-pills {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .fh-f-pill {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 24px;
-      padding: 0 8px;
-      border: 1px solid var(--border-hairline);
-      border-radius: 3.5px;
-      background: var(--bg-surface);
-      color: var(--ink-secondary);
-      font-size: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.1s ease;
-    }
-
-    .fh-f-pill:hover { border-color: var(--ink-primary); color: var(--ink-primary); background: var(--bg-hover); }
-    .fh-f-pill.active { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-canvas); }
-    .fh-f-pill .fh-pn { opacity: 0.7; font-weight: 500; }
-    .fh-f-pill.active .fh-pn { opacity: 0.9; }
-
-    .fh-comp-right {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .fh-rb-meta {
-      font-size: 10px;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    .fh-rb-meta strong { color: var(--ink-primary); font-weight: 700; }
-
     .fh-mx-scroll {
       width: 100%;
       overflow-x: auto;
@@ -2343,12 +2086,6 @@
     .fh-mx-grid-p {
       display: grid;
       grid-template-columns: 186px 68px repeat(9, 44px) minmax(170px, 1fr);
-      align-items: center;
-    }
-
-    .fh-mx-grid-s {
-      display: grid;
-      grid-template-columns: 52px 54px repeat(9, 34px) minmax(240px, 1fr);
       align-items: center;
     }
 
@@ -2457,46 +2194,6 @@
       font-weight: 700;
     }
 
-    .fh-yr-chip.is-cap {
-      border-color: var(--pd-cobalt);
-      color: var(--pd-cobalt);
-    }
-
-    .fh-yr-chip.is-ch.is-cap {
-      background: var(--champ-bg);
-      border-color: var(--pd-cobalt);
-      color: var(--pd-gold);
-    }
-
-    .fh-more-chip {
-      font-size: 9.5px;
-      color: var(--ink-dim);
-      padding-left: 2px;
-    }
-
-    .fh-season-honorees {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 3px 10px;
-      padding: 4px 0 4px 10px;
-      font-size: 11.5px;
-      color: var(--ink-secondary);
-    }
-
-    .fh-sh-item {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
-    .fh-sh-tags {
-      font-size: 9px;
-      color: var(--ink-dim);
-      font-weight: 600;
-    }
-
     .fh-expand-bar {
       padding: 8px 14px;
       border-top: 1px solid var(--border-hairline);
@@ -2600,29 +2297,6 @@
       flex-shrink: 0;
     }
 
-    .poster-stage {
-      width: 100%;
-      padding: 18px 20px 22px;
-      background: var(--bg-canvas);
-      overflow-x: auto;
-      display: flex;
-      justify-content: center;
-    }
-
-    .poster-frame {
-      width: 100%;
-      max-width: 1480px;
-      min-width: 1060px;
-      border-radius: 4px;
-      box-shadow: 0 12px 34px rgba(15, 16, 18, 0.12), 0 1px 3px rgba(15, 16, 18, 0.08);
-      overflow: hidden;
-      background: var(--svg-bg);
-    }
-
-    [data-theme="obsidian"] .poster-frame {
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--border-hairline);
-    }
-
     .poster-svg {
       width: 100%;
       height: auto;
@@ -2683,62 +2357,10 @@
       background: var(--bg-elevated);
     }
 
-    .story-subhead-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-      padding: 9px 16px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      font-size: 11px;
-      color: var(--ink-secondary);
-    }
-
-    .cosmic-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      padding: 16px;
-      background: var(--bg-canvas);
-    }
-
-    @media (max-width: 1180px) {
-      .cosmic-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .cosmic-series {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--shadow-subtle);
-    }
-
     .cosmic-top-accent {
       display: grid;
       grid-template-columns: 1fr 1fr;
       height: 3.5px;
-    }
-
-    .cosmic-series-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
     }
 
     .cosmic-h2h-grid {
@@ -2823,15 +2445,6 @@
       flex-shrink: 0;
     }
 
-    .cosmic-balance-bar {
-      display: flex;
-      height: 5px;
-      width: 100%;
-      background: var(--rail-bg);
-      border-bottom: 1px solid var(--border-hairline);
-      overflow: hidden;
-    }
-
     .cosmic-roster {
       display: flex;
       flex-direction: column;
@@ -2852,15 +2465,6 @@
 
     .cosmic-player:hover {
       background: var(--bg-hover);
-    }
-
-    .cosmic-player.is-captain {
-      background: var(--bg-elevated);
-    }
-
-    .cosmic-player.is-echo-hl {
-      box-shadow: inset 3px 0 0 var(--accent);
-      background: var(--bg-active);
     }
 
     .cosmic-p-top {
@@ -2886,21 +2490,6 @@
       flex-shrink: 0;
     }
 
-    .cosmic-player.is-captain .cosmic-slot {
-      color: var(--ink-primary);
-    }
-
-    .cosmic-cap-tag {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      padding: 0.5px 3.5px;
-      border-radius: 2px;
-      background: var(--ink-primary);
-      color: var(--bg-canvas);
-      flex-shrink: 0;
-    }
-
     .cosmic-p-name {
       font-size: 12px;
       font-weight: 600;
@@ -2908,14 +2497,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .cosmic-echo-mark {
-      font-size: 10px;
-      color: var(--accent);
-      font-weight: 700;
-      flex-shrink: 0;
-      cursor: help;
     }
 
     .cosmic-p-stats {
@@ -2932,198 +2513,15 @@
       color: var(--ink-primary);
     }
 
-    .cosmic-p-ppw {
-      color: var(--ink-secondary);
-      font-weight: 500;
-    }
-
-    .cosmic-p-span {
-      color: var(--ink-muted);
-      font-size: 10px;
-    }
-
-    .cosmic-nod-track {
-      position: relative;
-      height: 5px;
-      width: 100%;
-      background: var(--rail-bg);
-      border-radius: 1.5px;
-      overflow: hidden;
-    }
-
-    .cosmic-nod-fill {
-      height: 100%;
-      border-radius: 1.5px 0 0 1.5px;
-    }
-
-    .cosmic-era-rail {
-      position: relative;
-      height: 7px;
-      width: 100%;
-      background: var(--rail-bg);
-      border-radius: 1.5px;
-      overflow: hidden;
-    }
-
-    .cosmic-era-div {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 1px;
-      background: var(--border-strong);
-      opacity: 0.55;
-      pointer-events: none;
-    }
-
-    .cosmic-era-tick {
-      position: absolute;
-      top: 0.5px;
-      bottom: 0.5px;
-      border-radius: 0.5px;
-    }
-
     /* =========================================================================
        7D-B. XJ9000 · 71 SEASON CARDS & DIARIES MODULE (.sc-*)
        ========================================================================= */
-    .sc-matrix-shell {
-      padding: 20px 20px 44px;
-      background: var(--bg-canvas);
-    }
-
-    .sc-matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 22px 18px;
-    }
-
-    @media (max-width: 960px) {
-      .sc-matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
-    }
-
-    .sc-matrix-tile {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      cursor: pointer;
-      outline: none;
-    }
-
-    .sc-matrix-card {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 6px;
-      overflow: hidden;
-      background: var(--bg-surface);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.06);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    [data-theme="alabaster"] .sc-matrix-card {
-      box-shadow: 0 6px 18px rgba(20, 20, 19, 0.10), 0 1px 3px rgba(20, 20, 19, 0.06);
-    }
-
-    .sc-matrix-tile:hover .sc-matrix-card,
-    .sc-matrix-tile:focus-visible .sc-matrix-card {
-      transform: translateY(-4px);
-      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.10);
-    }
-
-    [data-theme="alabaster"] .sc-matrix-tile:hover .sc-matrix-card,
-    [data-theme="alabaster"] .sc-matrix-tile:focus-visible .sc-matrix-card {
-      box-shadow: 0 18px 42px rgba(20, 20, 19, 0.16), 0 2px 8px rgba(20, 20, 19, 0.08);
-    }
-
-    .sc-matrix-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 0 2px;
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-
-    .sc-matrix-meta strong { color: var(--ink-primary); font-weight: 700; }
-
-    .sc-diary-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--champ);
-      margin-left: 6px;
-      vertical-align: middle;
-    }
-
-    .sc-card-svg { width: 100%; height: 100%; display: block; user-select: none; }
 
     /* Detail Stage: Spread, True ~135% Magnify, Slide-Out Diary Drawer & Single-Column Sheet */
-    .sc-detail-shell {
-      padding: 22px 20px 44px;
-      background: var(--bg-canvas);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 760px;
-    }
-
-    .sc-spread-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 600px));
-      justify-content: center;
-      gap: 24px;
-      width: 100%;
-    }
-
-    @media (max-width: 960px) {
-      .sc-spread-grid { grid-template-columns: minmax(0, 560px); }
-    }
-
-    .sc-card-frame {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.66), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      cursor: zoom-in;
-      transition: transform 0.22s cubic-bezier(0.22, 0.85, 0.32, 1);
-    }
-
-    [data-theme="alabaster"] .sc-card-frame,
-    [data-theme="alabaster"] .sc-magnify-card,
-    [data-theme="alabaster"] .sc-drawer-card-box,
-    [data-theme="alabaster"] .sc-diary-drawer,
-    [data-theme="alabaster"] .sc-broadsheet {
-      box-shadow: 0 20px 48px rgba(20, 20, 19, 0.14), 0 2px 8px rgba(20, 20, 19, 0.08);
-    }
-
-    .sc-card-frame:hover { transform: translateY(-2px); }
-
-    .sc-magnify-card {
-      width: min(830px, 88vw);
-      aspect-ratio: 4 / 5;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.09);
-      cursor: zoom-out;
-      animation: scPopIn 0.2s cubic-bezier(0.22, 0.85, 0.32, 1);
-    }
 
     @keyframes scPopIn {
       from { transform: scale(0.94); opacity: 0.72; }
       to   { transform: scale(1); opacity: 1; }
-    }
-
-    .sc-drawer-stage {
-      width: 100%;
-      max-width: 1420px;
-      height: calc(100vh - 185px);
-      min-height: 600px;
-      display: grid;
-      grid-template-columns: minmax(0, auto) minmax(0, 1fr);
-      gap: 24px;
-      align-items: stretch;
-      animation: scSlideStage 0.24s cubic-bezier(0.22, 0.85, 0.32, 1);
     }
 
     @keyframes scSlideStage {
@@ -3131,175 +2529,7 @@
       to   { opacity: 1; transform: translateX(0); }
     }
 
-    @media (max-width: 1020px) {
-      .sc-drawer-stage { height: auto; grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .sc-drawer-card-pane {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sc-drawer-card-box {
-      height: calc(100vh - 195px);
-      max-height: 760px;
-      aspect-ratio: 4 / 5;
-      max-width: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-    }
-
-    @media (max-width: 1020px) {
-      .sc-drawer-card-box { height: auto; width: min(540px, 92vw); }
-    }
-
-    .sc-diary-drawer {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-top: 5px solid var(--sc-diary-accent, var(--champ));
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
-    }
-
-    .sc-diary-head {
-      padding: 16px 22px 13px;
-      border-bottom: 1px solid var(--border-strong);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-shrink: 0;
-    }
-
-    .sc-diary-body {
-      padding: 6px 22px 18px;
-      overflow-y: auto;
-      flex: 1;
-      scrollbar-width: thin;
-    }
-
-    .sc-diary-foot {
-      padding: 10px 22px;
-      border-top: 1px solid var(--border-hairline);
-      display: flex;
-      justify-content: space-between;
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--ink-dim);
-      text-transform: uppercase;
-      flex-shrink: 0;
-    }
-
-    .sc-diary-row {
-      display: grid;
-      grid-template-columns: 152px 24px minmax(0, 1fr);
-      gap: 0 14px;
-      padding: 13px 6px;
-      border-bottom: 1px solid var(--border-hairline);
-      align-items: start;
-      cursor: pointer;
-      border-radius: 4px;
-      transition: background-color 0.12s ease;
-    }
-
-    .sc-diary-row:hover { background: var(--bg-elevated); }
-    .sc-diary-row:last-child { border-bottom: none; }
-
-    .sc-diary-meta { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
-    .sc-diary-date { font-size: 11px; font-weight: 700; color: var(--ink-primary); letter-spacing: 0.03em; }
-    .sc-diary-place { font-size: 9px; font-weight: 600; color: var(--ink-dim); letter-spacing: 0.09em; text-transform: uppercase; }
-
-    .sc-diary-mark-col { display: flex; justify-content: center; padding-top: 5px; }
-
-    .sc-mark-g {
-      width: 8.5px;
-      height: 8.5px;
-      border-radius: 50%;
-      background: var(--sc-diary-accent, var(--champ));
-    }
-
-    .sc-mark-c {
-      width: 8.5px;
-      height: 8.5px;
-      transform: rotate(45deg);
-      background: transparent;
-      border: 1.7px solid var(--sc-diary-accent, var(--champ));
-      opacity: 0.78;
-    }
-
-    .sc-diary-text {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 15.5px;
-      line-height: 1.56;
-      color: var(--ink-secondary);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .sc-diary-row.is-open .sc-diary-text {
-      display: block;
-      -webkit-line-clamp: unset;
-      color: var(--ink-primary);
-    }
-
     /* Single-Column Expanded Diary Reading Sheet */
-    .sc-broadsheet {
-      width: 100%;
-      max-width: 980px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-top: 6px solid var(--sc-diary-accent, var(--champ));
-      border-radius: 8px;
-      padding: 30px 40px 26px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
-    }
-
-    .sc-broadsheet-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 14px 24px;
-      padding-bottom: 18px;
-      border-bottom: 1.5px solid var(--border-strong);
-      margin-bottom: 14px;
-    }
-
-    .sc-broadsheet-list { display: flex; flex-direction: column; }
-
-    .sc-broadsheet .sc-diary-row {
-      grid-template-columns: 168px 26px minmax(0, 1fr);
-      cursor: default;
-      padding: 16px 0;
-    }
-
-    .sc-broadsheet .sc-diary-row:hover { background: transparent; }
-
-    .sc-broadsheet .sc-diary-text {
-      display: block;
-      -webkit-line-clamp: unset;
-      color: var(--ink-secondary);
-      font-size: 17px;
-      line-height: 1.62;
-    }
-
-    .sc-diary-empty {
-      padding: 56px 24px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      color: var(--ink-muted);
-    }
 
     .sc-btn {
       appearance: none;
@@ -3322,26 +2552,11 @@
     }
 
     .sc-btn:hover { background: var(--bg-hover); border-color: var(--ink-primary); }
-    .sc-btn.is-solid { background: var(--ink-primary); color: var(--bg-canvas); border-color: var(--ink-primary); }
-    .sc-btn.is-solid:hover { opacity: 0.9; }
-    .sc-btn.is-accent { border-color: var(--champ); color: var(--champ); }
-    .sc-btn.is-accent.active { background: var(--champ); color: #0B0E14; border-color: var(--champ); }
     .sc-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     /* =========================================================================
        7E. STORYTELLER · TOURNAMENT (16-TEAM DOUBLE ELIMINATION · COLLEGE RULES)
        ========================================================================= */
-    .t-config-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      padding: 8px 16px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      font-size: 10.5px;
-    }
 
     .t-ctrl-group {
       display: inline-flex;
@@ -3396,172 +2611,7 @@
       cursor: not-allowed;
     }
 
-    .t-summary-strip {
-      display: grid;
-      grid-template-columns: minmax(0, 34fr) minmax(0, 66fr);
-      gap: 16px;
-      padding: 16px;
-      background: var(--bg-canvas);
-      border-bottom: 1px solid var(--border-hairline);
-      align-items: stretch;
-    }
-
-    @media (max-width: 1100px) {
-      .t-summary-strip {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .t-podium-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .t-podium-body {
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-      justify-content: center;
-    }
-
-    .t-champ-hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .t-champ-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .t-podium-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    .t-podium-slot {
-      padding: 7px 9px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-      border-radius: 3.5px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .t-podium-slot-lbl {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-
-    .t-podium-slot-val {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--ink-primary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .t-all-tourney-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    @media (max-width: 900px) {
-      .t-all-tourney-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      .t-all-tourney-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .t-all-tourney-grid .award-card {
-      border-right: 1px solid var(--border-hairline);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .t-all-tourney-grid .award-card:nth-child(3n) {
-      border-right: none;
-    }
-
-    .t-all-tourney-grid .award-card:nth-last-child(-n+3) {
-      border-bottom: none;
-    }
-
-    @media (max-width: 900px) {
-      .t-all-tourney-grid .award-card:nth-child(3n) {
-        border-right: 1px solid var(--border-hairline);
-      }
-      .t-all-tourney-grid .award-card:nth-child(2n) {
-        border-right: none;
-      }
-      .t-all-tourney-grid .award-card:nth-last-child(-n+3) {
-        border-bottom: 1px solid var(--border-hairline);
-      }
-      .t-all-tourney-grid .award-card:nth-last-child(-n+2) {
-        border-bottom: none;
-      }
-    }
-
     /* At A Glance Double-Elimination Bracket */
-    .t-glance-wrap {
-      padding: 16px;
-      background: var(--bg-canvas);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .t-bracket-section {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-    }
-
-    .t-bracket-scroll {
-      overflow-x: auto;
-      padding: 14px 16px 16px;
-    }
-
-    .t-winners-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(175px, 1fr)) minmax(195px, 1.12fr);
-      gap: 14px;
-      min-width: 980px;
-      align-items: stretch;
-    }
-
-    .t-losers-grid {
-      display: grid;
-      grid-template-columns: repeat(6, minmax(156px, 1fr));
-      gap: 12px;
-      min-width: 1020px;
-      align-items: stretch;
-    }
 
     .t-col {
       display: flex;
@@ -3569,317 +2619,7 @@
       gap: 8px;
     }
 
-    .t-col-head {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border-hairline);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .t-col-body {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .t-game-node {
-      appearance: none;
-      width: 100%;
-      text-align: left;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-      border-radius: 4px;
-      padding: 0;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
-    }
-
-    .t-game-node:hover:not(:disabled) {
-      border-color: var(--ink-primary);
-      background: var(--bg-hover);
-    }
-
-    .t-game-node.is-selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
-
-    .t-game-node.is-unplayed {
-      opacity: 0.62;
-      cursor: default;
-      border-style: dashed;
-    }
-
-    .t-game-node.is-reset-idle {
-      opacity: 0.42;
-      border-style: dashed;
-      cursor: default;
-    }
-
-    .t-gn-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 3px 7px;
-      background: var(--bg-canvas);
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      color: var(--ink-dim);
-    }
-
-    .t-gn-badge {
-      color: var(--accent);
-    }
-
-    .t-gn-badge.is-champ {
-      color: var(--champ);
-    }
-
-    .t-gn-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding: 4.5px 7px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      border-left: 2.5px solid transparent;
-    }
-
-    .t-gn-row + .t-gn-row {
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .t-gn-row.is-win {
-      color: var(--ink-primary);
-      font-weight: 700;
-      background: var(--bg-surface);
-    }
-
-    .t-gn-team {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      min-width: 0;
-    }
-
-    .t-gn-seed {
-      font-size: 9px;
-      color: var(--ink-dim);
-      min-width: 14px;
-    }
-
-    .t-gn-score {
-      font-weight: 700;
-      font-size: 11.5px;
-    }
-
     /* Inline Selected Game Inspector & Round-by-Round Box Score Cards */
-    .t-stage-nav {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px;
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-    }
-
-    .t-stage-pill {
-      appearance: none;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      color: var(--ink-muted);
-      padding: 4px 9px;
-      border-radius: 3.5px;
-      font-size: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.12s ease;
-    }
-
-    .t-stage-pill:hover:not(:disabled) {
-      border-color: var(--border-strong);
-      color: var(--ink-primary);
-    }
-
-    .t-stage-pill.active {
-      background: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: var(--bg-canvas);
-    }
-
-    .t-stage-pill:disabled {
-      opacity: 0.36;
-      cursor: not-allowed;
-    }
-
-    .t-round-body {
-      padding: 16px;
-      background: var(--bg-canvas);
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .t-stage-block {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .t-stage-title {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .t-box-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .t-box-grid.is-single {
-      grid-template-columns: minmax(0, 740px);
-      justify-content: center;
-    }
-
-    @media (max-width: 1060px) {
-      .t-box-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .t-box-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-      box-shadow: var(--shadow-subtle);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .t-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .t-box-cols {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-
-    @media (max-width: 600px) {
-      .t-box-cols {
-        grid-template-columns: minmax(0, 1fr);
-      }
-    }
-
-    .t-box-side {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .t-box-side.is-left {
-      border-right: 1px solid var(--border-hairline);
-    }
-
-    @media (max-width: 600px) {
-      .t-box-side.is-left {
-        border-right: none;
-        border-bottom: 1px solid var(--border-strong);
-      }
-    }
-
-    .t-box-team-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-    }
-
-    .t-box-side.is-winner .t-box-team-bar {
-      background: var(--bg-elevated);
-    }
-
-    .t-box-score {
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1;
-      letter-spacing: -0.02em;
-      color: var(--ink-muted);
-    }
-
-    .t-box-side.is-winner .t-box-score {
-      color: var(--ink-primary);
-    }
-
-    .t-box-player {
-      display: grid;
-      grid-template-columns: 18px minmax(0, 1fr) 48px 26px;
-      align-items: center;
-      gap: 6px;
-      padding: 5.5px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 11.5px;
-    }
-
-    .t-box-player:last-child {
-      border-bottom: none;
-    }
-
-    .t-box-player:hover {
-      background: var(--bg-hover);
-    }
-
-    .t-box-pname {
-      color: var(--ink-primary);
-      font-weight: 500;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .t-box-side.is-winner .t-box-player:first-child .t-box-pname {
-      font-weight: 700;
-    }
 
     .t-box-bar-track {
       height: 5px;
@@ -3892,13 +2632,6 @@
     .t-box-bar-fill {
       height: 100%;
       border-radius: 1.5px 0 0 1.5px;
-    }
-
-    .t-box-pts {
-      text-align: right;
-      font-weight: 700;
-      color: var(--ink-primary);
-      font-size: 12px;
     }
 
     
@@ -4924,17 +3657,6 @@
     .m-pname { font-size: 12.5px; font-weight: 600; color: var(--ink-primary); white-space: nowrap; }
     .m-p-row.is-first .m-pname { font-weight: 700; }
 
-    .f-swatch-split {
-      width: 11px;
-      height: 8.5px;
-      border-radius: 1.5px;
-      flex-shrink: 0;
-      display: inline-flex;
-      overflow: hidden;
-      border: 1px solid var(--border-strong);
-    }
-    .f-swatch-split > span { width: 50%; height: 100%; }
-
     /* Subtle Expanded Honors Tags */
     .m-honors { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 3px; }
     .mh-tag {
@@ -4948,13 +3670,7 @@
       white-space: nowrap;
       cursor: help;
     }
-    .mh-tag.h-MVP { color: var(--reg-comb); border-color: color-mix(in srgb, var(--reg-comb) 42%, transparent); }
-    .mh-tag.h-AC  { color: var(--ink-muted); border-color: var(--border-hairline); }
-    .mh-tag.h-MT  { color: var(--reg-win);  border-color: color-mix(in srgb, var(--reg-win) 48%, transparent); }
-    .mh-tag.h-BB  { color: var(--reg-rs);   border-color: color-mix(in srgb, var(--reg-rs) 42%, transparent); }
-    .mh-tag.h-SSc { color: var(--reg-po);   border-color: color-mix(in srgb, var(--reg-po) 45%, transparent); }
     .mh-tag.h-SS  { color: var(--reg-eff);  border-color: color-mix(in srgb, var(--reg-eff) 42%, transparent); }
-    .mh-tag.h-DE  { color: var(--reg-eff);  border-color: color-mix(in srgb, var(--reg-eff) 55%, transparent); font-weight: 700; }
 
     .m-x-strip {
       border-top: 1px dashed var(--border-hairline);
@@ -5285,29 +4001,6 @@
     }
 
     /* XJ9000 Vault Boards */
-    .xj-nav-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      padding: 10px 16px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .xj-sub-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      padding: 8px 16px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-hairline);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
 
     .xj-body {
       padding: 16px;
@@ -5351,12 +4044,6 @@
       border-top: 2.5px solid var(--champ);
     }
 
-    .xj-card.is-pre84-card {
-      border-top: 2.5px solid var(--reg-rs);
-      border-style: solid;
-      background: color-mix(in srgb, var(--bg-surface) 94%, var(--reg-rs) 6%);
-    }
-
     .xj-card-head {
       display: flex;
       flex-wrap: wrap;
@@ -5366,12 +4053,6 @@
       padding: 9px 13px;
       background: var(--bg-elevated);
       border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .xj-card.is-pre84-card .xj-card-head {
-      border-bottom-style: dashed;
-      border-bottom-color: var(--border-strong);
-      background: color-mix(in srgb, var(--bg-elevated) 90%, var(--reg-rs) 10%);
     }
 
     .xj-card-title-wrap {
@@ -5441,9 +4122,6 @@
     table.xj-mini tbody tr:last-child { border-bottom: none; }
     table.xj-mini tbody tr:hover { background: var(--bg-hover); }
     table.xj-mini tbody tr.is-septet { background: var(--champ-bg); }
-    table.xj-mini tbody tr.is-pre84-row {
-      background: color-mix(in srgb, var(--bg-surface) 93%, var(--reg-rs) 7%);
-    }
 
     table.xj-mini tbody tr.xj-tier-sep td {
       padding: 4px 10px;
@@ -5476,27 +4154,6 @@
     }
 
     /* Honorarium Visual Rows — Fixed-width chips form an organic bar chart */
-    .xj-hon-row {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 7.5px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      transition: background-color 0.1s ease;
-    }
-
-    .xj-hon-row:last-child { border-bottom: none; }
-    .xj-hon-row:hover { background: var(--bg-hover); }
-
-    .xj-hon-name {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
 
     .xj-hon-chips {
       display: flex;
@@ -5875,209 +4532,7 @@
       }
     }
 
-    .as-trace-ribbon {
-      position: sticky;
-      top: calc(var(--dock-h, 102px) + 10px);
-      z-index: 25;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--tr-accent, var(--trace-border));
-      border-radius: 6px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.24);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    [data-theme="alabaster"] .as-trace-ribbon {
-      box-shadow: 0 8px 24px rgba(20, 20, 19, 0.10);
-    }
-
-    .as-trace-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      padding: 10px 14px;
-      background: var(--bg-elevated);
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .as-trace-id {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 10px;
-      min-width: 0;
-    }
-
-    .as-trace-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .as-trace-span {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .as-trace-clubs {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .as-trace-club-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 1.5px;
-      display: inline-block;
-    }
-
-    .as-trace-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .as-trace-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: stretch;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-    }
-
-    .as-tr-kpi {
-      padding: 7px 14px;
-      border-right: 1px solid var(--border-hairline);
-      display: flex;
-      flex-direction: column;
-      gap: 1.5px;
-      min-width: 78px;
-    }
-
-    .as-tr-kpi:last-child { border-right: none; }
-    .as-tr-kpi-l { font-size: 8.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ink-dim); }
-    .as-tr-kpi-v { font-size: 13.5px; font-weight: 800; color: var(--ink-primary); line-height: 1.15; }
-    .as-tr-kpi-v.is-cap { color: var(--full-as); }
-    .as-tr-kpi-v.is-mt { color: var(--mt-ink); }
-    .as-tr-kpi-v.is-champ { color: var(--champ); }
-    .as-tr-kpi-u { font-size: 9.5px; font-weight: 600; color: var(--ink-muted); margin-left: 2px; }
-
-    .as-trace-years-wrap {
-      padding: 9px 14px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .as-trace-years {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .as-trace-yr-btn {
-      appearance: none;
-      border: 1px solid var(--border-hairline);
-      border-left: 3px solid var(--pill-tm, var(--border-strong));
-      background: var(--bg-elevated);
-      color: var(--ink-muted);
-      padding: 3px 7px;
-      border-radius: 3.5px;
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      transition: transform 0.1s ease, border-color 0.1s ease, background-color 0.1s ease;
-    }
-
-    .as-trace-yr-btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-    }
-
     /* Role Color-Coding on All-Star Season Pills */
-    .as-trace-yr-btn.is-starter {
-      background: var(--bg-surface);
-      border-color: var(--border-strong);
-      border-left-color: var(--pill-tm, var(--ink-primary));
-      color: var(--ink-primary);
-    }
-
-    .as-trace-yr-btn.is-captain {
-      background: var(--full-as-bg);
-      border-color: var(--full-as);
-      border-left-color: var(--pill-tm, var(--full-as));
-      color: var(--ink-primary);
-      font-weight: 700;
-    }
-
-    .as-trace-yr-btn.is-full {
-      background: var(--full-as-bg);
-      border: 1px dashed var(--full-as);
-      border-left: 3px solid var(--pill-tm, var(--full-as));
-      color: var(--full-as);
-    }
-
-    .as-trace-yr-btn.is-champ {
-      background: var(--champ-bg);
-      border-color: var(--champ-border);
-      border-left-color: var(--pill-tm, var(--champ));
-      color: var(--ink-primary);
-      box-shadow: inset 0 -2px 0 var(--champ);
-    }
-
-    .as-trace-yr-btn.is-captain.is-champ {
-      border-color: var(--full-as);
-      box-shadow: inset 0 -2px 0 var(--champ);
-    }
-
-    .as-pill-cap {
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 0 3px;
-      border-radius: 2px;
-      background: var(--full-as);
-      color: var(--bg-canvas);
-      line-height: 1.35;
-    }
-
-    .as-pill-star { color: var(--champ); font-size: 10px; }
-    .as-pill-mt { font-size: 8.5px; font-weight: 800; color: var(--mt-ink); }
-
-    .as-trace-leg {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px 12px;
-      font-size: 9px;
-      color: var(--ink-dim);
-      letter-spacing: 0.04em;
-    }
-
-    .as-tr-lg-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .as-tr-lg-sw {
-      width: 10px;
-      height: 8px;
-      border-radius: 2px;
-      display: inline-block;
-    }
 
     .as-stream {
       display: flex;
@@ -6214,7 +4669,6 @@
     .as-row:hover { background: var(--bg-hover); }
 
     .as-stream.has-tier-hl .as-row:not(.is-tier-match) { opacity: 0.28; }
-    .as-stream.has-trace-hl .as-row:not(.is-traced) { opacity: 0.32; }
 
     .as-row.is-champ {
       background: var(--champ-bg);
@@ -6516,10 +4970,6 @@
     }
 
     /* Season Ledger 3x3 League Environment Container & Razor-Clean Calibration */
-    .ledger-env-body {
-      padding: 14px 16px 16px;
-      background: var(--bg-surface);
-    }
 
     
 
@@ -6632,131 +5082,6 @@
     }
 
     /* Final Fours: Option A — Inline Cartesian Season Blueprint Drawer */
-    
-
-    
-
-    .ff-row-wrap {
-      border-bottom: 1px solid var(--border-hairline);
-      scroll-margin-top: calc(var(--dock-h, 96px) + 12px);
-    }
-
-    .ff-row-wrap:last-child { border-bottom: none; }
-    .ff-row-wrap .bar-row { border-bottom: none; }
-
-    .ff-bp-drawer {
-      border-top: 1px solid var(--border-strong);
-      background: var(--bg-canvas);
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .ff-bp-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px 16px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-hairline);
-    }
-
-    .ff-bp-id {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px 12px;
-    }
-
-    .ff-bp-yr {
-      font-size: 24px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1;
-      color: var(--ink-primary);
-    }
-
-    .ff-bp-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .ff-bp-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .ff-bp-canvas-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ff-bp-stage {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 12px 6px;
-      background: var(--svg-bg);
-    }
-
-    .ff-bp-stage .quad-svg {
-      max-width: 460px;
-    }
-
-    .ff-bp-tel-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ff-drawer-tr td {
-      padding: 0 !important;
-      white-space: normal !important;
-      background: var(--bg-canvas);
-    }
-
-    .bar-pill-btn {
-      appearance: none;
-      font-size: 10.5px;
-      padding: 2px 7px;
-      border-radius: 3px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-canvas);
-      color: var(--ink-secondary);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: border-color 0.1s ease, background-color 0.1s ease, color 0.1s ease;
-    }
-
-    .bar-pill-btn:hover {
-      border-color: var(--ink-primary);
-      color: var(--ink-primary);
-      background: var(--bg-surface);
-    }
-
-    .bar-pill-btn .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 1px;
-    }
-
-    .bar-pill-btn strong {
-      color: var(--ink-primary);
-      font-weight: 600;
-    }
 
     /* Universal Player Dossier Slide-Over Drawer (v28 Collector's Plate · 590px) */
     .pd-backdrop {
@@ -7026,7 +5351,7 @@
       border-radius: 4px;
       padding: 6px 8px;
       text-align: left;
-      cursor: default;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -7214,36 +5539,6 @@
     .pd-jump-pill:hover { background: var(--ink-primary); color: var(--bg-canvas); }
 
     /* v21 XJ9000 Vault Layout Refinements */
-    .xj-card-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      align-items: start;
-    }
-
-    @media (max-width: 1220px) {
-      .xj-card-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 680px) {
-      .xj-card-grid-4 { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .xj-hon-scroll {
-      max-height: 256px;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    .xj-hon-row {
-      padding: 6px 11px;
-      gap: 3.5px;
-    }
-
-    .xj-hon-name {
-      font-size: 11.5px;
-      line-height: 1.25;
-    }
 
     .xj-hon-chip {
       padding: 1px 4px;
@@ -7480,13 +5775,6 @@
       border-bottom: 1.5px solid var(--pk-accent);
       padding: 0 5px;
       margin-left: 3px;
-    }
-
-    .pk-export-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
     }
 
     .pk-btn {
@@ -7730,12 +6018,6 @@
     .pk-swatch.t4 { background: var(--pk-t4); }
     .pk-swatch.hatch {
       background: repeating-linear-gradient(-45deg, var(--pk-t2), var(--pk-t2) 2px, var(--pk-hatch) 2px, var(--pk-hatch) 4px);
-    }
-    .pk-swatch.gap-sw {
-      width: 16px;
-      height: 2px;
-      border-radius: 0;
-      background: repeating-linear-gradient(90deg, var(--pk-gap-line) 0, var(--pk-gap-line) 3px, transparent 3px, transparent 5px);
     }
 
     /* Full-Bleed 2-Column Matrix */
@@ -8338,29 +6620,6 @@
       color: #0B0D10;
     }
 
-    .pk-fr-pill {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 25px;
-      padding: 0 8px;
-      border: 1px solid var(--ink-primary);
-      border-radius: 3.5px;
-      background: var(--bg-surface);
-      color: var(--ink-primary);
-      font-family: 'IBM Plex Mono', ui-monospace, monospace;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      cursor: pointer;
-    }
-
-    .pk-fr-pill:hover {
-      background: var(--ink-primary);
-      color: var(--bg-canvas);
-    }
-
     /* Mirrored Top-199 Points vs. Shares Ledger */
     .pk-mir-wrap {
       width: 100%;
@@ -8469,21 +6728,9 @@
       cursor: default;
       background: transparent;
     }
-
-    .pk-mir-cell.cat-dual { background: var(--pk-both-bg); }
     .pk-mir-cell.cat-pts  { background: var(--pk-pts-bg); }
-    .pk-mir-cell.cat-sh   { background: var(--pk-sh-bg); }
-    .pk-mir-cell.cat-none { background: transparent; }
-
-    .pk-mir-cell.is-l.cat-dual { box-shadow: inset 3px 0 0 var(--pk-both); }
     .pk-mir-cell.is-l.cat-pts  { box-shadow: inset 3px 0 0 var(--pk-pts); }
-    .pk-mir-cell.is-l.cat-sh   { box-shadow: inset 3px 0 0 var(--pk-sh); }
-    .pk-mir-cell.is-l.cat-none { box-shadow: inset 3px 0 0 transparent; }
-
-    .pk-mir-cell.is-r.cat-dual { box-shadow: inset -3px 0 0 var(--pk-both); }
     .pk-mir-cell.is-r.cat-pts  { box-shadow: inset -3px 0 0 var(--pk-pts); }
-    .pk-mir-cell.is-r.cat-sh   { box-shadow: inset -3px 0 0 var(--pk-sh); }
-    .pk-mir-cell.is-r.cat-none { box-shadow: inset -3px 0 0 transparent; }
 
     .pk-mir-cell.is-cutoff {
       border-bottom: 1.5px dashed var(--ink-primary);
@@ -8504,10 +6751,7 @@
     }
 
     .pk-mir-cell.is-r .pk-mir-rk { text-align: right; }
-    .pk-mir-cell.cat-dual .pk-mir-rk { color: var(--pk-both); }
     .pk-mir-cell.cat-pts  .pk-mir-rk { color: var(--pk-pts); }
-    .pk-mir-cell.cat-sh   .pk-mir-rk { color: var(--pk-sh); }
-    .pk-mir-cell.cat-none .pk-mir-rk { color: var(--pk-none); font-weight: 500; }
 
     .pk-mir-name {
       font-size: 12px;
@@ -8516,11 +6760,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .pk-mir-cell.cat-none .pk-mir-name {
-      color: var(--ink-muted);
-      font-weight: 500;
     }
 
     .pk-mir-cell.is-r .pk-mir-name {
@@ -8539,11 +6778,6 @@
       text-align: left;
     }
 
-    .pk-mir-cell.cat-none .pk-mir-num {
-      color: var(--ink-muted);
-      font-weight: 500;
-    }
-
     .pk-mir-po {
       font-size: 11px;
       font-weight: 500;
@@ -8552,42 +6786,12 @@
       white-space: nowrap;
     }
 
-    .pk-mir-cell.cat-none .pk-mir-po {
-      color: var(--ink-dim);
-    }
-
     .pk-mir-po.is-hi-po {
       font-weight: 700;
       color: var(--ink-primary);
     }
 
     /* Franchises Dossier 4-Yr Peaks Cross-Link Pill */
-    .fd-peaks-btn {
-      appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 26px;
-      padding: 0 9px;
-      border: 1px solid var(--border-strong);
-      border-radius: 3.5px;
-      background: var(--bg-elevated);
-      color: var(--ink-primary);
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.12s ease, border-color 0.12s ease;
-    }
-
-    .fd-peaks-btn:hover {
-      background: var(--bg-hover);
-      border-color: var(--ink-primary);
-    }
-
-    .fd-peaks-pts { color: var(--accent); font-weight: 700; }
-    .fd-peaks-sh { color: var(--full-as); font-weight: 700; }
 
     /* v27: Global Masthead Chrono Flip, Normalized 4-Yr Peaks Toolbar & XJ9000 Draft Class Block */
     .chrono-dock-btn {
@@ -8713,7 +6917,6 @@
     .env-delta-s { font-size: 9.5px; color: var(--ink-muted); }
     .env-delta-up { color: var(--pos); font-weight: 700; }
     .env-delta-dn { color: var(--neg); font-weight: 700; }
-    .env-ext-pill { font-size: 8px; font-weight: 800; padding: 0.5px 4px; border-radius: 2px; background: var(--champ-bg); border: 1px solid var(--champ-border); color: var(--champ); }
 
     .pk-fr-select { height: 26px; padding: 0 22px 0 8px; border: 1px solid var(--border-strong); border-radius: 3.5px; background: var(--bg-surface); color: var(--ink-primary); font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10.5px; font-weight: 600; cursor: pointer; outline: none; }
     .pk-fr-select:hover, .pk-fr-select:focus { border-color: var(--ink-primary); }
@@ -8724,8 +6927,6 @@
     .sc-decade-pills { display: inline-flex; flex-wrap: wrap; gap: 4px; }
     .sc-dec-pill { appearance: none; border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink-secondary); padding: 3px 8px; border-radius: 3px; font-size: 10px; font-weight: 700; cursor: pointer; transition: all 0.12s ease; }
     .sc-dec-pill:hover { border-color: var(--ink-primary); color: var(--ink-primary); background: var(--bg-hover); }
-
-    body.sc-modal-open { overflow: hidden; }
     .sc-stage-overlay { position: fixed; inset: 0; z-index: 102; background: rgba(7, 9, 13, 0.86); backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; display: flex; flex-direction: column; }
     [data-theme="alabaster"] .sc-stage-overlay { background: rgba(242, 239, 231, 0.90); }
     .sc-stage-overlay.open { opacity: 1; pointer-events: auto; }
@@ -8733,32 +6934,6 @@
     .sc-stage-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 10px 20px; background: var(--bg-elevated); border-bottom: 1px solid var(--border-strong); flex-shrink: 0; }
     .sc-stage-bar-l, .sc-stage-bar-r { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sc-stage-canvas { flex: 1; min-height: 0; overflow-y: auto; padding: 20px 24px 28px; display: flex; align-items: center; justify-content: center; }
-    .sc-stage-spread-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, min(560px, calc((100vh - 118px) * 0.8)))); justify-content: center; gap: 22px; width: 100%; animation: scPopIn 0.2s cubic-bezier(0.22, 0.85, 0.32, 1); }
-    @media (max-width: 920px) { .sc-stage-spread-wrap { grid-template-columns: minmax(0, 520px); } }
-    .sc-stage-card { width: 100%; aspect-ratio: 4 / 5; border-radius: 8px; overflow: hidden; box-shadow: 0 26px 64px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(255, 255, 255, 0.09); cursor: pointer; transition: transform 0.2s cubic-bezier(0.22, 0.85, 0.32, 1); }
-    [data-theme="alabaster"] .sc-stage-card { box-shadow: 0 18px 44px rgba(20, 20, 19, 0.16), 0 2px 8px rgba(20, 20, 19, 0.08); }
-    .sc-stage-card:hover { transform: translateY(-3px); }
-    .sc-stage-focus-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
-    .sc-stage-hint { font-size: 9.5px; letter-spacing: 0.14em; color: var(--ink-dim); text-align: center; }
-    .sc-flip-scene { perspective: 2000px; cursor: pointer; }
-    .sc-stage-canvas.is-zoomed { align-items: flex-start; padding: 24px 24px 44px; }
-    .sc-flip-scene.is-focus { height: min(820px, calc(100vh - 134px)); aspect-ratio: 4 / 5; max-width: 92vw; cursor: zoom-in; transition: width 0.2s ease, height 0.2s ease; }
-    .sc-flip-scene.is-focus.is-zoomed { width: min(920px, 92vw); height: auto; max-width: 92vw; aspect-ratio: 4 / 5; cursor: zoom-out; }
-    .sc-flip-scene.is-anchored { height: min(760px, calc(100vh - 118px)); aspect-ratio: 4 / 5; max-width: 100%; }
-    .sc-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 0.88, 0.32, 1); }
-    .sc-flip-scene.is-flipped .sc-flip-inner { transform: rotateY(180deg); }
-    .sc-flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 8px; overflow: hidden; box-shadow: 0 28px 68px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.10); }
-    [data-theme="alabaster"] .sc-flip-face { box-shadow: 0 20px 48px rgba(20, 20, 19, 0.18), 0 2px 8px rgba(20, 20, 19, 0.08); }
-    .sc-flip-face.is-back { transform: rotateY(180deg); }
-    .sc-stage-diary-layout { width: 100%; max-width: 1380px; height: calc(100vh - 116px); min-height: 520px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: stretch; animation: scSlideStage 0.22s cubic-bezier(0.22, 0.85, 0.32, 1); }
-    @media (max-width: 1040px) { .sc-stage-diary-layout { height: auto; grid-template-columns: minmax(0, 1fr); } .sc-flip-scene.is-anchored { height: auto; width: min(460px, 90vw); margin: 0 auto; } }
-    .sc-stage-anchor-pane { display: flex; align-items: center; justify-content: center; }
-    .sc-diary-sheet { background: var(--bg-surface); border: 1px solid var(--border-strong); border-top: 5px solid var(--sc-diary-accent, var(--champ)); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
-    .sc-sheet-entry { display: grid; grid-template-columns: 152px 24px minmax(0, 1fr); gap: 0 14px; padding: 15px 6px; border-bottom: 1px solid var(--border-hairline); align-items: start; }
-    .sc-sheet-entry:last-child { border-bottom: none; }
-    .sc-sheet-meta { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
-    .sc-sheet-text { font-family: 'Newsreader', Georgia, serif; font-size: 16.5px; line-height: 1.6; color: var(--ink-primary); }
-
 
     /* =========================================================================
        7M. V33: FINAL FOURS COMPASS MATRIX + STAGE & FRAMELESS PLAYOFFS POSTER
@@ -8797,7 +6972,6 @@
     .poster-canvas-scroll { width: 100%; overflow-x: auto; background: var(--svg-bg); padding: 6px 4px 8px; }
     .poster-canvas-scroll .poster-svg { min-width: 1040px; width: 100%; height: auto; display: block; }
     .poster-iso-badge { display: inline-flex; align-items: center; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; padding: 1.5px 6px; border-radius: 2.5px; background: var(--champ-bg); border: 1px solid var(--champ-border); color: var(--champ); margin-right: 8px; }
-
 
     /* =========================================================================
        7N. V39: UNIFIED COSMIC 16 · FIVE-MAN ROLLING DOUBLE-ELIMINATION ARENA
@@ -9040,17 +7214,6 @@
       color: var(--neg);
       border: 1px solid color-mix(in srgb, var(--neg) 55%, transparent);
       background: color-mix(in srgb, var(--neg) 10%, transparent);
-    }
-
-    .c16-mirror-pill {
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      padding: 1px 5px;
-      border-radius: 2px;
-      color: var(--champ);
-      border: 1px solid var(--champ-border);
-      background: var(--champ-bg);
     }
 
     .c16-play-btn {
@@ -9803,7 +7966,6 @@
       flex-shrink: 0;
     }
 
-
     /* =========================================================================
        7P. V45: THE VAULT · EDITIONS BROADSHEET, HARMONIZED GALLERIES & BEST-OF-7
        ========================================================================= */
@@ -9827,23 +7989,6 @@
     }
 
     /* Editions Native HTML Broadsheet Strip */
-    .ed-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-      padding: 10px 16px;
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border-strong);
-    }
-
-    .ed-dec-group {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 4px;
-    }
 
     .ed-list {
       display: flex;
@@ -9941,14 +8086,6 @@
       flex-direction: column;
       gap: 1.5px;
       min-width: 0;
-    }
-
-    .ed-meta-lbl {
-      font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--ink-dim);
     }
 
     .ed-meta-val {
@@ -10116,59 +8253,7 @@
       .gal-lobby-card, .gal-lobby-card.is-wide { grid-column: span 1; }
     }
 
-    .xj-card-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: start;
-    }
-
-    @media (max-width: 920px) {
-      .xj-card-grid-2 { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .gal-expand-btn {
-      appearance: none;
-      width: 100%;
-      border: none;
-      border-top: 1px solid var(--border-hairline);
-      background: var(--bg-elevated);
-      color: var(--ink-muted);
-      padding: 7px 12px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.12s ease, color 0.12s ease;
-    }
-
-    .gal-expand-btn:hover {
-      background: var(--bg-hover);
-      color: var(--ink-primary);
-    }
-
     /* Best-of-7 Concealed NBA Rules Series Arena */
-    .b7-door-btn {
-      appearance: none;
-      border: 1px dashed var(--border-strong);
-      background: transparent;
-      color: var(--ink-dim);
-      padding: 2px 7px;
-      border-radius: 3px;
-      font-size: 9.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-
-    .b7-door-btn:hover {
-      border-style: solid;
-      border-color: var(--champ);
-      color: var(--champ);
-      background: var(--champ-bg);
-    }
 
     .b7-wrap {
       padding: 16px;
@@ -10328,17 +8413,6 @@
       color: var(--ink-secondary);
     }
 
-    .b7-linescore {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 16px;
-      padding: 7px 16px;
-      background: var(--bg-elevated);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-
     .b7-glog {
       display: flex;
       flex-wrap: wrap;
@@ -10362,48 +8436,6 @@
     .b7-gchip.active { background: var(--ink-primary); border-color: var(--ink-primary); color: var(--bg-canvas); }
 
     /* Custom 7v7 & Club Picker Bar */
-    .b7-setup-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 5px;
-      padding: 12px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .b7-custom-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 860px) {
-      .b7-custom-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-
-    .b7-slot-row {
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 5px;
-    }
-
-    .b7-select {
-      width: 100%;
-      height: 27px;
-      padding: 0 8px;
-      border: 1px solid var(--border-strong);
-      border-radius: 3.5px;
-      background: var(--bg-elevated);
-      color: var(--ink-primary);
-      font-size: 11px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .b7-select:focus { border-color: var(--ink-primary); }
 
     /* Series Finale & Finals MVP Showcase */
     .b7-finale {
@@ -10474,7 +8506,6 @@
       border-left-color: var(--champ);
     }
 
-
     /* =========================================================================
        7Q. V46: EDITIONS BROADSHEET COLUMNS, CHAOS TAGS & 24.0 BEST-OF-7 POLISH
        ========================================================================= */
@@ -10523,13 +8554,6 @@
       .ed-col-clubs, .ed-col-ppg, .ed-col-mt, .ed-col-draft { display: none; }
     }
 
-    .ed-ev-pill.is-chaos {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: color-mix(in srgb, var(--accent) 11%, transparent);
-      font-weight: 800;
-    }
-
     .ed-dr-tags {
       display: inline-flex;
       align-items: center;
@@ -10567,16 +8591,6 @@
     }
 
     /* 24.0 Secret Best-of-7 Overview 2-Card Grid */
-    .b7-hub-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-      align-items: stretch;
-    }
-
-    @media (max-width: 900px) {
-      .b7-hub-grid { grid-template-columns: minmax(0, 1fr); }
-    }
 
     /* Scoreboard Team Box with Subtle Inline Quarter Totals Between Name & Total Score */
     .b7-board-top {
@@ -10644,7 +8658,6 @@
       color: var(--ink-primary);
       letter-spacing: 0.01em;
     }
-
 
     /* =========================================================================
        7R. V47: EDITIONS SPACING & BADGE DISTINCTION + CHRISTMAS 32-PRESENT CURTAIN
@@ -10883,7 +8896,6 @@
       50%      { opacity: 1; }
     }
 
-
     /* =========================================================================
        7S. V49: 2x2 TOURNAMENTS SUITE, EDITIONS SS#1 COLUMN & 5-REGISTER PILLS,
            CURATED EXHIBITION GALLERY ROOM PLAQUES & REFINED ROOM LAYOUTS
@@ -11032,32 +9044,6 @@
       letter-spacing: 0.05em;
     }
 
-    .gal-pan-leader {
-      background: color-mix(in srgb, var(--bg-elevated) 84%, var(--hon-accent, var(--champ)) 16%);
-      border-left: 3px solid var(--hon-accent, var(--champ));
-    }
-
-    .gal-pan-cnt {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 24px;
-      padding: 1px 5px;
-      border-radius: 2.5px;
-      font-size: 9.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hairline);
-    }
-
-    .gal-pan-leader .gal-pan-cnt {
-      color: var(--hon-accent, var(--champ));
-      border-color: color-mix(in srgb, var(--hon-accent, var(--champ)) 55%, transparent);
-      background: var(--bg-surface);
-      font-weight: 800;
-    }
-
     .gal-matrix-leg {
       display: flex;
       flex-wrap: wrap;
@@ -11087,11 +9073,6 @@
     .gal-hon-card .xj-card-scroll {
       max-height: 336px;
     }
-
-    .gal-out-card .xj-card-scroll {
-      max-height: 410px;
-    }
-
 
     /* =========================================================================
        7T. V50: ROCK-SOLID GALLERIES STICKY ROOM BAR & REGIONAL TERRAINS PALETTE
@@ -11159,7 +9140,6 @@
       background: color-mix(in srgb, var(--bg-elevated) 92%, var(--reg-col, transparent) 8%);
     }
 
-
     /* =========================================================================
        7U. V51: UNIFIED HONORS PILL REGISTERS & PEAK CONFERENCE DISPARITY BADGES
        ========================================================================= */
@@ -11168,11 +9148,6 @@
     .mh-tag.h-AC {
       color: var(--reg-comb);
       border-color: color-mix(in srgb, var(--reg-comb) 46%, transparent);
-    }
-
-    .mh-tag.h-MVP {
-      background: color-mix(in srgb, var(--reg-comb) 10%, transparent);
-      font-weight: 700;
     }
 
     .mh-tag.h-SS1 {
@@ -11238,7 +9213,6 @@
       text-decoration: underline;
       text-underline-offset: 2px;
     }
-
 
     /* =========================================================================
        7V. V52: TIGHTENED DOSSIER LEGEND & SHIFT+G GENESIS COLLECTIVE SLIDE-OUT
@@ -11541,110 +9515,9 @@
       color: var(--full-as) !important;
     }
 
-
     /* =========================================================================
        7X. V54: REIMAGINED PANTHEON 6-COLUMN CONSTELLATION & CROSS-GALLERY RESONANCE
        ========================================================================= */
-    .pan-spotlight {
-      position: sticky;
-      top: calc(var(--dock-h, 96px) + 46px);
-      z-index: 38;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--champ);
-      border-radius: 6px;
-      padding: 10px 14px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      min-height: 58px;
-      transition: border-color 0.14s ease;
-    }
-
-    [data-theme="alabaster"] .pan-spotlight {
-      box-shadow: 0 6px 18px rgba(20, 20, 19, 0.08);
-    }
-
-    .pan-spotlight.is-pinned {
-      border-color: var(--champ);
-      background: color-mix(in srgb, var(--bg-surface) 94%, var(--champ) 6%);
-    }
-
-    .pan-spot-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 14px;
-    }
-
-    .pan-spot-id {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 6px 10px;
-      min-width: 0;
-    }
-
-    .pan-spot-name {
-      font-size: 15.5px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .pan-spot-stat {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-    }
-
-    .pan-spot-stat strong {
-      color: var(--ink-primary);
-    }
-
-    .pan-spot-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .pan-spot-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 5px 12px;
-      padding-top: 6px;
-      border-top: 1px solid var(--border-hairline);
-    }
-
-    .pan-spot-grp {
-      display: inline-flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 3px;
-    }
-
-    .pan-spot-glbl {
-      font-size: 8.5px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      margin-right: 2px;
-    }
-
-    .pan-spot-idle {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 16px;
-      font-size: 11px;
-      color: var(--ink-muted);
-      padding: 4px 0;
-    }
 
     .pan-grid-6 {
       display: grid;
@@ -11810,15 +9683,6 @@
 
     .pan-row.is-leader .pan-row-val { color: var(--pan-col); }
 
-    .pan-row-chips {
-      position: relative;
-      z-index: 1;
-      display: none;
-      flex-wrap: wrap;
-      gap: 3px;
-      padding-top: 2px;
-    }
-
     .pan-row:hover {
       background: var(--bg-hover);
     }
@@ -11839,18 +9703,6 @@
 
     .pan-stage.has-focus .pan-row.is-hit .pan-row-val {
       color: var(--pan-col);
-    }
-
-    .pan-stage.has-pin .pan-row.is-hit .pan-row-chips {
-      display: flex;
-    }
-
-    .pan-stage.is-isolated .pan-row:not(.is-hit) {
-      display: none;
-    }
-
-    .pan-stage.is-isolated .pan-row.is-hit .pan-row-chips {
-      display: flex;
     }
 
     .xj-hon-chip.is-yr-hit {
@@ -11881,7 +9733,6 @@
       border-color: var(--champ) !important;
       box-shadow: 0 0 0 1.5px var(--champ);
     }
-
 
     /* =========================================================================
        7Y. V55: COMPLETE 107-LAUREATE PANTHEON, RAZOR-CLEAN MATRIX & FRANCHISE HONORS
@@ -12277,7 +10128,6 @@
       font-size: 9.5px;
       line-height: 1;
     }
-
 
     /* =========================================================================
        7Z. V56: SHADOW CBA — 4TH VAULT WING & COLLAPSIBLE RIGHT-HAND LEVERS RAIL
@@ -13087,17 +10937,7 @@
         'new orleans pelicans': 'NOP'
       };
 
-      function resolveTeamCode(nameOrCode) {
-        if (!nameOrCode) return 'NBA';
-        const clean = String(nameOrCode).trim();
-        const key = clean.toLowerCase().replace(/\s+/g, ' ');
-        if (TEAM_NAME_TO_CODE[key]) return TEAM_NAME_TO_CODE[key];
-        const up = clean.toUpperCase();
-        if (PALETTE[up]) return up;
-        return up.slice(0, 3);
-      }
-
-      const FALLBACK_COLOR = { light: '#C9C5BC', dark: '#525252' };
+const FALLBACK_COLOR = { light: '#C9C5BC', dark: '#525252' };
       function getColors(code) {
         return PALETTE[code] || FALLBACK_COLOR;
       }
@@ -13409,62 +11249,7 @@
       const MIN_TOTAL = Math.min(...SEASONS.map(s => s.total));
       const MEAN_TOTAL = SEASONS.reduce((a, s) => a + s.total, 0) / SEASONS.length;
 
-      function attachFinalFourPoToLedger(ledger) {
-        const ff = SEASON_BY_YEAR.get(ledger.year);
-        if (!ff || !ledger.conferences) return;
-        const ffMap = new Map();
-        TABLE_ORDER.forEach(k => {
-          const qt = ff.quads[k];
-          ffMap.set(qt.code, { poW: qt.pw, poL: qt.pl, champ: qt.isChamp, confChamp: k === 'ec' || k === 'wc' });
-        });
-        ledger.conferences.forEach(conf => {
-          conf.divisions.forEach(div => {
-            div.teams.forEach(t => {
-              const hit = ffMap.get(t.code);
-              if (hit) {
-                if (t.poW === null || t.poW === undefined) t.poW = hit.poW;
-                if (t.poL === null || t.poL === undefined) t.poL = hit.poL;
-                if (hit.champ) t.champ = true;
-                if (hit.confChamp) t.confChamp = true;
-              }
-            });
-          });
-        });
-      }
-
-      function createBaseLedger(year) {
-        const era = getEraMeta(year);
-        const span = `${year - 1}–${String(year).slice(-2)}`;
-        const allStarRule = (year <= 1976 || year === 1999 || year === 2012) ? 'Full-Season Wins' : 'Pre-Break Wins';
-        return {
-          year,
-          span,
-          eraNum: era.num,
-          eraLabel: `${era.tag} · ${era.span}`,
-          allStarRule,
-          hasPlayIn: year >= 2020,
-          meta: {
-            teams: getHistoricalTeamCount(year),
-            games: year === 1999 ? 50 : (year === 2012 ? 66 : (year === 2021 ? 72 : 82)),
-            poTeams: year >= 1984 ? 16 : (year >= 1977 ? 12 : (year >= 1975 ? 10 : (year >= 1967 ? 8 : 6))),
-            poGames: null,
-            champWins: year >= 2003 ? 16 : (year >= 1984 ? 15 : (year >= 1977 ? 14 : (year >= 1968 ? 12 : 8)))
-          },
-          env: null,
-          conferences: null,
-          awards: null
-        };
-      }
-
-
-
-
-
-      function getHydratedCount() {
-        return Object.keys(SEASON_LEDGERS).length;
-      }
-
-      function trunc1(num, den) {
+function trunc1(num, den) {
         if (!den || den <= 0) return '0.0';
         return (Math.floor((num / den) * 10 + 1e-9) / 10).toFixed(1);
       }
@@ -15073,7 +12858,7 @@
             <footer class="home-colophon mono">
               <span>SELECT A SECTION · SCRUB ANY SEASON ONCE INSIDE</span>
               <span style="display:inline-flex;align-items:center;gap:10px;">
-                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v59</button>
+                <button type="button" class="pk-secret-btn" data-open-genesis="true" title="Almanac Genesis · Collective Effort (Shift + G)" aria-label="Almanac Genesis (Shift + G)">G // v60</button>
                 <button type="button" class="xj-door-btn" data-open-xj9000="true" title="XJ9000 (Shift + X)" aria-label="XJ9000 (Shift + X)">
                   ${buildXj9000SneakerSvg()}
                 </button>
@@ -16073,61 +13858,7 @@
         `;
       }
 
-      function buildEnvCategoryHtml(cat, env) {
-        const rowsHtml = cat.rows.map((row, idx) => {
-          const rsVal = row.getRs(env);
-          const poVal = row.getPo(env);
-          const catTag = idx === 0 ? `<span class="env-cat-tag mono">${cat.tag}</span>` : `<span></span>`;
-
-          if (rsVal === null || poVal === null) {
-            return `
-              <div class="env-row">
-                ${catTag}
-                <span class="env-metric-lbl">${row.label}</span>
-                <div class="env-pre3-track">
-                  <span class="env-pre3-badge mono">PRE-3PT ERA</span>
-                </div>
-                <div class="env-vals mono" style="color:var(--ink-dim);">
-                  <span>—</span><span>—</span><span>—</span>
-                </div>
-              </div>
-            `;
-          }
-
-          const wRs = linearPct(rsVal, 0, ENV_LINEAR_MAX);
-          const wPo = linearPct(poVal, 0, ENV_LINEAR_MAX);
-          const delta = poVal - rsVal;
-          const dCls = delta > 0.04 ? 'delta-pos' : (delta < -0.04 ? 'delta-neg' : 'delta-flat');
-
-          let tipAttr = '';
-          if (row.shotKey) {
-            const sRs = env.rs[row.shotKey];
-            const sPo = env.po[row.shotKey];
-            const lbl = row.shotKey === 't3' ? '3-Pointers' : (row.shotKey === 't2' ? '2-Pointers' : 'Free Throws');
-            tipAttr = ` data-tip="${escHtml(`${lbl} · Regular Season ${sRs.m.toFixed(1)} / ${sRs.a.toFixed(1)} (${sRs.p.toFixed(1)}%) · Playoffs ${sPo.m.toFixed(1)} / ${sPo.a.toFixed(1)} (${sPo.p.toFixed(1)}%)`)}"`;
-          }
-
-          return `
-            <div class="env-row"${tipAttr}>
-              ${catTag}
-              <span class="env-metric-lbl">${row.label}</span>
-              <div class="env-bars-track">
-                <div class="env-bar env-bar-rs" style="width:${wRs.toFixed(2)}%;"></div>
-                <div class="env-bar env-bar-po" style="width:${wPo.toFixed(2)}%;"></div>
-              </div>
-              <div class="env-vals mono">
-                <span class="env-val-rs">${rsVal.toFixed(1)}${row.unit}</span>
-                <span class="env-val-po">${poVal.toFixed(1)}${row.unit}</span>
-                <span class="env-val-delta ${dCls}">${fmtSignedDec(delta)}</span>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        return `<div class="env-cat-group" style="--cat-color:${cat.colorVar};--cat-tint:${cat.tintVar};">${rowsHtml}</div>`;
-      }
-
-      function teamMatchesFilter(t, filter) {
+function teamMatchesFilter(t, filter) {
         if (filter === 'all') return true;
         if (filter === 'playoffs') return t.poW !== null;
         if (filter === 'play-in') return Boolean(t.playInExit);
@@ -17943,83 +15674,7 @@
         return true;
       }
 
-      function getRightMarginSpec(lens) {
-        if (lens === 'titles') {
-          return {
-            cols: ['TITLES', 'FINALS', 'WIN%'],
-            render: (st, tkn, yBase, xs) => {
-              const tVal = st.titles > 0
-                ? `<text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.champGold}" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700">★${st.titles}</text>`
-                : `<text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10">—</text>`;
-              const fVal = st.confTitles > 0 ? String(st.confTitles) : '—';
-              return `
-                ${tVal}
-                <text x="${xs[1]}" y="${yBase}" text-anchor="end" fill="${st.confTitles > 0 ? tkn.inkSecondary : tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${fVal}</text>
-                <text x="${xs[2]}" y="${yBase}" text-anchor="end" fill="${tkn.inkMuted}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${st.rsPct.toFixed(3).replace(/^0/, '')}</text>
-              `;
-            }
-          };
-        }
-        if (lens === 'conf') {
-          return {
-            cols: ['RU', 'TITLES', 'FINALS'],
-            render: (st, tkn, yBase, xs) => {
-              const ruVal = st.finalsRu > 0 ? String(st.finalsRu) : '—';
-              const tVal = st.titles > 0 ? `★${st.titles}` : '—';
-              const cVal = st.confTitles > 0 ? String(st.confTitles) : '—';
-              return `
-                <text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${st.finalsRu > 0 ? tkn.inkPrimary : tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="${st.finalsRu > 0 ? '700' : '400'}">${ruVal}</text>
-                <text x="${xs[1]}" y="${yBase}" text-anchor="end" fill="${st.titles > 0 ? tkn.inkMuted : tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${tVal}</text>
-                <text x="${xs[2]}" y="${yBase}" text-anchor="end" fill="${st.confTitles > 0 ? tkn.inkSecondary : tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600">${cVal}</text>
-              `;
-            }
-          };
-        }
-        if (lens === 'playoffs') {
-          return {
-            cols: ['PO', 'RATE', 'PO%'],
-            render: (st, tkn, yBase, xs) => {
-              const rate = `${Math.round((st.poApps / Math.max(1, st.count)) * 100)}%`;
-              const poPct = (st.poW + st.poL) ? st.poPct.toFixed(3).replace(/^0/, '') : '—';
-              return `
-                <text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.inkPrimary}" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700">${st.poApps}</text>
-                <text x="${xs[1]}" y="${yBase}" text-anchor="end" fill="${tkn.inkSecondary}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${rate}</text>
-                <text x="${xs[2]}" y="${yBase}" text-anchor="end" fill="${tkn.inkMuted}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${poPct}</text>
-              `;
-            }
-          };
-        }
-        if (lens === 'missed') {
-          return {
-            cols: ['MISS', 'RATE', 'MAX'],
-            render: (st, tkn, yBase, xs) => {
-              const rate = `${Math.round((st.poMissed / Math.max(1, st.count)) * 100)}%`;
-              const maxD = st.maxDrought > 0 ? `${st.maxDrought}y` : '—';
-              return `
-                <text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.inkPrimary}" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700">${st.poMissed}</text>
-                <text x="${xs[1]}" y="${yBase}" text-anchor="end" fill="${tkn.inkSecondary}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${rate}</text>
-                <text x="${xs[2]}" y="${yBase}" text-anchor="end" fill="${tkn.inkMuted}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${maxD}</text>
-              `;
-            }
-          };
-        }
-        // Default ('all')
-        return {
-          cols: ['TITLES', 'WIN%', 'PO'],
-          render: (st, tkn, yBase, xs) => {
-            const tMarkup = st.titles > 0
-              ? `<text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.champGold}" font-family="'IBM Plex Mono', monospace" font-size="10.5" font-weight="700">★${st.titles}</text>`
-              : `<text x="${xs[0]}" y="${yBase}" text-anchor="end" fill="${tkn.inkDim}" font-family="'IBM Plex Mono', monospace" font-size="10">—</text>`;
-            return `
-              ${tMarkup}
-              <text x="${xs[1]}" y="${yBase}" text-anchor="end" fill="${tkn.inkPrimary}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="600">${st.rsPct.toFixed(3).replace(/^0/, '')}</text>
-              <text x="${xs[2]}" y="${yBase}" text-anchor="end" fill="${tkn.inkMuted}" font-family="'IBM Plex Mono', monospace" font-size="10" font-weight="500">${st.poApps}</text>
-            `;
-          }
-        };
-      }
-
-      function buildPosterSvgMarkup(isExport) {
+function buildPosterSvgMarkup(isExport) {
         const tkn = getPosterTheme(state.theme);
         const W = POSTER_W;
         const H = POSTER_H;
@@ -21174,20 +18829,7 @@
         `;
       }
 
-      function openSeasonCardSpread(yr) {
-        if (!SC_BY_YR.has(yr)) return;
-        state.edOpenYear = yr;
-        state.selectedYear = yr;
-        state.mainView = 'storyteller';
-        state.storyTab = 'cards';
-        renderAll();
-        requestAnimationFrame(() => {
-          const el = document.getElementById(`ed-plate-${yr}`);
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
-
-      /* =========================================================================
+/* =========================================================================
          7F-B. CONCEALED 24.0 BEST-OF-7 NBA SERIES ENGINE (7v7 · 48:00 + 24s)
                TWO MODES: SEATTLE VS. VEGAS (EXPANSION POOL) & RANDOM FINAL
          ========================================================================= */
@@ -21609,99 +19251,7 @@
         }, ms);
       }
 
-      function buildB7OverviewHtml() {
-        const statusFor = (mode) => {
-          const s = state.b7SeriesByMode[mode];
-          if (!s || !s.games[0].started) return { txt: 'READY TO TIP OFF', cls: '' };
-          if (s.finished) {
-            const c = s.winsA >= 4 ? s.sqA : s.sqB;
-            return { txt: `CHAMPION: ${c.id} (${Math.max(s.winsA, s.winsB)}–${Math.min(s.winsA, s.winsB)})`, cls: 'is-done' };
-          }
-          return { txt: `LIVE · ${s.sqA.id} ${s.winsA}–${s.winsB} ${s.sqB.id}`, cls: 'is-live' };
-        };
-        const stExp = statusFor('exp-rb');
-        const stRnd = statusFor('rand-fr');
-
-        return `
-          <div class="ff5-mode-bar mono">
-            <div class="t-ctrl-group">
-              <button type="button" class="t-action-btn mono" data-b7-close="1">← Tournaments Overview</button>
-              <span style="font-size:11.5px;font-weight:800;letter-spacing:0.08em;color:var(--ink-primary);margin-left:6px;">24.0 // BEST OF 7</span>
-            </div>
-            <span style="font-size:10px;color:var(--ink-muted);">48:00 NBA REGULATION · 24s SHOT CLOCK · 7-MAN ROTATIONS</span>
-          </div>
-
-          <div class="ff-hub-wrap">
-            <div class="ff-hub-lead">
-              <div>
-                <div class="ff-hub-kicker mono">24.0 // SECRET BEST-OF-7 ARENA</div>
-                <div class="ff-hub-title">Choose Your Seven-Game Series</div>
-              </div>
-              <p class="ff-hub-sub">Two concealed 7-on-7 NBA-rules playoff simulators running full 12-minute quarters, 5-minute overtimes, and a live 24-second shot clock. Step into an expansion showcase or draw a random all-time finals matchup.</p>
-            </div>
-
-            <div class="b7-hub-grid">
-              <article class="ff-hub-card">
-                <div class="ff-hub-accent" style="background:linear-gradient(90deg, #006847 0%, #B5452B 100%);"></div>
-                <div class="ff-hub-card-head">
-                  <div>
-                    <div class="ff-hub-num mono">SERIES 01 // EXPANSION DRAFT 7v7</div>
-                    <div class="ff-hub-card-name">Seattle vs. Vegas</div>
-                    <div class="ff-hub-card-format mono">RANDOMIZED EXPANSION IDENTITIES · RUSSELL BAR POOL</div>
-                  </div>
-                </div>
-                <div class="ff-hub-card-body">
-                  <p class="ff-hub-desc">Randomized Seattle (Mach, Sound, Afterburn, Contrail, Reverb, Emeralds) and Las Vegas (Mirage, Mojave, Dusk, Neon, Sol, Oasis) expansion clubs draft 7-man rotations from elite Russell Bar seasons. Every series crowns the <strong>Series MVP</strong> across all 14 players.</p>
-                  <div class="ff-hub-specs mono">
-                    <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Identities</span>
-                      <span class="ff-hub-spec-v">6 SEA × 6 LV Pools</span>
-                    </div>
-                    <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Headline Honor</span>
-                      <span class="ff-hub-spec-v">Series MVP (14-Man PPG)</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="ff-hub-card-foot mono">
-                  <span class="ff-hub-status ${stExp.cls}">${stExp.txt}</span>
-                  <button type="button" class="t-action-btn is-primary mono" data-b7-enter="exp-rb">Play Seattle vs. Vegas →</button>
-                </div>
-              </article>
-
-              <article class="ff-hub-card">
-                <div class="ff-hub-accent" style="background:var(--champ);"></div>
-                <div class="ff-hub-card-head">
-                  <div>
-                    <div class="ff-hub-num mono">SERIES 02 // ALL-TIME FRANCHISE 7v7</div>
-                    <div class="ff-hub-card-name">Random Final</div>
-                    <div class="ff-hub-card-format mono">NBA FINALS · EASTERN OR WESTERN CONFERENCE FINALS</div>
-                  </div>
-                </div>
-                <div class="ff-hub-card-body">
-                  <p class="ff-hub-desc">Two random NBA franchises send their all-time 7-man cores (5 starters + 2 bench) into a dynamically branded <strong>NBA Finals</strong> (West on left), <strong>Eastern Conference Finals</strong>, or <strong>Western Conference Finals</strong>. Built to crown the <strong>Championship Club</strong>.</p>
-                  <div class="ff-hub-specs mono">
-                    <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Club Pool</span>
-                      <span class="ff-hub-spec-v">All 30 NBA Franchises</span>
-                    </div>
-                    <div class="ff-hub-spec">
-                      <span class="ff-hub-spec-l">Headline Honor</span>
-                      <span class="ff-hub-spec-v">Series Champion Club</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="ff-hub-card-foot mono">
-                  <span class="ff-hub-status ${stRnd.cls}">${stRnd.txt}</span>
-                  <button type="button" class="t-action-btn is-primary mono" data-b7-enter="rand-fr">Play Random Final →</button>
-                </div>
-              </article>
-            </div>
-          </div>
-        `;
-      }
-
-      function buildB7FinaleHtml(ser) {
+function buildB7FinaleHtml(ser) {
         const champSide = ser.winsA >= 4 ? 'A' : 'B';
         const champSq = champSide === 'A' ? ser.sqA : ser.sqB;
         const ruSq = champSide === 'A' ? ser.sqB : ser.sqA;
@@ -25560,34 +23110,7 @@
         return m ? m[String(yr)] : null;
       }
 
-      function pkGetFranchiseCounts(fid) {
-        const ptsSet = new Set();
-        const shSet = new Set();
-        PEAKS_PAYLOAD.v2.players.forEach(p => {
-          const smap = PEAKS_PAYLOAD.pts_seasons[p.pid] || {};
-          for (let yr = p.peak_y; yr <= p.peak_y + 3; yr++) {
-            const s = smap[String(yr)];
-            if (s) {
-              s[0].split('/').forEach(tm => {
-                if (resolveFranchiseId(tm) === fid) ptsSet.add(p.pid);
-              });
-            }
-          }
-        });
-        PEAKS_PAYLOAD.v3.players.forEach(p => {
-          for (let yr = p.peak_y; yr <= p.peak_y + 3; yr++) {
-            const s = p.seasons[String(yr)];
-            if (s) {
-              s[0].split('/').forEach(tm => {
-                if (resolveFranchiseId(tm) === fid) shSet.add(p.pid);
-              });
-            }
-          }
-        });
-        return { pts: ptsSet.size, sh: shSet.size };
-      }
-
-      function pkPlayerMatchesFranchise(teams, fid) {
+function pkPlayerMatchesFranchise(teams, fid) {
         if (!fid) return true;
         return (teams || []).some(tm => resolveFranchiseId(tm) === fid);
       }
@@ -26351,12 +23874,12 @@
       }
 
       function buildGenesisStrataSvg() {
-        const W = 444, H = 64, totalV = 59;
+        const W = 444, H = 64, totalV = 60;
         const acts = [
           { from: 1,  to: 16, lbl: 'LEDGERS',    col: 'var(--full-as)' },
           { from: 17, to: 36, lbl: 'GEOMETRY',   col: 'var(--reg-eff)' },
           { from: 37, to: 50, lbl: 'THE VAULT',  col: 'var(--reg-comb)' },
-          { from: 51, to: 59, lbl: 'REFINEMENT', col: 'var(--champ)' }
+          { from: 51, to: 60, lbl: 'REFINEMENT', col: 'var(--champ)' }
         ];
         const actOf = v => acts.find(a => v >= a.from && v <= a.to) || acts[3];
         const padX = 2, spanW = W - padX * 2, step = spanW / totalV;
@@ -26383,7 +23906,7 @@
         }).join('');
 
         return `
-          <svg class="gen-strata-svg" viewBox="0 0 ${W} ${H}" fill="none" aria-label="v01 to v59 Build Strata">
+          <svg class="gen-strata-svg" viewBox="0 0 ${W} ${H}" fill="none" aria-label="v01 to v60 Build Strata">
             ${ticks.join('')}
             ${actLabels}
           </svg>
@@ -26405,7 +23928,7 @@
                   <div class="gen-kicker mono">COLOPHON // SHIFT + G</div>
                   <div class="gen-title-row">
                     <span class="gen-title">NBA ALMANAC</span>
-                    <span class="gen-ver mono">v59</span>
+                    <span class="gen-ver mono">v60</span>
                   </div>
                   <p class="gen-manifesto">Seventy-one seasons of points, wins, and memory — audited by hand and forged into one self-contained file.</p>
                 </div>
@@ -26414,7 +23937,7 @@
 
               <section class="gen-sec">
                 <div class="gen-sec-lbl mono">
-                  <span>59-VERSION STRATA</span>
+                  <span>60-VERSION STRATA</span>
                   <span>MAR – DEC 2026</span>
                 </div>
                 ${buildGenesisStrataSvg()}
@@ -26461,7 +23984,7 @@
                   </div>
                   <div class="gen-dna-item" style="--dna-col:var(--full-as);">
                     <div class="gen-dna-head mono"><span>Forensic Audits</span><span class="gen-dna-span">Box-Score Ground Truth</span></div>
-                    <div class="gen-dna-line">107-laureate Pantheon, 354 Draft Origins, exact 2TM trade splits, 16 Lower-48 American Terrains, and Calipari’s Cats (<span class="mono" style="font-size:10px;">Shift+K</span>).</div>
+                    <div class="gen-dna-line">107-laureate Pantheon, ${fmtInt(totalDraftOrigins)} Draft Origins, exact 2TM trade splits, 16 Lower-48 American Terrains, and Calipari’s Cats (<span class="mono" style="font-size:10px;">Shift+K</span>).</div>
                   </div>
                   <div class="gen-dna-item" style="--dna-col:var(--reg-comb);">
                     <div class="gen-dna-head mono"><span>Live Engines</span><span class="gen-dna-span">Probabilistic &amp; Economic</span></div>
@@ -26656,21 +24179,7 @@
         });
       }
 
-      function openFourYrPeaksForFranchise(fid) {
-        state.pkFranchise = fid;
-        state.pkView = 'compare';
-        state.pkCmpCohort = 'all';
-        state.pkCmpPoSort = 'none';
-        state.pkFilter = 'all';
-        state.pkSearch = '';
-        state.pkPinnedPid = null;
-        state.mainView = 'four-yr-peaks';
-        hideTooltip();
-        renderAll();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      /* =========================================================================
+/* =========================================================================
          8C. UNIVERSAL PLAYER DOSSIER SLIDE-OVER DRAWER (v28 COLLECTOR'S PLATE)
          ========================================================================= */
       const SUPPLEMENTAL_COMB_PTS = {"1987|a.c. green":[1059,97],"1988|a.c. green":[1176,106],"1989|a.c. green":[1240,97],"1991|b.j. armstrong":[813,99],"1992|b.j. armstrong":[970,104],"1993|b.j. armstrong":[1226,101],"1997|bryon russell":[1118,101],"1998|bryon russell":[957,102],"1999|bryon russell":[755,61],"2000|bryon russell":[1299,92],"2001|bryon russell":[1004,83],"1985|byron scott":[1616,100],"1987|byron scott":[1663,100],"1989|byron scott":[1667,85],"1991|byron scott":[1428,100],"1979|cedric maxwell":[1518,80],"1980|cedric maxwell":[1514,89],"1981|cedric maxwell":[1508,98],"1982|cedric maxwell":[1325,90],"1983|cedric maxwell":[1032,86],"1984|cedric maxwell":[1229,103],"1994|dan majerle":[1443,90],"1995|dan majerle":[1363,92],"1985|danny ainge":[1202,96],"1986|danny ainge":[1135,98],"1987|danny ainge":[1348,91],"1993|danny ainge":[1142,104],"2011|demar derozan":[1410,82],"2012|demar derozan":[1054,63],"2013|demar derozan":[1485,82],"2020|demar derozan":[1504,68],"2021|demar derozan":[1316,61],"2025|demar derozan":[1710,77],"2026|demar derozan":[1419,77],"1978|dennis johnson":[1385,103],"1979|dennis johnson":[1626,97],"1980|dennis johnson":[1797,96],"1981|dennis johnson":[1623,86],"1982|dennis johnson":[1717,87],"1983|dennis johnson":[1147,80],"1984|dennis johnson":[1418,102],"1985|dennis johnson":[1618,101],"1986|dennis johnson":[1504,96],"1987|dennis johnson":[1497,102],"1966|elgin baylor":[1454,79],"1970|elgin baylor":[1634,72],"1956|george yardley":[1463,81],"1992|hakeem olajuwon":[1510,70],"1999|hakeem olajuwon":[998,54],"1991|horace grant":[1226,95],"1992|horace grant":[1398,103],"1993|horace grant":[1220,96],"1995|horace grant":[1235,95],"2001|horace grant":[753,93],"1986|isiah thomas":[1715,81],"2018|jamal murray":[1352,81],"2019|jamal murray":[1665,89],"2020|jamal murray":[1595,78],"2021|jamal murray":[1018,48],"2023|jamal murray":[1820,85],"2024|jamal murray":[1497,71],"2025|jamal murray":[1741,81],"1983|james worthy":[1033,77],"1984|james worthy":[1556,103],"1992|james worthy":[1075,54],"1993|jeff hornacek":[1511,79],"1994|jeff hornacek":[1521,96],"1995|jeff hornacek":[1407,86],"1996|jeff hornacek":[1562,100],"1997|jeff hornacek":[1482,102],"1998|jeff hornacek":[1356,100],"2002|jermaine o'neal":[1457,77],"2003|jermaine o'neal":[1737,83],"2005|jermaine o'neal":[1276,57],"2007|jermaine o'neal":[1339,69],"1978|kareem abdul-jabbar":[1681,65],"1987|kareem abdul-jabbar":[1711,96],"1988|kareem abdul-jabbar":[1503,104],"2013|kawhi leonard":[973,79],"2014|kawhi leonard":[1172,89],"2015|kawhi leonard":[1199,71],"2016|kawhi leonard":[1748,82],"2021|kawhi leonard":[1626,63],"2023|kawhi leonard":[1308,54],"2024|kawhi leonard":[1637,70],"1981|kevin mchale":[963,99],"1982|kevin mchale":[1311,94],"1983|kevin mchale":[1237,89],"1991|kevin mchale":[1479,79],"2015|kobe bryant":[782,35],"2016|kobe bryant":[1161,66],"1998|luc longley":[805,76],"2019|luka doncic":[1526,72],"1980|magic johnson":[1680,93],"1982|magic johnson":[1690,92],"1983|magic johnson":[1594,94],"1984|magic johnson":[1560,88],"1985|magic johnson":[1739,96],"1980|maurice cheeks":[1106,97],"1982|maurice cheeks":[1182,100],"1983|maurice cheeks":[1202,92],"2002|michael jordan":[1375,60],"2003|michael jordan":[1640,82],"1978|moses malone":[1144,59],"1984|moses malone":[1716,76],"1992|moses malone":[1279,82],"1958|neil johnston":[1475,79],"2017|nikola jokic":[1221,73],"2002|peja stojakovic":[1654,81],"2003|peja stojakovic":[1657,84],"2005|peja stojakovic":[1439,71],"1996|reggie miller":[1635,77],"2001|reggie miller":[1652,85],"2000|rik smits":[1259,101],"1986|robert parish":[1575,99],"1987|ron harper":[1874,82],"1989|ron harper":[1624,87],"1992|ron harper":[1585,87],"1993|ron harper":[1533,85],"1994|ron harper":[1508,75],"1996|ron harper":[752,98],"1997|ron harper":[622,95],"1998|ron harper":[905,103],"2000|ron harper":[755,103],"1995|sam cassell":[1026,104],"2002|sam cassell":[1461,74],"1998|scottie pippen":[1194,65],"1997|shaquille o'neal":[1578,60],"2006|shaquille o'neal":[1605,82],"1996|steve kerr":[810,100],"1997|steve kerr":[757,101],"2001|steve nash":[1228,80],"2002|steve nash":[1622,90],"2003|steve nash":[1777,102],"2004|steve nash":[1196,83],"2005|steve nash":[1523,90],"2006|steve nash":[1896,99],"2007|steve nash":[1620,87],"2008|steve nash":[1452,86],"2009|steve nash":[1160,74],"2010|steve nash":[1617,97],"2011|steve nash":[1106,75],"2000|tim duncan":[1716,74],"2009|tim duncan":[1549,80],"2010|tim duncan":[1585,88],"2011|tim duncan":[1098,82],"2012|tim duncan":[1138,72],"2013|tim duncan":[1608,90],"2014|tim duncan":[1493,97],"2015|tim duncan":[1195,84],"1985|tom chambers":[1739,81],"1993|tom chambers":[1066,97],"1996|toni kukoc":[1227,96],"1997|toni kukoc":[904,76],"1998|toni kukoc":[1259,95],"1999|toni kukoc":[828,44],"2025|tyrese maxey":[1369,52],"2010|aaron brooks":[1604,82],"2023|aaron gordon":[1374,88],"2001|aaron mckie":[1214,99],"2025|aaron nesmith":[832,68],"2025|aaron wiggins":[1046,98],"1977|adrian dantley":[1564,77],"1964|al attles":[909,82],"2013|al horford":[1389,80],"2022|al horford":[978,92],"2008|al jefferson":[1726,82],"2009|al jefferson":[1156,50],"2010|al jefferson":[1301,76],"2011|al jefferson":[1528,82],"2012|al jefferson":[1243,65],"2013|al jefferson":[1391,78],"2009|al thornton":[1194,71],"2020|alec burks":[1035,70],"1996|allan houston":[1692,85],"2001|allan houston":[1563,83],"2004|allan houston":[924,50],"2009|allen iverson":[995,57],"1981|allen leavell":[717,96],"1983|allen leavell":[1167,79],"2024|alperen sengun":[1331,63],"1987|alvin robertson":[1435,81],"1988|alvin robertson":[1680,85],"2009|amar'e stoudemire":[1134,53],"2020|andre drummond":[1010,57],"2007|andre iguodala":[1386,76],"2008|andre iguodala":[1709,88],"2009|andre iguodala":[1670,88],"2010|andre iguodala":[1401,82],"2016|andre iguodala":[670,89],"2017|andre iguodala":[689,92],"2001|andre miller":[1296,82],"2002|andre miller":[1335,81],"2011|andrea bargnani":[1414,66],"2004|andrei kirilenko":[1284,78],"2011|andrew bogut":[830,65],"2010|andrew bynum":[1175,88],"2024|andrew nembhard":[879,85],"2020|andrew wiggins":[1175,54],"2022|andrew wiggins":[1619,95],"1999|anfernee hardaway":[867,54],"2022|anfernee simons":[988,57],"2025|anfernee simons":[1348,70],"2000|antawn jamison":[841,43],"2002|antawn jamison":[1619,82],"2004|antawn jamison":[1277,87],"2010|antawn jamison":[1403,77],"2012|antawn jamison":[1118,65],"2014|anthony davis":[1394,67],"2016|anthony davis":[1481,61],"1994|anthony mason":[717,98],"1991|antoine carr":[1551,77],"1997|antoine carr":[701,102],"2000|antoine walker":[1680,82],"2005|antoine walker":[1573,83],"2006|antoine walker":[1307,105],"1999|antonio mcdyess":[1061,50],"2001|antonio mcdyess":[1458,70],"1995|armen gilliam":[1212,82],"1996|armen gilliam":[1429,78],"2014|arron afflalo":[1330,73],"2015|arron afflalo":[1040,81],"1977|artis gilmore":[1583,85],"1981|artis gilmore":[1577,88],"1982|artis gilmore":[1517,82],"1983|artis gilmore":[1663,93],"1985|artis gilmore":[1637,86],"1973|austin carr":[1685,82],"2000|austin croshere":[1051,104],"1999|avery johnson":[702,67],"1964|bailey howell":[1666,77],"1965|bailey howell":[1721,89],"2020|bam adebayo":[1484,91],"2021|bam adebayo":[1259,68],"2024|bam adebayo":[1480,76],"2002|baron davis":[1687,91],"2004|baron davis":[1659,74],"2007|baron davis":[1542,74],"2006|ben gordon":[1475,86],"2008|ben gordon":[1336,72],"2004|ben wallace":[1009,104],"2005|ben wallace":[972,99],"2025|bennedict mathurin":[1399,94],"1989|benoit benjamin":[1299,79],"1988|bernard king":[1257,74],"1970|bill bradley":[1206,86],"1972|bill bradley":[1436,94],"1973|bill bradley":[1557,99],"1983|bill cartwright":[1357,88],"1991|bill cartwright":[922,96],"1988|bill laimbeer":[1383,105],"1989|bill laimbeer":[1278,98],"1990|bill laimbeer":[1203,101],"1957|bill russell":[845,58],"1958|bill russell":[1278,78],"1959|bill russell":[1339,81],"1960|bill russell":[1591,87],"1961|bill russell":[1513,88],"1963|bill russell":[1573,91],"1964|bill russell":[1299,88],"1965|bill russell":[1300,90],"1966|bill russell":[1329,95],"1968|bill russell":[1251,97],"1959|bill sharman":[1687,83],"1960|bill sharman":[1589,84],"1977|bill walton":[1555,84],"1978|bill walton":[1124,60],"1978|billy knight":[1215,53],"1981|billy knight":[1473,84],"1975|bingo smith":[1302,82],"1993|blue edwards":[1382,82],"1996|blue edwards":[1043,82],"1968|bob boozer":[1749,82],"1969|bob boozer":[1716,79],"1957|bob cousy":[1521,74],"1958|bob cousy":[1365,76],"1959|bob cousy":[1511,76],"1960|bob cousy":[1654,88],"1961|bob cousy":[1545,86],"1962|bob cousy":[1399,89],"1963|bob cousy":[1186,89],"1974|bob dandridge":[1649,87],"1976|bob dandridge":[1637,76],"1977|bob dandridge":[1453,70],"1977|bob gross":[1203,101],"1956|bob houbregs":[880,80],"1971|bob kauffman":[1591,78],"1972|bob kauffman":[1457,77],"1976|bob lanier":[1601,73],"1977|bob lanier":[1700,67],"1978|bob lanier":[1542,63],"1979|bob lanier":[1253,53],"1976|bob love":[1448,76],"1980|bob mcadoo":[1222,58],"1984|bob mcadoo":[1195,90],"1977|bobby jones":[1310,88],"1980|bobby jones":[1286,99],"1982|bobby jones":[1351,97],"1983|bobby jones":[768,86],"2021|bobby portis jr.":[930,86],"2019|bojan bogdanovic":[1526,85],"2023|bojan bogdanovic":[1273,59],"1988|brad daugherty":[1559,84],"1991|brad daugherty":[1645,76],"1993|brad daugherty":[1600,80],"1983|brad davis":[915,79],"2018|brandon ingram":[949,59],"2020|brandon ingram":[1477,62],"2021|brandon ingram":[1450,61],"2022|brandon ingram":[1408,61],"2024|brandon ingram":[1389,68],"2026|brandon ingram":[1715,82],"2010|brandon jennings":[1401,89],"2012|brandon jennings":[1260,66],"2013|brandon jennings":[1450,84],"2014|brandon knight":[1291,72],"2015|brandon knight":[1070,63],"2016|brandon knight":[1018,52],"2026|brandon miller":[1311,65],"2008|brandon roy":[1416,74],"2010|brandon roy":[1427,68],"2002|brent barry":[1203,86],"2005|brent barry":[742,104],"2007|brent barry":[694,94],"2006|brevin knight":[871,69],"2001|brian shaw":[491,96],"2010|brook lopez":[1542,82],"2011|brook lopez":[1673,82],"2016|brook lopez":[1501,73],"2017|brook lopez":[1539,75],"2021|brook lopez":[1157,93],"2005|bruce bowen":[807,105],"2023|bruce brown":[1163,100],"1983|buck williams":[1434,84],"1986|buck williams":[1363,85],"1987|buck williams":[1472,82],"1990|buck williams":[1387,103],"1992|buck williams":[1102,101],"2019|buddy hield":[1695,82],"2020|buddy hield":[1382,72],"1975|butch beard":[1202,99],"1974|calvin murphy":[1652,81],"1976|calvin murphy":[1722,82],"1981|calvin murphy":[1610,95],"1980|calvin natt":[1601,81],"1984|calvin natt":[1376,84],"2025|cameron johnson":[1070,57],"1977|campy russell":[1211,73],"1979|campy russell":[1623,74],"1956|carl braun":[1112,72],"2005|carlos boozer":[909,51],"2012|carlos boozer":[1072,72],"2015|carmelo anthony":[966,40],"2016|carmelo anthony":[1573,72],"2017|carmelo anthony":[1659,74],"1995|cedric ceballos":[1403,68],"1996|cedric ceballos":[1732,82],"2017|channing frye":[764,86],"1975|charles johnson":[1075,96],"1994|charles oakley":[1298,107],"1990|charles smith":[1647,81],"1991|charles smith":[1480,74],"2004|chauncey billups":[1696,101],"2009|chauncey billups":[1730,95],"1975|chet walker":[1689,89],"2005|chris bosh":[1361,81],"2006|chris bosh":[1572,70],"2007|chris bosh":[1666,75],"2008|chris bosh":[1616,72],"2009|chris bosh":[1746,77],"2010|chris bosh":[1678,70],"2012|chris bosh":[1221,71],"2013|chris bosh":[1511,97],"2014|chris bosh":[1579,99],"2015|chris bosh":[928,44],"2016|chris bosh":[1010,53],"1997|chris gatling":[891,47],"2010|chris kaman":[1408,76],"1997|chris mullin":[1143,79],"1999|chris mullin":[631,63],"2012|chris paul":[1383,71],"2016|chris paul":[1541,78],"2021|chris paul":[1533,90],"1998|chris webber":[1555,71],"1999|chris webber":[913,47],"2003|chris webber":[1708,74],"2025|christian braun":[1395,93],"1997|christian laettner":[1662,92],"2022|christian wood":[1218,68],"1956|chuck noble":[760,82],"1958|chuck share":[695,83],"2023|cj mccollum":[1568,75],"2025|cj mccollum":[1183,56],"2026|cj mccollum":[1539,82],"1983|clark kellogg":[1625,81],"1984|clark kellogg":[1506,79],"1983|cliff robinson":[1387,77],"1975|clifford ray":[873,99],"1992|clifford robinson":[1243,103],"1993|clifford robinson":[1611,86],"1995|clifford robinson":[1648,78],"1996|clifford robinson":[1720,83],"2000|clifford robinson":[1636,89],"2001|clifford robinson":[1405,86],"2019|clint capela":[1221,78],"1957|clyde lovellette":[1555,74],"1959|clyde lovellette":[1101,76],"1960|clyde lovellette":[1662,82],"1961|clyde lovellette":[1594,75],"2019|collin sexton":[1371,82],"2020|collin sexton":[1349,65],"2021|collin sexton":[1460,60],"2025|collin sexton":[1159,63],"2026|cooper flagg":[1473,70],"2008|corey maggette":[1547,70],"2004|corliss williamson":[878,101],"2009|courtney lee":[815,98],"1976|curtis perry":[1189,90],"2001|cuttino mobley":[1538,79],"1994|dale ellis":[1212,81],"1997|dale ellis":[1361,82],"1998|dale ellis":[990,89],"2005|damon jones":[1136,97],"1996|damon stoudamire":[1331,70],"1998|damon stoudamire":[1296,75],"2005|dan dickau":[887,71],"1995|dana barros":[1686,82],"2024|daniel gafford":[1011,96],"2013|danilo gallinari":[1149,71],"2016|danilo gallinari":[1036,53],"2008|danny granger":[1567,80],"2009|danny granger":[1728,67],"2010|danny granger":[1497,62],"2011|danny granger":[1730,84],"2013|danny green":[1071,101],"2019|danny green":[987,104],"2020|danny green":[714,89],"2022|darius garland":[1473,68],"2025|darius garland":[1634,80],"2000|darrell armstrong":[1330,82],"1980|darryl dawkins":[1490,98],"1978|dave cowens":[1435,77],"1967|dave debusschere":[1423,78],"1970|dave debusschere":[1457,98],"1972|dave debusschere":[1499,96],"1973|dave debusschere":[1523,94],"1977|dave twardzik":[918,88],"2009|david lee":[1293,81],"2010|david lee":[1640,81],"2012|david lee":[1147,57],"1998|david robinson":[1749,82],"1999|david robinson":[1040,66],"1997|david wesley":[1240,74],"1999|david wesley":[706,50],"2001|david wesley":[1584,92],"2006|david west":[1262,74],"2010|david west":[1541,81],"2011|david west":[1322,70],"2021|de'aaron fox":[1461,58],"2022|de'aaron fox":[1367,59],"2026|de'aaron fox":[1663,93],"2021|deandre ayton":[1344,91],"2022|deandre ayton":[1230,71],"2022|dejounte murray":[1438,68],"1994|dell curry":[1335,82],"2013|demarcus cousins":[1280,75],"2014|demarcus cousins":[1614,71],"2015|demarcus cousins":[1421,59],"2016|demarcus cousins":[1748,65],"2018|demarre carroll":[983,73],"2026|deni avdija":[1709,71],"1990|dennis hopson":[1251,79],"2018|dennis schroder":[1301,67],"2020|dennis schroder":[1350,72],"1995|dennis scott":[1110,83],"2024|dereck lively ii":[648,76],"2002|derek fisher":[979,89],"2004|derek fisher":[746,104],"2008|derek fisher":[1171,103],"2009|derek fisher":[990,104],"1993|derek harper":[1126,62],"1994|derek harper":[1054,105],"2012|deron williams":[1154,55],"2024|derrick jones jr.":[857,98],"1991|derrick mckey":[1153,77],"2024|derrick white":[1425,92],"2024|desmond bane":[997,42],"2007|desmond mason":[1028,75],"1995|detlef schrempf":[1647,86],"1996|detlef schrempf":[1416,84],"2006|devin harris":[770,79],"2009|devin harris":[1470,69],"2026|devin vassell":[1230,90],"2020|devonte' graham":[1145,63],"1963|dick barnett":[1656,93],"1965|dick barnett":[1195,84],"1966|dick barnett":[1729,75],"1970|dick barnett":[1541,101],"1972|dick barnett":[1015,91],"1959|dick garmaker":[1173,85],"1970|dick garrett":[1076,91],"1971|dick snyder":[1592,82],"1972|dick van arsdale":[1619,82],"2020|dillon brooks":[1181,73],"2021|dillon brooks":[1280,72],"1994|dino rada":[1208,80],"1996|dino rada":[1043,53],"2016|dirk nowitzki":[1474,80],"2022|domantas sabonis":[1171,62],"2023|domantas sabonis":[1625,86],"1992|dominique wilkins":[1179,42],"1995|dominique wilkins":[1446,81],"1994|don maclean":[1365,75],"1968|don nelson":[1056,101],"1969|don nelson":[1173,100],"1974|don nelson":[1148,100],"1975|don nelson":[1278,90],"1966|don ohl":[1582,76],"1976|doug collins":[1658,80],"1977|doug collins":[1487,77],"1993|doug west":[1543,80],"2015|draymond green":[1209,100],"2016|draymond green":[1486,104],"2017|draymond green":[998,93],"2018|draymond green":[999,91],"2019|draymond green":[778,88],"1993|drazen petrovic":[1642,75],"2007|drew gooden":[1113,100],"2020|duncan robinson":[1228,94],"2006|dwight howard":[1292,82],"2007|dwight howard":[1504,86],"2012|dwight howard":[1113,54],"2014|dwyane wade":[1384,74],"1973|earl monroe":[1421,91],"1975|earl monroe":[1675,81],"1976|earl monroe":[1574,76],"1977|earl monroe":[1533,77],"1957|ed macauley":[1329,82],"1958|ed macauley":[1127,83],"1998|eddie jones":[1570,93],"2000|eddie jones":[1514,76],"2001|eddie jones":[1151,66],"2002|eddie jones":[1480,81],"2003|eddie jones":[869,47],"2004|eddie jones":[1573,94],"1966|eddie miles":[1566,80],"2005|eddy curry":[1012,63],"2007|eddy curry":[1576,81],"1973|elmore smith":[1388,76],"2000|elton brand":[1627,81],"2002|elton brand":[1453,80],"2003|elton brand":[1146,62],"2005|elton brand":[1622,81],"2007|elton brand":[1642,80],"2011|elton brand":[1295,86],"1981|elvin hayes":[1439,81],"2005|emeka okafor":[1105,73],"2007|emeka okafor":[963,67],"2009|emeka okafor":[1085,82],"2017|eric bledsoe":[1390,66],"2021|eric gordon":[481,27],"1994|eric murdock":[1257,82],"2001|eric snow":[705,73],"2017|ersan ilyasova":[1095,88],"2018|evan fournier":[1013,57],"2020|evan fournier":[1285,71],"2014|evan turner":[1170,93],"1969|flynn robinson":[1662,83],"1958|frank ramsey":[1339,80],"1959|frank ramsey":[1362,83],"1960|frank ramsey":[1334,86],"1961|frank ramsey":[1362,89],"1962|frank ramsey":[1325,92],"1962|frank selvy":[1329,92],"1963|frank selvy":[929,93],"2022|franz wagner":[1197,79],"2023|franz wagner":[1485,80],"2025|franz wagner":[1578,65],"1977|fred brown":[1236,72],"1978|fred brown":[1573,94],"1979|fred brown":[1217,94],"1973|fred carter":[1617,81],"1974|fred carter":[1666,78],"1975|fred carter":[1686,77],"1967|fred hetzel":[1062,90],"2021|fred vanvleet":[1019,52],"2022|fred vanvleet":[1375,69],"1981|freeman williams":[1585,82],"2023|gabe vincent":[920,90],"1968|gail goodrich":[1152,89],"1994|gary payton":[1428,87],"2003|gary payton":[1745,86],"2004|gary payton":[1370,104],"1959|gene shue":[1349,75],"1962|gene shue":[1683,90],"1981|geoff huston":[1073,81],"2001|george lynch":[743,92],"1960|george yardley":[1513,76],"2012|gerald henderson":[830,55],"2008|gerald wallace":[1200,62],"2010|gerald wallace":[1456,80],"2026|giannis antetokounmpo":[993,36],"1993|glen rice":[1554,82],"1996|glen rice":[1710,79],"2000|glen rice":[1557,103],"1999|glenn robinson":[927,50],"2013|goran dragic":[1134,77],"2014|goran dragic":[1542,76],"2015|goran dragic":[1275,78],"2017|goran dragic":[1483,73],"2018|goran dragic":[1389,80],"2020|goran dragic":[1277,76],"2014|gordon hayward":[1248,77],"2015|gordon hayward":[1463,76],"2016|gordon hayward":[1578,80],"2021|gordon hayward":[863,44],"2022|grant williams":[809,101],"2024|grayson allen":[1021,77],"1982|greg ballard":[1579,86],"1983|greg ballard":[1401,78],"2013|greg monroe":[1298,81],"2015|greg monroe":[1098,69],"1971|greg smith":[1121,96],"1971|gus johnson":[1345,77],"1983|gus williams":[1665,82],"1984|gus williams":[1614,85],"1985|gus williams":[1650,83],"1964|guy rodgers":[1019,91],"1967|guy rodgers":[1493,84],"1962|hal greer":[1619,72],"1963|hal greer":[1679,85],"1970|happy hairston":[1410,86],"1972|happy hairston":[1249,95],"2015|harrison barnes":[1050,103],"2016|harrison barnes":[990,90],"2017|harrison barnes":[1518,79],"2018|harrison barnes":[1452,77],"1993|harvey grant":[1339,72],"2009|hedo turkoglu":[1672,101],"1985|herb williams":[1375,75],"1986|herb williams":[1549,78],"1996|hersey hawkins":[1540,103],"1959|hot rod hundley":[734,84],"2025|isaiah joe":[863,95],"1995|isaiah rider":[1532,75],"1996|isaiah rider":[1470,75],"1998|isaiah rider":[1535,78],"1999|isaiah rider":[865,60],"2000|isaiah rider":[1158,60],"2016|ish smith":[972,77],"2011|j.j. barea":[956,102],"2023|ja morant":[1719,66],"1957|jack coleman":[847,82],"1956|jack george":[1136,82],"1957|jack mcmahon":[744,82],"1978|jack sikma":[1177,104],"1979|jack sikma":[1533,99],"1981|jack sikma":[1530,82],"1988|jack sikma":[1447,87],"1990|jack sikma":[1006,75],"1957|jack twyman":[1174,72],"2021|jae crowder":[840,82],"2024|jalen duren":[841,61],"2026|jalen duren":[1508,84],"2026|jalen johnson":[1738,78],"1975|jamaal wilkes":[1419,99],"1984|jamaal wilkes":[1357,89],"2004|jamal crawford":[1383,80],"2006|jamal crawford":[1128,79],"2008|jamal crawford":[1645,80],"1994|jamal mashburn":[1513,79],"2009|jameer nelson":[721,47],"1990|james edwards":[1475,102],"2011|james jones":[553,93],"2008|james posey":[719,100],"2015|jared sullinger":[819,62],"2025|jaren jackson jr.":[1705,78],"2026|jaren jackson jr.":[931,48],"2022|jarrett allen":[904,56],"2025|jarrett allen":[1224,91],"1999|jason kidd":[891,53],"2002|jason kidd":[1599,102],"2004|jason kidd":[1175,78],"2004|jason richardson":[1461,78],"2005|jason richardson":[1559,72],"2006|jason richardson":[1741,75],"2010|jason richardson":[1555,95],"2001|jason terry":[1619,82],"2011|jason terry":[1661,103],"2006|jason williams":[942,82],"1982|jay vincent":[1732,81],"2014|jeff green":[1382,82],"2018|jeff green":[1016,100],"1989|jeff malone":[1651,76],"1967|jeff mullins":[1257,92],"1970|jeff mullins":[1632,74],"1971|jeff mullins":[1644,80],"2021|jerami grant":[1205,54],"2024|jerami grant":[1132,54],"1990|jerome kersey":[1745,103],"1992|jerome kersey":[1312,98],"1969|jerry lucas":[1357,74],"1972|jerry lucas":[1580,93],"1991|jerry reynolds":[1034,80],"1996|jerry stackhouse":[1384,72],"1997|jerry stackhouse":[1679,81],"2006|jerry stackhouse":[1017,77],"1976|jim chones":[1403,89],"1980|jim chones":[988,98],"1995|jim jackson":[1309,51],"1996|jim jackson":[1604,82],"1962|jim krebs":[862,89],"1957|jim loscutoff":[824,80],"1976|jim mcmillian":[1327,83],"2016|jimmy butler iii":[1399,67],"2018|jimmy butler iii":[1386,64],"1970|jimmy walker":[1687,81],"1972|jimmy walker":[1665,78],"1974|jimmy walker":[1437,75],"2013|jj redick":[1129,82],"2015|jj redick":[1485,92],"2016|jj redick":[1307,81],"2017|jj redick":[1237,85],"2014|joakim noah":[1059,85],"1988|joe dumars":[1445,105],"1989|joe dumars":[1486,86],"1990|joe dumars":[1699,95],"1992|joe dumars":[1719,87],"1994|joe dumars":[1410,69],"1995|joe dumars":[1214,67],"1956|joe graboski":[1166,82],"2021|joe harris":[1108,81],"2004|joe johnson":[1367,82],"2006|joe johnson":[1653,82],"2007|joe johnson":[1426,57],"2011|joe johnson":[1538,84],"2013|joe johnson":[1274,79],"2014|joe johnson":[1499,91],"2015|joe johnson":[1253,86],"1998|joe smith":[1155,79],"1988|john bagley":[981,82],"1968|john block":[1048,52],"2020|john collins":[885,41],"1980|john drew":[1632,85],"1981|john drew":[1454,67],"1982|john drew":[1321,72],"1976|john havlicek":[1487,91],"1972|john johnson":[1391,82],"1991|john paxson":[850,99],"1992|john paxson":[729,101],"2009|john salmons":[1573,86],"1994|john starks":[1484,84],"1998|john starks":[1223,92],"1999|john starks":[690,50],"1994|john stockton":[1467,98],"1995|john stockton":[1295,87],"1996|john stockton":[1408,100],"1997|john stockton":[1505,102],"1998|john stockton":[992,84],"2012|john wall":[1076,66],"2016|john wall":[1531,77],"1977|john williamson":[1495,72],"1979|johnny davis":[1444,79],"1982|johnny davis":[1396,82],"1969|johnny egan":[947,100],"1971|johnny green":[1252,75],"1960|johnny mccarthy":[742,89],"1991|johnny newman":[1371,81],"1998|johnny newman":[1089,74],"1969|jon mcglocklin":[1570,80],"1970|jon mcglocklin":[1596,92],"1971|jon mcglocklin":[1500,96],"1974|jon mcglocklin":[848,93],"2008|jordan farmar":[868,103],"2025|jordan poole":[1391,68],"2026|josh hart":[990,85],"2006|josh howard":[1307,82],"2019|josh richardson":[1209,73],"2012|josh smith":[1323,71],"2014|josh smith":[1264,77],"2015|jr smith":[1078,88],"2016|jr smith":[1197,98],"2018|jr smith":[853,102],"2013|jrue holiday":[1383,78],"2021|jrue holiday":[1445,82],"2024|jrue holiday":[1110,88],"2020|julius randle":[1248,64],"2022|julius randle":[1447,72],"1997|juwan howard":[1626,85],"2000|juwan howard":[1220,82],"2003|juwan howard":[1418,77],"2004|karl malone":[796,63],"1973|keith erickson":[834,93],"1976|keith erickson":[959,93],"1981|keith herron":[1094,80],"1999|keith van horn":[916,42],"2002|keith van horn":[1465,101],"2023|keldon johnson":[1385,63],"2026|keldon johnson":[1259,105],"1989|kelly tripucka":[1606,71],"1990|kelly tripucka":[1232,79],"2013|kemba walker":[1455,82],"2015|kemba walker":[1075,62],"1992|kendall gill":[1622,79],"1998|kendall gill":[1130,84],"2020|kendrick nunn":[1116,82],"2010|kendrick perkins":[922,101],"2012|kendrick perkins":[423,85],"1994|kenny anderson":[1601,86],"1997|kenny anderson":[1504,86],"1982|kenny carr":[895,74],"1957|kenny sears":[1069,72],"1958|kenny sears":[1342,72],"1959|kenny sears":[1521,73],"1960|kenny sears":[1187,64],"1989|kenny smith":[1403,81],"1993|kenny smith":[1242,94],"1994|kenny smith":[1154,101],"1995|kenny smith":[1080,103],"2020|kentavious caldwell-pope":[870,90],"2002|kenyon martin":[1422,93],"2003|kenyon martin":[1661,97],"2002|kerry kittles":[1343,102],"2003|kerry kittles":[1064,85],"1990|kevin duckworth":[1524,97],"2022|kevin durant":[1748,59],"2023|kevin durant":[1685,58],"1999|kevin garnett":[1064,51],"2007|kevin garnett":[1704,76],"2010|kevin garnett":[1335,92],"1978|kevin grevey":[1578,102],"1979|kevin grevey":[1253,84],"1993|kevin johnson":[1201,72],"1967|kevin loughery":[1380,76],"1971|kevin loughery":[1469,99],"2011|kevin love":[1476,73],"2015|kevin love":[1285,79],"2016|kevin love":[1527,97],"2017|kevin love":[1445,78],"2018|kevin love":[1352,80],"2007|kevin martin":[1618,80],"2008|kevin martin":[1443,61],"1975|kevin porter":[1187,98],"1998|kevin willis":[1361,86],"2019|kevon looney":[649,101],"2016|khris middleton":[1434,79],"2020|khris middleton":[1500,72],"2022|klay thompson":[1071,54],"2026|kon knueppel":[1498,81],"2018|kristaps porzingis":[1088,48],"2024|kristaps porzingis":[1231,64],"2013|kyle korver":[871,80],"2014|kyle korver":[944,78],"2015|kyle korver":[1067,89],"2018|kyle korver":[854,95],"2020|kyle kuzma":[991,82],"2022|kyle kuzma":[1130,66],"2023|kyle kuzma":[1357,64],"2024|kyle kuzma":[1553,70],"2015|kyle lowry":[1293,74],"2019|kyle lowry":[1287,89],"2013|kyrie irving":[1325,59],"2014|kyrie irving":[1478,71],"2016|kyrie irving":[1571,74],"2018|kyrie irving":[1466,60],"2021|kyrie irving":[1655,63],"2025|kyrie irving":[1234,50],"2000|lamar odom":[1259,76],"2001|lamar odom":[1304,76],"2008|lamar odom":[1395,98],"2009|lamar odom":[1168,101],"2010|lamar odom":[1104,105],"2012|lamarcus aldridge":[1191,55],"2013|lamarcus aldridge":[1560,74],"2025|lamelo ball":[1184,47],"1961|larry costello":[1215,83],"1956|larry foust":[1334,82],"1959|larry foust":[1035,85],"2004|larry hughes":[1148,61],"2007|larry hughes":[1249,88],"1999|larry johnson":[816,69],"1984|larry nance":[1738,99],"1985|larry nance":[1211,61],"1986|larry nance":[1474,73],"1988|larry nance":[1364,72],"1966|larry siegfried":[1196,88],"1969|larry siegfried":[1319,97],"1995|latrell sprewell":[1420,69],"1996|latrell sprewell":[1473,78],"2002|latrell sprewell":[1575,81],"2018|lauri markkanen":[1033,68],"2023|lauri markkanen":[1691,66],"2024|lauri markkanen":[1278,55],"2026|lauri markkanen":[1123,42],"2022|lebron james":[1695,56],"1964|len chappell":[1350,79],"1961|lenny wilkens":[1050,87],"1967|lenny wilkens":[1548,87],"1968|lenny wilkens":[1748,88],"1965|leroy ellis":[978,91],"1966|leroy ellis":[1109,94],"1986|lewis lloyd":[1667,102],"1977|lionel hollins":[1447,95],"1982|lionel hollins":[928,89],"1979|lonnie shelton":[1243,93],"2012|lou williams":[1105,77],"1995|loy vaught":[1401,80],"1996|loy vaught":[1298,80],"1997|loy vaught":[1265,85],"2003|lucious harris":[950,97],"1974|lucius allen":[1268,72],"2022|luguentz dort":[877,51],"2025|luguentz dort":[901,94],"2012|luis scola":[1025,66],"2013|luol deng":[1306,80],"1966|mahdi abdul-rahman":[1264,94],"1993|mahmoud abdul-rauf":[1553,81],"1994|mahmoud abdul-rauf":[1592,92],"1996|mahmoud abdul-rauf":[1095,57],"2021|malcolm brogdon":[1186,56],"2021|malik beasley":[724,37],"2003|malik rose":[1044,103],"2003|manu ginobili":[751,93],"2005|manu ginobili":[1665,97],"2007|manu ginobili":[1573,95],"2008|manu ginobili":[1745,91],"2014|manu ginobili":[1168,91],"2015|marc gasol":[1630,92],"2016|marc gasol":[861,52],"2017|marc gasol":[1562,80],"2012|marcin gortat":[1017,66],"2012|marco belinelli":[780,66],"1999|marcus camby":[536,66],"2022|marcus smart":[1185,92],"2012|marcus thornton":[952,51],"2011|mario chalmers":[610,91],"2012|mario chalmers":[887,87],"2013|mario chalmers":[882,100],"2014|mario chalmers":[844,93],"1999|mario elie":[590,64],"1990|mark aguirre":[1318,98],"1989|mark price":[1478,79],"1990|mark price":[1530,78],"1993|mark price":[1482,84],"1994|mark price":[1361,79],"1986|marques johnson":[1525,75],"2015|marreese speights":[828,86],"1978|marvin webster":[1499,104],"1973|matt guokas":[718,79],"2003|matt harpring":[1444,83],"1983|maurice lucas":[1295,79],"1956|maurice stokes":[1125,67],"1957|maurice stokes":[1124,72],"1999|maurice taylor":[773,46],"2023|max strus":[1138,103],"2006|mehmet okur":[1472,82],"2009|mehmet okur":[1233,74],"1969|mel counts":[1160,95],"1970|mel counts":[1109,95],"1956|mel hutchins":[885,76],"1992|michael adams":[1408,78],"1982|michael brooks":[1276,82],"1982|michael cooper":[1073,90],"1999|michael finley":[1009,50],"2007|michael finley":[965,102],"2021|michael porter jr.":[1336,71],"2023|michael porter jr.":[1347,82],"2026|michael porter jr.":[1259,52],"2007|michael redd":[1416,53],"2008|michael redd":[1632,72],"1994|micheal williams":[971,71],"1980|mickey johnson":[1566,82],"2021|mikal bridges":[1214,94],"2024|mikal bridges":[1606,82],"2026|mikal bridges":[1437,101],"2019|mike conley":[1478,70],"1981|mike dunleavy":[954,94],"2008|mike dunleavy":[1565,82],"1985|mike mcgee":[964,93],"2005|mike miller":[1070,80],"2007|mike miller":[1293,70],"2008|mike miller":[1147,70],"1976|mike newlin":[1523,82],"1981|mike newlin":[1688,79],"1973|mike riordan":[1558,87],"1975|mike riordan":[1272,91],"1982|mike woodson":[1304,83],"1987|mike woodson":[1262,74],"1988|mike woodson":[1438,80],"2022|miles bridges":[1613,80],"2024|miles bridges":[1449,69],"1978|mitch kupchak":[1279,88],"1979|mitch kupchak":[1013,74],"1993|mitch richmond":[987,45],"1998|mitch richmond":[1623,70],"1999|mitch richmond":[983,50],"2009|mo williams":[1671,95],"2011|mo williams":[812,58],"2010|monta ellis":[1631,64],"2015|monta ellis":[1643,85],"1995|mookie blaylock":[1427,83],"2003|morris peterson":[1153,82],"1989|mychal thompson":[909,95],"2024|myles turner":[1602,94],"2025|myles turner":[1437,95],"1981|nate archibald":[1372,97],"1967|nate thurmond":[1452,80],"2009|nene":[1307,93],"2011|nene":[1162,80],"2013|nene":[766,61],"1992|nick anderson":[1196,60],"1995|nick anderson":[1498,97],"2000|nick van exel":[1275,79],"2002|nick van exel":[1411,80],"2011|nick young":[1115,64],"2017|nick young":[791,60],"2018|nick young":[633,100],"2013|nikola pekovic":[1011,62],"2015|nikola vucevic":[1428,74],"2016|nikola vucevic":[1181,65],"2019|nikola vucevic":[1721,85],"2021|nikola vucevic":[1639,70],"2025|nikola vucevic":[1349,73],"2026|nikola vucevic":[1002,70],"1980|norm nixon":[1716,98],"1982|norm nixon":[1726,96],"1983|norm nixon":[1457,93],"2026|norman powell":[1261,58],"2012|norris cole":[475,84],"2009|o.j. mayo":[1516,82],"2013|o.j. mayo":[1255,82],"2024|obi toppin":[1028,99],"2025|obi toppin":[1049,102],"2026|og anunoby":[1460,84],"1984|orlando woolridge":[1444,75],"1986|orlando woolridge":[1511,73],"1974|oscar robertson":[1112,86],"1984|otis birdsong":[1532,80],"1987|otis thorpe":[1547,82],"1991|otis thorpe":[1482,85],"1994|otis thorpe":[1410,105],"2022|otto porter jr.":[617,82],"2023|pascal siakam":[1720,71],"2026|pascal siakam":[1485,62],"1989|pat cummings":[466,53],"1986|patrick ewing":[998,50],"1987|patrick ewing":[1356,63],"1999|patrick ewing":[801,49],"2014|patty mills":[994,104],"2002|pau gasol":[1441,82],"2003|pau gasol":[1555,82],"2004|pau gasol":[1455,82],"2005|pau gasol":[1082,60],"2006|pau gasol":[1709,84],"2008|pau gasol":[1600,87],"2010|pau gasol":[1640,88],"2014|pau gasol":[1041,60],"2023|paul george":[1332,56],"2014|paul millsap":[1464,81],"2016|paul millsap":[1552,91],"2017|paul millsap":[1392,75],"1967|paul neumann":[1177,93],"2007|paul pierce":[1173,47],"2011|paul pierce":[1698,89],"2013|paul pierce":[1545,83],"1974|paul silas":[1088,100],"1976|paul silas":[1060,99],"2001|peja stojakovic":[1702,83],"1975|pete maravich":[1700,79],"1976|pete maravich":[1604,62],"1978|pete maravich":[1352,50],"1979|pete maravich":[1105,49],"1976|phil chenier":[1716,87],"1979|phil smith":[1172,59],"1980|purvis short":[1056,62],"1983|purvis short":[1437,67],"1986|purvis short":[1632,64],"2004|quentin richardson":[1121,65],"2008|rajon rondo":[1080,103],"2010|rajon rondo":[1489,105],"2001|rashard lewis":[1151,78],"2004|rashard lewis":[1421,80],"2001|rasheed wallace":[1527,80],"2002|rasheed wallace":[1597,82],"2003|rasheed wallace":[1462,81],"2005|rasheed wallace":[1486,104],"2002|ray allen":[1503,69],"2003|ray allen":[1713,76],"2007|ray allen":[1454,55],"2008|ray allen":[1678,99],"2009|ray allen":[1690,93],"2010|ray allen":[1691,104],"2011|ray allen":[1491,89],"2013|ray allen":[1097,102],"2014|ray allen":[886,93],"1981|ray williams":[1603,81],"1982|ray williams":[1708,84],"2016|reggie jackson":[1546,83],"2022|reggie jackson":[1263,75],"1993|reggie lewis":[1683,81],"1980|reggie theus":[1660,82],"1981|reggie theus":[1668,88],"1982|reggie theus":[1508,82],"1988|reggie theus":[1574,73],"1990|reggie theus":[1438,76],"1991|reggie theus":[1510,81],"1992|reggie williams":[1474,81],"1995|rex chapman":[731,45],"1998|rex chapman":[1100,70],"2001|richard hamilton":[1411,78],"2008|richard hamilton":[1612,89],"2002|richard jefferson":[881,99],"2003|richard jefferson":[1523,100],"2009|richard jefferson":[1607,82],"1960|richie guerin":[1615,74],"1961|richie guerin":[1720,79],"1963|richie guerin":[1701,79],"2000|rick fox":[634,105],"2001|rick fox":[947,98],"2002|rick fox":[831,101],"2003|ricky davis":[1626,79],"1991|ricky pierce":[1655,83],"1976|ricky sobers":[965,97],"2015|robert covington":[943,70],"1994|robert horry":[1072,104],"1995|robert horry":[940,86],"2002|robert horry":[726,100],"1981|robert reid":[1640,103],"1986|robert reid":[1284,102],"1988|rod higgins":[1054,68],"1986|rodney mccray":[1106,102],"1995|rodney rogers":[1005,83],"1998|rodney rogers":[1149,76],"2010|rodney stuckey":[1215,73],"2012|rodney stuckey":[812,55],"1990|rolando blackman":[1612,83],"1991|rolando blackman":[1590,80],"1992|rolando blackman":[1374,75],"1978|ron boone":[1448,82],"2001|ron mercer":[1202,61],"2002|ron mercer":[774,58],"1990|rony seikaly":[1228,74],"1997|rony seikaly":[1296,77],"1998|rony seikaly":[764,59],"2015|roy hibbert":[802,76],"1989|roy hinson":[1308,82],"2012|rudy gay":[1365,72],"2013|rudy gay":[1366,75],"2020|rudy gobert":[1144,75],"2022|rudy gobert":[1099,72],"1962|rudy larusso":[1557,93],"1963|rudy larusso":[1111,88],"1965|rudy larusso":[1248,88],"1966|rudy larusso":[1337,90],"1973|rudy tomjanovich":[1560,81],"2013|ryan anderson":[1309,81],"2022|saddiq bey":[1321,82],"1961|sam jones":[1302,88],"1962|sam jones":[1723,92],"1969|sam jones":[1443,88],"1991|sam perkins":[1319,92],"1996|sam perkins":[1228,103],"2007|sasha pavlovic":[787,87],"1993|scott williams":[526,90],"2025|scottie barnes":[1252,65],"1997|sean elliott":[582,39],"1999|sean elliott":[764,67],"1993|sedale threatt":[1325,87],"2012|serge ibaka":[798,86],"2013|serge ibaka":[1196,91],"2017|serge ibaka":[1316,89],"2019|serge ibaka":[1337,98],"2021|shai gilgeous-alexander":[830,35],"1998|shandon anderson":[815,102],"1997|shareef abdur-rahim":[1494,80],"2000|shareef abdur-rahim":[1663,82],"2001|shareef abdur-rahim":[1663,81],"2002|shareef abdur-rahim":[1636,77],"2003|shareef abdur-rahim":[1608,81],"2004|shareef abdur-rahim":[1384,85],"1993|shawn kemp":[1701,97],"1999|shawn kemp":[862,42],"2000|shawn kemp":[1463,82],"2002|shawn marion":[1547,81],"2007|shawn marion":[1589,91],"2011|shawn marion":[1249,101],"1991|sherman douglas":[1352,73],"1960|si green":[626,84],"1961|si green":[837,88],"1976|sidney wicks":[1505,79],"1957|slater martin":[884,76],"1958|slater martin":[849,71],"2020|spencer dinwiddie":[1318,64],"2011|stephen curry":[1373,74],"2026|stephen curry":[1142,43],"2003|stephen jackson":[1253,104],"2006|stephen jackson":[1409,87],"2009|stephen jackson":[1223,59],"2011|stephen jackson":[1240,67],"2026|stephon castle":[1551,91],"1998|stephon marbury":[1519,87],"2000|stephon marbury":[1640,74],"2001|stephon marbury":[1598,67],"2000|steve francis":[1388,77],"2002|steve francis":[1234,57],"2003|steve francis":[1703,81],"2005|steve francis":[1663,78],"1977|steve mix":[940,94],"1980|steve mix":[1050,98],"2012|steve nash":[772,62],"1996|steve smith":[1663,90],"1998|steve smith":[1563,77],"1999|steve smith":[828,45],"2000|steve smith":[1499,98],"2018|t.j. warren":[1271,65],"2020|t.j. warren":[1406,71],"2004|tayshaun prince":[1069,105],"2005|tayshaun prince":[1542,107],"2011|tayshaun prince":[1098,78],"1996|terrell brandon":[1507,78],"1997|terrell brandon":[1519,78],"1963|terry dischinger":[1452,57],"1965|terry dischinger":[1456,80],"1991|terry porter":[1670,97],"2023|terry rozier":[1329,63],"2013|tiago splitter":[954,100],"1998|tim hardaway":[1658,86],"2019|tim hardaway jr.":[1174,65],"2024|tim hardaway jr.":[1200,93],"2017|tobias harris":[1321,82],"2018|tobias harris":[1486,80],"2020|tobias harris":[1474,76],"1956|tom gola":[855,78],"1997|tom gugliotta":[1727,84],"1968|tom hawkins":[1045,93],"1957|tom heinsohn":[1392,82],"1958|tom heinsohn":[1422,80],"1959|tom heinsohn":[1461,77],"1964|tom heinsohn":[1431,86],"1965|tom heinsohn":[1064,79],"1978|tom henderson":[1059,96],"1964|tom meschery":[1281,92],"1979|tom owens":[1555,85],"1980|tom owens":[1283,79],"1964|tom sanders":[1002,90],"1965|tom sanders":[1100,92],"1966|tom sanders":[1139,89],"1991|tony campbell":[1678,77],"1992|tony campbell":[1307,78],"2003|tony parker":[1621,106],"2005|tony parker":[1727,103],"2011|tony parker":[1486,84],"2012|tony parker":[1377,74],"2014|tony parker":[1534,91],"2024|trae young":[1389,54],"2000|travis best":[937,105],"2009|trevor ariza":[989,105],"2026|trey murphy iii":[1420,66],"2015|tristan thompson":[885,102],"2016|tristan thompson":[783,103],"2017|tristan thompson":[778,96],"1981|truck robinson":[1617,89],"1982|truck robinson":[1507,81],"2012|ty lawson":[1132,68],"2014|ty lawson":[1090,62],"2022|tyler herro":[1556,81],"2023|tyler herro":[1359,68],"2010|tyreke evans":[1450,72],"2011|tyreke evans":[1012,57],"2018|tyreke evans":[1010,52],"2023|tyrese haliburton":[1160,56],"1995|tyrone hill":[997,74],"2001|tyrone hill":[894,99],"2011|tyson chandler":[915,95],"2012|tyson chandler":[730,67],"2006|udonis haslem":[946,103],"1958|vern mikkelsen":[1248,72],"1959|vern mikkelsen":[1194,85],"1994|vernon maxwell":[1341,98],"2024|victor wembanyama":[1522,71],"2025|victor wembanyama":[1116,46],"1996|vin baker":[1729,82],"1998|vin baker":[1732,92],"1988|vinnie johnson":[1238,105],"1989|vinnie johnson":[1369,99],"1991|vlade divac":[1173,101],"1994|vlade divac":[1123,79],"1967|wali jones":[1332,96],"2002|wally szczerbiak":[1591,85],"1968|walt bellamy":[1492,88],"1978|walt frazier":[825,51],"1971|walt wesley":[1455,82],"1997|walt williams":[1199,73],"1990|walter davis":[1249,72],"1964|wayne hightower":[1127,91],"1971|wes unseld":[1285,92],"1975|wes unseld":[854,90],"1979|wes unseld":[1038,96],"1997|wesley person":[1158,85],"1998|wesley person":[1236,86],"1989|willie anderson":[1508,81],"1973|willis reed":[972,86],"1972|wilt chamberlain":[1433,97],"1973|wilt chamberlain":[1261,99],"1981|world b. free":[1565,65],"1984|world b. free":[1669,75],"1985|world b. free":[1702,75],"1990|xavier mcdaniel":[1471,69],"2004|yao ming":[1506,87],"2005|yao ming":[1615,87],"2008|yao ming":[1209,55],"2009|yao ming":[1668,86],"2019|zach lavine":[1492,63],"2020|zach lavine":[1530,60],"2021|zach lavine":[1591,58],"2025|zach lavine":[1724,74],"2004|zach randolph":[1626,81],"2005|zach randolph":[871,46],"2006|zach randolph":[1333,74],"2007|zach randolph":[1608,68],"2010|zach randolph":[1681,81],"2014|zach randolph":[1481,85],"2018|zach randolph":[857,59],"1965|zelmo beaty":[1428,84],"2007|zydrunas ilgauskas":[1176,98],"1985|micheal ray richardson":[1704,85],"1982|micheal ray richardson":[1469,82],"2010|metta sandiford-artest":[1103,100]};
@@ -27333,14 +24842,7 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
-        els.toast.textContent = msg;
-        els.toast.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
-      }
-
-      /* =========================================================================
+/* =========================================================================
          12. EVENT LISTENERS
          ========================================================================= */
       // Primary View Switcher & Landing Page Navigation
@@ -28511,12 +26013,6 @@
 
       // Seasons Delegated Interactions (Sortable Column Headers + Seamless All-Star Expansion)
       els.viewLedger.addEventListener('click', e => {
-        const openFranBtn = e.target.closest('[data-open-franchise]');
-        if (openFranBtn) {
-          openFranchise(openFranBtn.dataset.openFranchise, true);
-          return;
-        }
-
         const openAsBtn = e.target.closest('[data-open-as-season]');
         if (openAsBtn) {
           openAllStarSeason(Number(openAsBtn.dataset.openAsSeason), openAsBtn.dataset.openAsPlayer);
@@ -28988,15 +26484,6 @@
           renderFfStageOverlay();
           return;
         }
-        const openFr = e.target.closest('[data-open-franchise]');
-        if (openFr) {
-          e.stopPropagation();
-          state.ffOpenYear = null;
-          state.focusedQuad = null;
-          hideTooltip();
-          openFranchise(openFr.dataset.openFranchise, true);
-          return;
-        }
         const qLabel = e.target.closest('[data-qlabel]');
         if (qLabel && state.ffOpenYear) {
           const season = SEASON_BY_YEAR.get(state.ffOpenYear);
@@ -29100,6 +26587,16 @@
           const catNm = ukJump.dataset.pdUkCat;
           closePlayerDossier();
           pkOpenVault(catNm);
+          return;
+        }
+        const pkBtn = e.target.closest('[data-pd-pk-info]');
+        if (pkBtn && !pkBtn.disabled) {
+          const subV = pkBtn.dataset.pdPkInfo;
+          const pid = pkBtn.dataset.pdPkPid;
+          const opts = {};
+          if (pkBtn.dataset.pdPkAba !== undefined) opts.aba = pkBtn.dataset.pdPkAba === '1';
+          if (pkBtn.dataset.pdPkBrk !== undefined) opts.brk = pkBtn.dataset.pdPkBrk === '1';
+          openFourYrPeakPlayer(subV, pid, opts);
           return;
         }
         const sBtn = e.target.closest('[data-pd-season]');
