@@ -2,7 +2,7 @@
 <html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
-  <!-- NBA Almanac v70 · Site-Wide Razor-Clean Cycle Pill Toggles (2- & 3-State) · Reimagined Single-Row Sticky Shadow CBA Players Filter Bar & Sticky Headers Across All Vertical Views · Chronicle Column-04 Sticky Core/Full Toggle (+61 Distinct Secondary Moves · Dale Ellis '86 Core Fix) · Pixel-Aligned Editions Season Honors Grid & Site-Wide Table Column Spacing Audit -->
+  <!-- NBA Almanac v71 · Seamless Zero-Chrome BAKKERIJ 56-Plate Monograph Overlay (Shift+B / #bakkerij / Home Colophon) · Seasonal Thanksgiving-to-Christmas Auto-Curtain & Year-Round Holiday Egg (Shift+C / #1225 / Convergence Gate) -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NBA Almanac · 1956–2026</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12917,6 +12917,322 @@
 
     table.as-lb-table { table-layout: fixed; }
 
+
+    /* =========================================================================
+       7Z-E. V71: ZERO-CHROME BAKKERIJ 56-PLATE MONOGRAPH & HOLIDAY EGG TRIGGERS
+       ========================================================================= */
+    .home-colophon-left {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0 9px;
+    }
+
+    .home-bakkerij-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 2px 0;
+      font: inherit;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .home-bakkerij-btn:hover,
+    .home-bakkerij-btn:focus-visible {
+      color: var(--champ);
+      outline: none;
+    }
+
+    .home-colophon-sep {
+      opacity: 0.42;
+      user-select: none;
+    }
+
+    .gen-term-head-r {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .gen-xmas-egg {
+      appearance: none;
+      border: none;
+      background: transparent;
+      padding: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+      color: var(--champ);
+      opacity: 0.56;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .gen-xmas-egg:hover,
+    .gen-xmas-egg:focus-visible {
+      opacity: 1;
+      transform: translateY(-1px);
+      background: color-mix(in srgb, var(--champ) 16%, transparent);
+      outline: none;
+    }
+
+    .gen-xmas-egg svg {
+      width: 13px;
+      height: 13px;
+      display: block;
+    }
+
+    body.bk-locked {
+      overflow: hidden;
+    }
+
+    .bk-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 215;
+      background: #050507;
+      color: #EAEAE6;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      user-select: none;
+    }
+
+    .bk-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bk-stage {
+      position: absolute;
+      inset: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      cursor: grab;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .bk-stage::-webkit-scrollbar {
+      display: none;
+    }
+
+    .bk-stage.dragging {
+      cursor: grabbing;
+    }
+
+    .bk-strip {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      padding: 0 26vw;
+      width: max-content;
+    }
+
+    .bk-slot {
+      position: relative;
+      height: min(calc(100vh - 64px), 52vw);
+      aspect-ratio: 16 / 9;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050507;
+    }
+
+    .bk-slot.seam-soft {
+      margin-right: -20px;
+    }
+
+    .bk-slot.seam-bridge-start,
+    .bk-slot.seam-bridge-mid {
+      margin-right: 0;
+    }
+
+    .bk-slot.seam-bridge-end {
+      margin-right: -20px;
+    }
+
+    .bk-slot:last-child {
+      margin-right: 0;
+    }
+
+    .bk-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bk-slot.seam-soft .bk-media {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 94.5%, transparent 100%);
+    }
+
+    .bk-slot.seam-bridge-start .bk-media {
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 5.5%, #000 100%);
+    }
+
+    .bk-slot.seam-bridge-mid .bk-media {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .bk-slot.seam-bridge-end .bk-media {
+      -webkit-mask-image: linear-gradient(to right, #000 0%, #000 94.5%, transparent 100%);
+      mask-image: linear-gradient(to right, #000 0%, #000 94.5%, transparent 100%);
+    }
+
+    .bk-img {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      pointer-events: none;
+    }
+
+    .bk-slot.is-loaded .bk-img {
+      opacity: 1;
+    }
+
+    .bk-fallback {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #050507;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .bk-slot.is-missing .bk-fallback {
+      opacity: 1;
+    }
+
+    .bk-fb-datum {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 72%;
+      height: 1px;
+      background: rgba(234, 234, 230, 0.16);
+    }
+
+    .bk-fb-title {
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(234, 234, 230, 0.56);
+    }
+
+    .bk-fb-meta {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(200, 155, 98, 0.55);
+    }
+
+    .bk-caption {
+      position: fixed;
+      left: 22px;
+      bottom: 16px;
+      z-index: 218;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 8px;
+      max-width: calc(100vw - 88px);
+      pointer-events: none;
+      text-shadow: 0 1px 10px rgba(5, 5, 7, 0.92);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .bk-cap-num {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: rgba(200, 155, 98, 0.84);
+      flex-shrink: 0;
+    }
+
+    .bk-cap-sep {
+      font-size: 10px;
+      color: rgba(156, 163, 175, 0.34);
+      flex-shrink: 0;
+    }
+
+    .bk-cap-act {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(156, 163, 175, 0.62);
+      flex-shrink: 0;
+    }
+
+    .bk-cap-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: rgba(234, 234, 230, 0.78);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bk-close {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 218;
+      appearance: none;
+      border: none;
+      background: transparent;
+      width: 32px;
+      height: 32px;
+      color: rgba(234, 234, 230, 0.38);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.16s ease;
+    }
+
+    .bk-close:hover,
+    .bk-close:focus-visible {
+      color: #EAEAE6;
+      outline: none;
+    }
+
+    @media (max-width: 640px) {
+      .bk-strip { padding: 0 6vw; }
+      .bk-slot { height: min(calc(100vh - 88px), 54vw); }
+      .bk-slot.seam-soft,
+      .bk-slot.seam-bridge-end { margin-right: -10px; }
+      .bk-caption { left: 14px; bottom: 12px; max-width: calc(100vw - 60px); }
+      .bk-close { top: 10px; right: 10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -13041,6 +13357,21 @@
   <!-- Secret Genesis Chronicle: Collective Effort & Builds (Shift + G) -->
   <div id="gen-backdrop" class="gen-backdrop" aria-hidden="true"></div>
   <aside id="gen-drawer" class="gen-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Almanac Genesis · Collective Effort"></aside>
+
+  <!-- Zero-Chrome Seamless About Monograph: BAKKERIJ (Shift + B / #bakkerij) -->
+  <div id="bakkerij-overlay" class="bk-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Bakkerij — 56-Plate Monograph">
+    <div id="bk-stage" class="bk-stage">
+      <div id="bk-strip" class="bk-strip"></div>
+    </div>
+    <div id="bk-caption" class="bk-caption mono" aria-live="polite">
+      <span id="bk-cap-num" class="bk-cap-num">01 / 56</span>
+      <span class="bk-cap-sep">&middot;</span>
+      <span id="bk-cap-act" class="bk-cap-act">ACT I</span>
+      <span class="bk-cap-sep">&middot;</span>
+      <span id="bk-cap-title" class="bk-cap-title" dir="auto">Eden</span>
+    </div>
+    <button type="button" id="bk-close" class="bk-close" aria-label="Close Bakkerij" title="Close (Esc)">&times;</button>
+  </div>
 
   <!-- Floating Tooltip & Non-blocking Toast -->
   <div id="tooltip" class="tooltip mono" role="tooltip" aria-hidden="true"></div>
@@ -14179,7 +14510,7 @@ function trunc1(num, den) {
       }
 
       function syncUrlHash() {
-        if (HASH_LOCK) return;
+        if (HASH_LOCK || (typeof bkActive !== 'undefined' && bkActive)) return;
         const target = buildCurrentHash();
         if (window.location.hash !== target) {
           try { window.history.replaceState(null, '', target); } catch (_) {}
@@ -14195,6 +14526,17 @@ function trunc1(num, den) {
 
         HASH_LOCK = true;
         try {
+          if (head === 'bakkerij') {
+            const pNum = Number(parts[1]);
+            setTimeout(() => openBakkerij(pNum >= 1 && pNum <= 56 ? pNum : 1, false), 0);
+            return false;
+          }
+          if (head === '1225' || head === 'christmas' || head === 'xmas') {
+            setTimeout(() => openXmasCurtain(false), 0);
+            return false;
+          }
+          if (typeof bkActive !== 'undefined' && bkActive) closeBakkerij(true);
+          if (typeof xmasActive !== 'undefined' && xmasActive) dismissXmasCurtain();
           if (head === 'vault' || head === 'xj9000' || head === 'storyteller') {
             state.mainView = 'storyteller';
             const sub = parts[1] || 'tournaments';
@@ -15128,7 +15470,11 @@ function trunc1(num, den) {
             </div>
 
             <footer class="home-colophon mono">
-              <span>SELECT A SECTION · SCRUB ANY SEASON ONCE INSIDE</span>
+              <span class="home-colophon-left">
+                <button type="button" class="home-bakkerij-btn mono" data-open-bakkerij="true" aria-label="Bakkerij — 56-Plate Monograph" title="BAKKERIJ (Shift + B)">BAKKERIJ</button>
+                <span class="home-colophon-sep" aria-hidden="true">&middot;</span>
+                <span>SELECT A SECTION &middot; SCRUB ANY SEASON ONCE INSIDE</span>
+              </span>
               <button type="button" class="home-circuit-seal" data-open-genesis="home" aria-label="Convergence Circuit">
                 ${buildHomeCircuitSealSvg()}
               </button>
@@ -27440,7 +27786,17 @@ function pkPlayerMatchesFranchise(teams, fid) {
             <section class="gen-terminal">
               <div class="gen-term-head mono">
                 <span>CONVERGENCE GATE // THE 32-CLUB ASYMMETRY</span>
-                <span>’77 &rarr; PRESENT</span>
+                <span class="gen-term-head-r">
+                  <span>’77 &rarr; PRESENT</span>
+                  <button type="button" class="gen-xmas-egg" data-open-xmas="true" aria-label="32-Club Holiday Countdown" title="Countdown to Christmas (Shift + C)">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+                      <rect x="2.2" y="6.2" width="11.6" height="7.6" rx="0.8" />
+                      <path d="M1.4 4.2 H14.6 V6.2 H1.4 Z" />
+                      <line x1="8" y1="4.2" x2="8" y2="13.8" />
+                      <path d="M8 4.2 C6.4 1.6 3.8 2.0 4.6 4.2 M8 4.2 C9.6 1.6 12.2 2.0 11.4 4.2" />
+                    </svg>
+                  </button>
+                </span>
               </div>
               <div class="gen-term-grid">
                 <div class="gen-term-cell">
@@ -27463,7 +27819,7 @@ function pkPlayerMatchesFranchise(teams, fid) {
                 Peak price is not immunity—the clean sheet belongs to the club that declines consensus.
               </div>
               <div class="gen-term-out mono">
-                <span><strong>NBA ALMANAC v70</strong> · 71 Full Seasons · 78 Russell Bars · ${fmtInt(totalPlayers)} Players · ${fmtInt(totalDraftOrigins)} Draft Origins · ${fmtInt(totalRbQuals)} Bar Lines · ${fmtInt(totalCbaSlots)} Shadow CBA Slots</span>
+                <span><strong>NBA ALMANAC v71</strong> · 71 Full Seasons · 78 Russell Bars · ${fmtInt(totalPlayers)} Players · ${fmtInt(totalDraftOrigins)} Draft Origins · ${fmtInt(totalRbQuals)} Bar Lines · ${fmtInt(totalCbaSlots)} Shadow CBA Slots</span>
                 <button type="button" class="gen-chronicle-btn" data-gen-open-chronicle="true">OPEN 51-SEASON CHRONICLE &rarr;</button>
               </div>
             </section>
@@ -29498,6 +29854,18 @@ function pkPlayerMatchesFranchise(teams, fid) {
           dismissXmasCurtain();
           return;
         }
+        if (bkActive) {
+          if (e.key === 'Escape' || (e.shiftKey && (e.key === 'B' || e.key === 'b'))) {
+            e.preventDefault();
+            closeBakkerij();
+            return;
+          }
+          if (e.key === 'ArrowRight') { e.preventDefault(); bkScrollTo(bkActiveIdx + 1); return; }
+          if (e.key === 'ArrowLeft')  { e.preventDefault(); bkScrollTo(bkActiveIdx - 1); return; }
+          if (e.key === 'Home')       { e.preventDefault(); bkScrollTo(0); return; }
+          if (e.key === 'End')        { e.preventDefault(); bkScrollTo(BAKKERIJ_PLATES.length - 1); return; }
+          return;
+        }
         if (state.genOpen && els.genDrawer.querySelector('.gen-mosaic-stage:not(.is-parting)')) {
           if (e.key === 'Escape') { closeGenesisDrawer(); return; }
           dismissGenMosaicStage();
@@ -29551,6 +29919,24 @@ function pkPlayerMatchesFranchise(teams, fid) {
             e.preventDefault();
             if (state.genOpen) closeGenesisDrawer();
             else openGenesisDrawer();
+            return;
+          }
+        }
+        if (e.shiftKey && (e.key === 'B' || e.key === 'b')) {
+          const t0 = document.activeElement ? document.activeElement.tagName : '';
+          if (t0 !== 'INPUT' && t0 !== 'TEXTAREA') {
+            e.preventDefault();
+            if (bkActive) closeBakkerij();
+            else openBakkerij();
+            return;
+          }
+        }
+        if (e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+          const t0 = document.activeElement ? document.activeElement.tagName : '';
+          if (t0 !== 'INPUT' && t0 !== 'TEXTAREA') {
+            e.preventDefault();
+            if (xmasActive) dismissXmasCurtain();
+            else openXmasCurtain(false);
             return;
           }
         }
@@ -30503,6 +30889,18 @@ function pkPlayerMatchesFranchise(teams, fid) {
         const gTrigger = e.target.closest('[data-open-genesis]');
         if (gTrigger) {
           openGenesisDrawer(gTrigger.dataset.openGenesis === 'home');
+          return;
+        }
+        const bkTrigger = e.target.closest('[data-open-bakkerij]');
+        if (bkTrigger) {
+          openBakkerij();
+          return;
+        }
+        const xTrigger = e.target.closest('[data-open-xmas]');
+        if (xTrigger) {
+          if (state.genOpen) closeGenesisDrawer();
+          openXmasCurtain(false);
+          return;
         }
       });
       els.genBackdrop.addEventListener('click', closeGenesisDrawer);
@@ -30647,6 +31045,23 @@ function pkPlayerMatchesFranchise(teams, fid) {
         if (elK) elK.textContent = `COUNTDOWN TO CHRISTMAS ${info.year} · NBA ALMANAC`;
       }
 
+      function getFourthThursdayOfNov(yr) {
+        const nov1 = new Date(yr, 10, 1);
+        const dow = nov1.getDay();
+        const firstThu = 1 + ((4 - dow + 7) % 7);
+        return new Date(yr, 10, firstThu + 21, 0, 0, 0, 0);
+      }
+
+      function isHolidayCurtainWindow(now) {
+        const d = now || new Date();
+        const yr = d.getFullYear();
+        const start = getFourthThursdayOfNov(yr);
+        const end = new Date(yr, 11, 25, 23, 59, 59, 999);
+        return d >= start && d <= end;
+      }
+
+      let xmasClickBound = false;
+
       function dismissXmasCurtain() {
         if (!xmasActive) return;
         xmasActive = false;
@@ -30658,17 +31073,23 @@ function pkPlayerMatchesFranchise(teams, fid) {
         document.body.classList.remove('xmas-locked');
         if (el) {
           el.classList.add('is-dismissed');
-          setTimeout(() => { el.style.display = 'none'; }, 300);
+          setTimeout(() => {
+            if (!xmasActive) el.style.display = 'none';
+          }, 300);
+        }
+        const curHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+        if (curHash === '1225' || curHash === 'christmas' || curHash === 'xmas') {
+          syncUrlHash();
         }
       }
 
-      function mountXmasCurtain(initialRawHash) {
+      function openXmasCurtain(isAuto) {
         const el = document.getElementById('xmas-curtain');
         if (!el) return;
-        // Skip curtain only if the user landed directly on a deep non-home URL hash
-        if (initialRawHash && initialRawHash !== 'home') {
-          el.style.display = 'none';
-          return;
+        if (bkActive) closeBakkerij(true);
+        if (xmasTimerId !== null) {
+          clearInterval(xmasTimerId);
+          xmasTimerId = null;
         }
 
         const xSeed = (Date.now() ^ 0x12252026) >>> 0;
@@ -30681,6 +31102,8 @@ function pkPlayerMatchesFranchise(teams, fid) {
         });
         presents.push({ code: sea.id, name: `${sea.name} (Expansion)`, light: sea.colors.light, dark: sea.colors.dark, isExp: true });
         presents.push({ code: lv.id,  name: `${lv.name} (Expansion)`,  light: lv.colors.light,  dark: lv.colors.dark,  isExp: true });
+
+        const promptText = isAuto ? 'Press Any Key to Enter' : 'Press Any Key or Click to Return';
 
         el.innerHTML = `
           <div class="xmas-inner">
@@ -30707,7 +31130,7 @@ function pkPlayerMatchesFranchise(teams, fid) {
             </div>
 
             <div class="xmas-foot mono">
-              <span class="xmas-prompt">Press Any Key to Enter</span>
+              <span class="xmas-prompt">${promptText}</span>
             </div>
           </div>
         `;
@@ -30715,11 +31138,242 @@ function pkPlayerMatchesFranchise(teams, fid) {
         xmasActive = true;
         document.body.classList.add('xmas-locked');
         el.style.display = 'flex';
-        el.classList.remove('is-dismissed');
+        requestAnimationFrame(() => el.classList.remove('is-dismissed'));
         updateXmasClockDom();
         xmasTimerId = setInterval(updateXmasClockDom, 1000);
 
-        el.addEventListener('click', () => dismissXmasCurtain(), { once: true });
+        if (!xmasClickBound) {
+          xmasClickBound = true;
+          el.addEventListener('click', () => dismissXmasCurtain());
+        }
+      }
+
+      function mountXmasCurtain(initialRawHash) {
+        const el = document.getElementById('xmas-curtain');
+        if (!el) return;
+        const h = (initialRawHash || '').toLowerCase();
+        if (h === '1225' || h === 'christmas' || h === 'xmas') {
+          openXmasCurtain(false);
+          return;
+        }
+        if (h && h !== 'home') {
+          el.style.display = 'none';
+          return;
+        }
+        if (isHolidayCurtainWindow(new Date())) {
+          openXmasCurtain(true);
+        } else {
+          el.style.display = 'none';
+        }
+      }
+
+      /* =========================================================================
+         12. ZERO-CHROME SEAMLESS ABOUT MONOGRAPH: BAKKERIJ (56 PLATES)
+         ========================================================================= */
+      const BAKKERIJ_PLATES = [{"id": 1, "act": "I", "title": "Eden", "slug": "garden_of_eden", "bridge": null}, {"id": 2, "act": "I", "title": "Alachua", "slug": "gainesville", "bridge": null}, {"id": 3, "act": "I", "title": "OG Legoland", "slug": "room_of_youth", "bridge": null}, {"id": 4, "act": "I", "title": "LFF", "slug": "living_faith_fellowship", "bridge": null}, {"id": 5, "act": "I", "title": "The World's Largest Outdoor Cocktail Party", "slug": "uf_uga", "bridge": null}, {"id": 6, "act": "I", "title": "SS Sawdust", "slug": "papaws_workshop", "bridge": null}, {"id": 7, "act": "I", "title": "Plum Tree", "slug": "plum_tree", "bridge": null}, {"id": 8, "act": "I", "title": "Buchholz High", "slug": "trailduster_buchholz", "bridge": null}, {"id": 9, "act": "I", "title": "Traverses + Topos", "slug": "land_surveying", "bridge": null}, {"id": 10, "act": "I", "title": "Upon Reflection", "slug": "mirror_pool", "bridge": null}, {"id": 11, "act": "I", "title": "O'Leno", "slug": "oleno", "bridge": null}, {"id": 12, "act": "I", "title": "Hurricane Floyd", "slug": "f150_floyd", "bridge": null}, {"id": 13, "act": "II", "title": "Mero Miro", "slug": "denver_beacon", "bridge": null}, {"id": 14, "act": "II", "title": "Keystone", "slug": "keystone", "bridge": null}, {"id": 15, "act": "II", "title": "Hartsfield-Jackson International", "slug": "atl_airport", "bridge": null}, {"id": 16, "act": "II", "title": "Gasparilla", "slug": "tampa", "bridge": null}, {"id": 17, "act": "II", "title": "Mile High", "slug": "denver_metro", "bridge": null}, {"id": 18, "act": "II", "title": "Principles + Practices", "slug": "civil_engineering", "bridge": null}, {"id": 19, "act": "II", "title": "El Viejo Mundo", "slug": "cuba", "bridge": null}, {"id": 20, "act": "III", "title": "In Lumine Tuo Videbimus Lumen", "slug": "columbia_university", "bridge": null}, {"id": 21, "act": "III", "title": "Guanajuato", "slug": "guanajuato", "bridge": null}, {"id": 22, "act": "III", "title": "Redeemed", "slug": "brazil", "bridge": null}, {"id": 23, "act": "III", "title": "Purgatory", "slug": "nyc_gyroscope", "bridge": null}, {"id": 24, "act": "III", "title": "Down Under", "slug": "australia", "bridge": null}, {"id": 25, "act": "III", "title": "White Lotus", "slug": "maui", "bridge": null}, {"id": 26, "act": "III", "title": "Patagonia Pro", "slug": "torres_del_paine", "bridge": null}, {"id": 27, "act": "III", "title": "Bluegrass Trifecta", "slug": "kentucky", "bridge": null}, {"id": 28, "act": "III", "title": "Spirit Bears", "slug": "spirit_bears", "bridge": null}, {"id": 29, "act": "III", "title": "Schweiz Vierzig", "slug": "swiss_40th", "bridge": null}, {"id": 30, "act": "III", "title": "Palouse Pulse", "slug": "idaho", "bridge": null}, {"id": 31, "act": "III", "title": "Kismet", "slug": "fire_island", "bridge": null}, {"id": 32, "act": "IV", "title": "Paulus Hook", "slug": "jersey_city", "bridge": null}, {"id": 33, "act": "IV", "title": "WAVL", "slug": "37_michigan_ave", "bridge": null}, {"id": 34, "act": "IV", "title": "She Sells Seychelles", "slug": "seattle", "bridge": null}, {"id": 35, "act": "IV", "title": "שַׁבָּת שָׁלוֹם", "slug": "israel", "bridge": null}, {"id": 36, "act": "IV", "title": "Longboat Key", "slug": "anna_maria", "bridge": null}, {"id": 37, "act": "IV", "title": "Veinticinco Ciudades", "slug": "accc", "bridge": null}, {"id": 38, "act": "IV", "title": "Pueblo Mágico", "slug": "tepoztlan_cdmx", "bridge": null}, {"id": 39, "act": "IV", "title": "Heron Mark", "slug": "heron_mark", "bridge": null}, {"id": 40, "act": "IV", "title": "Roman Numerals", "slug": "rome_lake_como", "bridge": null}, {"id": 41, "act": "IV", "title": "Prime Cut", "slug": "alpine_train", "bridge": null}, {"id": 42, "act": "IV", "title": "Sneffels Traverse", "slug": "san_juans", "bridge": null}, {"id": 43, "act": "V", "title": "Mister Neo", "slug": "scotland", "bridge": null}, {"id": 44, "act": "V", "title": "Mister Shackers", "slug": "barnard_castle", "bridge": null}, {"id": 45, "act": "V", "title": "California Love", "slug": "norcal", "bridge": null}, {"id": 46, "act": "V", "title": "Agua Caliente", "slug": "socal", "bridge": null}, {"id": 47, "act": "V", "title": "La Cabane", "slug": "cap_ferret", "bridge": "start"}, {"id": 48, "act": "V", "title": "Museu la Massana Còmic", "slug": "andorra", "bridge": "mid"}, {"id": 49, "act": "V", "title": "Jouqueviel", "slug": "jouqueviel", "bridge": "mid"}, {"id": 50, "act": "V", "title": "Forsterstrasse", "slug": "eclipse", "bridge": "end"}, {"id": 51, "act": "V", "title": "New Amsterdam", "slug": "inversion", "bridge": null}, {"id": 52, "act": "V", "title": "Old Amsterdam", "slug": "old_amsterdam", "bridge": null}, {"id": 53, "act": "V", "title": "New Nederland", "slug": "nederland", "bridge": null}, {"id": 54, "act": "V", "title": "La Biblioteca", "slug": "cosmic_library", "bridge": null}, {"id": 55, "act": "V", "title": "Precious Medals", "slug": "nba_almanac", "bridge": null}, {"id": 56, "act": "V", "title": "La Chua", "slug": "off_grid_refuge", "bridge": null}];
+      let bkActive = false;
+      let bkMounted = false;
+      let bkActiveIdx = 0;
+      let bkDragging = false;
+      let bkScrollRaf = 0;
+      const bkLoadedSet = new Set();
+
+      function bkPad2(n) { return n < 10 ? '0' + n : String(n); }
+
+      function bkLoadSlot(idx) {
+        if (idx < 0 || idx >= BAKKERIJ_PLATES.length || bkLoadedSet.has(idx)) return;
+        bkLoadedSet.add(idx);
+        const plate = BAKKERIJ_PLATES[idx];
+        const slot = document.getElementById('bk-plate-' + plate.id);
+        if (!slot) return;
+        const img = slot.querySelector('.bk-img');
+        if (!img) return;
+        const base = `${bkPad2(plate.id)}_${plate.slug}.jpg`;
+        const candidates = ['./bakkerij/' + base, './' + base, './plates/' + base];
+        let attempt = 0;
+        const tryNext = () => {
+          if (attempt >= candidates.length) {
+            slot.classList.add('is-missing');
+            return;
+          }
+          img.src = candidates[attempt++];
+        };
+        img.onload = () => {
+          slot.classList.remove('is-missing');
+          slot.classList.add('is-loaded');
+        };
+        img.onerror = tryNext;
+        tryNext();
+      }
+
+      function bkPreloadAround(centerIdx) {
+        for (let d = -3; d <= 4; d++) {
+          bkLoadSlot(centerIdx + d);
+        }
+      }
+
+      function bkSetCaption(idx) {
+        bkActiveIdx = idx;
+        const p = BAKKERIJ_PLATES[idx];
+        const numEl = document.getElementById('bk-cap-num');
+        const actEl = document.getElementById('bk-cap-act');
+        const titEl = document.getElementById('bk-cap-title');
+        if (numEl) numEl.textContent = `${bkPad2(p.id)} / 56`;
+        if (actEl) actEl.textContent = `ACT ${p.act}`;
+        if (titEl) titEl.textContent = p.title;
+        bkPreloadAround(idx);
+      }
+
+      function bkDetectCenter() {
+        const stage = document.getElementById('bk-stage');
+        const strip = document.getElementById('bk-strip');
+        if (!stage || !strip) return;
+        const centerX = stage.scrollLeft + stage.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        const children = strip.children;
+        for (let i = 0; i < children.length; i++) {
+          const el = children[i];
+          const dist = Math.abs((el.offsetLeft + el.clientWidth / 2) - centerX);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        }
+        if (bestIdx !== bkActiveIdx) bkSetCaption(bestIdx);
+      }
+
+      function bkScrollTo(idx, instant) {
+        const clamped = Math.max(0, Math.min(BAKKERIJ_PLATES.length - 1, idx));
+        const stage = document.getElementById('bk-stage');
+        const slot = document.getElementById('bk-plate-' + BAKKERIJ_PLATES[clamped].id);
+        if (!stage || !slot) return;
+        const targetLeft = slot.offsetLeft - (stage.clientWidth - slot.clientWidth) / 2;
+        stage.scrollTo({ left: targetLeft, behavior: instant ? 'auto' : 'smooth' });
+        bkSetCaption(clamped);
+      }
+
+      function mountBakkerijDom() {
+        if (bkMounted) return;
+        bkMounted = true;
+        const strip = document.getElementById('bk-strip');
+        const stage = document.getElementById('bk-stage');
+        const closeBtn = document.getElementById('bk-close');
+        if (!strip || !stage) return;
+
+        const frag = document.createDocumentFragment();
+        BAKKERIJ_PLATES.forEach((plate, idx) => {
+          const slot = document.createElement('article');
+          const seamCls = plate.bridge ? ('seam-bridge-' + plate.bridge) : 'seam-soft';
+          slot.className = 'bk-slot ' + seamCls;
+          slot.id = 'bk-plate-' + plate.id;
+
+          const media = document.createElement('div');
+          media.className = 'bk-media';
+
+          const fb = document.createElement('div');
+          fb.className = 'bk-fallback';
+          fb.innerHTML = `<div class="bk-fb-datum"></div><div class="bk-fb-title" dir="auto">${escHtml(plate.title)}</div><div class="bk-fb-meta mono">PLATE ${bkPad2(plate.id)} &middot; ACT ${plate.act}</div>`;
+
+          const img = document.createElement('img');
+          img.className = 'bk-img';
+          img.alt = plate.title;
+          img.decoding = 'async';
+
+          media.appendChild(fb);
+          media.appendChild(img);
+          slot.appendChild(media);
+
+          slot.addEventListener('click', () => {
+            if (!bkDragging) bkScrollTo(idx);
+          });
+
+          frag.appendChild(slot);
+        });
+        strip.appendChild(frag);
+
+        stage.addEventListener('wheel', e => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            stage.scrollLeft += e.deltaY * 1.15;
+          }
+        }, { passive: false });
+
+        stage.addEventListener('mousedown', e => {
+          bkDragging = false;
+          const startX = e.pageX;
+          const startScroll = stage.scrollLeft;
+          stage.classList.add('dragging');
+          const onMove = ev => {
+            const dx = ev.pageX - startX;
+            if (Math.abs(dx) > 4) bkDragging = true;
+            stage.scrollLeft = startScroll - dx;
+          };
+          const onUp = () => {
+            stage.classList.remove('dragging');
+            window.removeEventListener('mousemove', onMove);
+            window.removeEventListener('mouseup', onUp);
+            setTimeout(() => { bkDragging = false; }, 30);
+          };
+          window.addEventListener('mousemove', onMove);
+          window.addEventListener('mouseup', onUp);
+        });
+
+        stage.addEventListener('scroll', () => {
+          if (bkScrollRaf) return;
+          bkScrollRaf = requestAnimationFrame(() => {
+            bkScrollRaf = 0;
+            bkDetectCenter();
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener('click', () => closeBakkerij());
+        }
+      }
+
+      function openBakkerij(plateNum, skipHash) {
+        const overlay = document.getElementById('bakkerij-overlay');
+        if (!overlay) return;
+        if (xmasActive) dismissXmasCurtain();
+        if (state.genOpen) closeGenesisDrawer();
+        if (state.pkVaultOpen) pkCloseVault();
+        if (state.playerDossier) closePlayerDossier();
+
+        mountBakkerijDom();
+        bkActive = true;
+        document.body.classList.add('bk-locked');
+        overlay.setAttribute('aria-hidden', 'false');
+        overlay.classList.add('open');
+
+        const targetIdx = (typeof plateNum === 'number' && plateNum >= 1 && plateNum <= BAKKERIJ_PLATES.length)
+          ? (plateNum - 1)
+          : bkActiveIdx;
+
+        requestAnimationFrame(() => {
+          bkScrollTo(targetIdx, true);
+        });
+
+        if (!skipHash) {
+          const targetHash = targetIdx > 0 ? `#bakkerij/${bkPad2(targetIdx + 1)}` : '#bakkerij';
+          if (window.location.hash !== targetHash) {
+            try { window.history.replaceState(null, '', targetHash); } catch (_) {}
+          }
+        }
+      }
+
+      function closeBakkerij(skipHash) {
+        if (!bkActive) return;
+        const overlay = document.getElementById('bakkerij-overlay');
+        bkActive = false;
+        document.body.classList.remove('bk-locked');
+        if (overlay) {
+          overlay.classList.remove('open');
+          overlay.setAttribute('aria-hidden', 'true');
+        }
+        if (!skipHash) {
+          syncUrlHash();
+        }
       }
 
       // Initial Boot (Capture raw hash before renderAll writes #home)
